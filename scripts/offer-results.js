@@ -14,7 +14,7 @@
   const UI = globalThis.CodingPlanUI || require('./ui-core.js');
   const esc = UI.escapeHtml,
     url = (value) => UI.sanitizeUrl(value, '#');
-  const money = (n) => Numbers.monthlyFee(n, '¥', '待确认');
+  const money = (n) => Numbers.monthlyFee(n, '¥', '未知');
   const unitLabel = Numbers.tokenUnit;
   const tokenAmount = Numbers.tokenAmount;
   function initialOffers(candidates) {
@@ -130,7 +130,7 @@
     const unknownPrices = item.rows.some(
       (row) => Numbers.finite(row.usage?.unitPriceCnyPerM) === null
     );
-    const apiSummary = `<summary class="offer-quota-summary offer-api-summary${priceRange === null ? ' is-unknown' : ''}"><span class="offer-summary-metrics"><span class="offer-summary-quota"><span class="offer-summary-label">${priceRange !== null && unknownPrices ? '已知单价' : '单价'} </span><span class="offer-summary-value">${priceRange !== null ? `${esc(priceRange)} /${unitLabel(unit)}` : '待确认'}</span></span></span></summary>`;
+    const apiSummary = `<summary class="offer-quota-summary offer-api-summary${priceRange === null ? ' is-unknown' : ''}"><span class="offer-summary-metrics"><span class="offer-summary-quota"><span class="offer-summary-label">${priceRange !== null && unknownPrices ? '已知单价' : '单价'} </span><span class="offer-summary-value">${priceRange !== null ? `${esc(priceRange)} /${unitLabel(unit)}` : '未知'}</span></span></span></summary>`;
     const badges =
       (statusKey === 'open'
         ? ''

@@ -30,7 +30,7 @@
       key: 'monthlyTokenRange',
       summary: 'data-token-label',
     },
-    status: { id: 'homeStatusPicker', label: '购买状态', summary: 'data-status-label' },
+    status: { id: 'homeStatusPicker', label: '状态', summary: 'data-status-label' },
   };
   function optionLabel(item, kind) {
     return item.name || item.slug;
@@ -126,7 +126,7 @@
     const { id, label, summary } = pickers.status;
     return `<details class="filter-picker status-picker" id="${id}">
       <summary aria-label="${label}"><span class="status-picker-title">${label}</span><span class="filter-picker-value" ${summary}>不限</span></summary>
-      <div class="filter-picker-menu" role="group" aria-label="${includeHistory ? '购买状态筛选' : '排除购买状态'}"><div class="filter-picker-tools"><button type="button" data-clear-status aria-label="清除购买状态排除条件">清除</button></div>${Object.entries(
+      <div class="filter-picker-menu" role="group" aria-label="${includeHistory ? '状态筛选' : '排除状态'}"><div class="filter-picker-tools"><button type="button" data-clear-status aria-label="清除状态排除条件">清除</button></div>${Object.entries(
         statusExclusions
       )
         .map(
@@ -204,7 +204,6 @@
         options
       );
     }
-    if (view === 'pricing') segments('.price-billing-filter', '计费方式');
     checkbox('.platform-access-filter', mainlandLabel);
     checkbox('.plan-harness-filter', '可用于其他智能体框架');
     add(

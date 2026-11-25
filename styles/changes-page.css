@@ -116,11 +116,6 @@ body .updates-main > .content-list-header {
   border-radius: 6px;
   color: var(--text-secondary);
 }
-.change-record.is-due .change-status {
-  background: #fff7e7;
-  color: #80520c;
-  border-color: #eed8ac;
-}
 .change-summary {
   margin: 0;
   color: var(--text-primary);
@@ -137,7 +132,8 @@ body .updates-main > .content-list-header {
   margin-right: 10px;
 }
 .change-values {
-  margin: 14px 0 0;
+  margin: 0 0 12px;
+  color: var(--text-primary);
   background: var(--bg-tertiary);
   border-radius: 8px;
   padding: 12px 14px;

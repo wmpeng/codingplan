@@ -15,7 +15,9 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5",
         "glm-5-3",
-        "kimi-k3-1-pro"
+        "kimi-k3-1-pro",
+        "gemini-4-carbon",
+        "gemini-4-neon"
       ]
     },
     {
@@ -28,21 +30,22 @@
         "deepseek-v4-1-flash-1017",
         "glm-5-3-flash",
         "gpt-6-1-terra",
-        "gpt-6-luna",
         "kimi-k2-8-preview",
-        "minimax-m3-1-flash"
+        "minimax-m3-1-flash",
+        "gemini-4-hydrogen"
       ]
     }
   ],
   "platformSlugs": [
     "bytedance-ark",
+    "bytedance-ark-agent",
     "deepseek-official",
     "kimi",
+    "zhipu",
     "minimax",
     "opencode",
-    "zhipu",
     "codex",
     "claude",
-    "command-code"
+    "google-ai"
   ]
 }

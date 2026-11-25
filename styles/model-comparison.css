@@ -347,6 +347,12 @@
   width: 32%;
   text-align: right;
 }
+.usage-preset-metrics-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  word-break: keep-all;
+}
 .usage-preset-table td {
   padding: 10px;
   border-bottom: 1px solid #edf1f4;

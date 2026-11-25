@@ -612,8 +612,7 @@ body .settings-unit-options {
 }
 
 /* 有标签的分段组只负责组合，按钮仍使用上面的共用组件。 */
-body
-  :is(.usage-color-control, .usage-benchmark-control, .price-billing-filter, .usage-scale-control) {
+body :is(.usage-color-control, .usage-benchmark-control, .usage-scale-control) {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
@@ -627,15 +626,11 @@ body
   color: var(--text-secondary);
   font: 400 13px/1.5 var(--font-ui);
 }
-body
-  :is(.usage-color-control, .usage-benchmark-control, .price-billing-filter, .usage-scale-control)
-  > span {
+body :is(.usage-color-control, .usage-benchmark-control, .usage-scale-control) > span {
   padding: 0 12px;
   white-space: nowrap;
 }
-body
-  :is(.usage-color-control, .usage-benchmark-control, .price-billing-filter, .usage-scale-control)
-  .usage-segments {
+body :is(.usage-color-control, .usage-benchmark-control, .usage-scale-control) .usage-segments {
   box-shadow: none;
 }
 body .usage-segments {

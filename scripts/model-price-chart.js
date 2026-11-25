@@ -88,11 +88,13 @@
       const key = colorMode === 'model' ? point.modelSlug : point.platformSlug;
       if (!byColor.has(key)) byColor.set(key, []);
       const active = group === selectedGroup;
+      const onFrontier = frontierCoordinates.has(JSON.stringify([group.price, group.score]));
       byColor.get(key).push({
         value: [group.price * Numbers.tokenFactor(tokenUnit), group.score],
         meta: point,
         members: group.members,
         groupKey: group.key,
+        labelPriority: active ? 3 : onFrontier ? 2 : 1,
         symbol: 'circle',
         symbolSize: active ? 16 : 11,
         itemStyle: {
@@ -105,17 +107,17 @@
           show: active || (!selected && !compact && labels.has(group.key)),
           formatter: active
             ? `${selected.modelName}\n${selected.platformName}`
-            : (labels.get(group.key) || []).join('\n'),
+            : labels.has(group.key)
+              ? labels.get(group.key).join('\n')
+              : `${point.modelName}\n${point.platformName}`,
           position: 'top',
           distance: 9,
           color: '#506178',
           fontSize: 11,
           lineHeight: 15,
-          fontWeight: frontierCoordinates.has(JSON.stringify([group.price, group.score]))
-            ? 600
-            : 400,
+          fontWeight: onFrontier ? 600 : 400,
         },
-        emphasis: { label: { formatter: `${point.modelName}\n${point.platformName}` } },
+        emphasis: { label: { show: true, formatter: `${point.modelName}\n${point.platformName}` } },
       });
     }
     return [
@@ -135,10 +137,157 @@
         type: 'scatter',
         z: 3,
         data,
+        labelLine: {
+          show: false,
+          length2: 0,
+          lineStyle: { color: '#7c8da2', width: 0.8, opacity: 0.55 },
+        },
         emphasis: { scale: 1.4, label: { show: true }, itemStyle: { opacity: 1 } },
-        labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
       })),
     ];
+  }
+
+  // Place important labels first. Search only beside their own point, never
+  // stack them into a distant column or move the underlying quotations.
+  function placeLabels(labels, points, bounds) {
+    const placed = [];
+    const result = new Map();
+    const bottom = bounds.bottom ?? bounds.height - 4;
+    const leftEdge = bounds.left ?? 4;
+    const intersects = (a, b, gap = 3) =>
+      a.x < b.x + b.width + gap &&
+      a.x + a.width + gap > b.x &&
+      a.y < b.y + b.height + gap &&
+      a.y + a.height + gap > b.y;
+    const candidates = (label) => {
+      const { x, y, width: w, height: h, radius = 6 } = label;
+      const boxes = [];
+      for (const gap of [9, 17, 25]) {
+        const d = radius + gap;
+        for (const [left, top] of [
+          [x - w / 2, y - d - h],
+          [x - w / 2 + 16, y - d - h],
+          [x - w / 2 - 16, y - d - h],
+          [x - w / 2 + 32, y - d - h],
+          [x - w / 2 - 32, y - d - h],
+          [x, y - d - h],
+          [x - w, y - d - h],
+          [x + d, y - d - h],
+          [x - d - w, y - d - h],
+          [x + d, y - h / 2],
+          [x - d - w, y - h / 2],
+          [x - w / 2, y + d],
+          [x - w / 2 + 16, y + d],
+          [x - w / 2 - 16, y + d],
+          [x - w / 2 + 32, y + d],
+          [x - w / 2 - 32, y + d],
+          [x, y + d],
+          [x - w, y + d],
+          [x + d, y + d],
+          [x - d - w, y + d],
+        ]) {
+          const box = { x: left, y: top, width: w, height: h };
+          if (left >= leftEdge && top >= 4 && left + w <= bounds.width - 4 && top + h <= bottom)
+            boxes.push(box);
+        }
+      }
+      return boxes;
+    };
+    const obstacles = points.map((p) => ({
+      x: p.x - p.radius,
+      y: p.y - p.radius,
+      width: p.radius * 2,
+      height: p.radius * 2,
+    }));
+    const sorted = [...labels].sort((a, b) => b.priority - a.priority || a.y - b.y || a.x - b.x);
+    for (const label of sorted) {
+      const box = candidates(label).find(
+        (box) =>
+          !placed.some((other) => intersects(box, other)) &&
+          !obstacles.some((point) => intersects(box, point, 2))
+      );
+      // Even a suppressed label needs an on-canvas hover position.
+      const fallback = candidates(label)[0] || {
+        x: Math.max(
+          4,
+          Math.min(Math.max(leftEdge, label.x - label.width / 2), bounds.width - label.width - 4)
+        ),
+        y: Math.max(4, Math.min(label.y - label.height - 15, bottom - label.height)),
+        width: label.width,
+        height: label.height,
+      };
+      const visible = Boolean(box) || label.priority === 3;
+      const position = box || fallback;
+      const displaced =
+        Math.abs(position.x - (label.x - label.width / 2)) > 0.5 ||
+        Math.abs(position.y - (label.y - (label.radius ?? 6) - 9 - label.height)) > 0.5;
+      result.set(label.key, { ...position, visible, displaced });
+      if (visible && label.priority > 0) placed.push(position);
+    }
+    return result;
+  }
+
+  function labelLayout(chart) {
+    let positions;
+    let size;
+    let elements;
+    return ({ seriesIndex, dataIndex }) => {
+      const nextSize = `${chart.getWidth()}:${chart.getHeight()}`;
+      if (!positions || size !== nextSize) {
+        size = nextSize;
+        elements = new Map();
+        const labels = [],
+          points = [];
+        chart.getModel().eachSeries((series) => {
+          if (series.subType !== 'scatter') return;
+          series.getData().eachItemGraphicEl((group, index) => {
+            const raw = series.getData().getRawDataItem(index);
+            const [x, y] = chart.convertToPixel({ seriesIndex: series.seriesIndex }, raw.value);
+            const radius = raw.symbolSize / 2;
+            points.push({ x, y, radius });
+            group.traverse((element) => {
+              const text = element.getTextContent();
+              if (!text) return;
+              const rect = text.getBoundingRect();
+              const key = `${series.seriesIndex}:${index}`;
+              elements.set(key, { text, raw });
+              labels.push({
+                key,
+                x,
+                y,
+                radius,
+                width: rect.width,
+                height: rect.height,
+                priority: raw.label.show ? raw.labelPriority : 0,
+              });
+            });
+          });
+        });
+        const grid = chart.getModel().getComponent('grid').coordinateSystem.getRect();
+        positions = placeLabels(labels, points, {
+          width: chart.getWidth(),
+          height: chart.getHeight(),
+          bottom: grid.y + grid.height - 4,
+          left: grid.x + 4,
+        });
+      }
+      const key = `${seriesIndex}:${dataIndex}`;
+      const position = positions.get(key);
+      const element = elements.get(key);
+      if (!position || !element) return {};
+      element.text.ignore = !element.raw.label.show || !position.visible;
+      element.text.ensureState('emphasis').ignore = false;
+      // ECharts connects the circle edge to the nearest label edge and keeps
+      // the guide line's visibility in sync with normal/emphasis text states.
+      element.raw.labelLine = { show: position.displaced };
+      return {
+        x: position.x,
+        y: position.y,
+        align: 'left',
+        verticalAlign: 'top',
+        hideOverlap: false,
+      };
+    };
   }
 
   function metadataHtml(groups, benchmark, metadata, priceBasis, excluded) {
@@ -173,6 +322,8 @@
     paretoFrontier,
     cheapestModelLabels,
     buildSeries,
+    placeLabels,
+    labelLayout,
     metadataHtml,
     detailHtml,
   };

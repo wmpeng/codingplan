@@ -83,7 +83,6 @@
                 <div class="filter-bar surface-panel usage-filters" aria-label="图表筛选"${compact ? ' hidden' : ''}>
                     <div class="usage-color-control" aria-label="颜色区分方式"><span>颜色</span><div class="usage-segments" role="group" aria-label="颜色区分方式"><button type="button" data-color-mode="vendor" class="is-active" aria-pressed="true">按平台</button><button type="button" data-color-mode="model" aria-pressed="false">按模型</button></div></div>
                     <div class="usage-benchmark-control"><span>评分</span><div class="usage-segments" role="group" aria-label="评分指标">${Scores.keys.map((key, index) => `<button type="button" data-benchmark="${key}" class="${index === 0 ? 'is-active' : ''}" aria-pressed="${index === 0}">${BENCHMARKS[key].label}</button>`).join('')}</div></div>
-                    <div class="price-billing-filter"><span>计费方式</span><div class="usage-segments" role="group" aria-label="计费方式"><button type="button" data-chart-billing="all" class="is-active" aria-pressed="true">全部</button><button type="button" data-chart-billing="subscription" aria-pressed="false">订阅</button><button type="button" data-chart-billing="payg" aria-pressed="false">按量 API</button></div></div>
                     <div class="usage-scale-control"><span>坐标轴</span><div class="usage-segments" data-scale="page" role="group" aria-label="坐标轴"><button type="button" data-scale-value="log" class="is-active" aria-pressed="true">对数</button><button type="button" data-scale-value="value" aria-pressed="false">线性</button></div></div>
                 </div>
                 <section class="pricing-chart-group" aria-label="价格与额度图表">
@@ -91,10 +90,10 @@
                 <article class="usage-chart-card price-intelligence-card">
                     <div class="usage-chart-head"><div><h3>模型能力与价格</h3><p>越靠左，综合单价越低；越靠上，模型评分越高。</p></div><button type="button" class="tool-button price-chart-export" data-chart-export>保存图表 ↓</button></div>
                     <div class="price-chart-key"><span class="price-chart-frontier" title="当前筛选下，不存在另一个价格不高、评分不低且至少一项更好的方案。仅比较综合单价与评分。">价格—能力优势前沿</span></div>
-                    <div class="usage-chart-stage"><div class="usage-chart" data-chart="intelligence" role="img" aria-label="模型能力和综合单价散点图"></div><div class="usage-empty" data-empty="intelligence" hidden>当前条件下没有可绘制的评分与价格；请调整上方筛选、计费方式或价格轴。</div></div>
+                    <div class="usage-chart-stage"><div class="usage-chart" data-chart="intelligence" role="img" aria-label="模型能力和综合单价散点图"></div><div class="usage-empty" data-empty="intelligence" hidden>当前条件下没有可绘制的评分与价格；请调整上方筛选或坐标轴。</div></div>
                     <div class="price-chart-meta" data-chart-meta aria-live="polite"></div>
                     <div class="price-chart-detail" data-chart-detail></div>
-                    <p class="price-chart-method">综合单价按全站显示设置的首月／每月价格口径计算，订阅按参考额度折算，不代表固定任务成本。<a href="/pricing/#pricingMethod">查看价格与用量口径</a></p>
+                    <p class="price-chart-method">综合单价按全站显示设置的首月／每月价格口径计算，订阅按参考额度折算，不代表固定任务成本。<a href="/pricing/#pricingMethod">查看价格与额度口径</a></p>
                 </article>
                 <article class="usage-chart-card" data-usage-card>
                     <div class="usage-chart-head"><div><h3>首月价格 vs 月 Token</h3><p>一个点代表一个平台 × 套餐 × 模型；越靠左上越有吸引力。</p></div></div>
@@ -193,7 +192,6 @@
         fontSize: 11,
         formatter: (params) => getPointLabelText(params.data.meta, pointLabelField),
       },
-      labelLayout: { hideOverlap: true, moveOverlap: 'shiftY' },
     }));
   }
 
@@ -280,7 +278,6 @@
         colorMode: 'vendor',
         axisScale: 'log',
         presetPlatformScope: 'featured',
-        chartBilling: 'all',
         selectedChartSlug: null,
         tokenUnit: root.CodingPlanDisplaySettings?.getTokenUnit() || 'yi',
       };
@@ -306,16 +303,6 @@
         render();
       }
       benchmarkControl.addEventListener('click', onBenchmarkClick);
-      const billingControl = container.querySelector('.price-billing-filter');
-      if (mountOptions.billingControlHost) mountOptions.billingControlHost.append(billingControl);
-      function onBillingClick(event) {
-        const button = event.target.closest('[data-chart-billing]');
-        if (!button || state.featuredOnly || state.chartBilling === button.dataset.chartBilling)
-          return;
-        state.chartBilling = button.dataset.chartBilling;
-        render();
-      }
-      billingControl.addEventListener('click', onBillingClick);
       const scaleControl = container.querySelector('.usage-scale-control');
       if (mountOptions.scaleControlHost) mountOptions.scaleControlHost.append(scaleControl);
       function onAxisScaleClick(event) {
@@ -346,7 +333,6 @@
         benchmark: Url.choice('benchmark', Scores.keys, 'artificialAnalysis'),
         colorMode: Url.choice('color', ['vendor', 'model'], 'vendor'),
         axisScale: Url.choice('scale', ['log', 'value'], 'log'),
-        chartBilling: Url.choice('chartBilling', ['all', 'subscription', 'payg'], 'all'),
         extraColumns: Url.flag('extraColumns'),
       };
       if (Directory) {
@@ -354,7 +340,6 @@
         search.value = saved.query || '';
         state.benchmark =
           saved.benchmark || (Scores.keys.includes(saved.key) ? saved.key : 'artificialAnalysis');
-        state.chartBilling = saved.chartBilling || 'all';
         mountOptions.columns.checked =
           saved.extraColumns === true || ['fiveHourTokenInM', 'weeklyTokenInM'].includes(saved.key);
         container.classList.toggle('show-all-columns', mountOptions.columns.checked);
@@ -485,10 +470,9 @@
               benchmark: state.benchmark,
               colorMode: state.colorMode,
               axisScale: state.axisScale,
-              chartBilling: state.chartBilling,
               extraColumns: mountOptions.columns.checked,
             },
-            { remove: ['allScores'] }
+            { remove: ['allScores', 'chartBilling'] }
           );
         let sorted = Directory
           ? Directory.tableRows(rows, points, pins, sortComparisonRows, sort)
@@ -581,7 +565,8 @@
                 })
               )
               .join('')
-          : `<tr><td class="usage-table-empty" colspan="${comparisonTableColumns(Boolean(Directory)).length}">当前筛选下没有可展示的数据；请在上方下拉框调整条件，或点击“显示全部”。</td></tr>`;
+          : `<tr><td class="usage-table-empty" colspan="${comparisonTableColumns(Boolean(Directory)).length}">当前筛选下没有可展示的数据；请在上方调整条件，或点击“重置筛选”。</td></tr>`;
+        UI.syncNotePreviews(body);
         container.querySelectorAll('[data-comparison-col]').forEach((cell) => {
           const key = cell.dataset.comparisonCol;
           cell.hidden = Scores.keys.includes(key) && key !== state.benchmark;
@@ -632,7 +617,6 @@
             if (event.target.closest('[data-filter-action="restore-defaults"]')) {
               state.benchmark = 'artificialAnalysis';
               state.axisScale = 'log';
-              state.chartBilling = 'all';
               state.selectedChartSlug = null;
               search.value = '';
               tableSortState.comparison = { key: 'unitPriceCnyPerM', direction: 'asc' };
@@ -670,6 +654,34 @@
         Object.assign(option.xAxis.axisLabel, { hideOverlap: true, fontSize: compact ? 10 : 12 });
         Object.assign(option.yAxis.axisLabel, { hideOverlap: true, fontSize: compact ? 10 : 12 });
         option.yAxis.nameGap = compact ? 44 : usage ? 55 : 45;
+        // Both scatter charts use actual label bounds, including hidden labels
+        // that appear on hover. Keep names inside the canvas without moving data.
+        const priceLabelLayout = usage ? null : PriceChart.labelLayout(chart);
+        for (const series of option.series) {
+          if (series.type !== 'scatter') continue;
+          if (!usage) {
+            // One shared placement pass across colors gives the frontier first choice.
+            series.labelLayout = priceLabelLayout;
+            continue;
+          }
+          series.labelLayout = ({ rect, labelRect }) => {
+            const margin = 4;
+            const width = chart.getWidth();
+            let x = labelRect.x;
+            if (x + labelRect.width > width - margin) x = rect.x - labelRect.width - 9;
+            x = Math.max(margin, Math.min(x, width - labelRect.width - margin));
+            return {
+              x: x + labelRect.width / 2,
+              y: Math.max(
+                margin,
+                Math.min(labelRect.y, chart.getHeight() - labelRect.height - margin)
+              ),
+              align: 'center',
+              verticalAlign: 'top',
+              hideOverlap: true,
+            };
+          };
+        }
         chart.setOption(option, true);
       }
 
@@ -718,24 +730,20 @@
             .classList.toggle('is-search-paused', state.featuredOnly);
           filtered = Directory.search(filtered, state.featuredOnly ? '' : search.value);
         }
-        const chartBilling = state.featuredOnly ? 'all' : state.chartBilling;
-        const billingFiltered = filtered.filter(
-          (point) => chartBilling === 'all' || point.billingMode === chartBilling
-        );
         const availableColorKeys = new Set(
-          billingFiltered.map((point) => getPointColorKey(point, state.colorMode))
+          filtered.map((point) => getPointColorKey(point, state.colorMode))
         );
         state.selectedColorKeys = new Set(
           [...state.selectedColorKeys].filter((key) => availableColorKeys.has(key))
         );
         const visibleFiltered = filterBySelectedColorKeys(
-          billingFiltered,
+          filtered,
           state.colorMode,
           state.selectedColorKeys
         );
         const usageCard = container.querySelector('[data-usage-card]');
         const wasUsageHidden = usageCard.hidden;
-        usageCard.hidden = chartBilling === 'payg';
+        usageCard.hidden = state.filters.apiOnly === true;
         if (wasUsageHidden && !usageCard.hidden) usageChart.resize();
         const usagePoints = buildUsageChartPoints(visibleFiltered);
         const intelligencePoints = buildIntelligenceChartPoints(
@@ -750,13 +758,8 @@
           )
         )
           state.selectedChartSlug = null;
-        billingControl.querySelectorAll('[data-chart-billing]').forEach((button) => {
-          const active = button.dataset.chartBilling === state.chartBilling;
-          button.classList.toggle('is-active', active);
-          button.setAttribute('aria-pressed', String(active));
-        });
         const pointLabelField = getSoloPointLabelField(visibleFiltered);
-        const color = colorContext(billingFiltered);
+        const color = colorContext(filtered);
         renderColorLegend(color);
         const counts = container.querySelector('[data-counts]');
         if (counts) {
@@ -881,7 +884,7 @@
           visibleFiltered.length - intelligencePoints.length
         );
         renderChartDetail();
-        renderDataTable('comparison', billingFiltered);
+        renderDataTable('comparison', filtered);
         container.querySelector('[data-empty="usage"]').hidden = usagePoints.length > 0;
         container.querySelector('[data-empty="intelligence"]').hidden =
           intelligencePoints.length > 0;
@@ -933,8 +936,6 @@
           state.selectedColorKeys.clear();
           state.selectedChartSlug = null;
         }
-        if (event?.detail?.source === 'reset' || event?.detail?.source === 'preset')
-          state.chartBilling = 'all';
         if (event?.detail?.source === 'reset') state.benchmark = 'artificialAnalysis';
         if (event?.detail?.source === 'reset') state.axisScale = 'log';
         applyExternalFilter(event && event.detail && event.detail.state);
@@ -957,7 +958,6 @@
         chartSelects?.destroy();
         colorControl.removeEventListener('click', onColorModeClick);
         benchmarkControl.removeEventListener('click', onBenchmarkClick);
-        billingControl.removeEventListener('click', onBillingClick);
         scaleControl.removeEventListener('click', onAxisScaleClick);
         root.removeEventListener('codingplan:filters-changed', onSharedFilterChange);
         root.removeEventListener('codingplan:token-unit-changed', onTokenUnitChange);
@@ -1008,6 +1008,7 @@
         setColorHighlight(item.dataset.colorKey, false);
       });
       container.addEventListener('click', (event) => {
+        if (UI.toggleNotePreview(event)) return;
         if (event.target.closest('[data-chart-reset]')) {
           document.querySelector('#toolFilters [data-filter-action="restore-defaults"]')?.click();
           return;
@@ -1161,6 +1162,7 @@
             compactPriceLabels = nextCompact;
             render();
           }
+          UI.syncNotePreviews(container);
         });
       };
       root.addEventListener('resize', resize);
@@ -1179,7 +1181,10 @@
         });
         legendObserver.observe(container.querySelector('[data-color-legend]'));
       }
-      document.fonts?.ready.then(layoutColorLegend);
+      document.fonts?.ready.then(() => {
+        layoutColorLegend();
+        UI.syncNotePreviews(container);
+      });
       render();
       if (Directory) mountStickyLegend(container);
       container.__usageMounted = true;

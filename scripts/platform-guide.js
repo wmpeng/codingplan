@@ -125,9 +125,9 @@
   window.addEventListener('codingplan:token-unit-changed', updateUnits);
 
   const WINDOW_LABELS = {
-    monthly: '每月参考用量',
-    weekly: '每周参考用量',
-    fiveHours: '每 5 小时参考用量',
+    monthly: '每月参考额度',
+    weekly: '每周参考额度',
+    fiveHours: '每 5 小时参考额度',
   };
 
   function parseQuotaMetric(raw) {
@@ -469,7 +469,7 @@
                       ? '不限量'
                       : isNum
                         ? NumberDisplay.tokenAmount(val, unit)
-                        : '待确认';
+                        : '未知';
                   tSub.valEl.classList.toggle('is-muted', tSub.missing || isUnlimited || !isNum);
                 }
                 if (tSub.trackEl) {

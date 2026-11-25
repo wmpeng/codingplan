@@ -2,17 +2,17 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=9dfe827ad4","plans.json":"/plans.json?v=e1c04f84bb","models.json":"/models.json?v=eb63e111c1","config.json":"/config.json?v=dc6af0e20d","featured-catalog.json":"/featured-catalog.json?v=0cc5dc8d55","changes.json":"/changes.json?v=a4ccee89d9"}</script>
+<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=29c69035dc","plans.json":"/plans.json?v=493ad94832","models.json":"/models.json?v=0dea239138","config.json":"/config.json?v=cedd56011e","featured-catalog.json":"/featured-catalog.json?v=64e6a42b1e","changes.json":"/changes.json?v=3db0261529"}</script>
 <!-- ASSETS_HEAD_START -->
 <script src="/scripts/event-collect.js?v=e3ae87fa58" defer></script>
 <script src="/scripts/event-collect-config.js?v=debe2af1eb" defer></script>
 <script src="/scripts/event-collect-site.js?v=ff7988b519" defer></script>
-<script src="/scripts/ui-core.js?v=ab46c7bd71"></script>
-<script src="/scripts/ui-help.js?v=2186805902"></script>
+<script src="/scripts/ui-core.js?v=baabc2df1d"></script>
+<script src="/scripts/ui-help.js?v=f49f233d60"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
 <script src="/scripts/site-navigation.js?v=642c426f18" defer></script>
-<script src="/scripts/change-notices.js?v=c7d5faf372"></script>
+<script src="/scripts/change-notices.js?v=57cae05299"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,12 +32,12 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/deepseek-official/","url":"https://codingplan.fyi/platforms/deepseek-official/","name":"DeepSeek 官方 API：峰谷单价、工具计费与接入指南 - Coding Plan","description":"查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷按量价格、空闲五折时段、Search/Fetch 工具费用及智能体框架接入方式。","inLanguage":"zh-CN","datePublished":"2026-10-24","dateModified":"2026-11-25","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"DeepSeek 官方 API","item":"https://codingplan.fyi/platforms/deepseek-official/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/change-notices.css?v=5109622648">
+<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
 <link rel="stylesheet" href="/styles/shared.css?v=9a8d61c051">
 <link rel="stylesheet" href="/styles/tool-page.css?v=a470a974f3">
 <link rel="stylesheet" href="/styles/platform-guide.css?v=2b0e57dfea">
-<link rel="stylesheet" href="/styles/design-system.css?v=15e85b0e8c">
-<link rel="stylesheet" href="/styles/ui-components.css?v=193d808ecf">
+<link rel="stylesheet" href="/styles/design-system.css?v=fce58cf28f">
+<link rel="stylesheet" href="/styles/ui-components.css?v=0df58d0396">
 <link rel="stylesheet" href="/styles/ui-help.css?v=735be58543">
 <link rel="stylesheet" href="/styles/sticky-table-header.css?v=8315d843fb">
 <!-- ASSETS_STYLES_END -->
@@ -117,7 +117,7 @@
 <li><strong>使用前确认</strong>：开放平台 API 与免费网页对话相互独立，充值余额按实际输入、缓存、输出与工具请求扣减，无固定 Token 包上限。</li>
 </ul>
 </section>
-<section id="pricing" class="guide-section"><h2>按量价格</h2><div class="guide-table-wrap" tabindex="0" role="region" aria-label="按量 API价格（每百万 Token）"><table aria-label="按量 API价格（每百万 Token）"><caption>按量 API价格（每百万 Token）</caption><thead><tr><th scope="col">模型</th><th scope="col">档位</th><th scope="col">输入</th><th scope="col">缓存读取</th><th scope="col">输出</th></tr></thead><tbody><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[谷]</td><td>¥1</td><td>¥0.02</td><td>¥4</td></tr><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[峰]</td><td>¥2</td><td>¥0.04</td><td>¥8</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[谷]</td><td>¥4.50</td><td>¥0.15</td><td>¥13.50</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[峰]</td><td>¥9</td><td>¥0.30</td><td>¥27</td></tr></tbody></table></div><p>Search 与 Fetch 各按每 1000 次成功请求 5 元计费；仅 HTTP 200 且有结果计费，失败、空结果和超时不计费。DeepSeek Harness、Claude Code、Codex 的服务端工具调用同样计费；不包含在模型 Token 费率中。</p><ul class="guide-muted"><li>DeepSeek-V4.1-Flash-1017 · [谷]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。空闲按表列价，为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时。</li><li>DeepSeek-V4.1-Flash-1017 · [峰]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。高峰按表列价。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时。</li><li>DeepSeek-V4-Pro-0813 · [谷]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。空闲时段价格为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时。</li><li>DeepSeek-V4-Pro-0813 · [峰]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。高峰为北京时间周一至周五 09:00–12:00、14:00–18:00。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时。</li></ul><ul>
+<section id="pricing" class="guide-section"><h2>按量价格</h2><div class="guide-table-wrap" tabindex="0" role="region" aria-label="按量 API价格（每百万 Token）"><table aria-label="按量 API价格（每百万 Token）"><caption>按量 API价格（每百万 Token）</caption><thead><tr><th scope="col">模型</th><th scope="col">档位</th><th scope="col">输入</th><th scope="col">缓存读取</th><th scope="col">输出</th></tr></thead><tbody><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[谷]</td><td>¥1</td><td>¥0.02</td><td>¥4</td></tr><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[峰]</td><td>¥2</td><td>¥0.04</td><td>¥8</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[谷]</td><td>¥4.50</td><td>¥0.15</td><td>¥13.50</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[峰]</td><td>¥9</td><td>¥0.30</td><td>¥27</td></tr></tbody></table></div><p>Search 与 Fetch 各按每 1000 次成功请求 5 元计费；仅 HTTP 200 且有结果计费，失败、空结果和超时不计费。DeepSeek Harness、Claude Code、Codex 的服务端工具调用同样计费；不包含在模型 Token 费率中。</p><ul class="guide-muted"><li>DeepSeek-V4.1-Flash-1017 · [谷]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。空闲按表列价，为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4.1-Flash-1017 · [峰]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。高峰按表列价。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4-Pro-0813 · [谷]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。空闲时段价格为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4-Pro-0813 · [峰]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。高峰为北京时间周一至周五 09:00–12:00、14:00–18:00。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li></ul><ul>
 <li><strong>峰谷时段规则</strong>：高峰时段为北京时间工作日（不含中国法定节假日）<strong>09:00–12:00</strong> 与 <strong>14:00–18:00</strong>；其余时段及法定节假日全天为<strong>空闲时段，单价为高峰的一半</strong>。</li>
 <li><strong>计费口径</strong>：输入区分缓存命中与未命中，输出单独计费；价格以每百万 Token 标示。上表按峰谷拆行展示同一模型在不同时段的价格。</li>
 </ul>
@@ -160,9 +160,9 @@
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=8787f0f5c5"></script>
+<script src="/scripts/number-display.js?v=f47a3666c1"></script>
 <script src="/scripts/sticky-table-header.js?v=1f55658880"></script>
-<script src="/scripts/platform-guide.js?v=435aeea2e8"></script>
+<script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>
 </html>

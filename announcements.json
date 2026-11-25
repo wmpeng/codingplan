@@ -3,12 +3,13 @@
     {
       "slug": "aliyun-qwen4-max-preview-20261111",
       "title": "百炼 Qwen4-Max-Preview 限时预览，积分低至0.8折",
-      "body": "个人版与团队版 Token Plan 可使用，日间 Credits 消耗低至标准的2折，22:00 至次日08:00低至0.8折。预览截至11月25日24:00（北京时间），到期后下线。",
+      "body": "个人版与团队版 Token Plan 可使用，日间 Credits 消耗低至标准的2折，22:00 至次日08:00低至0.8折。预览截至11月25日24:00（北京时间），到期后下线。\n\nQwen4-Max-Preview现已下线，旧ID自动转Qwen4-Max正式版，预览折扣不再适用。",
       "visible": true,
       "announcedOn": "2026-11-11",
       "startsOn": "2026-11-11",
       "endsOn": "2026-11-25",
       "url": "https://help.aliyun.com/zh/model-studio/qwen4-max-preview",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -140,7 +141,7 @@
       "title": "火山 Agent / Coding Plan：Kimi K3 抵扣五折",
       "body": "原公告活动期为 **2026 年 10 月 12 日至 10 月 25 日 23:59:59**，方舟 **Agent / Coding Plan 个人版**调用 **kimi-k3**，在原有模型抵扣系数基础上享 **5 折**。\n\n公告截止日期已过，但官方活动状态仍列“进行中”，Agent Plan 计费表也仍列限时系数 5（常规 10）。**是否延期或已恢复常规抵扣尚未确认，实际消耗以账号用量面板为准。**\n\n该优惠只涉及 Kimi K3；K3.1 Pro 的独立活动期限不能视作 K3 延期。套餐额度刷新和其他模型的规则不变。",
       "visible": true,
-      "ended": false,
+      "ended": true,
       "endsOn": "2026-10-25",
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
       "startsOn": "2026-10-12",
@@ -148,21 +149,19 @@
     },
     {
       "slug": "ark-deepseek-v41-half-credits-2026",
-      "title": "火山 DeepSeek V4.1 Flash Economy：抵扣五折至 12 月 30 日",
-      "body": "方舟 **Agent / Coding Plan 个人版**的 **deepseek-v4.1-flash-economy** 抵扣系数五折优惠截至 **2026 年 12 月 30 日 23:59:59（UTC+8）**。\n\nAgent Plan 活动期输入 / 缓存 / 输出均为每万 Token 1 AFP，常规为 2 AFP。仅限套餐实际开放的模型；标准 Flash 使用独立活动规则。套餐额度与其他限制不变。",
+      "title": "火山 DeepSeek V4.1 Flash Economy：长期五折",
+      "body": "Agent/Coding个人版Economy长期五折，每万Token1 AFP，基础2 AFP；未公布结束时间。与标准版权重相同，生成速度略慢。",
       "visible": true,
       "ended": false,
-      "endsOn": "2026-12-30",
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
       "archiveOn": null
     },
     {
       "slug": "ark-kimi-k28-discount-2026",
-      "title": "火山 Agent / Coding Plan：Kimi K2.8 抵扣六折",
-      "body": "截至 **2026 年 12 月 14 日 23:59:59**，方舟 **Agent / Coding Plan 个人版**调用 **kimi-k2.8-preview**，在原有抵扣系数基础上享 **6 折**。\n\n活动自动生效，无需申请；仅调整该模型的消耗，套餐额度刷新和使用限制不变，到期恢复原有规则。",
+      "title": "火山 Agent / Coding Plan：Kimi K2.8长期六折",
+      "body": "Kimi K2.8 Preview长期六折，每万Token4.8 AFP，基础8 AFP；未公布结束时间。Coding用量为参考估算。",
       "visible": true,
       "ended": false,
-      "endsOn": "2026-12-14",
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
       "archiveOn": null
     },
@@ -189,7 +188,7 @@
     {
       "slug": "qoder-cn-double-eleven-first-subscription-20261031",
       "title": "Qoder CN：Pro 首月限量 19.9 元，Pro+ 首购赠额度",
-      "body": "自 **2026 年 10 月 31 日 10:00（北京时间）**起，从未付费的个人账号首次订阅可参加：\n\n- **Pro 首次月付 19.9 元**，包含 2,000 Credits，无额外加赠；名额有限，以结算页为准。\n- **Pro+ 首次月付**加赠 6,000 Qwen 专属 Credits；首次年付 Pro / Pro+ 分别加赠 2,000 / 6,000 Qwen 专属 Credits。\n- 赠额仅用于 Qwen 系列模型，到账后 30 天有效；结束日期未公布。团队和企业不适用。",
+      "body": "自 **2026 年 10 月 31 日 10:00（北京时间）** 起，从未付费的个人账号首次订阅可参加：\n\n- **Pro 首次月付 19.9 元**，包含 2,000 Credits，无额外加赠；名额有限，以结算页为准。\n- **Pro+ 首次月付**加赠 6,000 Qwen 专属 Credits；首次年付 Pro / Pro+ 分别加赠 2,000 / 6,000 Qwen 专属 Credits。\n- 赠额仅用于 Qwen 系列模型，到账后 30 天有效；结束日期未公布。团队和企业不适用。",
       "visible": true,
       "startsOn": "2026-10-31",
       "url": "https://docs.qoder.cn/events/purchase-offer",
@@ -226,12 +225,13 @@
     },
     {
       "slug": "ark-flash-261101-discount-20261107",
-      "title": "火山 V4.1 Flash：原五折再享七折，至 12 月 15 日",
-      "body": "自 **2026 年 11 月 7 日 00:00 至 12 月 15 日 23:59:59（UTC+8）**，方舟 Agent / Coding Plan 的 **deepseek-v4.1-flash** 在原五折基础上再享七折。\n\nAgent Plan 标准模型抵扣系数为 **0.875 AFP / 万 Token**，常规为 2.5。Economy 的活动系数和截止日期独立，不叠加此次七折；这不是订阅售价折扣。",
+      "title": "火山 V4.1 Flash：抵扣降至三折，至明年1月底",
+      "body": "2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区。\n\n适用Agent/Coding个人版标准Flash；Economy仍为每万Token1 AFP。",
       "visible": true,
-      "startsOn": "2026-11-07",
-      "endsOn": "2026-12-15",
+      "startsOn": "2026-11-25",
+      "endsOn": "2027-01-31",
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
+      "ended": false,
       "archiveOn": null
     },
     {
@@ -268,7 +268,7 @@
     {
       "slug": "tencent-hy4-launch-discount-20261104",
       "title": "腾讯 Hy4 正式版：积分价 2.5 折延至 11 月 30 日",
-      "body": "**通用 Token Plan 与 Hy Token Plan 个人版**调用 **Hy4 正式版（hy4）**，自 **2026 年 11 月 4 日至 11 月 30 日 12:00（北京时间）**享积分抵扣二五折。\n\n每百万 Token 输入 / 缓存命中 / 输出为 **30 / 1.5 / 90 积分**。Hy4 正式版与 Hy4 Preview 是不同模型，不互套活动或价格；本活动不改变订阅售价与套餐额度。",
+      "body": "**通用 Token Plan 与 Hy Token Plan 个人版**调用 **Hy4 正式版（hy4）**，自 **2026 年 11 月 4 日至 11 月 30 日 12:00（北京时间）** 享积分抵扣二五折。\n\n每百万 Token 输入 / 缓存命中 / 输出为 **30 / 1.5 / 90 积分**。Hy4 正式版与 Hy4 Preview 是不同模型，活动与价格分别适用；本活动不改变订阅售价与套餐额度。",
       "visible": true,
       "startsOn": "2026-11-04",
       "endsOn": "2026-11-30",
@@ -298,7 +298,7 @@
     {
       "slug": "qoder-global-sonus-first-subscription-20261104",
       "title": "Qoder 国际版首购：赠 8,000 Sonus 专属 SOTA Credits",
-      "body": "自 **2026 年 11 月 4 日 00:00（UTC+8）**起，从未成功付费的国际站账号，首次月付订阅个人 **Pro / Pro+ / Ultra** 可获 **8,000 SOTA Credits**。\n\n仅用于 **Sonus**，从到账起 **7 天（168 小时）**有效；可与合资格的通用 Credits 首购翻倍活动叠加，两类赠额分别过期。Lite、年付、团队和企业不参加。活动已于2026年11月17日23:59（UTC+8）结束；此前已发放赠额仍按各自到账时间起7天有效。",
+      "body": "自 **2026 年 11 月 4 日 00:00（UTC+8）** 起，从未成功付费的国际站账号，首次月付订阅个人 **Pro / Pro+ / Ultra** 可获 **8,000 SOTA Credits**。\n\n仅用于 **Sonus**，从到账起 **7 天（168 小时）** 有效；可与合资格的通用 Credits 首购翻倍活动叠加，两类赠额分别过期。Lite、年付、团队和企业不参加。活动已于2026年11月17日23:59（UTC+8）结束；此前已发放赠额仍按各自到账时间起7天有效。",
       "visible": true,
       "startsOn": "2026-11-04",
       "url": "https://docs.qoder.com/events/sota-first-subscription",
@@ -317,12 +317,13 @@
     },
     {
       "slug": "baidu-token-double-eleven-20261106",
-      "title": "百度积分制双十一：新增 Standard，首购加赠积分",
-      "body": "**2026 年 11 月 6 日 00:00 至 11 月 23 日 23:59**，百度千帆 **Token Plan 个人版积分制**提供双十一活动：\n\n- Lite / Standard / Pro / Max 首购分别 **19.9 / 49.9 / 99.9 / 299.9 元**。\n- 对应月积分 **11,500 / 22,000 / 45,000 / 165,000**；Standard / Pro / Max 首购分别额外赠 **1,760 / 4,500 / 19,800 积分**。赠额不是永久月配额。\n- 老用户续费四档分别 39 / 69.9 / 139.9 / 459.9 元；可续费套餐失效日期需在 2027 年 12 月 31 日 23:59 前。\n\n仅适用积分制，Token 制不适用；邀请券资格与支付条件另计。文档未明确时区。",
+      "title": "百度积分制双十二：首购五折与赠额延至12月21日",
+      "body": "双十二活动至2026年12月21日23:59：Lite/Standard/Pro/Max首购19.9/49.9/99.9/299.9元，月基础积分11500/22000/45000/165000，后三档首月另赠1760/4500/19800积分。符合条件老客续费39/69.9/139.9/459.9元；首购赠额不作为永久月额度。官方未明确时区，实际到账和叠加资格以订单为准。",
       "visible": true,
       "startsOn": "2026-11-06",
-      "endsOn": "2026-11-23",
+      "endsOn": "2026-12-21",
       "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "ended": false,
       "archiveOn": null
     },
     {
@@ -390,6 +391,28 @@
       "endsOn": "2026-11-22",
       "url": "https://opencode.ai/docs/console/go/",
       "ended": true,
+      "archiveOn": null
+    },
+    {
+      "slug": "zhipu-flash-half-credits-20261124",
+      "visible": true,
+      "title": "智谱 GLM-5.3-Flash：可用额度翻倍至12月24日",
+      "body": "国内及国际版个人Lite/Pro/Max，2026年11月24日至12月24日Flash抵扣五折，非高峰优惠仍适用。相同积分与负载下可用量为活动前两倍；不是套餐售价五折。具体起止时刻未公布。",
+      "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+      "ended": false,
+      "startsOn": "2026-11-24",
+      "endsOn": "2026-12-24",
+      "archiveOn": null
+    },
+    {
+      "slug": "qoder-intl-hungerg-free-nov2026",
+      "title": "Qoder国际版：HungerG限时免Credits至11月30日",
+      "body": "HungerG为身份尚未公开的匿名模型。Qoder国际版个人用户可在 **2026年11月23日24:00至11月30日24:00（新加坡时间，UTC+8）** 免费使用，不消耗Credits。\n\n- 适用于Free、Pro Trial、Lite、Pro、Pro+和Ultra个人用户，余额为零也可使用；团队和企业不适用。\n- 仅支持Qoder与Qoder IDE，CLI、JetBrains、QoderWake、Cloud Agents、手机和网页版不支持本活动。\n- 每日有公平使用上限，具体数值未公布；付费用户上限和高峰排队优先级较高，触顶后当天不能通过付费继续使用HungerG。\n- Low至Max思考档均免Credits；活动后按届时公布的系数计费。",
+      "visible": true,
+      "ended": false,
+      "startsOn": "2026-11-24",
+      "endsOn": "2026-11-30",
+      "url": "https://docs.qoder.com/events/hungerg-free",
       "archiveOn": null
     }
   ]

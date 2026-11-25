@@ -231,12 +231,17 @@
     };
   }
 
-  // 首页默认精选与目录精选模式共用实体投影；页面限制仍由 view policy 决定。
+  // 价格目录精选包含独立精选的订阅套餐；普通默认筛选仍只选择精选平台。
   function createFeaturedState(context, config, view, tokenUnit = 'yi') {
     const state = createViewPolicy({ mode: 'full', view }).createDefaults(config, tokenUnit);
-    state.platformSlugs = (context.featuredPlatformSlugs || []).filter((slug) =>
-      context.platforms.some((platform) => platform.slug === slug)
-    );
+    state.platformSlugs = [
+      ...new Set([
+        ...(context.featuredPlatformSlugs || []),
+        ...context.plans
+          .filter((plan) => EntityData.isFeaturedOffer(plan, context.featuredPlatformSlugs))
+          .map((plan) => plan.platformSlug),
+      ]),
+    ].filter((slug) => context.platforms.some((platform) => platform.slug === slug));
     state.modelSlugs = UI.modelPresetSlugs(context.modelGroups, 'featured', context.models || []);
     return state;
   }

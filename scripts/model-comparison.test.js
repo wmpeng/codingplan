@@ -327,14 +327,12 @@ test('one source defines the featured platforms and exactly two model groups', (
     ['sota-models', 'high-volume-models']
   );
   assert.deepEqual(config.platformSlugs, source.platformSlugs);
-  assert.ok(
-    config.groups
-      .find((group) => group.id === 'high-volume-models')
-      .modelSlugs.includes('gpt-6-luna')
-  );
-  assert.ok(
-    config.groups.find((group) => group.id === 'sota-models').modelSlugs.includes('gpt-6-1-sol')
-  );
+  for (const group of config.groups) {
+    assert.deepEqual(
+      group.modelSlugs,
+      source.groups.find((item) => item.id === group.id).modelSlugs
+    );
+  }
 });
 
 test('preset rows include subscriptions and API while sorting by unit and package price', () => {
@@ -545,7 +543,7 @@ test('preset tables show API rows with explicit unavailable subscription fields'
   );
   assert.match(html, /usage-preset-price">按量<\/span>/);
   assert.match(html, /¥10 \/ 亿/);
-  assert.match(html, /usage-preset-metric-secondary"><span>月用量<\/span><span>—<\/span>/);
+  assert.match(html, /usage-preset-metric-secondary"><span>月额度<\/span><span>—<\/span>/);
 });
 
 test('comparison table rows format subscription and API semantics', () => {
@@ -567,7 +565,7 @@ test('comparison table rows format subscription and API semantics', () => {
     note: '按官方额度推算',
   });
   assert.match(subscription, /平台A/);
-  assert.match(subscription, /¥70 \/ 首月/);
+  assert.match(subscription, /<td class="numeric">¥70<\/td>/);
   assert.match(subscription, /Model A \[峰\]/);
   assert.match(subscription, /12\.50M/);
   assert.match(subscription, /50M/);
@@ -588,7 +586,7 @@ test('comparison table rows format subscription and API semantics', () => {
     relationLabel: 'Model B',
     unitPriceCnyPerM: 1,
   });
-  assert.match(usdSubscription, /\$10（约 ¥68） \/ 首月/);
+  assert.match(usdSubscription, /<td class="numeric">\$10（约 ¥68）<\/td>/);
 
   const api = comparisonTableRowHtml({
     slug: 'api',

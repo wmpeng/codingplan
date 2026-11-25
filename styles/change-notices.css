@@ -22,10 +22,6 @@
 .change-notice-audience {
   color: var(--text-secondary);
 }
-.change-notice.is-due .change-notice-time {
-  color: #80520b;
-  font-weight: 600;
-}
 .change-notice-list > .change-notice + .change-notice {
   margin-top: 24px;
   padding-top: 24px;
@@ -38,6 +34,11 @@
 }
 .change-notice a:hover {
   text-decoration: underline;
+}
+.change-notice h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .change-notice a:focus-visible {
   outline: 2px solid currentColor;

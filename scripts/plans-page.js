@@ -36,12 +36,16 @@
         const expandedQuotas = new Set(),
           expandedNotes = new Set();
         const expandedPlanNotes = new Set(
-          [...host.querySelectorAll('[data-plan-note][open]')].map((note) => note.dataset.planNote)
+          [...host.querySelectorAll('[data-plan-note].is-expanded')].map(
+            (note) => note.dataset.planNote
+          )
         );
         const quotaSorts = new Map();
         const tableWrap = tableBody.closest('.tool-table-wrap');
-        const resizeQuota = () =>
+        const resizeQuota = () => {
           host.style.setProperty('--plan-quota-width', `${tableWrap.clientWidth}px`);
+          UI.syncNotePreviews(host);
+        };
         new ResizeObserver(resizeQuota).observe(tableWrap);
         resizeQuota();
         let selection;
@@ -91,6 +95,7 @@
               })
             : `<tr><td colspan="13"><div class="tool-empty">${featuredOnly ? '暂无符合精选范围的套餐，可关闭“显示精选”查看其他套餐。' : '没有匹配套餐，试着清空搜索或减少筛选条件。'}</div></td></tr>`;
           root.StaticContent?.ready(host);
+          UI.syncNotePreviews(host);
           modelRows.refresh();
           host.dataset.mounted = '1';
         }
@@ -98,6 +103,15 @@
         search.addEventListener('input', apply);
         host.addEventListener('click', (event) => {
           if (UI.toggleModels(event)) return;
+          const toggledNote = UI.toggleNotePreview(event);
+          if (toggledNote) {
+            const slug = toggledNote.box.dataset.planNote;
+            if (slug) {
+              if (toggledNote.expanded) expandedPlanNotes.add(slug);
+              else expandedPlanNotes.delete(slug);
+            }
+            return;
+          }
           const quotaSort = event.target.closest('[data-plan-quota-sort]');
           if (quotaSort) {
             const panel = quotaSort.closest('.plan-quota-panel');
@@ -155,11 +169,6 @@
         host.addEventListener(
           'toggle',
           (event) => {
-            const planNote = event.target.dataset?.planNote;
-            if (planNote) {
-              if (event.target.open) expandedPlanNotes.add(planNote);
-              else expandedPlanNotes.delete(planNote);
-            }
             const slug = event.target.dataset?.planQuotaNotes;
             if (slug) {
               if (event.target.open) expandedNotes.add(slug);
@@ -170,6 +179,7 @@
         );
         host.querySelector('[data-plan-columns]').addEventListener('change', (event) => {
           host.classList.toggle('show-all-columns', event.target.checked);
+          UI.syncNotePreviews(host);
           modelRows.refresh();
           host
             .querySelectorAll('[data-plan-quota-row] > td')

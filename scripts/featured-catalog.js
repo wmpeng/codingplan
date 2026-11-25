@@ -5,7 +5,6 @@
 })(globalThis, function () {
   'use strict';
   const UI = globalThis.CodingPlanUI || require('./ui-core.js');
-  const Help = globalThis.CodingPlanHelp || require('./ui-help.js');
   const Scores = globalThis.BenchmarkScores || require('./benchmark-scores.js');
   const esc = UI.escapeHtml,
     url = (value) => UI.sanitizeUrl(value, '#');
@@ -112,10 +111,6 @@
             }
           : null;
       Comparison.renderPresetComparisons(host, preset, data, unit, 'featured', tableOptions);
-      host.insertAdjacentHTML(
-        'beforeend',
-        `<p class="comparison-method">订阅单价按参考月额度用满计算；各模型额度不相加。${Help.html(host.id + '-priceHelp', '综合单价说明', '订阅综合单价＝首月或每月价格 ÷ 参考月额度，假设额度用满。右上角可切换首月或每月价格，首月价格未知时使用每月价格。按量 API 按实际用量计费；实际成本还受输入、输出及缓存比例影响。未知额度不等于零。')}</p>`
-      );
       for (const id of expanded) {
         const card = [...host.querySelectorAll('[data-preset-id]')].find(
           (x) => x.dataset.presetId === id

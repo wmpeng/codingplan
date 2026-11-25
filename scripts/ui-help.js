@@ -35,6 +35,7 @@
       }
       const box = active.getBoundingClientRect(),
         tip = content(active);
+      const scrollTop = tip.scrollTop;
       const view = doc.defaultView.visualViewport;
       const left = view?.offsetLeft || 0,
         top = view?.offsetTop || 0;
@@ -49,6 +50,7 @@
       const size = tip.getBoundingClientRect();
       tip.style.left = `${Math.max(left + 12, Math.min(box.left, left + width - size.width - 12))}px`;
       tip.style.top = `${Math.max(top + 12, below ? box.bottom + 8 : box.top - size.height - 8)}px`;
+      tip.scrollTop = scrollTop;
     };
     const close = () => {
       cancelClose();
@@ -136,7 +138,16 @@
       },
       true
     );
-    doc.addEventListener('scroll', place, true);
+    doc.addEventListener(
+      'scroll',
+      (event) => {
+        // Internal reading does not move the anchor. Remeasuring the available height
+        // here would temporarily expand the tip and clamp its scroll position.
+        if (active && content(active).contains(event.target)) return;
+        place();
+      },
+      true
+    );
     doc.defaultView.addEventListener('resize', place);
     doc.defaultView.visualViewport?.addEventListener('resize', place);
   }

@@ -89,7 +89,7 @@ test('目录摘要沿用控件身份、顺序和实时状态，空名单与不�
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.label),
-    ['平台', '模型', '月预算', '月 Token 数', '购买状态']
+    ['平台', '模型', '月预算', '月 Token 数', '状态']
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.read(spec.element)[0]),
@@ -115,7 +115,6 @@ test('目录精选暂停筛选条件，展示分段保留独立分组', () => {
   const controls = loadControls();
   const element = {};
   const selectors = new Set([
-    '.price-billing-filter',
     '.platform-access-filter',
     '.platform-featured-control',
     '.usage-color-control',
@@ -134,9 +133,12 @@ test('目录精选暂停筛选条件，展示分段保留独立分组', () => {
     pricing.some((spec) => spec.label === '中国大陆可用'),
     false
   );
+  assert.equal(
+    pricing.some((spec) => spec.label === '计费方式'),
+    false
+  );
   assert.equal(platforms.find((spec) => spec.label === '中国大陆可用').paused, true);
   assert.equal(pricing.find((spec) => spec.label === '显示精选').paused, false);
-  assert.equal(pricing.find((spec) => spec.label === '计费方式').paused, true);
   assert.equal(
     platforms.some((spec) => spec.label === '计费方式'),
     false

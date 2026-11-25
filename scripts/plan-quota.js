@@ -9,14 +9,6 @@
 })(globalThis, function (UI, Numbers, EntityData) {
   'use strict';
   const esc = UI.escapeHtml;
-  const methods = {
-    measured: '实测参考',
-    officialQuota: '官方 Token 额度',
-    calculated: '扣减估算',
-    calculatedRequests: '请求估算',
-    multiplied: '倍率估算',
-    unknown: '待确认',
-  };
   const windows = [
     ['fiveHourTokenInM', '5 小时'],
     ['weeklyTokenInM', '每周'],
@@ -57,7 +49,6 @@
     const columns = windows.filter(
       ([key]) => key === 'monthlyTokenInM' || items.some((row) => known(row.usage?.[key]))
     );
-    const labels = [...new Set(items.map((row) => methods[row.method] || methods.unknown))];
     const requestQuota = ['fiveHours', 'weekly', 'monthly']
       .map((key, index) => {
         const value = plan.requestQuota?.[key];
@@ -91,7 +82,7 @@
               : sort.direction === 'asc'
                 ? '降序排列'
                 : '恢复默认顺序';
-            return `<th scope="col" aria-sort="${active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}"><button type="button" class="table-sort-button${active ? ' is-active-sort' : ''}" data-plan-quota-sort="${key}" aria-label="${label}用量：${action}">${label}</button></th>`;
+            return `<th scope="col" aria-sort="${active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}"><button type="button" class="table-sort-button${active ? ' is-active-sort' : ''}" data-plan-quota-sort="${key}" aria-label="${label}额度：${action}">${label}</button></th>`;
           })
           .join('')}</tr></thead><tbody>${body}</tbody></table>`
       : '<p class="plan-quota-empty">暂无所选模型的 Token 额度明细。</p>';
@@ -101,7 +92,7 @@
         ([note, names]) => `<div><strong>${esc(names.join('、'))}</strong><p>${esc(note)}</p></div>`
       ),
     ].join('');
-    return `<div class="plan-quota-heading"><h2>${esc(plan.platformName + ' ' + plan.name)} · 额度明细</h2>${labels.length ? `<span class="plan-quota-basis">${esc(labels.join(' · '))}</span>` : ''}</div>${requestQuota ? `<div class="plan-quota-requests"><span>请求额度</span>${requestQuota}</div>` : ''}${table}<div class="plan-quota-footer">${items.length ? '<span>各模型参考额度不相加。</span>' : ''}<a href="${esc(UI.route('pricing', { platform: plan.platformSlug, plan: plan.slug }))}">完整价格与额度 →</a></div>${explanation ? `<details class="plan-quota-notes" data-plan-quota-notes="${esc(plan.slug)}"${notesOpen ? ' open' : ''}><summary>额度说明与限制</summary><div>${explanation}</div></details>` : ''}`;
+    return `<div class="plan-quota-heading"><h2>${esc(plan.platformName + ' ' + plan.name)} · 额度明细</h2></div>${requestQuota ? `<div class="plan-quota-requests"><span>请求额度</span>${requestQuota}</div>` : ''}${table}<div class="plan-quota-footer">${items.length ? '<span>各模型参考额度不相加。</span>' : ''}<a href="${esc(UI.route('pricing', { platform: plan.platformSlug, plan: plan.slug }))}">完整价格与额度 →</a></div>${explanation ? `<details class="plan-quota-notes" data-plan-quota-notes="${esc(plan.slug)}"${notesOpen ? ' open' : ''}><summary>额度说明与限制</summary><div>${explanation}</div></details>` : ''}`;
   }
   return { rows, render, cycleSort };
 });

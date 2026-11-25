@@ -16,17 +16,13 @@
       if (archive) (archived ? archive : list).append(row);
       if (archived) {
         history.push(row);
-        row.classList.remove('is-due');
         if (row.dataset.changeStatus === 'announced')
           row.querySelector('[data-change-status-label]').textContent = '历史预告';
       } else rows.push(row);
     }
     for (const row of rows) {
       const overdue = !!row.dataset.effectiveDate && row.dataset.effectiveDate <= day;
-      row.classList.toggle('is-due', overdue);
-      row.querySelector('[data-change-status-label]').textContent = overdue
-        ? '生效情况待确认'
-        : '已公告';
+      row.querySelector('[data-change-status-label]').textContent = '已公告';
       row.dataset.due = String(overdue);
     }
     rows.sort(

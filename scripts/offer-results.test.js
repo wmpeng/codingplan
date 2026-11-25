@@ -201,7 +201,7 @@ test('API 单价摘要保留零价、范围和未知，亿/M/B 仅转换展示',
     { tokenUnit: 'yi' }
   );
   assert.match(unknown, /offer-api-summary is-unknown/);
-  assert.match(unknown, /offer-summary-value">待确认/);
+  assert.match(unknown, /offer-summary-value">未知/);
 });
 
 test('按量多档位显示独立月支出和已知范围，不相加或掩盖未知费用', () => {

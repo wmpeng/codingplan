@@ -137,8 +137,7 @@ test('精选与完整范围可复用同一固定表，保留具体模型档位�
     assert.ok(all.length >= featured.length);
     assert.ok(
       featured.every(
-        (p) =>
-          preset.platformSlugs.includes(p.platformSlug) && group.modelSlugs.includes(p.modelSlug)
+        (p) => E.isFeaturedOffer(p, preset.platformSlugs) && group.modelSlugs.includes(p.modelSlug)
       )
     );
     assert.ok(all.every((p) => p.planStatus !== 'delisted' && p.available !== false));
@@ -186,4 +185,40 @@ test('订阅精选变更同步报价表与价格精选，API 沿用平台名单�
   const changedState = F.createFeaturedState(context, config, 'pricing');
   assert.ok(!F.filterFeaturedPoints(after, changedState, options).some((p) => p.slug === api.slug));
   assert.deepEqual(F.filterFeaturedPoints(after, { ...state, modelSlugs: [] }, options), []);
+});
+
+test('移除平台精选保留其精选订阅报价，普通平台筛选仍按所选名单', () => {
+  const context = E.buildContext(read('platforms'), read('plans'), read('models'));
+  context.modelGroups = preset.groups;
+  context.featuredPlatformSlugs = preset.platformSlugs;
+  const points = C.points(context, config);
+  const options = { context, usdToCnyRate: config.usdToCnyRate };
+  const before = F.createFeaturedState(context, config, 'pricing');
+  const subscription = F.filterFeaturedPoints(points, before, options).find(
+    (point) => point.billingMode === 'subscription' && point.available
+  );
+  assert.ok(subscription);
+  context.featuredPlatformSlugs = preset.platformSlugs.filter(
+    (slug) => slug !== subscription.platformSlug
+  );
+  const featured = F.createFeaturedState(context, config, 'pricing');
+  assert.ok(featured.platformSlugs.includes(subscription.platformSlug));
+  const selected = F.filterFeaturedPoints(points, featured, options);
+  assert.ok(selected.some((point) => point.slug === subscription.slug));
+  assert.ok(
+    !selected.some(
+      (point) => point.billingMode === 'payg' && point.platformSlug === subscription.platformSlug
+    )
+  );
+  const rows = preset.groups.flatMap((group) =>
+    M.buildPresetComparisonRows(points, group, 'featured', context.featuredPlatformSlugs)
+  );
+  assert.ok(rows.some((point) => point.slug === subscription.slug));
+  const defaults = F.createDefaultState(config, {
+    featuredPreset: { ...preset, platformSlugs: context.featuredPlatformSlugs },
+  });
+  assert.ok(!defaults.platformSlugs.includes(subscription.platformSlug));
+  assert.ok(
+    !F.filterPoints(points, defaults, options).some((point) => point.slug === subscription.slug)
+  );
 });

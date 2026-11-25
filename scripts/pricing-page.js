@@ -49,7 +49,7 @@
       method.className = 'tool-secondary';
       method.id = 'pricingMethod';
       const label = document.createElement('summary');
-      label.textContent = '价格、汇率与用量口径';
+      label.textContent = '价格、汇率与额度口径';
       const methodContent = document.createElement('div');
       methodContent.className = 'usage-method-note';
       method.append(label, methodContent);
@@ -66,7 +66,6 @@
         methodHost: methodContent,
         colorControlHost: document.querySelector('#toolFilters .filter-state-grid'),
         benchmarkControlHost: document.querySelector('#toolFilters .filter-state-grid'),
-        billingControlHost: document.querySelector('#toolFilters .filter-state-grid'),
         scaleControlHost: document.querySelector('#toolFilters .filter-state-grid'),
         search,
         count,

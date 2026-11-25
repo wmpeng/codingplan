@@ -80,9 +80,6 @@
         },
         {
           "url": "https://platform.minimax.cn/docs/faq/models"
-        },
-        {
-          "url": "https://platform.minimax.cn/docs/m-plan/token-plan-notice"
         }
       ],
       "relatedChanges": []
@@ -132,9 +129,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://learn.chatgpt.com/docs/models"
-        },
         {
           "url": "https://learn.chatgpt.com/docs/models"
         }
@@ -269,9 +263,6 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/133811"
-        },
-        {
-          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": [
@@ -396,7 +387,7 @@
           "after": "活动到期，恢复常规积分价"
         }
       ],
-      "audience": "通用 Token Plan 个人版的 GLM-5.3/Flash、Kimi K3/K2.7 Code；Hy3 的新活动独立跟踪。",
+      "audience": "通用 Token Plan 个人版的 GLM-5.3/Flash、Kimi K3/K2.7 Code（不含 Hy3 同期活动）。",
       "summary": "通用 Token Plan 的 Kimi K3七五折、K2.7 Code八折、GLM-5.3五五折、GLM-5.3-Flash七折延长至2026年11月30日12:00（北京时间）；不改变订阅售价。",
       "archiveOn": null,
       "targets": [
@@ -519,9 +510,6 @@
         },
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
-        },
-        {
-          "url": "https://cloud.tencent.com/document/product/1823/140042"
         }
       ],
       "relatedChanges": []
@@ -634,9 +622,6 @@
       "sources": [
         {
           "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
-        },
-        {
-          "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
         }
       ],
       "relatedChanges": []
@@ -677,16 +662,7 @@
           "url": "https://maas.suanli.cn/models/deepseek%252Fdeepseek-v4-pro"
         },
         {
-          "url": "https://maas.suanli.cn/models/deepseek%252Fdeepseek-v4-flash"
-        },
-        {
           "url": "https://maas.suanli.cn/"
-        },
-        {
-          "url": "https://maas.suanli.cn/models/deepseek%252Fdeepseek-v4-flash"
-        },
-        {
-          "url": "https://maas.suanli.cn/models/deepseek%252Fdeepseek-v4-pro"
         },
         {
           "url": "https://console.suanli.cn/models"
@@ -735,9 +711,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://docs.qoder.com/events/offpeakrate"
-        },
         {
           "url": "https://docs.qoder.com/events/offpeakrate"
         }
@@ -842,9 +815,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://mimo.mi.com/docs/zh-CN/tokenplan/Token%20Plan/subscription"
-        },
         {
           "url": "https://mimo.mi.com/docs/zh-CN/tokenplan/Token%20Plan/subscription"
         }
@@ -990,12 +960,6 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
         }
       ],
       "relatedChanges": [
@@ -1043,9 +1007,6 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh"
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh"
@@ -1118,15 +1079,6 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-discount?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-afp-credits-billing-rules?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-afp-credits-billing-rules?lang=zh"
@@ -1202,31 +1154,28 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         }
       ],
       "relatedChanges": []
     },
     {
       "slug": "ark-v4-1-discount-end-20261230",
-      "title": "方舟标准 DeepSeek V4.1 Flash 三五折优惠结束",
+      "title": "方舟标准 DeepSeek V4.1 Flash 三折优惠结束",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
         "date": "2027-02-01",
-        "description": "额外七折截至2027年1月31日23:59:59，页面未明确时区。"
+        "description": "额外六折截至2027年1月31日23:59:59，页面未明确时区。"
       },
       "changes": [
         {
           "type": "quota",
           "label": "模型抵扣优惠",
-          "before": "Agent Plan标准Flash每万Token 0.875 AFP；Coding按对应活动推算。",
-          "after": "额外七折结束后保留长期五折，Agent Plan为每万Token 1.25 AFP；实际生效需到期核对。"
+          "before": "标准版每万 Token 0.75 AFP，基础2.5的长期五折再叠加六折。",
+          "after": "2027年1月31日23:59:59额外六折结束，其后保留长期五折，每万 Token 1.25 AFP；页面未明确时区。"
         }
       ],
-      "summary": "标准版额外七折当前截至2027年1月31日23:59:59，每万 Token 0.875 AFP；其后长期五折为1.25 AFP，基础系数2.5，页面未明确时区。 Economy规则独立。",
+      "summary": "2027年1月31日23:59:59额外六折结束，其后保留长期五折，每万 Token 1.25 AFP；页面未明确时区。",
       "archiveOn": null,
       "targets": [
         {
@@ -1278,12 +1227,6 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         }
       ],
       "relatedChanges": []
@@ -1324,9 +1267,6 @@
       "sources": [
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh"
@@ -1403,9 +1343,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-limited-time-invitation-event?lang=zh"
-        },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-limited-time-invitation-event?lang=zh"
         }
@@ -1599,15 +1536,6 @@
       "sources": [
         {
           "url": "https://agent.minimax.cn/"
-        },
-        {
-          "url": "https://agent.minimax.cn/"
-        },
-        {
-          "url": "https://agent.minimax.cn/"
-        },
-        {
-          "url": "https://agent.minimax.cn/"
         }
       ],
       "relatedChanges": []
@@ -1710,9 +1638,6 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         }
       ],
       "relatedChanges": []
@@ -1901,9 +1826,6 @@
         },
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
-        },
-        {
-          "url": "https://cloud.tencent.com/document/product/1823/140042"
         }
       ],
       "relatedChanges": [
@@ -1956,12 +1878,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
-        },
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
-        },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
         }
@@ -2151,7 +2067,7 @@
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-01",
-        "description": "2026年11月1日00:00（UTC+8）截止；到期核对是否延期。"
+        "description": "2026年11月1日00:00（UTC+8）截止。"
       },
       "changes": [
         {
@@ -2517,9 +2433,6 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
-        },
-        {
-          "url": "https://cloud.tencent.com/document/product/1823/140042"
         }
       ],
       "relatedChanges": []
@@ -2622,9 +2535,6 @@
       "sources": [
         {
           "url": "https://commandcode.ai/docs/resources/pricing-limits"
-        },
-        {
-          "url": "https://commandcode.ai/docs/resources/pricing-limits"
         }
       ],
       "relatedChanges": []
@@ -2656,9 +2566,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://maas.suanli.cn/"
-        },
         {
           "url": "https://maas.suanli.cn/"
         }
@@ -2711,7 +2618,7 @@
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-13",
-        "description": "活动截至11月12日24:00；到期核实实际规则。"
+        "description": "活动截至11月12日24:00，官网未明确时区。"
       },
       "changes": [
         {
@@ -2738,9 +2645,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-discount?lang=zh"
-        },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-discount?lang=zh"
         }
@@ -2875,10 +2779,10 @@
           "type": "price",
           "label": "腾讯 Hy4 正式版二五折结束",
           "before": "Hy4正式版输入/缓存/输出30/1.5/90积分每百万Token，限通用与Hy Token Plan个人版。",
-          "after": "Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后按届时规则核对。"
+          "after": "Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后以官方届时公布的价格和规则为准。"
         }
       ],
-      "summary": "Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后按届时规则核对。",
+      "summary": "Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后以官方届时公布的价格和规则为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -2939,9 +2843,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://cloud.tencent.com/document/product/1823/140042"
-        },
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
         }
@@ -3016,10 +2917,10 @@
           "type": "price",
           "label": "Qoder国际版Ultimate第二阶段夜间优惠结束",
           "before": "第二阶段于11月6日16:00 UTC起重启；符合资格的Pro Trial与付费用户每日14:00–00:00 UTC，Ultimate系数0.4×，常规2×。",
-          "after": "Ultimate第二阶段夜间二折于11月30日00:00 UTC（北京时间08:00）结束；原第一阶段已结束的事实不变。Lite套餐不能选择Ultimate。"
+          "after": "Ultimate第二阶段夜间二折于11月30日00:00 UTC（北京时间08:00）结束（第一阶段已结束）；Lite套餐不能选择Ultimate。"
         }
       ],
-      "summary": "Ultimate第二阶段夜间二折于11月30日00:00 UTC（北京时间08:00）结束；原第一阶段已结束的事实不变。Lite套餐不能选择Ultimate。",
+      "summary": "Ultimate第二阶段夜间二折于11月30日00:00 UTC（北京时间08:00）结束（第一阶段已结束）；Lite套餐不能选择Ultimate。",
       "archiveOn": null,
       "targets": [
         {
@@ -3061,10 +2962,10 @@
           "type": "price",
           "label": "阿里Token Plan新用户售价优惠结束",
           "before": "从未购买个人版账号的Lite / Essential限时新用户价19.5 / 39.5元每月。",
-          "after": "新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期核实实际规则。"
+          "after": "新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期后以官方届时公布的规则为准。"
         }
       ],
-      "summary": "新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期核实实际规则。",
+      "summary": "新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期后以官方届时公布的规则为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -3089,22 +2990,22 @@
     },
     {
       "slug": "baidu-token-double-eleven-end-20261123",
-      "title": "百度积分制双十一首购与续费活动结束",
+      "title": "百度积分制首购与续费活动延至12月21日",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-11-24",
-        "description": "以官方具体截止时刻为准，文档未明确时区。"
+        "date": "2026-12-22",
+        "description": "活动截止2026年12月21日23:59，官方未明确时区。"
       },
       "changes": [
         {
           "type": "price",
           "label": "百度积分制双十一首购与续费活动结束",
           "before": "11/6起个人积分制Lite/Standard/Pro/Max活动首购19.9/49.9/99.9/299.9元，部分档首购加赠积分；老客独立续费价。",
-          "after": "双十一优惠截至11月23日23:59；赠额和活动首购、续费价格到期另核实，标准月价分别40/120/200/600元，不把首购赠额作为永久配额。"
+          "after": "双十二活动截至2026年12月21日23:59；Lite/Standard/Pro/Max首购19.9/49.9/99.9/299.9元，后三区分首月赠1760/4500/19800积分。常规月价39/100/200/600元，活动后赠额及续费优惠另以当时规则为准。"
         }
       ],
-      "summary": "双十一优惠截至11月23日23:59；赠额和活动首购、续费价格到期另核实，标准月价分别40/120/200/600元，不把首购赠额作为永久配额。",
+      "summary": "双十二活动截至2026年12月21日23:59；Lite/Standard/Pro/Max首购19.9/49.9/99.9/299.9元，后三区分首月赠1760/4500/19800积分。常规月价39/100/200/600元，活动后赠额及续费优惠另以当时规则为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -3180,17 +3081,17 @@
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-16",
-        "description": "官方活动未明确时区；到期核实实际规则。"
+        "description": "官方活动未明确时区。"
       },
       "changes": [
         {
           "type": "other",
           "label": "TRAE宝会员1000次限免结束",
           "before": "11月9日至15日会员桌面3.4.13+使用TRAE宝可限免1000次Query，超出拦截后确认继续才扣积分。",
-          "after": "TRAE宝本期限免至11月15日23:59:59；到期核实续期和计费规则，不能外推其他模式或API。"
+          "after": "TRAE宝本期限免至11月15日23:59:59；仅限活动期内，到期后以官方届时公布的规则为准，不适用于其他模式或API。"
         }
       ],
-      "summary": "11月9日至15日会员桌面3.4.13+使用TRAE宝可限免1000次Query，超出拦截后确认继续才扣积分。 TRAE宝本期限免至11月15日23:59:59；到期核实续期和计费规则，不能外推其他模式或API。",
+      "summary": "11月9日至15日会员桌面3.4.13+使用TRAE宝可限免1000次Query，超出拦截后确认继续才扣积分。TRAE宝本期限免至11月15日23:59:59；仅限活动期内，到期后以官方届时公布的规则为准，不适用于其他模式或API。",
       "archiveOn": null,
       "targets": [
         {
@@ -3219,9 +3120,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://docs.trae.cn/ide_use-trae-bao-for-free-with-no-credits-required"
-        },
         {
           "url": "https://docs.trae.cn/ide_use-trae-bao-for-free-with-no-credits-required"
         }
@@ -3235,17 +3133,17 @@
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-17",
-        "description": "官方活动未明确时区；到期核实实际规则。"
+        "description": "官方活动未明确时区。"
       },
       "changes": [
         {
           "type": "other",
           "label": "TRAE国内版双十一订阅折扣结束",
           "before": "11月3日至16日，年卡七折、连续包月九折；各档结算价及其他活动叠加条件待确认。",
-          "after": "双十一订阅优惠11月16日结束；后续价格须以当时订购规则为准，不能将未确认的折扣与现有首月优惠相乘。"
+          "after": "双十一订阅优惠11月16日结束；优惠不可与现有首月优惠叠加，续费价格以官方届时公告为准。"
         }
       ],
-      "summary": "11月3日至16日，年卡七折、连续包月九折；各档结算价及其他活动叠加条件待确认。 双十一订阅优惠11月16日结束；后续价格须以当时订购规则为准，不能将未确认的折扣与现有首月优惠相乘。",
+      "summary": "11月3日至16日，年卡七折、连续包月九折；各档结算价及其他活动叠加条件待确认。双十一订阅优惠11月16日结束；优惠不可与现有首月优惠叠加，续费价格以官方届时公告为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -3274,9 +3172,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://docs.trae.cn/ide_discount-on-trae-paid-subscription"
-        },
         {
           "url": "https://docs.trae.cn/ide_discount-on-trae-paid-subscription"
         }
@@ -3431,57 +3326,56 @@
     },
     {
       "slug": "aliyun-qwen4-max-preview-end-20261126",
-      "title": "百炼 Qwen4-Max-Preview 预览结束后下线",
-      "officialStatus": "announced",
+      "title": "百炼Qwen4-Max预览已转正式版",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-11-26",
-        "description": "预览截至11月25日24:00（北京时间）。"
+        "date": "2026-11-25",
+        "description": "公告计划10:00（北京时间），以实际更新时间为准；当前权益页已明确完成。"
       },
       "changes": [
         {
           "type": "model_support",
           "label": "百炼 Qwen4-Max-Preview 预览结束后下线",
           "before": "百炼 Token Plan 预览期可使用 Qwen4-Max-Preview，日间消耗低至2折，夜间低至0.8折。",
-          "after": "11月25日24:00（北京时间）预览结束后，Qwen4-Max-Preview 将下线，预览折扣同时结束。"
+          "after": "Qwen4-Max-Preview已下线，旧调用名自动路由Qwen4-Max正式版；预览折扣不再适用，按正式版规则抵扣。建议改用qwen4-max。"
         }
       ],
       "announcedOn": "2026-11-11",
-      "summary": "11月25日24:00（北京时间）预览结束后，Qwen4-Max-Preview 将下线，预览折扣同时结束。",
+      "summary": "Qwen4-Max-Preview已下线，旧调用名自动路由Qwen4-Max正式版；预览折扣不再适用，按正式版规则抵扣。建议改用qwen4-max。",
       "archiveOn": null,
       "targets": [
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "aliyun-bailian",
           "planSlug": "aliyun-token-personal-lite",
-          "planModelSlug": "aliyun-token-personal-lite--qwen-4-max-preview",
-          "label": "阿里·百炼 Token Plan · Lite · Qwen4-Max-Preview"
+          "label": "阿里·百炼 Token Plan · Lite"
         },
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "aliyun-bailian",
           "planSlug": "aliyun-token-personal-essential",
-          "planModelSlug": "aliyun-token-personal-essential--qwen-4-max-preview",
-          "label": "阿里·百炼 Token Plan · Essential · Qwen4-Max-Preview"
+          "label": "阿里·百炼 Token Plan · Essential"
         },
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "aliyun-bailian",
           "planSlug": "aliyun-token-personal-standard",
-          "planModelSlug": "aliyun-token-personal-standard--qwen-4-max-preview",
-          "label": "阿里·百炼 Token Plan · Standard · Qwen4-Max-Preview"
+          "label": "阿里·百炼 Token Plan · Standard"
         },
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "aliyun-bailian",
           "planSlug": "aliyun-token-personal-pro",
-          "planModelSlug": "aliyun-token-personal-pro--qwen-4-max-preview",
-          "label": "阿里·百炼 Token Plan · Pro · Qwen4-Max-Preview"
+          "label": "阿里·百炼 Token Plan · Pro"
         }
       ],
       "sources": [
         {
           "url": "https://help.aliyun.com/zh/model-studio/qwen4-max-preview"
+        },
+        {
+          "url": "https://www.aliyun.com/notice/118887"
         }
       ],
       "relatedChanges": []
@@ -3828,7 +3722,7 @@
           "after": "停止服务。"
         }
       ],
-      "summary": "Kimi K3 将于2026年11月25日14:00（北京时间）停止服务。此前使用过该模型的订户可在停服前迁移至 Kimi K3.1 Pro。",
+      "summary": "Kimi K3原定2026年11月25日14:00（北京时间）停止服务，当前支持表仍列为即将下线，实际停服情况未确认；未曾使用过的订户已不能使用，建议迁移至Kimi K3.1 Pro。",
       "archiveOn": null,
       "targets": [
         {
@@ -3873,6 +3767,9 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         }
       ],
       "relatedChanges": [
@@ -3881,7 +3778,7 @@
     },
     {
       "slug": "tencent-hy4-flash-discount-end-20261130",
-      "title": "腾讯Hy4 Flash五折结束待复核",
+      "title": "腾讯Hy4 Flash五折限时折扣到期",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -3891,12 +3788,12 @@
       "changes": [
         {
           "type": "price",
-          "label": "腾讯Hy4 Flash五折结束待复核",
+          "label": "腾讯Hy4 Flash五折折扣规则",
           "before": "活动输入/缓存/输出5/0.2/20积分每百万Token。",
-          "after": "Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，届时复核是否延期。"
+          "after": "Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，活动到期后是否延期以官方届时公告为准。"
         }
       ],
-      "summary": "Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，届时复核是否延期。",
+      "summary": "Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，活动到期后是否延期以官方届时公告为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -4058,7 +3955,7 @@
       "changes": [
         {
           "type": "quota",
-          "label": "OpenCode GLM-5.3加量结束待复核",
+          "label": "OpenCode GLM-5.3加量结束后额度规则",
           "before": "GLM-5.3模型月额度Go/Go Plus/Go Teams为$500/$1000/$505。",
           "after": "当前GLM-5.3模型月额度Go/Go Plus/Go Teams为$200/$400/$205，五小时20%、周50%，与其他付费模型共用套餐额度。"
         }
@@ -4276,7 +4173,7 @@
     },
     {
       "slug": "ark-agent-glm54-discount-end-20261208",
-      "title": "方舟 Agent Plan GLM-5.4 八折将结束",
+      "title": "方舟 Agent / Coding Plan GLM-5.4 八折将结束",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -4288,12 +4185,26 @@
           "type": "quota",
           "label": "方舟 Agent Plan GLM-5.4 八折将结束",
           "before": "每万Token3.6 AFP。",
-          "after": "Agent Plan Small / Medium / Large / Max 的GLM-5.4限时八折结束后，每万Token恢复4.5 AFP。"
+          "after": "Agent与Coding个人版GLM-5.4八折截至2026年12月7日23:59:59；每万Token3.6 AFP，活动后4.5。Coding参考量为历史基准推算，非官方固定额度；页面未明确时区。"
         }
       ],
-      "summary": "Agent Plan Small / Medium / Large / Max 的GLM-5.4限时八折结束后，每万Token恢复4.5 AFP。",
+      "summary": "Agent与Coding个人版GLM-5.4八折截至2026年12月7日23:59:59；每万Token3.6 AFP，活动后4.5。Coding参考量为历史基准推算，非官方固定额度；页面未明确时区。",
       "archiveOn": null,
       "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--glm-5-4",
+          "label": "字节·方舟 Coding Plan · Lite · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--glm-5-4",
+          "label": "字节·方舟 Coding Plan · Pro · GLM-5.4"
+        },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
@@ -4737,23 +4648,23 @@
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
-          "planSlug": "google-ai-plus",
-          "planModelSlug": "google-ai-plus--gpt-oss-120b",
-          "label": "Antigravity · Plus · GPT-OSS-120B"
+          "planSlug": "google-ai-free",
+          "planModelSlug": "google-ai-free--gpt-oss-120b",
+          "label": "Antigravity · 免费个人版 · GPT-OSS-120B"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
-          "planSlug": "google-ai-plus",
-          "planModelSlug": "google-ai-plus--claude-sonnet-4-6",
-          "label": "Antigravity · Plus · Claude Sonnet 4.6"
+          "planSlug": "google-ai-free",
+          "planModelSlug": "google-ai-free--claude-sonnet-4-6",
+          "label": "Antigravity · 免费个人版 · Claude Sonnet 4.6"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
-          "planSlug": "google-ai-plus",
-          "planModelSlug": "google-ai-plus--claude-opus-4-6",
-          "label": "Antigravity · Plus · Claude Opus 4.6"
+          "planSlug": "google-ai-free",
+          "planModelSlug": "google-ai-free--claude-opus-4-6",
+          "label": "Antigravity · 免费个人版 · Claude Opus 4.6"
         },
         {
           "type": "plan_model",
@@ -4793,9 +4704,9 @@
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
-          "planSlug": "google-ai-plus",
-          "planModelSlug": "google-ai-plus--gemini-3-8-flash",
-          "label": "Antigravity · Plus · Gemini-3.8-Flash"
+          "planSlug": "google-ai-free",
+          "planModelSlug": "google-ai-free--gemini-3-8-flash",
+          "label": "Antigravity · 免费个人版 · Gemini-3.8-Flash"
         },
         {
           "type": "plan_model",
@@ -4841,9 +4752,6 @@
         }
       ],
       "sources": [
-        {
-          "url": "https://antigravity.google/docs/models"
-        },
         {
           "url": "https://antigravity.google/docs/models"
         }
@@ -5024,6 +4932,550 @@
       "sources": [
         {
           "url": "https://console.suanli.cn/models"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "zhipu-flash-half-credits-end-20261224",
+      "title": "智谱国内及国际版Flash五折结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-24",
+        "description": "官方只列日期，具体截止时刻未公布。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "智谱国内及国际版Flash五折结束",
+          "before": "Flash活动峰谷抵扣均为各自常规值的一半。",
+          "after": "11月24日至12月24日GLM-5.3-Flash抵扣五折，活动结束后恢复常规峰谷系数；具体截止时刻未公布。"
+        }
+      ],
+      "summary": "11月24日至12月24日GLM-5.3-Flash抵扣五折，活动结束后恢复常规峰谷系数；具体截止时刻未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu",
+          "planSlug": "zhipu-token-lite",
+          "planModelSlug": "zhipu-token-lite--glm-5-3-flash--gu",
+          "label": "智谱AI · 新Lite · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu",
+          "planSlug": "zhipu-token-lite",
+          "planModelSlug": "zhipu-token-lite--glm-5-3-flash--feng",
+          "label": "智谱AI · 新Lite · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu",
+          "planSlug": "zhipu-token-pro",
+          "planModelSlug": "zhipu-token-pro--glm-5-3-flash--gu",
+          "label": "智谱AI · 新Pro · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu",
+          "planSlug": "zhipu-token-pro",
+          "planModelSlug": "zhipu-token-pro--glm-5-3-flash--feng",
+          "label": "智谱AI · 新Pro · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu",
+          "planSlug": "zhipu-token-max",
+          "planModelSlug": "zhipu-token-max--glm-5-3-flash--gu",
+          "label": "智谱AI · 新Max · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu",
+          "planSlug": "zhipu-token-max",
+          "planModelSlug": "zhipu-token-max--glm-5-3-flash--feng",
+          "label": "智谱AI · 新Max · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu-intl",
+          "planSlug": "zai-new-lite",
+          "planModelSlug": "zai-new-lite--glm-5-3-flash--gu",
+          "label": "智谱国际版 · 新Lite · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu-intl",
+          "planSlug": "zai-new-lite",
+          "planModelSlug": "zai-new-lite--glm-5-3-flash--feng",
+          "label": "智谱国际版 · 新Lite · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu-intl",
+          "planSlug": "zai-new-pro",
+          "planModelSlug": "zai-new-pro--glm-5-3-flash--gu",
+          "label": "智谱国际版 · 新Pro · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu-intl",
+          "planSlug": "zai-new-pro",
+          "planModelSlug": "zai-new-pro--glm-5-3-flash--feng",
+          "label": "智谱国际版 · 新Pro · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu-intl",
+          "planSlug": "zai-new-max",
+          "planModelSlug": "zai-new-max--glm-5-3-flash--gu",
+          "label": "智谱国际版 · 新Max · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "zhipu-intl",
+          "planSlug": "zai-new-max",
+          "planModelSlug": "zai-new-max--glm-5-3-flash--feng",
+          "label": "智谱国际版 · 新Max · GLM-5.3-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.bigmodel.cn/cn/coding-plan/overview"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-k31-pro-discount-end-20261215",
+      "title": "腾讯Kimi K3.1 Pro九折结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-15",
+        "description": "12:00（北京时间）。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "腾讯Kimi K3.1 Pro九折结束",
+          "before": "每百万Token输入/缓存/输出234/23.4/1224积分。",
+          "after": "2026年12月15日12:00（北京时间）九折结束，恢复260/26/1360积分每百万Token；缓存写入5分钟/1小时恢复260/520积分每百万Token。"
+        }
+      ],
+      "summary": "2026年12月15日12:00（北京时间）九折结束，恢复260/26/1360积分每百万Token；缓存写入5分钟/1小时恢复260/520积分每百万Token。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--kimi-k3-1-pro",
+          "label": "腾讯云 · Lite · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--kimi-k3-1-pro",
+          "label": "腾讯云 · Standard · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--kimi-k3-1-pro",
+          "label": "腾讯云 · Pro · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--kimi-k3-1-pro",
+          "label": "腾讯云 · Max · Kimi-K3.1-Pro"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "baidu-ernie55-preview-discount-end-20261130",
+      "title": "千帆 ERNIE 5.5 Flash Preview 时段优惠结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "官方截至11月30日23:59，时区未明确。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "千帆 ERNIE 5.5 Flash Preview 时段优惠结束",
+          "before": "当前仍列出支持",
+          "after": "积分制ERNIE 5.5 Flash Preview日间五折、夜间两五折优惠截至11月30日23:59；后续系数未知，官方未明确时区。"
+        }
+      ],
+      "summary": "积分制ERNIE 5.5 Flash Preview日间五折、夜间两五折优惠截至11月30日23:59；后续系数未知，官方未明确时区。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-mini",
+          "planModelSlug": "baidu-qianfan-credits-plan-mini--ernie-5-5-flash-preview",
+          "label": "百度千帆 · 积分制 · Mini · ERNIE-5.5-Flash-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-lite",
+          "planModelSlug": "baidu-qianfan-credits-plan-lite--ernie-5-5-flash-preview",
+          "label": "百度千帆 · 积分制 · Lite · ERNIE-5.5-Flash-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-standard",
+          "planModelSlug": "baidu-qianfan-credits-plan-standard--ernie-5-5-flash-preview",
+          "label": "百度千帆 · 积分制 · Standard · ERNIE-5.5-Flash-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-pro",
+          "planModelSlug": "baidu-qianfan-credits-plan-pro--ernie-5-5-flash-preview",
+          "label": "百度千帆 · 积分制 · Pro · ERNIE-5.5-Flash-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-max",
+          "planModelSlug": "baidu-qianfan-credits-plan-max--ernie-5-5-flash-preview",
+          "label": "百度千帆 · 积分制 · Max · ERNIE-5.5-Flash-Preview"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "baidu-legacy-models-retirement-undated",
+      "title": "千帆部分旧模型即将下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方未公布日期。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "千帆部分旧模型即将下线",
+          "before": "当前仍列出支持",
+          "after": "GLM-5.1、GLM-5.2、DeepSeek-V4-Flash-0731及DeepSeek-V4-Pro-0813标注即将下线；日期未公布。"
+        }
+      ],
+      "summary": "GLM-5.1、GLM-5.2、DeepSeek-V4-Flash-0731及DeepSeek-V4-Pro-0813标注即将下线；日期未公布。",
+      "archiveOn": "2027-02-26",
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-mini",
+          "planModelSlug": "baidu-qianfan-token-plan-mini--deepseek-v4-pro-0813",
+          "label": "百度·千帆 · Mini · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-mini",
+          "planModelSlug": "baidu-qianfan-token-plan-mini--deepseek-v4-flash-0731",
+          "label": "百度·千帆 · Mini · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-mini",
+          "planModelSlug": "baidu-qianfan-token-plan-mini--glm-5-2",
+          "label": "百度·千帆 · Mini · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-mini",
+          "planModelSlug": "baidu-qianfan-token-plan-mini--glm-5-1",
+          "label": "百度·千帆 · Mini · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-lite",
+          "planModelSlug": "baidu-qianfan-token-plan-lite--deepseek-v4-pro-0813",
+          "label": "百度·千帆 · Lite · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-lite",
+          "planModelSlug": "baidu-qianfan-token-plan-lite--deepseek-v4-flash-0731",
+          "label": "百度·千帆 · Lite · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-lite",
+          "planModelSlug": "baidu-qianfan-token-plan-lite--glm-5-2",
+          "label": "百度·千帆 · Lite · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-lite",
+          "planModelSlug": "baidu-qianfan-token-plan-lite--glm-5-1",
+          "label": "百度·千帆 · Lite · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-pro",
+          "planModelSlug": "baidu-qianfan-token-plan-pro--deepseek-v4-pro-0813",
+          "label": "百度·千帆 · Pro · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-pro",
+          "planModelSlug": "baidu-qianfan-token-plan-pro--deepseek-v4-flash-0731",
+          "label": "百度·千帆 · Pro · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-pro",
+          "planModelSlug": "baidu-qianfan-token-plan-pro--glm-5-2",
+          "label": "百度·千帆 · Pro · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-pro",
+          "planModelSlug": "baidu-qianfan-token-plan-pro--glm-5-1",
+          "label": "百度·千帆 · Pro · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-max",
+          "planModelSlug": "baidu-qianfan-token-plan-max--deepseek-v4-pro-0813",
+          "label": "百度·千帆 · Max · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-max",
+          "planModelSlug": "baidu-qianfan-token-plan-max--deepseek-v4-flash-0731",
+          "label": "百度·千帆 · Max · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-max",
+          "planModelSlug": "baidu-qianfan-token-plan-max--glm-5-2",
+          "label": "百度·千帆 · Max · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan",
+          "planSlug": "baidu-qianfan-token-plan-max",
+          "planModelSlug": "baidu-qianfan-token-plan-max--glm-5-1",
+          "label": "百度·千帆 · Max · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-mini",
+          "planModelSlug": "baidu-qianfan-credits-plan-mini--deepseek-v4-pro-0813",
+          "label": "百度千帆 · 积分制 · Mini · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-mini",
+          "planModelSlug": "baidu-qianfan-credits-plan-mini--deepseek-v4-flash-0731",
+          "label": "百度千帆 · 积分制 · Mini · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-mini",
+          "planModelSlug": "baidu-qianfan-credits-plan-mini--glm-5-2",
+          "label": "百度千帆 · 积分制 · Mini · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-mini",
+          "planModelSlug": "baidu-qianfan-credits-plan-mini--glm-5-1",
+          "label": "百度千帆 · 积分制 · Mini · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-lite",
+          "planModelSlug": "baidu-qianfan-credits-plan-lite--deepseek-v4-pro-0813",
+          "label": "百度千帆 · 积分制 · Lite · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-lite",
+          "planModelSlug": "baidu-qianfan-credits-plan-lite--deepseek-v4-flash-0731",
+          "label": "百度千帆 · 积分制 · Lite · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-lite",
+          "planModelSlug": "baidu-qianfan-credits-plan-lite--glm-5-2",
+          "label": "百度千帆 · 积分制 · Lite · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-lite",
+          "planModelSlug": "baidu-qianfan-credits-plan-lite--glm-5-1",
+          "label": "百度千帆 · 积分制 · Lite · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-standard",
+          "planModelSlug": "baidu-qianfan-credits-plan-standard--deepseek-v4-pro-0813",
+          "label": "百度千帆 · 积分制 · Standard · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-standard",
+          "planModelSlug": "baidu-qianfan-credits-plan-standard--deepseek-v4-flash-0731",
+          "label": "百度千帆 · 积分制 · Standard · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-standard",
+          "planModelSlug": "baidu-qianfan-credits-plan-standard--glm-5-2",
+          "label": "百度千帆 · 积分制 · Standard · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-standard",
+          "planModelSlug": "baidu-qianfan-credits-plan-standard--glm-5-1",
+          "label": "百度千帆 · 积分制 · Standard · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-pro",
+          "planModelSlug": "baidu-qianfan-credits-plan-pro--deepseek-v4-pro-0813",
+          "label": "百度千帆 · 积分制 · Pro · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-pro",
+          "planModelSlug": "baidu-qianfan-credits-plan-pro--deepseek-v4-flash-0731",
+          "label": "百度千帆 · 积分制 · Pro · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-pro",
+          "planModelSlug": "baidu-qianfan-credits-plan-pro--glm-5-2",
+          "label": "百度千帆 · 积分制 · Pro · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-pro",
+          "planModelSlug": "baidu-qianfan-credits-plan-pro--glm-5-1",
+          "label": "百度千帆 · 积分制 · Pro · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-max",
+          "planModelSlug": "baidu-qianfan-credits-plan-max--deepseek-v4-pro-0813",
+          "label": "百度千帆 · 积分制 · Max · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-max",
+          "planModelSlug": "baidu-qianfan-credits-plan-max--deepseek-v4-flash-0731",
+          "label": "百度千帆 · 积分制 · Max · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-max",
+          "planModelSlug": "baidu-qianfan-credits-plan-max--glm-5-2",
+          "label": "百度千帆 · 积分制 · Max · GLM-5.2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-max",
+          "planModelSlug": "baidu-qianfan-credits-plan-max--glm-5-1",
+          "label": "百度千帆 · 积分制 · Max · GLM-5.1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-hungerg-free-end-20261201",
+      "title": "Qoder国际版HungerG免费期结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "官方截止为2026年11月30日24:00（新加坡时间，UTC+8），即12月1日00:00。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "HungerG免费期",
+          "before": "11月23日24:00至11月30日24:00（UTC+8），Qoder及Qoder IDE个人用户调用HungerG不消耗Credits，有每日公平使用上限。",
+          "after": "免费期结束后按届时公布的Credits系数计费，常规系数尚未公布；不影响其他模型、平台与客户端的活动。"
+        }
+      ],
+      "audience": "仅Qoder国际版Free、Pro Trial、Lite、Pro、Pro+、Ultra个人用户；Qoder与Qoder IDE适用，其他客户端及团队企业不适用。",
+      "summary": "HungerG限时免Credits至2026年11月30日24:00（UTC+8）。仅Qoder和Qoder IDE个人用户，有每日公平使用上限；活动后系数尚未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "platform",
+          "platformSlug": "qoder-intl",
+          "label": "Qoder 国际版"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/events/hungerg-free"
         }
       ],
       "relatedChanges": []

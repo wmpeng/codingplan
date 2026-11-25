@@ -30,6 +30,10 @@
 #plansPage .plan-quota-toggle:hover {
   background: var(--bg-tertiary);
 }
+#plansPage .plan-quota-unknown {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
 #plansPage
   :is(.plan-quota-toggle, .plan-quota-notes > summary, [data-plan-quota-sort]):focus-visible {
   outline: 2px solid var(--accent-primary);
@@ -58,10 +62,6 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-}
-#plansPage .plan-quota-basis {
-  color: var(--text-secondary);
-  font-size: 12px;
 }
 #plansPage .plan-quota-requests {
   display: flex;

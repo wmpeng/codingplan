@@ -94,6 +94,22 @@
   scroll-margin-top: 24px;
   min-width: 0;
 }
+body :is(#featuredPricing, #featuredPricingSection) {
+  margin-bottom: 32px;
+}
+body :is(#featuredPricing + .pricing-explorer, #featuredPricingSection + .selection-workspace) {
+  margin-top: 32px;
+  padding-top: 32px;
+}
+@media (max-width: 800px) {
+  body :is(#featuredPricing, #featuredPricingSection) {
+    margin-bottom: 24px;
+  }
+  body :is(#featuredPricing + .pricing-explorer, #featuredPricingSection + .selection-workspace) {
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+}
 .section-heading,
 .home-section-heading {
   display: flex;

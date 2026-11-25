@@ -412,7 +412,7 @@
         if (hasPlatforms || hasPlans) labels.push('包含已下架');
         const label = labels.join('、') || '不限';
         statusPicker.querySelector('[data-status-label]').textContent = label;
-        statusPicker.querySelector('summary').setAttribute('aria-label', `购买状态：${label}`);
+        statusPicker.querySelector('summary').setAttribute('aria-label', `状态：${label}`);
         statusPicker.querySelectorAll('[data-status-exclude]').forEach((el) => {
           el.checked = excluded.includes(el.dataset.statusExclude);
         });

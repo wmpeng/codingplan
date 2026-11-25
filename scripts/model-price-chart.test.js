@@ -14,6 +14,57 @@ const point = (slug, price, score, extra = {}) => ({
   ...extra,
 });
 
+test('nearby placement moves conflicting labels and avoids circles and axis space', () => {
+  const labels = [
+    { key: 'frontier', x: 130, y: 70, width: 110, height: 30, priority: 2 },
+    { key: 'ordinary', x: 160, y: 75, width: 100, height: 30, priority: 1 },
+    { key: 'bottom', x: 200, y: 185, width: 100, height: 30, priority: 1 },
+  ];
+  const points = labels.map((l) => ({ ...l, radius: 6 }));
+  const copy = JSON.stringify(labels);
+  const result = Chart.placeLabels(labels, points, { width: 400, height: 250, bottom: 190 });
+  const boxes = [...result.values()];
+  assert.ok(boxes.every((b) => b.visible && b.y + b.height <= 190));
+  for (let i = 0; i < boxes.length; i++) {
+    const a = boxes[i];
+    for (const b of boxes.slice(i + 1))
+      assert.ok(
+        a.x + a.width <= b.x ||
+          b.x + b.width <= a.x ||
+          a.y + a.height <= b.y ||
+          b.y + b.height <= a.y
+      );
+    for (const p of points)
+      assert.ok(
+        a.x + a.width <= p.x - 6 || a.x >= p.x + 6 || a.y + a.height <= p.y - 6 || a.y >= p.y + 6
+      );
+  }
+  assert.equal(JSON.stringify(labels), copy, 'data points do not move');
+});
+
+test('when only one nearby slot fits, frontier wins regardless of input order', () => {
+  const ordinary = { key: 'ordinary', x: 70, y: 65, width: 100, height: 30, priority: 1 };
+  const frontier = { ...ordinary, key: 'frontier', priority: 2 };
+  for (const labels of [
+    [ordinary, frontier],
+    [frontier, ordinary],
+  ]) {
+    const result = Chart.placeLabels(labels, [{ x: 70, y: 65, radius: 6 }], {
+      width: 140,
+      height: 90,
+    });
+    assert.equal(result.get('frontier').visible, true);
+    assert.equal(result.get('ordinary').visible, false);
+  }
+  const selected = { ...ordinary, key: 'selected', priority: 3 };
+  const result = Chart.placeLabels([frontier, selected], [{ x: 70, y: 65, radius: 6 }], {
+    width: 140,
+    height: 90,
+  });
+  assert.equal(result.get('selected').visible, true);
+  assert.equal(result.get('frontier').visible, false);
+});
+
 test('exact overlap grouping keeps all billing modes together, zero and negative scores', () => {
   const rows = [
     point('a', 0, 0),

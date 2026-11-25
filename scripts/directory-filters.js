@@ -85,14 +85,7 @@
     );
     toggle.setAttribute('aria-controls', 'directoryFilterControls');
     grid.id = 'directoryFilterControls';
-    const resetIcon = document.createElement('span');
-    resetIcon.className = 'directory-reset-icon';
-    resetIcon.innerHTML =
-      '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7a6.5 6.5 0 1 1-.3 5M4 3v4h4"/></svg>';
-    const resetText = document.createElement('span');
-    resetText.className = 'directory-reset-text';
-    resetText.textContent = reset.textContent;
-    reset.replaceChildren(resetIcon, resetText);
+    const resetLabel = reset.textContent;
     reset.setAttribute('aria-label', '重置筛选');
 
     function add(spec) {
@@ -241,6 +234,7 @@
       if (value === compact && host.dataset.directoryFiltersMounted) return;
       closeMenus();
       compact = value;
+      reset.textContent = compact ? '重置' : resetLabel;
       host.classList.toggle('directory-filters-compact', compact);
       fitSignature = '';
       toggle.setAttribute('aria-expanded', String(!compact));

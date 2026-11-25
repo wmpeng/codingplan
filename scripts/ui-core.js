@@ -272,6 +272,41 @@
     setModelsExpanded(button, button.getAttribute('aria-expanded') !== 'true');
     return true;
   }
+  function notePreview(text, { expanded = false, attrName, attrValue } = {}) {
+    if (!text) return '—';
+    if (attrName && !/^data-[a-z][a-z0-9-]*$/.test(attrName))
+      throw new Error(`不支持的备注属性: ${attrName}`);
+    const attr = attrName ? ` ${attrName}="${escapeHtml(attrValue ?? '')}"` : '';
+    return `<div class="usage-note-preview${expanded ? ' is-expanded' : ''}" data-note-preview${attr}><div class="usage-note-text">${escapeHtml(text)}</div><button type="button" class="usage-note-toggle" data-note-toggle aria-expanded="${expanded}" hidden>${expanded ? '收起' : '展开'}</button></div>`;
+  }
+  function syncNotePreviews(container) {
+    if (!container) return;
+    container.querySelectorAll('[data-note-preview]').forEach((box) => {
+      const text = box.querySelector('.usage-note-text');
+      const button = box.querySelector('[data-note-toggle]');
+      if (!text || !button) return;
+      const expanded = box.classList.contains('is-expanded');
+      box.classList.remove('is-expanded');
+      box.classList.add('is-clamped');
+      const overflow = text.clientHeight > 0 && text.scrollHeight > text.clientHeight + 1;
+      box.classList.toggle('is-clamped', overflow);
+      box.classList.toggle('is-expanded', overflow && expanded);
+      button.hidden = !overflow;
+      button.setAttribute('aria-expanded', String(overflow && expanded));
+      button.textContent = overflow && expanded ? '收起' : '展开';
+    });
+  }
+  function toggleNotePreview(event) {
+    const button = event.target.closest('[data-note-toggle]');
+    if (!button) return null;
+    const box = button.closest('[data-note-preview]');
+    if (!box) return null;
+    const expanded = !box.classList.contains('is-expanded');
+    box.classList.toggle('is-expanded', expanded);
+    button.setAttribute('aria-expanded', String(expanded));
+    button.textContent = expanded ? '收起' : '展开';
+    return { box, expanded };
+  }
   return {
     escapeHtml,
     escapeHtmlPreserveBreaks,
@@ -294,5 +329,8 @@
     setModelsExpanded,
     toggleModels,
     observeModelTagRows,
+    notePreview,
+    syncNotePreviews,
+    toggleNotePreview,
   };
 });

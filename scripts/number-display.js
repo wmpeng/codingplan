@@ -29,6 +29,8 @@
     if (number === 0) return '0';
     if (magnitude < 0.0001) return number > 0 ? '<0.0001' : '>-0.0001';
     if (magnitude < 0.01) return significant.format(number);
+    // Check the decimal suffix without introducing floating-point remainder noise.
+    if (magnitude >= 100 && /\.(?:9|99)$/.test(String(magnitude))) return decimal.format(number);
     return (magnitude >= 100 || Number.isInteger(number) ? integer : decimal).format(number);
   }
   const tokens = (value, unknown) => (value === 'unlimited' ? '不限量' : format(value, unknown));

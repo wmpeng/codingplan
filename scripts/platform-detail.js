@@ -94,7 +94,7 @@
                   row.currency,
                 ],
                 ['输出', row.outputPerM, row.currency],
-                ['综合', row.unitPriceCnyPerM, '¥'],
+                ['综合单价', row.unitPriceCnyPerM, '¥'],
               ]
                 .map(
                   ([label, value, currency]) =>
