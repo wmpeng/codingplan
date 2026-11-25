@@ -1,2 +1,0 @@
-/* 默认隐藏平台对比入口，脚本未加载或禁用时也不显示。 */
-html:not(.feature-platform-comparison-enabled) :is([data-platform-comparison-entry], [data-hub-compare], a[href*="platform-compare.html"]) { display: none !important; }

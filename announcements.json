@@ -198,10 +198,10 @@
     {
       "slug": "tencent-token-deepseek-discount-20261116",
       "title": "腾讯 Token Plan：DeepSeek 两款模型限时折扣",
-      "body": "**通用 Token Plan 个人版**自 **2026 年 10 月 31 日 11:30** 至 **11 月 16 日 12:00（北京时间）**，**标准路由**的 DeepSeek V4 Pro 0813 享 **7 折**、V4.1 Flash 1017 享 **4 折**。\n\n原厂直供路由不适用本次折扣。峰谷时段分别按对应活动积分价抵扣，活动结束恢复常规价；跨周期请求按发起时间对应价格结算。优惠自动生效，不改变套餐额度或刷新规则。",
+      "body": "**通用 Token Plan 个人版**自 **2026 年 10 月 31 日 11:30** 至 **11 月 30 日 12:00（北京时间）**，**标准路由**的 DeepSeek V4 Pro 0813 享 **7 折**、V4.1 Flash 1017 享 **4 折**。\n\n原厂直供路由不适用本次折扣。峰谷时段分别按对应活动积分价抵扣，活动结束恢复常规价；跨周期请求按发起时间对应价格结算。优惠自动生效，不改变套餐额度或刷新规则。",
       "visible": true,
       "startsOn": "2026-10-31",
-      "endsOn": "2026-11-16",
+      "endsOn": "2026-11-30",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
       "archiveOn": null
     },
@@ -298,11 +298,13 @@
     {
       "slug": "qoder-global-sonus-first-subscription-20261104",
       "title": "Qoder 国际版首购：赠 8,000 Sonus 专属 SOTA Credits",
-      "body": "自 **2026 年 11 月 4 日 00:00（UTC+8）**起，从未成功付费的国际站账号，首次月付订阅个人 **Pro / Pro+ / Ultra** 可获 **8,000 SOTA Credits**。\n\n仅用于 **Sonus**，从到账起 **7 天（168 小时）**有效；可与合资格的通用 Credits 首购翻倍活动叠加，两类赠额分别过期。Lite、年付、团队和企业不参加。活动结束日期未公布。",
+      "body": "自 **2026 年 11 月 4 日 00:00（UTC+8）**起，从未成功付费的国际站账号，首次月付订阅个人 **Pro / Pro+ / Ultra** 可获 **8,000 SOTA Credits**。\n\n仅用于 **Sonus**，从到账起 **7 天（168 小时）**有效；可与合资格的通用 Credits 首购翻倍活动叠加，两类赠额分别过期。Lite、年付、团队和企业不参加。活动已于2026年11月17日23:59（UTC+8）结束；此前已发放赠额仍按各自到账时间起7天有效。",
       "visible": true,
       "startsOn": "2026-11-04",
       "url": "https://docs.qoder.com/events/sota-first-subscription",
-      "archiveOn": "2026-12-04"
+      "ended": true,
+      "endsOn": "2026-11-17",
+      "archiveOn": null
     },
     {
       "slug": "aliyun-token-first-subscription-half-price-20261130",
@@ -382,11 +384,12 @@
     },
     {
       "slug": "opencode-glm53-boost-20261122",
-      "title": "OpenCode Go：GLM-5.3 限时加量至 11 月 22 日",
-      "body": "GLM-5.3的模型月使用额度，Go / Go Plus / Go Teams分别提高至500 / 1000 / 505美元，活动截至2026年11月22日，官方未明确截止时刻与时区。五小时和每周上限分别为该模型月额度的20%和50%；所有付费模型按已用比例共享同一套餐额度，不能把逐模型额度相加。活动后的具体额度待公布。",
+      "title": "OpenCode Go：GLM-5.3加量已结束",
+      "body": "GLM-5.3的模型月使用额度，Go / Go Plus / Go Teams分别提高至500 / 1000 / 505美元，活动截至2026年11月22日，官方未明确截止时刻与时区。五小时和每周上限分别为该模型月额度的20%和50%；所有付费模型按已用比例共享同一套餐额度，不能把逐模型额度相加。活动后的具体额度待公布。\n\n当前Go / Go Plus / Go Teams的该模型月额度为$200 / $400 / $205，所有付费模型继续共用套餐额度。",
       "visible": true,
       "endsOn": "2026-11-22",
       "url": "https://opencode.ai/docs/console/go/",
+      "ended": true,
       "archiveOn": null
     }
   ]

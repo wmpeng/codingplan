@@ -1,4 +1,4 @@
-const {fixtureContext} = require('./test-fixtures.cjs');
+const { fixtureContext } = require('./test-fixtures.cjs');
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const { buildDetailBodyHtml } = require('./platform-detail.js');
@@ -15,91 +15,199 @@ function samplePlatform(overrides = {}) {
     dimensions: {
       value: { score: 5, reason: '短理由', detail: '长详解' },
       stability: { score: 3, reason: '稳定短' },
-      models: { score: 4, reason: '模型短' }
-},
-    ...overrides
+      models: { score: 4, reason: '模型短' },
+    },
+    ...overrides,
   };
 }
 
 describe('buildDetailBodyHtml', () => {
   it('collapses inherited capability badges but keeps every active explicit override, including equal values and API plans', () => {
-    const platform = samplePlatform({supportsHarnessApi:true});
-    for (const [override, expected] of [[undefined,1], [true,3], [false,3]]) {
+    const platform = samplePlatform({ supportsHarnessApi: true });
+    for (const [override, expected] of [
+      [undefined, 1],
+      [true, 3],
+      [false, 3],
+    ]) {
       const plans = [
-        {slug:'lite',platformSlug:'demo',name:'Lite',billingMode:'subscription',planStatus:'open'},
-        {slug:'pro',platformSlug:'demo',name:'Pro',billingMode:'subscription',planStatus:'open',...(override === undefined ? {} : {supportsHarnessApi:override})},
-        {slug:'old',platformSlug:'demo',name:'Old',billingMode:'subscription',planStatus:'delisted',supportsHarnessApi:false}
+        {
+          slug: 'lite',
+          platformSlug: 'demo',
+          name: 'Lite',
+          billingMode: 'subscription',
+          planStatus: 'open',
+        },
+        {
+          slug: 'pro',
+          platformSlug: 'demo',
+          name: 'Pro',
+          billingMode: 'subscription',
+          planStatus: 'open',
+          ...(override === undefined ? {} : { supportsHarnessApi: override }),
+        },
+        {
+          slug: 'old',
+          platformSlug: 'demo',
+          name: 'Old',
+          billingMode: 'subscription',
+          planStatus: 'delisted',
+          supportsHarnessApi: false,
+        },
       ];
-      const entityContext = fixtureContext({schemaVersion:1,platforms:[platform]}, {schemaVersion:1,plans}, {schemaVersion:1,models:[]}, {schemaVersion:1,planModels:[]});
+      const entityContext = fixtureContext(
+        { schemaVersion: 1, platforms: [platform] },
+        { schemaVersion: 1, plans },
+        { schemaVersion: 1, models: [] },
+        { schemaVersion: 1, planModels: [] }
+      );
       // Every catalog plan has a resolved boolean, even when no raw override exists.
-      const html = buildDetailBodyHtml(platform, {entityContext,plans:EntityData.buildPlanCatalog(entityContext)});
+      const html = buildDetailBodyHtml(platform, {
+        entityContext,
+        plans: EntityData.buildPlanCatalog(entityContext),
+      });
       assert.equal((html.match(/class="harness-api-badge"/g) || []).length, expected);
       if (override === false) assert.match(html, /data-harness-api="false"/);
     }
     const plans = [
-      {slug:'lite',platformSlug:'demo',name:'Lite',billingMode:'subscription',planStatus:'open'},
-      {slug:'api',platformSlug:'demo',name:'API',billingMode:'payg',planStatus:'open',supportsHarnessApi:false}
+      {
+        slug: 'lite',
+        platformSlug: 'demo',
+        name: 'Lite',
+        billingMode: 'subscription',
+        planStatus: 'open',
+      },
+      {
+        slug: 'api',
+        platformSlug: 'demo',
+        name: 'API',
+        billingMode: 'payg',
+        planStatus: 'open',
+        supportsHarnessApi: false,
+      },
     ];
-    const entityContext = fixtureContext({schemaVersion:1,platforms:[platform]}, {schemaVersion:1,plans}, {schemaVersion:1,models:[]}, {schemaVersion:1,planModels:[]});
-    const html = buildDetailBodyHtml(platform, {entityContext,plans:EntityData.buildPlanCatalog(entityContext).filter(p=>p.billingMode==='subscription'),apiPricingGroups:[{planSlug:'api',planName:'API',supportsHarnessApi:false,rows:[{modelName:'Model',currency:'¥',inputPerM:1,cachePerM:0,outputPerM:2}]}]});
+    const entityContext = fixtureContext(
+      { schemaVersion: 1, platforms: [platform] },
+      { schemaVersion: 1, plans },
+      { schemaVersion: 1, models: [] },
+      { schemaVersion: 1, planModels: [] }
+    );
+    const html = buildDetailBodyHtml(platform, {
+      entityContext,
+      plans: EntityData.buildPlanCatalog(entityContext).filter(
+        (p) => p.billingMode === 'subscription'
+      ),
+      apiPricingGroups: [
+        {
+          planSlug: 'api',
+          planName: 'API',
+          supportsHarnessApi: false,
+          rows: [{ modelName: 'Model', currency: '¥', inputPerM: 1, cachePerM: 0, outputPerM: 2 }],
+        },
+      ],
+    });
     assert.equal((html.match(/class="harness-api-badge"/g) || []).length, 3);
     assert.match(html, /data-section="api-pricing"[\s\S]*data-harness-api="false"/);
   });
 
   it('uses the explicit platform action even when the first plan has another link', () => {
-    const platform=samplePlatform({action:'https://example.com/platform'});
-    const html=buildDetailBodyHtml(platform,{plans:[{slug:'p',platformSlug:platform.slug,name:'Plan',action:'https://example.com/plan'}]});
-    assert.match(html,/class="platform-detail-action" href="https:\/\/example\.com\/platform"/);
+    const platform = samplePlatform({ action: 'https://example.com/platform' });
+    const html = buildDetailBodyHtml(platform, {
+      plans: [
+        {
+          slug: 'p',
+          platformSlug: platform.slug,
+          name: 'Plan',
+          action: 'https://example.com/plan',
+        },
+      ],
+    });
+    assert.match(html, /class="platform-detail-action" href="https:\/\/example\.com\/platform"/);
   });
 
   it('uses one canonical delisted status without a duplicate discontinued badge', () => {
-    const html = buildDetailBodyHtml(samplePlatform({platformStatus:'delisted'}), {plans:[]});
-    assert.equal((html.match(/>已下架</g) || []).length,1);
-    assert.doesNotMatch(html,/已停售/);
+    const html = buildDetailBodyHtml(samplePlatform({ platformStatus: 'delisted' }), { plans: [] });
+    assert.equal((html.match(/>已下架</g) || []).length, 1);
+    assert.doesNotMatch(html, /已停售/);
   });
   it('shows the complete model inventory including API-only models, deduplicates tiers and excludes discontinued plans', () => {
     const platform = samplePlatform();
-    const models = Array.from({ length: 7 }, (_, index) => ({ slug: `m${index}`, name: `Model ${index}` }));
-    const entityContext = fixtureContext({ schemaVersion: 1, platforms: [platform] }, { schemaVersion: 1, plans: [
-      { slug: 'lite', platformSlug: 'demo', name: 'Lite', billingMode: 'subscription' },
-      { slug: 'pro', platformSlug: 'demo', name: 'Pro', billingMode: 'subscription' },
-      { slug: 'api', platformSlug: 'demo', name: 'API', billingMode: 'payg' },
-      { slug: 'old', platformSlug: 'demo', name: 'Old', planStatus: 'delisted' }
-    ] }, { schemaVersion: 1, models }, { schemaVersion: 1, planModels: [
-      { planSlug: 'lite', modelSlug: 'm0' },
-      { planSlug: 'lite', modelSlug: 'm0', timeTier: '谷时' },
-      ...models.slice(0, 5).map(model => ({ planSlug: 'pro', modelSlug: model.slug })),
-      { planSlug: 'api', modelSlug: 'm5' },
-      { planSlug: 'old', modelSlug: 'm6' }
-    ] });
-    entityContext.modelGroups=[{id:'high-volume-models',modelSlugs:['m1']},{id:'sota-models',modelSlugs:['m4','m3']}];
-    const html = buildDetailBodyHtml(platform, { entityContext, plans: EntityData.buildPlanCatalog(entityContext) });
+    const models = Array.from({ length: 7 }, (_, index) => ({
+      slug: `m${index}`,
+      name: `Model ${index}`,
+    }));
+    const entityContext = fixtureContext(
+      { schemaVersion: 1, platforms: [platform] },
+      {
+        schemaVersion: 1,
+        plans: [
+          { slug: 'lite', platformSlug: 'demo', name: 'Lite', billingMode: 'subscription' },
+          { slug: 'pro', platformSlug: 'demo', name: 'Pro', billingMode: 'subscription' },
+          { slug: 'api', platformSlug: 'demo', name: 'API', billingMode: 'payg' },
+          { slug: 'old', platformSlug: 'demo', name: 'Old', planStatus: 'delisted' },
+        ],
+      },
+      { schemaVersion: 1, models },
+      {
+        schemaVersion: 1,
+        planModels: [
+          { planSlug: 'lite', modelSlug: 'm0' },
+          { planSlug: 'lite', modelSlug: 'm0', timeTier: '谷时' },
+          ...models.slice(0, 5).map((model) => ({ planSlug: 'pro', modelSlug: model.slug })),
+          { planSlug: 'api', modelSlug: 'm5' },
+          { planSlug: 'old', modelSlug: 'm6' },
+        ],
+      }
+    );
+    entityContext.modelGroups = [
+      { id: 'high-volume-models', modelSlugs: ['m1'] },
+      { id: 'sota-models', modelSlugs: ['m4', 'm3'] },
+    ];
+    const html = buildDetailBodyHtml(platform, {
+      entityContext,
+      plans: EntityData.buildPlanCatalog(entityContext),
+    });
     const inventory = html.match(/<section[^>]*data-section="models"[\s\S]*?<\/section>/)[0];
     for (const model of models.slice(0, 6)) assert.ok(inventory.includes(model.name));
     assert.equal((inventory.match(/>Model 0<\/span>/g) || []).length, 1);
     assert.ok(!inventory.includes('Model 6'));
     assert.match(inventory, /data-model-max-rows="2"/);
-    const liteModels = html.match(/<div class="ui-model-tags platform-detail-models" data-model-tags[^>]*aria-label="Lite 支持模型">(.*?)<\/div>/)[1];
+    const liteModels = html.match(
+      /<div class="ui-model-tags platform-detail-models" data-model-tags[^>]*aria-label="Lite 支持模型">(.*?)<\/div>/
+    )[1];
     assert.ok(liteModels.includes('Model 0'));
     assert.ok(!liteModels.includes('Model 1'));
-    const proModels = html.match(/<div class="ui-model-tags platform-detail-models" data-model-tags[^>]*aria-label="Pro 支持模型">(.*?)<\/div>/)[1];
+    const proModels = html.match(
+      /<div class="ui-model-tags platform-detail-models" data-model-tags[^>]*aria-label="Pro 支持模型">(.*?)<\/div>/
+    )[1];
     assert.ok(proModels.includes('Model 4'));
     assert.ok(!proModels.includes('Model 5'));
-    const names = html => [...html.matchAll(/<span class="model-tag"[^>]*>([^<]+)<\/span>/g)].map(match=>match[1]);
-    assert.deepEqual(names(inventory),['Model 4','Model 3','Model 1','Model 0','Model 2','Model 5']);
-    assert.deepEqual(names(proModels),['Model 4','Model 3','Model 1','Model 0','Model 2']);
+    const names = (html) =>
+      [...html.matchAll(/<span class="model-tag"[^>]*>([^<]+)<\/span>/g)].map((match) => match[1]);
+    assert.deepEqual(names(inventory), [
+      'Model 4',
+      'Model 3',
+      'Model 1',
+      'Model 0',
+      'Model 2',
+      'Model 5',
+    ]);
+    assert.deepEqual(names(proModels), ['Model 4', 'Model 3', 'Model 1', 'Model 0', 'Model 2']);
   });
 
   it('renders model labels safely without entity context and omits empty inventories', () => {
-    const html = buildDetailBodyHtml(samplePlatform(), { plans: [
-      { platformSlug: 'demo', name: 'Lite', modelLabels: ['<Model & One>'], monthlyPrice: 10 },
-      { platformSlug: 'other', name: 'Other', modelLabels: ['Other model'] }
-    ] });
+    const html = buildDetailBodyHtml(samplePlatform(), {
+      plans: [
+        { platformSlug: 'demo', name: 'Lite', modelLabels: ['<Model & One>'], monthlyPrice: 10 },
+        { platformSlug: 'other', name: 'Other', modelLabels: ['Other model'] },
+      ],
+    });
     assert.ok(html.includes('data-section="models"'));
     assert.ok(html.includes('&lt;Model &amp; One&gt;'));
     assert.ok(!html.includes('<Model & One>'));
     assert.ok(!html.includes('Other model'));
-    assert.ok(!buildDetailBodyHtml(samplePlatform(), { plans: [] }).includes('data-section="models"'));
+    assert.ok(
+      !buildDetailBodyHtml(samplePlatform(), { plans: [] }).includes('data-section="models"')
+    );
   });
 
   it('detail section uses dimensionCopy', () => {
@@ -118,8 +226,8 @@ describe('buildDetailBodyHtml', () => {
       dimensions: {
         value: { score: 5, reason: '仅短理由' },
         stability: { score: 3, reason: '稳定短' },
-        models: { score: 4, reason: '模型短' }
-}
+        models: { score: 4, reason: '模型短' },
+      },
     });
     const html = buildDetailBodyHtml(platform, { plans: [] });
     assert.ok(html.includes('仅短理由'));
@@ -137,10 +245,7 @@ describe('buildDetailBodyHtml', () => {
     assert.ok(!withDetail.includes('卡面短'));
     assert.ok(!withDetail.includes('总述'));
 
-    const summaryOnly = buildDetailBodyHtml(
-      samplePlatform({ summary: '只有简要' }),
-      { plans: [] }
-    );
+    const summaryOnly = buildDetailBodyHtml(samplePlatform({ summary: '只有简要' }), { plans: [] });
     assert.ok(summaryOnly.includes('data-section="overview"'));
     assert.ok(summaryOnly.includes('只有简要'));
 
@@ -156,11 +261,11 @@ describe('buildDetailBodyHtml', () => {
           value: {
             score: 5,
             reason: '短',
-            detail: '详解见[说明](https://example.com/v)与**重点**'
+            detail: '详解见[说明](https://example.com/v)与**重点**',
           },
           models: { score: 4, reason: '模型短' },
-          stability: { score: 3, reason: '稳定短' }
-        }
+          stability: { score: 3, reason: '稳定短' },
+        },
       }),
       { plans: [] }
     );
@@ -173,17 +278,25 @@ describe('buildDetailBodyHtml', () => {
   it('renders API pricing from PlanModel groups and links to the comparison view', () => {
     const html = buildDetailBodyHtml(samplePlatform({ slug: 'gongji', name: '共绩算力' }), {
       plans: [],
-      apiPricingGroups: [{
-        planSlug: 'gongji-api',
-        planName: '按量 API',
-        planNote: '须邀请',
-        rows: [{
-          slug: 'gongji-api--deepseek-v4-pro-0813',
-          modelName: 'DeepSeek-V4-Pro-0813', currency: '¥',
-          inputPerM: 2.4, cachePerM: 0.02, outputPerM: 4.8,
-          unitPriceCnyPerM: 0.1257, note: '官方价格的 8 折'
-        }]
-      }]
+      apiPricingGroups: [
+        {
+          planSlug: 'gongji-api',
+          planName: '按量 API',
+          planNote: '须邀请',
+          rows: [
+            {
+              slug: 'gongji-api--deepseek-v4-pro-0813',
+              modelName: 'DeepSeek-V4-Pro-0813',
+              currency: '¥',
+              inputPerM: 2.4,
+              cachePerM: 0.02,
+              outputPerM: 4.8,
+              unitPriceCnyPerM: 0.1257,
+              note: '官方价格的 8 折',
+            },
+          ],
+        },
+      ],
     });
     assert.ok(html.includes('data-section="api-pricing"'));
     assert.ok(html.includes('按量 API 定价'));
@@ -203,7 +316,7 @@ describe('buildDetailBodyHtml', () => {
   it('renders pin button in detail header', () => {
     const html = buildDetailBodyHtml(samplePlatform({ slug: 'opencode', name: 'OpenCode' }), {
       plans: [],
-      isPinned: true
+      isPinned: true,
     });
     assert.match(html, /data-platform-pin="1"/);
     assert.match(html, /platform-detail-pin-btn/);
@@ -219,10 +332,16 @@ describe('buildDetailBodyHtml', () => {
         monthlyPrice: 100,
         firstMonthPrice: 90,
         rating: 4,
-        requestQuota: {fiveHours: 'unknown', weekly: 'unknown', monthly: 600},
-        planStatus: 'open'
+        requestQuota: { fiveHours: 'unknown', weekly: 'unknown', monthly: 600 },
+        planStatus: 'open',
       },
-      { platformSlug: 'x', name: 'Old', billingMode: 'subscription', monthlyPrice: 50, planStatus: 'delisted' }
+      {
+        platformSlug: 'x',
+        name: 'Old',
+        billingMode: 'subscription',
+        monthlyPrice: 50,
+        planStatus: 'delisted',
+      },
     ];
     const html = buildDetailBodyHtml(samplePlatform({ slug: 'x', name: 'X' }), { plans });
     assert.ok(html.includes('data-section="plans"'));
@@ -247,9 +366,9 @@ describe('buildDetailBodyHtml', () => {
         monthlyPrice: 49,
         firstMonthPrice: '-',
         rating: 3,
-        requestQuota: {fiveHours: 'unknown', weekly: 'unknown', monthly: 1900},
-        planStatus: 'open'
-      }
+        requestQuota: { fiveHours: 'unknown', weekly: 'unknown', monthly: 1900 },
+        planStatus: 'open',
+      },
     ];
     const html = buildDetailBodyHtml(samplePlatform({ slug: 'x', name: 'X' }), { plans });
     assert.ok(html.includes('Lite'));
@@ -265,9 +384,9 @@ describe('buildDetailBodyHtml', () => {
         name: 'Lite',
         billingMode: 'subscription',
         monthlyPrice: 49,
-        requestQuota: {fiveHours: 'unknown', weekly: 'unknown', monthly: 24000},
-        planStatus: 'open'
-      }
+        requestQuota: { fiveHours: 'unknown', weekly: 'unknown', monthly: 24000 },
+        planStatus: 'open',
+      },
     ];
     const html = buildDetailBodyHtml(samplePlatform({ slug: 'x', name: 'X' }), { plans });
     assert.ok(html.includes('2.40万次/月') || html.includes('24000'));
@@ -275,7 +394,13 @@ describe('buildDetailBodyHtml', () => {
 
   it('hides plans section when only discontinued plans exist', () => {
     const plans = [
-      { platformSlug: 'x', name: 'Old', billingMode: 'subscription', monthlyPrice: 50, planStatus: 'delisted' }
+      {
+        platformSlug: 'x',
+        name: 'Old',
+        billingMode: 'subscription',
+        monthlyPrice: 50,
+        planStatus: 'delisted',
+      },
     ];
     const html = buildDetailBodyHtml(samplePlatform({ slug: 'x', name: 'X' }), { plans });
     assert.ok(!html.includes('data-section="plans"'));
@@ -290,10 +415,12 @@ describe('buildDetailBodyHtml', () => {
         monthlyPrice: 10,
         firstMonthPrice: 5,
         currency: '$',
-        planStatus: 'open'
-      }
+        planStatus: 'open',
+      },
     ];
-    const html = buildDetailBodyHtml(samplePlatform({ slug: 'opencode', name: 'OpenCode' }), { plans });
+    const html = buildDetailBodyHtml(samplePlatform({ slug: 'opencode', name: 'OpenCode' }), {
+      plans,
+    });
     assert.ok(html.includes('data-section="plans"'));
     assert.ok(html.includes('Go'));
     assert.ok(html.includes('$10') || html.includes('10'));
@@ -306,6 +433,4 @@ describe('buildDetailBodyHtml', () => {
     const html = buildDetailBodyHtml(samplePlatform({ name: 'X' }), { plans: [] });
     assert.ok(!html.includes('data-section="plans"'));
   });
-
-
 });

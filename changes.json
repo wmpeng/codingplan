@@ -285,17 +285,17 @@
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-17",
-        "description": "具体时刻未公布；当前保留支持关系"
+        "description": "官方公告为北京时间23:59:59；现行积分表仍列该模型，实际状态待确认。"
       },
       "changes": [
         {
           "type": "model_support",
           "label": "MiniMax M2.7",
           "before": "当前支持",
-          "after": "11月17日下线，具体时刻未公布"
+          "after": "公告安排11月17日23:59:59（北京时间）下线，积分表仍列该模型，实际状态待确认。"
         }
       ],
-      "summary": "腾讯公告MiniMax M2.7将于11月17日下线，目前仍可使用，具体停止时刻未公布。",
+      "summary": "公告安排MiniMax M2.7于11月17日23:59:59（北京时间）下线，但现行积分表仍列该模型，实际状态待确认。",
       "archiveOn": null,
       "targets": [
         {
@@ -330,6 +330,12 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/130060"
+        },
+        {
+          "url": "https://cloud.tencent.com/announce/detail/2511"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []
@@ -653,22 +659,14 @@
         }
       ],
       "audience": "使用共绩DeepSeek V4 Flash/Pro预览模型ID的用户。",
-      "summary": "共绩公告将于10月20日12:00下架DeepSeek V4预览资源，旧模型ID将转向正式服务；时区及具体正式版本未明确。",
+      "summary": "共绩曾公告10月20日12:00下架DeepSeek V4预览资源并将旧ID路由到正式服务。当前目录已不列预览资源；旧ID实际路由与具体正式版本仍未明确。",
       "archiveOn": null,
       "targets": [
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "gongji",
           "planSlug": "gongji-api",
-          "planModelSlug": "gongji-api--deepseek-v4-preview",
-          "label": "共绩算力 · 按量 API · DeepSeek-V4-Preview"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "gongji",
-          "planSlug": "gongji-api",
-          "planModelSlug": "gongji-api--deepseek-v4-pro-preview",
-          "label": "共绩算力 · 按量 API · DeepSeek-V4-Pro-Preview"
+          "label": "共绩算力 · 按量 API"
         }
       ],
       "sources": [
@@ -689,6 +687,9 @@
         },
         {
           "url": "https://maas.suanli.cn/models/deepseek%252Fdeepseek-v4-pro"
+        },
+        {
+          "url": "https://console.suanli.cn/models"
         }
       ],
       "relatedChanges": []
@@ -1138,19 +1139,19 @@
       "title": "方舟 Kimi K2.8 优惠结束",
       "officialStatus": "announced",
       "effectiveTime": {
-        "type": "date",
-        "date": "2026-12-14"
+        "type": "unknown",
+        "description": "现行优惠改为长期，未公布结束时间。"
       },
       "changes": [
         {
           "type": "quota",
           "label": "模型抵扣优惠",
-          "before": "当前活动抵扣系数",
-          "after": "活动到期，需按届时有效价抵扣"
+          "before": "长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。",
+          "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "方舟该型号抵扣优惠计划于2026-12-14 23:59:59（UTC+8）结束；Coding与Agent Plan各自系数不互套。",
-      "archiveOn": null,
+      "summary": "长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。 Coding Plan 参考量仍为条件推算。",
+      "archiveOn": "2027-01-19",
       "targets": [
         {
           "type": "plan_model",
@@ -1201,6 +1202,9 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         }
       ],
       "relatedChanges": []
@@ -1211,18 +1215,18 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-16",
-        "description": "标准 Flash 活动截至12月15日23:59:59（UTC+8）；Economy截至12月30日，单独跟踪。"
+        "date": "2027-02-01",
+        "description": "额外七折截至2027年1月31日23:59:59，页面未明确时区。"
       },
       "changes": [
         {
           "type": "quota",
           "label": "模型抵扣优惠",
-          "before": "Agent Plan 标准Flash 0.875 AFP/万Token；Coding按对应活动规则",
-          "after": "此次模型优惠结束后按届时有效规则抵扣。Agent Plan常规参考系数2.5 AFP/万Token；Coding Plan以对应活动与用量规则为准，Economy不适用本项。"
+          "before": "Agent Plan标准Flash每万Token 0.875 AFP；Coding按对应活动推算。",
+          "after": "额外七折结束后保留长期五折，Agent Plan为每万Token 1.25 AFP；实际生效需到期核对。"
         }
       ],
-      "summary": "标准 deepseek-v4.1-flash 11月7日至12月15日原五折再享七折，Agent Plan活动系数0.875，常规2.5 AFP/万Token。Economy活动规则独立，到期需核实后续实际系数。",
+      "summary": "标准版额外七折当前截至2027年1月31日23:59:59，每万 Token 0.875 AFP；其后长期五折为1.25 AFP，基础系数2.5，页面未明确时区。 Economy规则独立。",
       "archiveOn": null,
       "targets": [
         {
@@ -1274,6 +1278,9 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
@@ -1376,10 +1383,10 @@
           "type": "price",
           "label": "首次受邀订阅优惠",
           "before": "符合条件首次受邀订单9.5折",
-          "after": "邀请优惠活动到期，后续以有效优惠和结算为准"
+          "after": "原活动期已过，目前是否延续未明确，实际优惠以结算为准。"
         }
       ],
-      "summary": "方舟Coding Lite/Pro首次受邀订单9.5折的活动期截至11月19日；资格限制及其他优惠的独立规则继续适用。",
+      "summary": "Coding Lite / Pro受邀首订9.5折原活动期截至11月19日，目前是否延续未明确，实际优惠以结算为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -1396,6 +1403,9 @@
         }
       ],
       "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-limited-time-invitation-event?lang=zh"
+        },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-limited-time-invitation-event?lang=zh"
         }
@@ -1657,20 +1667,19 @@
       "title": "方舟 Agent / Coding Plan Economy 五折结束",
       "officialStatus": "announced",
       "effectiveTime": {
-        "type": "date",
-        "date": "2026-12-31",
-        "description": "活动截至2026-12-30 23:59:59（UTC+8）。"
+        "type": "unknown",
+        "description": "现行优惠改为长期，未公布结束时间。"
       },
       "changes": [
         {
           "type": "quota",
           "label": "DeepSeek V4.1 Flash Economy 每万Token抵扣",
-          "before": "1 AFP",
-          "after": "2 AFP"
+          "before": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。",
+          "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "DeepSeek V4.1 Flash Economy五折活动截至2026-12-30 23:59:59（UTC+8）；输入、缓存、输出常规每万Token均抵扣2 AFP，活动期1 AFP。",
-      "archiveOn": null,
+      "summary": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 Coding Plan 参考量仍为条件推算。",
+      "archiveOn": "2027-01-23",
       "targets": [
         {
           "type": "platform",
@@ -1701,6 +1710,9 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
         }
       ],
       "relatedChanges": []
@@ -2033,25 +2045,22 @@
       "archiveOn": null,
       "targets": [
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "qoder-intl",
           "planSlug": "qoder-intl-pro",
-          "planModelSlug": "qoder-intl-pro--qwen-3-7-plus",
-          "label": "Qoder 国际版 · Pro · Qwen-3.7-Plus"
+          "label": "Qoder 国际版 · Pro"
         },
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "qoder-intl",
           "planSlug": "qoder-intl-pro-plus",
-          "planModelSlug": "qoder-intl-pro-plus--qwen-3-7-plus",
-          "label": "Qoder 国际版 · Pro+ · Qwen-3.7-Plus"
+          "label": "Qoder 国际版 · Pro+"
         },
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "qoder-intl",
           "planSlug": "qoder-intl-ultra",
-          "planModelSlug": "qoder-intl-ultra--qwen-3-7-plus",
-          "label": "Qoder 国际版 · Ultra · Qwen-3.7-Plus"
+          "label": "Qoder 国际版 · Ultra"
         }
       ],
       "sources": [
@@ -2373,12 +2382,12 @@
     },
     {
       "slug": "tencent-deepseek-discounts-end-20261116",
-      "title": "腾讯 Token Plan DeepSeek 两款模型优惠结束",
+      "title": "腾讯 Token Plan DeepSeek 两款模型优惠延长",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-11-16",
-        "description": "2026年11月16日12:00（北京时间）结束；跨周期请求按发起时间对应积分价。"
+        "date": "2026-11-30",
+        "description": "2026年11月30日12:00（北京时间）结束；跨周期请求按发起时间对应积分价。"
       },
       "changes": [
         {
@@ -2389,7 +2398,7 @@
         }
       ],
       "audience": "腾讯通用Token Plan个人四档的DeepSeek标准路由；原厂直供不适用此优惠。",
-      "summary": "标准路由DeepSeek Flash 1017四折、Pro 0813七折至11月16日12:00（北京时间），不适用于原厂直供，不改变套餐额度。",
+      "summary": "标准路由DeepSeek Flash 1017四折、Pro 0813七折至11月30日12:00（北京时间），不适用于原厂直供，不改变套餐额度。",
       "archiveOn": null,
       "targets": [
         {
@@ -2506,6 +2515,9 @@
         }
       ],
       "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
         }
@@ -3209,6 +3221,9 @@
       "sources": [
         {
           "url": "https://docs.trae.cn/ide_use-trae-bao-for-free-with-no-credits-required"
+        },
+        {
+          "url": "https://docs.trae.cn/ide_use-trae-bao-for-free-with-no-credits-required"
         }
       ],
       "relatedChanges": []
@@ -3259,6 +3274,9 @@
         }
       ],
       "sources": [
+        {
+          "url": "https://docs.trae.cn/ide_discount-on-trae-paid-subscription"
+        },
         {
           "url": "https://docs.trae.cn/ide_discount-on-trae-paid-subscription"
         }
@@ -3333,25 +3351,22 @@
       "archiveOn": null,
       "targets": [
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "qoder-cn",
           "planSlug": "qoder-cn-pro",
-          "planModelSlug": "qoder-cn-pro--qwen-3-7-plus",
-          "label": "Qoder 国内版 · Pro · Qwen-3.7-Plus"
+          "label": "Qoder 国内版 · Pro"
         },
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "qoder-cn",
           "planSlug": "qoder-cn-pro-plus",
-          "planModelSlug": "qoder-cn-pro-plus--qwen-3-7-plus",
-          "label": "Qoder 国内版 · Pro+ · Qwen-3.7-Plus"
+          "label": "Qoder 国内版 · Pro+"
         },
         {
-          "type": "plan_model",
+          "type": "plan",
           "platformSlug": "qoder-cn",
           "planSlug": "qoder-cn-ultra",
-          "planModelSlug": "qoder-cn-ultra--qwen-3-7-plus",
-          "label": "Qoder 国内版 · Ultra · Qwen-3.7-Plus"
+          "label": "Qoder 国内版 · Ultra"
         }
       ],
       "sources": [
@@ -4033,8 +4048,8 @@
     },
     {
       "slug": "opencode-glm53-boost-end-20261122",
-      "title": "OpenCode GLM-5.3加量结束待复核",
-      "officialStatus": "announced",
+      "title": "OpenCode GLM-5.3加量已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-23",
@@ -4045,10 +4060,10 @@
           "type": "quota",
           "label": "OpenCode GLM-5.3加量结束待复核",
           "before": "GLM-5.3模型月额度Go/Go Plus/Go Teams为$500/$1000/$505。",
-          "after": "GLM-5.3限时加量截至2026年11月22日，活动后额度待确认；不将原活动额度视为永久配额。"
+          "after": "当前GLM-5.3模型月额度Go/Go Plus/Go Teams为$200/$400/$205，五小时20%、周50%，与其他付费模型共用套餐额度。"
         }
       ],
-      "summary": "GLM-5.3限时加量截至2026年11月22日，活动后额度待确认；不将原活动额度视为永久配额。",
+      "summary": "当前GLM-5.3模型月额度Go/Go Plus/Go Teams为$200/$400/$205，五小时20%、周50%，与其他付费模型共用套餐额度。",
       "archiveOn": null,
       "targets": [
         {
@@ -4076,6 +4091,9 @@
       "sources": [
         {
           "url": "https://opencode.ai/docs/console/go/"
+        },
+        {
+          "url": "https://opencode.ai/inference/go/v1/models"
         }
       ],
       "relatedChanges": []
@@ -4109,6 +4127,903 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/133811"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-k31-discount-restored-20261123",
+      "title": "方舟 Kimi K3.1 Pro 五折恢复",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "当前已恢复，准确恢复时刻未明确。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "方舟 Kimi K3.1 Pro 五折恢复",
+          "before": "此前五折已结束。",
+          "after": "五折活动当前截至2027年1月31日23:59:59，每万 Token 3.5 AFP；活动外为7 AFP，页面未明确时区。 Coding Plan参考用量按相应活动重新推算。"
+        }
+      ],
+      "summary": "五折活动当前截至2027年1月31日23:59:59，每万 Token 3.5 AFP；活动外为7 AFP，页面未明确时区。 Coding Plan参考用量按相应活动重新推算。",
+      "archiveOn": "2027-02-23",
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--kimi-k3-1-pro",
+          "label": "字节·方舟 Coding Plan · Lite · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--kimi-k3-1-pro",
+          "label": "字节·方舟 Coding Plan · Pro · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Small · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Medium · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Large · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Max · Kimi-K3.1-Pro"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
+        }
+      ],
+      "relatedChanges": [
+        "ark-k31-pro-discount-end-20261110"
+      ]
+    },
+    {
+      "slug": "ark-k31-discount-end-20270201",
+      "title": "方舟 Kimi K3.1 Pro 五折将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-02-01",
+        "description": "活动截至1月31日23:59:59，页面未明确时区。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "方舟 Kimi K3.1 Pro 五折将结束",
+          "before": "Agent Plan每万Token3.5 AFP；Coding按对应活动推算。",
+          "after": "五折结束后Agent Plan每万Token恢复7 AFP；Coding Plan参考用量随实际活动调整。"
+        }
+      ],
+      "summary": "五折结束后Agent Plan每万Token恢复7 AFP；Coding Plan参考用量随实际活动调整。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--kimi-k3-1-pro",
+          "label": "字节·方舟 Coding Plan · Lite · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--kimi-k3-1-pro",
+          "label": "字节·方舟 Coding Plan · Pro · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Small · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Medium · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Large · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--kimi-k3-1-pro",
+          "label": "字节·方舟 Agent Plan · Max · Kimi-K3.1-Pro"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
+        }
+      ],
+      "relatedChanges": [
+        "ark-k31-discount-restored-20261123"
+      ]
+    },
+    {
+      "slug": "ark-agent-glm54-discount-end-20261208",
+      "title": "方舟 Agent Plan GLM-5.4 八折将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-08",
+        "description": "活动截至12月7日23:59:59，页面未明确时区。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "方舟 Agent Plan GLM-5.4 八折将结束",
+          "before": "每万Token3.6 AFP。",
+          "after": "Agent Plan Small / Medium / Large / Max 的GLM-5.4限时八折结束后，每万Token恢复4.5 AFP。"
+        }
+      ],
+      "summary": "Agent Plan Small / Medium / Large / Max 的GLM-5.4限时八折结束后，每万Token恢复4.5 AFP。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--glm-5-4",
+          "label": "字节·方舟 Agent Plan · Small · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--glm-5-4",
+          "label": "字节·方舟 Agent Plan · Medium · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--glm-5-4",
+          "label": "字节·方舟 Agent Plan · Large · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--glm-5-4",
+          "label": "字节·方舟 Agent Plan · Max · GLM-5.4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "jd-cloud-token-deepseek-preview-retirement-20261130",
+      "title": "京东云两款 DeepSeek Preview 预告下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-30",
+        "description": "具体时刻与时区未公布。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "DeepSeek 两款预览模型",
+          "before": "DeepSeek V4 Flash Preview 与 Pro Preview 可用。",
+          "after": "两款预览模型计划于11月30日下线；分别建议切换 Flash 0731 和 Pro 0813，实际生效待核实。"
+        }
+      ],
+      "audience": "京东云 Token Plan 使用 DeepSeek Flash Preview 或 Pro Preview 的用户。",
+      "summary": "京东云 Token Plan 的 DeepSeek V4 Flash Preview 与 Pro Preview 计划于2026年11月30日下线，分别建议切换至 Flash 0731 和 Pro 0813；具体生效待核实。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-lite",
+          "planModelSlug": "jd-cloud-token-lite--deepseek-v4-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Lite · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-lite",
+          "planModelSlug": "jd-cloud-token-lite--deepseek-v4-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Lite · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-lite",
+          "planModelSlug": "jd-cloud-token-lite--deepseek-v4-preview--ctx-long",
+          "label": "京东云 · Token Plan · Lite · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-lite",
+          "planModelSlug": "jd-cloud-token-lite--deepseek-v4-pro-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Lite · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-lite",
+          "planModelSlug": "jd-cloud-token-lite--deepseek-v4-pro-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Lite · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-lite",
+          "planModelSlug": "jd-cloud-token-lite--deepseek-v4-pro-preview--ctx-long",
+          "label": "京东云 · Token Plan · Lite · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-standard",
+          "planModelSlug": "jd-cloud-token-standard--deepseek-v4-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Standard · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-standard",
+          "planModelSlug": "jd-cloud-token-standard--deepseek-v4-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Standard · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-standard",
+          "planModelSlug": "jd-cloud-token-standard--deepseek-v4-preview--ctx-long",
+          "label": "京东云 · Token Plan · Standard · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-standard",
+          "planModelSlug": "jd-cloud-token-standard--deepseek-v4-pro-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Standard · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-standard",
+          "planModelSlug": "jd-cloud-token-standard--deepseek-v4-pro-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Standard · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-standard",
+          "planModelSlug": "jd-cloud-token-standard--deepseek-v4-pro-preview--ctx-long",
+          "label": "京东云 · Token Plan · Standard · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-pro",
+          "planModelSlug": "jd-cloud-token-pro--deepseek-v4-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Pro · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-pro",
+          "planModelSlug": "jd-cloud-token-pro--deepseek-v4-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Pro · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-pro",
+          "planModelSlug": "jd-cloud-token-pro--deepseek-v4-preview--ctx-long",
+          "label": "京东云 · Token Plan · Pro · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-pro",
+          "planModelSlug": "jd-cloud-token-pro--deepseek-v4-pro-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Pro · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-pro",
+          "planModelSlug": "jd-cloud-token-pro--deepseek-v4-pro-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Pro · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-pro",
+          "planModelSlug": "jd-cloud-token-pro--deepseek-v4-pro-preview--ctx-long",
+          "label": "京东云 · Token Plan · Pro · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-max",
+          "planModelSlug": "jd-cloud-token-max--deepseek-v4-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Max · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-max",
+          "planModelSlug": "jd-cloud-token-max--deepseek-v4-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Max · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-max",
+          "planModelSlug": "jd-cloud-token-max--deepseek-v4-preview--ctx-long",
+          "label": "京东云 · Token Plan · Max · DeepSeek-V4-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-max",
+          "planModelSlug": "jd-cloud-token-max--deepseek-v4-pro-preview--ctx-32k",
+          "label": "京东云 · Token Plan · Max · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-max",
+          "planModelSlug": "jd-cloud-token-max--deepseek-v4-pro-preview--ctx-32k-64k",
+          "label": "京东云 · Token Plan · Max · DeepSeek-V4-Pro-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "jd-cloud-token",
+          "planSlug": "jd-cloud-token-max",
+          "planModelSlug": "jd-cloud-token-max--deepseek-v4-pro-preview--ctx-long",
+          "label": "京东云 · Token Plan · Max · DeepSeek-V4-Pro-Preview"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.jdcloud.com/cn/jdaip/tp-model-update"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-token-spark-x25-retirement-20261124",
+      "title": "讯飞星辰 Spark-X2.5 预告下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-24",
+        "description": "北京时间10:00。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "讯飞星辰 Spark-X2.5 预告下线",
+          "before": "目前保留相关模型服务。",
+          "after": "Spark-X2.5（spark-x2.5）计划于11月24日10:00下线，实际生效待确认。"
+        }
+      ],
+      "announcedOn": "2026-10-29",
+      "summary": "讯飞星辰 MaaS 公告 Spark-X2.5 计划于2026年11月24日10:00（北京时间）下线；Token Plan 已收录该型号，实际生效待确认。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--spark-x2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--spark-x2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--spark-x2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--spark-x2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--spark-x2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--spark-x2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2.5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.4%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261124%EF%BC%89.html"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-minimax-m25-retirement-20261216",
+      "title": "讯飞星辰 MiniMax-M2.5 预告下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-16",
+        "description": "北京时间10:00。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "讯飞星辰 MiniMax-M2.5 预告下线",
+          "before": "目前保留相关模型服务。",
+          "after": "MiniMax-M2.5（xminimaxm25）计划于12月16日10:00下线，实际生效待确认。"
+        }
+      ],
+      "announcedOn": "2026-11-18",
+      "summary": "讯飞星辰 MaaS 公告 MiniMax-M2.5 计划于2026年12月16日10:00（北京时间）下线，影响列有该调用名的 Coding Plan 和 Token Plan；实际生效待确认。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-coding-plan-plan-79",
+          "planModelSlug": "iflytek-coding-plan-plan-79--minimax-m2-5",
+          "label": "讯飞·星火 · 高效版 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--minimax-m2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--minimax-m2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--minimax-m2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--minimax-m2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--minimax-m2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--minimax-m2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.6%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-deepseek-v4-pro-alias-retirement-20261124",
+      "title": "讯飞星辰 DeepSeek V4 Pro 调用名预告下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-24",
+        "description": "北京时间10:00。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "讯飞星辰 DeepSeek V4 Pro 调用名预告下线",
+          "before": "目前保留相关模型服务。",
+          "after": "调用名 xopdeepseekv4pro 计划于11月24日10:00下线；该调用名的精确版本与现有0813关系是否相同尚未确认。"
+        }
+      ],
+      "announcedOn": "2026-10-29",
+      "summary": "讯飞星辰 MaaS 公告调用名 xopdeepseekv4pro 计划于2026年11月24日10:00（北京时间）下线；具体模型版本与套餐内现有入口的对应关系待确认。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "platform",
+          "platformSlug": "iflytek",
+          "label": "讯飞·星火"
+        },
+        {
+          "type": "platform",
+          "platformSlug": "iflytek-token",
+          "label": "讯飞 · Astron Token Plan"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.4%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261124%EF%BC%89.html"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "google-ai-legacy-models-retirement-20261130",
+      "title": "Antigravity Argon、Flash与旧第三方模型将于11月30日移除",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-30"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Antigravity Argon、Flash与旧第三方模型将于11月30日移除",
+          "before": "当前按各套餐模型表提供。",
+          "after": "Antigravity计划于2026年11月30日移除Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；具体时刻和时区未公布。"
+        }
+      ],
+      "summary": "Antigravity计划于2026年11月30日移除Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；具体时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-plus",
+          "planModelSlug": "google-ai-plus--gpt-oss-120b",
+          "label": "Antigravity · Plus · GPT-OSS-120B"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-plus",
+          "planModelSlug": "google-ai-plus--claude-sonnet-4-6",
+          "label": "Antigravity · Plus · Claude Sonnet 4.6"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-plus",
+          "planModelSlug": "google-ai-plus--claude-opus-4-6",
+          "label": "Antigravity · Plus · Claude Opus 4.6"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-pro",
+          "planModelSlug": "google-ai-pro--gpt-oss-120b",
+          "label": "Antigravity · Pro · GPT-OSS-120B"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-pro",
+          "planModelSlug": "google-ai-pro--claude-sonnet-4-6",
+          "label": "Antigravity · Pro · Claude Sonnet 4.6"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-pro",
+          "planModelSlug": "google-ai-pro--claude-opus-4-6",
+          "label": "Antigravity · Pro · Claude Opus 4.6"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-5x",
+          "planModelSlug": "google-ai-ultra-5x--gpt-oss-120b",
+          "label": "Antigravity · Ultra 5× · GPT-OSS-120B"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-20x",
+          "planModelSlug": "google-ai-ultra-20x--gpt-oss-120b",
+          "label": "Antigravity · Ultra 20× · GPT-OSS-120B"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-plus",
+          "planModelSlug": "google-ai-plus--gemini-3-8-flash",
+          "label": "Antigravity · Plus · Gemini-3.8-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-pro",
+          "planModelSlug": "google-ai-pro--gemini-4-argon",
+          "label": "Antigravity · Pro · Gemini 4 Argon"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-pro",
+          "planModelSlug": "google-ai-pro--gemini-3-8-flash",
+          "label": "Antigravity · Pro · Gemini-3.8-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-5x",
+          "planModelSlug": "google-ai-ultra-5x--gemini-4-argon",
+          "label": "Antigravity · Ultra 5× · Gemini 4 Argon"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-5x",
+          "planModelSlug": "google-ai-ultra-5x--gemini-3-8-flash",
+          "label": "Antigravity · Ultra 5× · Gemini-3.8-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-20x",
+          "planModelSlug": "google-ai-ultra-20x--gemini-4-argon",
+          "label": "Antigravity · Ultra 20× · Gemini 4 Argon"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-20x",
+          "planModelSlug": "google-ai-ultra-20x--gemini-3-8-flash",
+          "label": "Antigravity · Ultra 20× · Gemini-3.8-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://antigravity.google/docs/models"
+        },
+        {
+          "url": "https://antigravity.google/docs/models"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "github-mai-code-2-promo-end-20270517",
+      "title": "Copilot MAI Code 2系列促销价将于5月17日结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-05-17"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Copilot MAI Code 2系列促销价将于5月17日结束",
+          "before": "每百万Token输入/缓存读取/输出：MAI Code 2为$0.50/$0.025/$2.50，Flash为$0.05/$0.005/$0.25。",
+          "after": "自2027年5月17日起，MAI Code 2为$1/$0.05/$5，MAI Code 2 Flash为$0.10/$0.01/$0.50每百万Token；具体时刻和时区未公布。"
+        }
+      ],
+      "summary": "自2027年5月17日起，MAI Code 2为$1/$0.05/$5，MAI Code 2 Flash为$0.10/$0.01/$0.50每百万Token；具体时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "github",
+          "planSlug": "github-token-plan-pro",
+          "planModelSlug": "github-token-plan-pro--mai-code-2",
+          "label": "GitHub · Pro · MAI Code 2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "github",
+          "planSlug": "github-token-plan-pro",
+          "planModelSlug": "github-token-plan-pro--mai-code-2-flash",
+          "label": "GitHub · Pro · MAI Code 2 Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "github",
+          "planSlug": "github-token-plan-pro-2",
+          "planModelSlug": "github-token-plan-pro-2--mai-code-2",
+          "label": "GitHub · Pro+ · MAI Code 2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "github",
+          "planSlug": "github-token-plan-pro-2",
+          "planModelSlug": "github-token-plan-pro-2--mai-code-2-flash",
+          "label": "GitHub · Pro+ · MAI Code 2 Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "github",
+          "planSlug": "github-token-plan-max",
+          "planModelSlug": "github-token-plan-max--mai-code-2",
+          "label": "GitHub · Max · MAI Code 2"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "github",
+          "planSlug": "github-token-plan-max",
+          "planModelSlug": "github-token-plan-max--mai-code-2-flash",
+          "label": "GitHub · Max · MAI Code 2 Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-sonus-bonus-end-20261117",
+      "title": "Qoder国际版Sonus首购赠额活动已结束",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-17",
+        "description": "官方明确11月17日23:59（UTC+8）结束。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "Qoder国际版Sonus首购赠额活动已结束",
+          "before": "首次个人月付Pro/Pro+/Ultra赠8000 Sonus专属SOTA Credits。",
+          "after": "首购赠8000 Sonus专属SOTA Credits活动已于2026年11月17日23:59（UTC+8）结束，已发放赠额仍从到账起7天有效。"
+        }
+      ],
+      "summary": "首购赠8000 Sonus专属SOTA Credits活动已于2026年11月17日23:59（UTC+8）结束，已发放赠额仍从到账起7天有效。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "label": "Qoder 国际版 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "label": "Qoder 国际版 · Pro+"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-ultra",
+          "label": "Qoder 国际版 · Ultra"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/events/sota-first-subscription"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "gongji-five-models-retirement-20261120",
+      "title": "共绩五个旧型号下线情况待确认",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-20",
+        "description": "模型卡仅注明11.20（周五），未给具体时刻与时区；当前入口仍可见。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "旧型号可用性",
+          "before": "当前目录仍有报价与入口。",
+          "after": "共绩模型卡预计11月20日下架GLM-5.1、Kimi K2.6、Qwen3.7-Max、DeepSeek V4 Flash 0731及旧V4.1 Flash；当前目录仍展示这些入口，实际停服情况待确认。旧V4.1 Flash建议迁移至1017。"
+        }
+      ],
+      "summary": "共绩模型卡预计11月20日下架GLM-5.1、Kimi K2.6、Qwen3.7-Max、DeepSeek V4 Flash 0731及旧V4.1 Flash；当前目录仍展示这些入口，实际停服情况待确认。旧V4.1 Flash建议迁移至1017。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "gongji",
+          "planSlug": "gongji-api",
+          "planModelSlug": "gongji-api--glm-5-1",
+          "label": "共绩算力 · 按量 API · GLM-5.1"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "gongji",
+          "planSlug": "gongji-api",
+          "planModelSlug": "gongji-api--kimi-k2-6",
+          "label": "共绩算力 · 按量 API · Kimi-K2.6"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "gongji",
+          "planSlug": "gongji-api",
+          "planModelSlug": "gongji-api--qwen-3-7-max",
+          "label": "共绩算力 · 按量 API · Qwen-3.7-Max"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "gongji",
+          "planSlug": "gongji-api",
+          "planModelSlug": "gongji-api--deepseek-v4-flash-0731",
+          "label": "共绩算力 · 按量 API · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "gongji",
+          "planSlug": "gongji-api",
+          "planModelSlug": "gongji-api--deepseek-v4-1-flash",
+          "label": "共绩算力 · 按量 API · DeepSeek-V4.1-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://console.suanli.cn/models"
         }
       ],
       "relatedChanges": []

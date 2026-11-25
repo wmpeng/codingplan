@@ -4,13 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {
   ATTRACTIVE_UNIT_PRICE_CNY_PER_YI,
-  DEFAULT_PLATFORM_SLUGS,
-  DEFAULT_MODEL_SLUGS,
   COMPARISON_TABLE_COLUMNS,
   getPointScore,
   getPointPlatformKey,
-  createDefaultFilterState,
-  filterPoints,
   buildUsageChartPoints,
   buildIntelligenceChartPoints,
   buildUnitPriceVisualScale,
@@ -39,69 +35,49 @@ const {
   platformCellHtml,
   unitPriceVisualHtml,
   comparisonTableRowHtml,
-  tooltipHtml
+  tooltipHtml,
 } = require('./model-comparison-core.js');
 
 const points = [
-  { platformSlug: 'a-token', platformName: 'A Token', modelSlug: 'm1', multimodal: true, billingMode: 'subscription', monthlyFeeCny: 100, monthlyTokenInM: 500, unitPriceCnyPerM: .2, scores: { artificialAnalysis: { scoreExact: 60 }, deepSWE: { scoreExact: 30 } } },
-  { platformSlug: 'b-api', platformName: 'B', modelSlug: 'm2', multimodal: false, billingMode: 'payg', unitPriceCnyPerM: 1.2, scores: { artificialAnalysis: { scoreExact: 45 }, deepSWE: null } },
-  { platformSlug: 'a-coding', platformName: 'A Coding', modelSlug: 'm3', multimodal: 'unknown', billingMode: 'subscription', monthlyFeeCny: 50, monthlyTokenInM: 'unknown', unitPriceCnyPerM: .5, scores: { artificialAnalysis: null, deepSWE: { scoreExact: 55 } } }
+  {
+    platformSlug: 'a-token',
+    platformName: 'A Token',
+    modelSlug: 'm1',
+    multimodal: true,
+    billingMode: 'subscription',
+    monthlyFeeCny: 100,
+    monthlyTokenInM: 500,
+    unitPriceCnyPerM: 0.2,
+    scores: { artificialAnalysis: { scoreExact: 60 }, deepSWE: { scoreExact: 30 } },
+  },
+  {
+    platformSlug: 'b-api',
+    platformName: 'B',
+    modelSlug: 'm2',
+    multimodal: false,
+    billingMode: 'payg',
+    unitPriceCnyPerM: 1.2,
+    scores: { artificialAnalysis: { scoreExact: 45 }, deepSWE: null },
+  },
+  {
+    platformSlug: 'a-coding',
+    platformName: 'A Coding',
+    modelSlug: 'm3',
+    multimodal: 'unknown',
+    billingMode: 'subscription',
+    monthlyFeeCny: 50,
+    monthlyTokenInM: 'unknown',
+    unitPriceCnyPerM: 0.5,
+    scores: { artificialAnalysis: null, deepSWE: { scoreExact: 55 } },
+  },
 ];
-
-test('default explorer includes all entities and does not maintain a second curated list', () => {
-  const defaults = createDefaultFilterState(points);
-  assert.deepEqual(defaults.platforms, new Set(points.map(getPointPlatformKey)));
-  assert.deepEqual(defaults.models, new Set(points.map(p=>p.modelSlug)));
-  assert.equal(DEFAULT_PLATFORM_SLUGS.length, 0);
-  assert.equal(DEFAULT_MODEL_SLUGS.length, 0);
-  assert.equal(defaults.tokenUnit, 'yi');
-});
-
-test('shared filters apply vendor, model, modality and exact score', () => {
-  assert.deepEqual(filterPoints(points, { platforms: new Set([getPointPlatformKey(points[0])]), models: new Set(), multimodal: 'multimodal', aaScoreMin: 59.9, deepSWEScoreMin: 29 }), [points[0]]);
-  assert.deepEqual(filterPoints(points, { platforms: new Set(), models: new Set(['m2']), multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '' }), [points[1]]);
-  assert.deepEqual(filterPoints(points, { multimodal: 'all', aaScoreMin: 50, deepSWEScoreMin: 40 }), []);
-});
-
-test('shared monthly budget filters subscription prices without excluding API rows', () => {
-  assert.deepEqual(filterPoints(points, {
-    multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '',
-    monthlyPriceMin: 60, monthlyPriceMax: 120
-  }), [points[0], points[1]]);
-});
-
-test('shared monthly budget accepts a single lower or upper bound', () => {
-  assert.deepEqual(filterPoints(points, {
-    multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '',
-    monthlyPriceMin: null, monthlyPriceMax: 90
-  }), [points[1], points[2]]);
-  assert.deepEqual(filterPoints(points, {
-    multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '',
-    monthlyPriceMin: 90, monthlyPriceMax: null
-  }), [points[0], points[1]]);
-});
-
-test('all-model matching keeps rows only within the same visible platform and plan', () => {
-  const rows = [
-    { slug: 'a1', platformSlug: 'p', planSlug: 'plan-a', billingMode: 'subscription', modelSlug: 'm1' },
-    { slug: 'a2', platformSlug: 'p', planSlug: 'plan-a', billingMode: 'subscription', modelSlug: 'm2' },
-    { slug: 'b1', platformSlug: 'p', planSlug: 'plan-b', billingMode: 'subscription', modelSlug: 'm1' }
-  ];
-  assert.deepEqual(filterPoints(rows, {
-    platforms: new Set(['p']), models: new Set(['m1', 'm2']),
-    platformsSpecified: true, modelsSpecified: true, modelMatch: 'all',
-    multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: ''
-  }).map(row => row.slug), ['a1', 'a2']);
-});
-
-test('unknown modality only appears in all', () => {
-  assert.equal(filterPoints(points, { multimodal: 'text', aaScoreMin: '', deepSWEScoreMin: '' }).includes(points[2]), false);
-  assert.equal(filterPoints(points, { multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '' }).includes(points[2]), true);
-});
 
 test('chart builders exclude invalid coordinates and benchmark gaps', () => {
   assert.deepEqual(buildUsageChartPoints(points), [points[0]]);
-  assert.deepEqual(buildIntelligenceChartPoints(points, 'artificialAnalysis'), [points[0], points[1]]);
+  assert.deepEqual(buildIntelligenceChartPoints(points, 'artificialAnalysis'), [
+    points[0],
+    points[1],
+  ]);
   assert.deepEqual(buildIntelligenceChartPoints(points, 'deepSWE'), [points[0], points[2]]);
   assert.equal(getPointScore(points[0], 'artificialAnalysis'), 60);
 });
@@ -120,11 +96,22 @@ test('inline unit price bars share a logarithmic scale without inventing unknown
   assert.match(html, /usage-price-bar-fill/);
   assert.match(html, /--usage-price-bar-color:#2563eb/);
   assert.match(html, /综合单价 ¥20 \/ 亿 Token/);
-  assert.equal(unitPriceVisualHtml({ unitPriceCnyPerM: 'unknown' }, 'M', { scale }), '<span class="usage-price-bar-empty">—</span>');
+  assert.equal(
+    unitPriceVisualHtml({ unitPriceCnyPerM: 'unknown' }, 'M', { scale }),
+    '<span class="usage-price-bar-empty">—</span>'
+  );
 });
 
 test('linear price bars preserve price ratios, zero and unknown values', () => {
-  const scale = buildUnitPriceVisualScale([{unitPriceCnyPerM:2},{unitPriceCnyPerM:10},{unitPriceCnyPerM:0},{unitPriceCnyPerM:null}], 'value');
+  const scale = buildUnitPriceVisualScale(
+    [
+      { unitPriceCnyPerM: 2 },
+      { unitPriceCnyPerM: 10 },
+      { unitPriceCnyPerM: 0 },
+      { unitPriceCnyPerM: null },
+    ],
+    'value'
+  );
   assert.equal(getUnitPriceVisualPercent(2, scale), 20);
   assert.equal(getUnitPriceVisualPercent(5, scale), 50);
   assert.equal(getUnitPriceVisualPercent(10, scale), 100);
@@ -133,8 +120,13 @@ test('linear price bars preserve price ratios, zero and unknown values', () => {
   assert.equal(getUnitPriceVisualPercent(null, scale), null);
   assert.equal(getUnitPriceVisualPercent(-1, scale), null);
   assert.equal(getUnitPriceVisualPercent(2, buildUnitPriceVisualScale([], 'value')), null);
-  assert.match(unitPriceVisualHtml({unitPriceCnyPerM:2}, 'M', {scale}), /线性尺度/);
-  assert.ok(getUnitPriceVisualPercent(2, buildUnitPriceVisualScale([{unitPriceCnyPerM:2},{unitPriceCnyPerM:10}])) > 20);
+  assert.match(unitPriceVisualHtml({ unitPriceCnyPerM: 2 }, 'M', { scale }), /线性尺度/);
+  assert.ok(
+    getUnitPriceVisualPercent(
+      2,
+      buildUnitPriceVisualScale([{ unitPriceCnyPerM: 2 }, { unitPriceCnyPerM: 10 }])
+    ) > 20
+  );
 });
 
 test('15 yuan per yi attractive zones keep the unit-price boundary consistent', () => {
@@ -147,17 +139,28 @@ test('15 yuan per yi attractive zones keep the unit-price boundary consistent', 
   const yBounds = { min: 10, max: 100000 };
   const polygon = clipRectangleAboveUnitPriceLine(xBounds, yBounds, 0.15);
   assert.ok(polygon.length >= 3);
-  assert.equal(polygon.every(([x, y]) => y + 1e-8 >= x / 0.15), true);
+  assert.equal(
+    polygon.every(([x, y]) => y + 1e-8 >= x / 0.15),
+    true
+  );
   assert.equal(getUnitPriceBoundaryPoints(xBounds, yBounds, 0.15).length, 2);
 
-  const zoneM = buildUsageAttractiveZone([
-    { monthlyFeeCny: 39, monthlyTokenInM: 100 },
-    { monthlyFeeCny: 1360, monthlyTokenInM: 96000 }
-  ], 'M', 'log');
-  const zoneYi = buildUsageAttractiveZone([
-    { monthlyFeeCny: 39, monthlyTokenInM: 100 },
-    { monthlyFeeCny: 1360, monthlyTokenInM: 96000 }
-  ], 'yi', 'log');
+  const zoneM = buildUsageAttractiveZone(
+    [
+      { monthlyFeeCny: 39, monthlyTokenInM: 100 },
+      { monthlyFeeCny: 1360, monthlyTokenInM: 96000 },
+    ],
+    'M',
+    'log'
+  );
+  const zoneYi = buildUsageAttractiveZone(
+    [
+      { monthlyFeeCny: 39, monthlyTokenInM: 100 },
+      { monthlyFeeCny: 1360, monthlyTokenInM: 96000 },
+    ],
+    'yi',
+    'log'
+  );
   assert.equal(zoneM.threshold, 0.15);
   assert.equal(zoneYi.threshold, 15);
   assert.deepEqual(zoneM.xBounds, zoneYi.xBounds);
@@ -171,20 +174,32 @@ test('platform colors are stable regardless of input order', () => {
   const manyColors = buildVendorColorMap(manyPlatforms);
   assert.deepEqual(manyColors, buildVendorColorMap([...manyPlatforms].reverse()));
   assert.equal(new Set(Object.values(manyColors)).size, manyPlatforms.length);
-  assert.equal(Object.values(manyColors).every((color) => /^#[0-9a-f]{6}$/.test(color)), true);
+  assert.equal(
+    Object.values(manyColors).every((color) => /^#[0-9a-f]{6}$/.test(color)),
+    true
+  );
   const models = buildModelColorMap(['m3', 'm1', 'm2']);
   assert.deepEqual(models, buildModelColorMap(['m2', 'm1', 'm3']));
   assert.equal(new Set(Object.values(models)).size, 3);
-  assert.equal(Object.values(models).every((color) => /^#[0-9a-f]{6}$/.test(color)), true);
+  assert.equal(
+    Object.values(models).every((color) => /^#[0-9a-f]{6}$/.test(color)),
+    true
+  );
 });
 
 test('legend selection filters by the active color dimension', () => {
   assert.equal(getPointColorKey(points[0], 'vendor'), getPointPlatformKey(points[0]));
   assert.equal(getPointColorKey(points[0], 'model'), 'm1');
-  assert.deepEqual(filterBySelectedColorKeys(points, 'vendor', new Set([getPointPlatformKey(points[0])])), [points[0]]);
+  assert.deepEqual(
+    filterBySelectedColorKeys(points, 'vendor', new Set([getPointPlatformKey(points[0])])),
+    [points[0]]
+  );
   assert.deepEqual(filterBySelectedColorKeys(points, 'model', new Set(['m2'])), [points[1]]);
   assert.deepEqual(filterBySelectedColorKeys(points, 'vendor', new Set()), points);
-  assert.deepEqual(filterBySelectedColorKeys(points, 'model', new Set(['m1', 'm2'])), [points[0], points[1]]);
+  assert.deepEqual(filterBySelectedColorKeys(points, 'model', new Set(['m1', 'm2'])), [
+    points[0],
+    points[1],
+  ]);
 });
 
 test('single visible model or platform selects the opposite point label', () => {
@@ -195,58 +210,98 @@ test('single visible model or platform selects the opposite point label', () => 
   assert.equal(getSoloPointLabelField([points[0], points[1]]), null);
 });
 
-test('platform and model filters match legend selection point-label behavior', () => {
-  const samePlatformModel = { ...points[0], modelSlug: 'm4' };
-  const platformFromFilter = filterPoints([...points, samePlatformModel], { platforms: new Set([getPointPlatformKey(points[0])]), multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '' });
-  const platformFromLegend = filterBySelectedColorKeys([...points, samePlatformModel], 'vendor', new Set([getPointPlatformKey(points[0])]));
-  assert.equal(getSoloPointLabelField(platformFromFilter), 'model');
-  assert.equal(getSoloPointLabelField(platformFromLegend), 'model');
-
-  const modelFromFilter = filterPoints(points, { models: new Set(['m1']), multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '' });
-  const modelFromLegend = filterBySelectedColorKeys(points, 'model', new Set(['m1']));
-  assert.equal(getSoloPointLabelField(modelFromFilter), 'vendor');
-  assert.equal(getSoloPointLabelField(modelFromLegend), 'vendor');
-});
-
 test('platform filter key uses stable platform slugs', () => {
   assert.notEqual(getPointPlatformKey(points[0]), getPointPlatformKey(points[2]));
   assert.equal(getPointPlatformKey(points[0]), 'a-token');
   assert.equal(/[\u0000-\u001f]/.test(getPointPlatformKey(points[0])), false);
   assert.notEqual(getPointColorKey(points[0], 'vendor'), getPointColorKey(points[2], 'vendor'));
-  assert.deepEqual(filterPoints(points, { platforms: new Set([getPointPlatformKey(points[0])]), multimodal: 'all', aaScoreMin: '', deepSWEScoreMin: '' }), [points[0]]);
-  assert.deepEqual(filterBySelectedColorKeys(points, 'vendor', new Set([getPointPlatformKey(points[0])])), [points[0]]);
+  assert.deepEqual(
+    filterBySelectedColorKeys(points, 'vendor', new Set([getPointPlatformKey(points[0])])),
+    [points[0]]
+  );
 });
 
 test('model point labels preserve complete bracket qualifiers', () => {
-  assert.equal(getPointLabelText({ relationLabel: 'GLM-5.3-Flash [谷]', modelName: 'GLM-5.3-Flash' }, 'model'), 'GLM-5.3-Flash [谷]');
-  assert.equal(getPointLabelText({ relationLabel: 'Kimi-K3 【256K】', modelName: 'Kimi-K3' }, 'model'), 'Kimi-K3 【256K】');
-  assert.equal(getPointLabelText({ relationLabel: 'Model-X (peak)', modelName: 'Model-X' }, 'model'), 'Model-X (peak)');
+  assert.equal(
+    getPointLabelText({ relationLabel: 'GLM-5.3-Flash [谷]', modelName: 'GLM-5.3-Flash' }, 'model'),
+    'GLM-5.3-Flash [谷]'
+  );
+  assert.equal(
+    getPointLabelText({ relationLabel: 'Kimi-K3 【256K】', modelName: 'Kimi-K3' }, 'model'),
+    'Kimi-K3 【256K】'
+  );
+  assert.equal(
+    getPointLabelText({ relationLabel: 'Model-X (peak)', modelName: 'Model-X' }, 'model'),
+    'Model-X (peak)'
+  );
   assert.equal(getPointLabelText({ platformName: '智谱国际版' }, 'vendor'), '智谱国际版');
-  assert.equal(getPointLabelText({ platformName: '阿里·百炼 Coding Plan' }, 'vendor'), '阿里·百炼 Coding Plan');
+  assert.equal(
+    getPointLabelText({ platformName: '阿里·百炼 Coding Plan' }, 'vendor'),
+    '阿里·百炼 Coding Plan'
+  );
   assert.equal(getPointLabelText({ platformName: 'DeepSeek' }, 'vendor'), 'DeepSeek');
   assert.equal(getPointLabelText({ platformName: '未知平台' }, 'vendor'), '未知平台');
 });
 
 test('model color tooltip leads with the model and keeps platform second', () => {
-  const point = { ...points[0], platformName: 'MiniMax', planName: '新Ultra', relationLabel: 'MiniMax-M3' };
+  const point = {
+    ...points[0],
+    platformName: 'MiniMax',
+    planName: '新Ultra',
+    relationLabel: 'MiniMax-M3',
+  };
   const byModel = tooltipHtml(point, 'artificialAnalysis', 'model');
-  assert.ok(byModel.indexOf('<strong>MiniMax-M3</strong>') < byModel.indexOf('<div>MiniMax · 新Ultra</div>'));
+  assert.ok(
+    byModel.indexOf('<strong>MiniMax-M3</strong>') < byModel.indexOf('<div>MiniMax · 新Ultra</div>')
+  );
 
   const byVendor = tooltipHtml(point, 'artificialAnalysis', 'vendor');
-  assert.ok(byVendor.indexOf('<strong>MiniMax · 新Ultra</strong>') < byVendor.indexOf('<div>MiniMax-M3</div>'));
+  assert.ok(
+    byVendor.indexOf('<strong>MiniMax · 新Ultra</strong>') <
+      byVendor.indexOf('<div>MiniMax-M3</div>')
+  );
 });
 
 test('comparison tables sort text and numeric values with missing values last', () => {
   const rows = [
-    { slug: 'b', platformName: '平台B', relationLabel: 'Model 10', monthlyFeeCny: 100, monthlyTokenInM: 50, unitPriceCnyPerM: 2 },
-    { slug: 'a', platformName: '平台A', relationLabel: 'Model 2', monthlyFeeCny: 50, monthlyTokenInM: 100, unitPriceCnyPerM: 0.5 },
-    { slug: 'c', platformName: '平台C', relationLabel: 'Model 1', unitPriceCnyPerM: 1 }
+    {
+      slug: 'b',
+      platformName: '平台B',
+      relationLabel: 'Model 10',
+      monthlyFeeCny: 100,
+      monthlyTokenInM: 50,
+      unitPriceCnyPerM: 2,
+    },
+    {
+      slug: 'a',
+      platformName: '平台A',
+      relationLabel: 'Model 2',
+      monthlyFeeCny: 50,
+      monthlyTokenInM: 100,
+      unitPriceCnyPerM: 0.5,
+    },
+    { slug: 'c', platformName: '平台C', relationLabel: 'Model 1', unitPriceCnyPerM: 1 },
   ];
-  assert.deepEqual(sortComparisonRows(rows, 'vendor', 'asc').map((row) => row.slug), ['a', 'b', 'c']);
-  assert.deepEqual(sortComparisonRows(rows, 'model', 'asc').map((row) => row.slug), ['c', 'a', 'b']);
-  assert.deepEqual(sortComparisonRows(rows, 'price', 'asc').map((row) => row.slug), ['a', 'b', 'c']);
-  assert.deepEqual(sortComparisonRows(rows, 'price', 'desc').map((row) => row.slug), ['b', 'a', 'c']);
-  assert.deepEqual(sortComparisonRows(rows, 'monthlyTokenInM', 'desc').map((row) => row.slug), ['a', 'b', 'c']);
+  assert.deepEqual(
+    sortComparisonRows(rows, 'vendor', 'asc').map((row) => row.slug),
+    ['a', 'b', 'c']
+  );
+  assert.deepEqual(
+    sortComparisonRows(rows, 'model', 'asc').map((row) => row.slug),
+    ['c', 'a', 'b']
+  );
+  assert.deepEqual(
+    sortComparisonRows(rows, 'price', 'asc').map((row) => row.slug),
+    ['a', 'b', 'c']
+  );
+  assert.deepEqual(
+    sortComparisonRows(rows, 'price', 'desc').map((row) => row.slug),
+    ['b', 'a', 'c']
+  );
+  assert.deepEqual(
+    sortComparisonRows(rows, 'monthlyTokenInM', 'desc').map((row) => row.slug),
+    ['a', 'b', 'c']
+  );
 });
 
 test('unit price sorting uses package price ascending as the tie breaker', () => {
@@ -254,46 +309,133 @@ test('unit price sorting uses package price ascending as the tie breaker', () =>
     { slug: 'higher-package', monthlyFeeCny: 200, unitPriceCnyPerM: 0.5 },
     { slug: 'lower-package', monthlyFeeCny: 100, unitPriceCnyPerM: 0.5 },
     { slug: 'missing-package', unitPriceCnyPerM: 0.5 },
-    { slug: 'lower-unit-price', monthlyFeeCny: 500, unitPriceCnyPerM: 0.4 }
+    { slug: 'lower-unit-price', monthlyFeeCny: 500, unitPriceCnyPerM: 0.4 },
   ];
-  assert.deepEqual(sortComparisonRows(rows, 'unitPriceCnyPerM', 'asc').map((row) => row.slug), [
-    'lower-unit-price', 'lower-package', 'higher-package', 'missing-package'
-  ]);
+  assert.deepEqual(
+    sortComparisonRows(rows, 'unitPriceCnyPerM', 'asc').map((row) => row.slug),
+    ['lower-unit-price', 'lower-package', 'higher-package', 'missing-package']
+  );
 });
 
 test('one source defines the featured platforms and exactly two model groups', () => {
-  const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'featured-catalog.json'), 'utf8'));
+  const source = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', 'featured-catalog.json'), 'utf8')
+  );
   const config = normalizePresetConfig(source);
-  assert.deepEqual(config.groups.map(g=>g.id), ['sota-models','high-volume-models']);
-  assert.deepEqual(config.platformSlugs,source.platformSlugs);
-  assert.ok(config.groups.find(group=>group.id==='high-volume-models').modelSlugs.includes('gpt-6-luna'));
-  assert.ok(config.groups.find(group=>group.id==='sota-models').modelSlugs.includes('gpt-6-1-sol'));
+  assert.deepEqual(
+    config.groups.map((g) => g.id),
+    ['sota-models', 'high-volume-models']
+  );
+  assert.deepEqual(config.platformSlugs, source.platformSlugs);
+  assert.ok(
+    config.groups
+      .find((group) => group.id === 'high-volume-models')
+      .modelSlugs.includes('gpt-6-luna')
+  );
+  assert.ok(
+    config.groups.find((group) => group.id === 'sota-models').modelSlugs.includes('gpt-6-1-sol')
+  );
 });
 
 test('preset rows include subscriptions and API while sorting by unit and package price', () => {
   const group = { kind: 'single', modelSlugs: ['m1'] };
-  const defaultPlatform = { platformSlug: 'zhipu', platformName: '智谱AI' };
+  const defaultPlatform = { platformSlug: 'zhipu', platformName: '智谱AI', featured: true };
   const rows = [
-    { ...defaultPlatform, slug: 'expensive', billingMode: 'subscription', modelSlug: 'm1', monthlyFeeCny: 100, monthlyTokenInM: 100, unitPriceCnyPerM: 1 },
-    { ...defaultPlatform, slug: 'cheap', billingMode: 'subscription', modelSlug: 'm1', monthlyFeeCny: 50, monthlyTokenInM: 100, unitPriceCnyPerM: 0.5 },
-    { platformSlug: 'deepseek-official', platformName: 'DeepSeek', slug: 'api', billingMode: 'payg', modelSlug: 'm1', unitPriceCnyPerM: 0.1 },
-    { ...defaultPlatform, slug: 'unknown', billingMode: 'subscription', modelSlug: 'm1', monthlyFeeCny: 20, monthlyTokenInM: 'unknown', unitPriceCnyPerM: 0.2 },
-    { ...defaultPlatform, slug: 'other', billingMode: 'subscription', modelSlug: 'm2', monthlyFeeCny: 10, monthlyTokenInM: 100, unitPriceCnyPerM: 0.1 },
-    { platformSlug: 'zhipu-coding-legacy', platformName: '智谱AI Coding Plan（已下架）', slug: 'not-default-platform', billingMode: 'subscription', modelSlug: 'm1', monthlyFeeCny: 10, monthlyTokenInM: 100, unitPriceCnyPerM: 0.1 }
+    {
+      ...defaultPlatform,
+      slug: 'expensive',
+      billingMode: 'subscription',
+      modelSlug: 'm1',
+      monthlyFeeCny: 100,
+      monthlyTokenInM: 100,
+      unitPriceCnyPerM: 1,
+    },
+    {
+      ...defaultPlatform,
+      slug: 'cheap',
+      billingMode: 'subscription',
+      modelSlug: 'm1',
+      monthlyFeeCny: 50,
+      monthlyTokenInM: 100,
+      unitPriceCnyPerM: 0.5,
+    },
+    {
+      platformSlug: 'deepseek-official',
+      platformName: 'DeepSeek',
+      slug: 'api',
+      billingMode: 'payg',
+      modelSlug: 'm1',
+      unitPriceCnyPerM: 0.1,
+    },
+    {
+      ...defaultPlatform,
+      slug: 'unknown',
+      billingMode: 'subscription',
+      modelSlug: 'm1',
+      monthlyFeeCny: 20,
+      monthlyTokenInM: 'unknown',
+      unitPriceCnyPerM: 0.2,
+    },
+    {
+      ...defaultPlatform,
+      slug: 'other',
+      billingMode: 'subscription',
+      modelSlug: 'm2',
+      monthlyFeeCny: 10,
+      monthlyTokenInM: 100,
+      unitPriceCnyPerM: 0.1,
+    },
+    {
+      platformSlug: 'zhipu-coding-legacy',
+      platformName: '智谱AI Coding Plan（已下架）',
+      slug: 'not-default-platform',
+      billingMode: 'subscription',
+      modelSlug: 'm1',
+      monthlyFeeCny: 10,
+      monthlyTokenInM: 100,
+      unitPriceCnyPerM: 0.1,
+    },
   ];
-  assert.deepEqual(buildPresetComparisonRows(rows, group, 'featured', ['zhipu','deepseek-official']).map((row) => row.slug), ['api', 'unknown', 'cheap', 'expensive']);
-  assert.deepEqual(buildPresetComparisonRows(rows, group, 'all').map((row) => row.slug), ['not-default-platform', 'api', 'unknown', 'cheap', 'expensive']);
+  assert.deepEqual(
+    buildPresetComparisonRows(rows, group, 'featured', ['zhipu', 'deepseek-official']).map(
+      (row) => row.slug
+    ),
+    ['api', 'unknown', 'cheap', 'expensive']
+  );
+  assert.deepEqual(
+    buildPresetComparisonRows(rows, group, 'all').map((row) => row.slug),
+    ['not-default-platform', 'api', 'unknown', 'cheap', 'expensive']
+  );
 });
 
 test('preset tables add model only for multi groups and preserve single-model qualifiers', () => {
   const point = {
-    slug: 'row', billingMode: 'subscription', platformSlug: 'zhipu', platformName: '智谱AI', planName: 'Pro',
-    relationLabel: 'GLM-5.3-Flash [谷]', modelName: 'GLM-5.3-Flash', tierLabel: '[谷]', modelSlug: 'glm-5-3-flash',
-    monthlyFeeCny: 100, monthlyTokenInM: 1000, unitPriceCnyPerM: 0.1
+    slug: 'row',
+    billingMode: 'subscription',
+    platformSlug: 'zhipu',
+    platformName: '智谱AI',
+    planName: 'Pro',
+    relationLabel: 'GLM-5.3-Flash [谷]',
+    modelName: 'GLM-5.3-Flash',
+    tierLabel: '[谷]',
+    modelSlug: 'glm-5-3-flash',
+    monthlyFeeCny: 100,
+    monthlyTokenInM: 1000,
+    unitPriceCnyPerM: 0.1,
   };
   assert.equal(getPresetModelQualifier(point), '[谷]');
-  const single = presetComparisonTableHtml({ id: 'single', title: '单模型', kind: 'single', modelSlugs: ['glm-5-3-flash'] }, [point], 'M', 'all');
-  const multi = presetComparisonTableHtml({ id: 'multi', title: '多模型', kind: 'multi', modelSlugs: ['glm-5-3-flash'] }, [point], 'yi', 'all');
+  const single = presetComparisonTableHtml(
+    { id: 'single', title: '单模型', kind: 'single', modelSlugs: ['glm-5-3-flash'] },
+    [point],
+    'M',
+    'all'
+  );
+  const multi = presetComparisonTableHtml(
+    { id: 'multi', title: '多模型', kind: 'multi', modelSlugs: ['glm-5-3-flash'] },
+    [point],
+    'yi',
+    'all'
+  );
   assert.match(single, /平台 \/ 套餐/);
   assert.equal(single.includes('平台 / 模型 / 套餐'), false);
   assert.equal(single.includes('按综合单价从低到高'), false);
@@ -309,41 +451,98 @@ test('preset tables add model only for multi groups and preserve single-model qu
 });
 
 test('preset model multi-selection keeps the union of rows, tiers and empty states', () => {
-  const group={id:'local',title:'本表',kind:'multi',modelSlugs:['a','b','empty']};
-  const points=[
-    {slug:'a-low',billingMode:'payg',platformSlug:'p',modelSlug:'a',modelName:'模型 A',planName:'套餐 A',unitPriceCnyPerM:0,monthlyFeeCny:10,relationLabel:'模型 A [谷]'},
-    {slug:'a-high',billingMode:'payg',platformSlug:'p',modelSlug:'a',modelName:'模型 A',planName:'套餐 B',unitPriceCnyPerM:2,monthlyFeeCny:20,relationLabel:'模型 A [峰]'},
-    {slug:'b',billingMode:'subscription',platformSlug:'p',modelSlug:'b',modelName:'模型 B',planName:'套餐 C',unitPriceCnyPerM:null,monthlyFeeCny:30},
+  const group = { id: 'local', title: '本表', kind: 'multi', modelSlugs: ['a', 'b', 'empty'] };
+  const points = [
+    {
+      slug: 'a-low',
+      billingMode: 'payg',
+      platformSlug: 'p',
+      modelSlug: 'a',
+      modelName: '模型 A',
+      planName: '套餐 A',
+      unitPriceCnyPerM: 0,
+      monthlyFeeCny: 10,
+      relationLabel: '模型 A [谷]',
+    },
+    {
+      slug: 'a-high',
+      billingMode: 'payg',
+      platformSlug: 'p',
+      modelSlug: 'a',
+      modelName: '模型 A',
+      planName: '套餐 B',
+      unitPriceCnyPerM: 2,
+      monthlyFeeCny: 20,
+      relationLabel: '模型 A [峰]',
+    },
+    {
+      slug: 'b',
+      billingMode: 'subscription',
+      platformSlug: 'p',
+      modelSlug: 'b',
+      modelName: '模型 B',
+      planName: '套餐 C',
+      unitPriceCnyPerM: null,
+      monthlyFeeCny: 30,
+    },
   ];
-  const options={modelFilter:true,selectedModelSlugs:['a']};
-  const selected=presetComparisonTableHtml(group,points,'B','all',options);
-  assert.match(selected,/data-preset-model="a" aria-pressed="true"/);
-  assert.match(selected,/data-preset-model="b" aria-pressed="false"/);
-  assert.match(selected,/data-point-id="a-low"/);assert.match(selected,/data-point-id="a-high"/);
-  assert.doesNotMatch(selected,/data-point-id="b"/);assert.match(selected,/>共 2 条<\/span>/);
-  assert.match(selected,/模型 A \[谷\]/);assert.match(selected,/模型 A \[峰\]/);
-  const multi=presetComparisonTableHtml(group,points,'B','all',{modelFilter:true,selectedModelSlugs:['a','b','a','not-in-group']});
-  assert.match(multi,/data-preset-model="a" aria-pressed="true"/);
-  assert.match(multi,/data-preset-model="b" aria-pressed="true"/);
-  assert.match(multi,/data-preset-model="" aria-pressed="false"/);
-  assert.match(multi,/>共 3 条<\/span>/);
-  assert.equal((multi.match(/data-point-id=/g)||[]).length,3);
-  const all=presetComparisonTableHtml(group,points,'B','all',{modelFilter:true,selectedModelSlugs:['not-in-group']});
-  assert.match(all,/data-preset-model="" aria-pressed="true"/);assert.match(all,/data-point-id="b"/);
-  const empty=presetComparisonTableHtml(group,points,'yi','all',{modelFilter:true,selectedModelSlugs:['empty']});
-  assert.match(empty,/>共 0 条<\/span>/);assert.match(empty,/当前暂无可比较的套餐/);
-  assert.match(empty,/data-preset-model=""/);
+  const options = { modelFilter: true, selectedModelSlugs: ['a'] };
+  const selected = presetComparisonTableHtml(group, points, 'B', 'all', options);
+  assert.match(selected, /data-preset-model="a" aria-pressed="true"/);
+  assert.match(selected, /data-preset-model="b" aria-pressed="false"/);
+  assert.match(selected, /data-point-id="a-low"/);
+  assert.match(selected, /data-point-id="a-high"/);
+  assert.doesNotMatch(selected, /data-point-id="b"/);
+  assert.match(selected, />共 2 条<\/span>/);
+  assert.match(selected, /模型 A \[谷\]/);
+  assert.match(selected, /模型 A \[峰\]/);
+  const multi = presetComparisonTableHtml(group, points, 'B', 'all', {
+    modelFilter: true,
+    selectedModelSlugs: ['a', 'b', 'a', 'not-in-group'],
+  });
+  assert.match(multi, /data-preset-model="a" aria-pressed="true"/);
+  assert.match(multi, /data-preset-model="b" aria-pressed="true"/);
+  assert.match(multi, /data-preset-model="" aria-pressed="false"/);
+  assert.match(multi, />共 3 条<\/span>/);
+  assert.equal((multi.match(/data-point-id=/g) || []).length, 3);
+  const all = presetComparisonTableHtml(group, points, 'B', 'all', {
+    modelFilter: true,
+    selectedModelSlugs: ['not-in-group'],
+  });
+  assert.match(all, /data-preset-model="" aria-pressed="true"/);
+  assert.match(all, /data-point-id="b"/);
+  const empty = presetComparisonTableHtml(group, points, 'yi', 'all', {
+    modelFilter: true,
+    selectedModelSlugs: ['empty'],
+  });
+  assert.match(empty, />共 0 条<\/span>/);
+  assert.match(empty, /当前暂无可比较的套餐/);
+  assert.match(empty, /data-preset-model=""/);
 });
 
 test('preset tables show API rows with explicit unavailable subscription fields', () => {
   const apiPoint = {
-    slug: 'api', billingMode: 'payg', platformSlug: 'deepseek-official', platformName: 'DeepSeek', planName: '按量 API',
-    relationLabel: 'DeepSeek-V4-Flash-0731', modelName: 'DeepSeek-V4-Flash-0731',
-    modelSlug: 'deepseek-v4-flash-0731', unitPriceCnyPerM: 0.1
+    slug: 'api',
+    billingMode: 'payg',
+    platformSlug: 'deepseek-official',
+    platformName: 'DeepSeek',
+    planName: '按量 API',
+    relationLabel: 'DeepSeek-V4-Flash-0731',
+    modelName: 'DeepSeek-V4-Flash-0731',
+    modelSlug: 'deepseek-v4-flash-0731',
+    unitPriceCnyPerM: 0.1,
   };
-  const html = presetComparisonTableHtml({
-    id: 'api', title: 'API', kind: 'single', modelSlugs: ['deepseek-v4-flash-0731']
-  }, [apiPoint], 'yi', 'all');
+  const html = presetComparisonTableHtml(
+    {
+      id: 'api',
+      title: 'API',
+      kind: 'single',
+      modelSlugs: ['deepseek-v4-flash-0731'],
+    },
+    [apiPoint],
+    'yi',
+    'all'
+  );
   assert.match(html, /usage-preset-price">按量<\/span>/);
   assert.match(html, /¥10 \/ 亿/);
   assert.match(html, /usage-preset-metric-secondary"><span>月用量<\/span><span>—<\/span>/);
@@ -351,14 +550,21 @@ test('preset tables show API rows with explicit unavailable subscription fields'
 
 test('comparison table rows format subscription and API semantics', () => {
   const subscription = comparisonTableRowHtml({
-    slug: 'sub', billingMode: 'subscription', platformName: '平台A', planName: 'Pro',
-    relationLabel: 'Model A [峰]', monthlyFeeCny: 70, fiveHourTokenInM: 12.5,
-    weeklyTokenInM: 50, monthlyTokenInM: 100, unitPriceCnyPerM: 0.7,
+    slug: 'sub',
+    billingMode: 'subscription',
+    platformName: '平台A',
+    planName: 'Pro',
+    relationLabel: 'Model A [峰]',
+    monthlyFeeCny: 70,
+    fiveHourTokenInM: 12.5,
+    weeklyTokenInM: 50,
+    monthlyTokenInM: 100,
+    unitPriceCnyPerM: 0.7,
     scores: {
       artificialAnalysis: { score: 52, scoreExact: 51.6 },
-      deepSWE: { score: 41, scoreExact: 40.7, confidenceInterval: 3 }
+      deepSWE: { score: 41, scoreExact: 40.7, confidenceInterval: 3 },
     },
-    note: '按官方额度推算'
+    note: '按官方额度推算',
   });
   assert.match(subscription, /平台A/);
   assert.match(subscription, /¥70 \/ 首月/);
@@ -372,16 +578,26 @@ test('comparison table rows format subscription and API semantics', () => {
   assert.match(subscription, /按官方额度推算/);
 
   const usdSubscription = comparisonTableRowHtml({
-    slug: 'usd-sub', billingMode: 'subscription', platformName: '平台B', planName: 'Go',
-    originalMonthlyFee: 10, originalCurrency: '$', monthlyFeeCny: 68,
-    relationLabel: 'Model B', unitPriceCnyPerM: 1
+    slug: 'usd-sub',
+    billingMode: 'subscription',
+    platformName: '平台B',
+    planName: 'Go',
+    originalMonthlyFee: 10,
+    originalCurrency: '$',
+    monthlyFeeCny: 68,
+    relationLabel: 'Model B',
+    unitPriceCnyPerM: 1,
   });
   assert.match(usdSubscription, /\$10（约 ¥68） \/ 首月/);
 
   const api = comparisonTableRowHtml({
-    slug: 'api', billingMode: 'payg', platformName: 'DeepSeek', planName: '按量 API',
-    relationLabel: 'Model A', unitPriceCnyPerM: 0.1444,
-    apiPricing: { currency: '¥', inputPerM: 1.5, cachePerM: 0.05, outputPerM: 4.5 }
+    slug: 'api',
+    billingMode: 'payg',
+    platformName: 'DeepSeek',
+    planName: '按量 API',
+    relationLabel: 'Model A',
+    unitPriceCnyPerM: 0.1444,
+    apiPricing: { currency: '¥', inputPerM: 1.5, cachePerM: 0.05, outputPerM: 4.5 },
   });
   assert.match(api, /按量/);
   assert.match(api, /¥0\.14 \/ M/);
@@ -397,13 +613,22 @@ test('API pricing formatter preserves raw price components and unknowns', () => 
   );
   assert.equal(formatApiPricing(null), '—');
   assert.equal(
-    formatApiPricing({currency:'$', inputPerM:2, cacheWritePerM:0, cachePerM:.2, outputPerM:8}),
+    formatApiPricing({
+      currency: '$',
+      inputPerM: 2,
+      cacheWritePerM: 0,
+      cachePerM: 0.2,
+      outputPerM: 8,
+    }),
     '输入 $2 · 缓存写入 $0 · 缓存读取 $0.20 · 输出 $8 / M'
   );
 });
 
 test('platform table cell links to safe plan actions', () => {
-  const linked = platformCellHtml({ platformName: '平台A', actionUrl: 'https://example.com/plan?a=1&b=2' });
+  const linked = platformCellHtml({
+    platformName: '平台A',
+    actionUrl: 'https://example.com/plan?a=1&b=2',
+  });
   assert.match(linked, /class="usage-platform-link"/);
   assert.match(linked, /href="https:\/\/example\.com\/plan\?a=1&amp;b=2"/);
   assert.match(linked, /target="_blank"/);
@@ -425,11 +650,21 @@ test('token unit conversion keeps amount and unit price mathematically aligned',
   assert.equal(formatUnitPrice(0.2, 'M'), '¥0.20 / M');
   assert.equal(formatUnitPrice(0.2, 'yi'), '¥20 / 亿');
 
-  const yiRow = comparisonTableRowHtml({
-    slug: 'sub-yi', billingMode: 'subscription', platformName: '平台A', planName: 'Pro',
-    relationLabel: 'Model A', monthlyFeeCny: 70, fiveHourTokenInM: 250,
-    weeklyTokenInM: 500, monthlyTokenInM: 1000, unitPriceCnyPerM: 0.2
-  }, 'yi');
+  const yiRow = comparisonTableRowHtml(
+    {
+      slug: 'sub-yi',
+      billingMode: 'subscription',
+      platformName: '平台A',
+      planName: 'Pro',
+      relationLabel: 'Model A',
+      monthlyFeeCny: 70,
+      fiveHourTokenInM: 250,
+      weeklyTokenInM: 500,
+      monthlyTokenInM: 1000,
+      unitPriceCnyPerM: 0.2,
+    },
+    'yi'
+  );
   assert.match(yiRow, /¥20 \/ 亿/);
   assert.match(yiRow, /2\.50亿/);
   assert.match(yiRow, /5亿/);
@@ -454,77 +689,119 @@ test('unit price precedes all three usage columns and API pricing follows monthl
 
 test('comparison tables sort both benchmark scores by exact value', () => {
   const rows = [
-    { slug: 'a', scores: { artificialAnalysis: { scoreExact: 50.2 }, deepSWE: { scoreExact: 20.1 } } },
-    { slug: 'b', scores: { artificialAnalysis: { scoreExact: 50.8 }, deepSWE: { scoreExact: 30.4 } } },
-    { slug: 'c', scores: { artificialAnalysis: null, deepSWE: null } }
+    {
+      slug: 'a',
+      scores: { artificialAnalysis: { scoreExact: 50.2 }, deepSWE: { scoreExact: 20.1 } },
+    },
+    {
+      slug: 'b',
+      scores: { artificialAnalysis: { scoreExact: 50.8 }, deepSWE: { scoreExact: 30.4 } },
+    },
+    { slug: 'c', scores: { artificialAnalysis: null, deepSWE: null } },
   ];
-  assert.deepEqual(sortComparisonRows(rows, 'artificialAnalysis', 'desc').map((row) => row.slug), ['b', 'a', 'c']);
-  assert.deepEqual(sortComparisonRows(rows, 'deepSWE', 'asc').map((row) => row.slug), ['a', 'b', 'c']);
+  assert.deepEqual(
+    sortComparisonRows(rows, 'artificialAnalysis', 'desc').map((row) => row.slug),
+    ['b', 'a', 'c']
+  );
+  assert.deepEqual(
+    sortComparisonRows(rows, 'deepSWE', 'asc').map((row) => row.slug),
+    ['a', 'b', 'c']
+  );
 });
 
-
-test('B 表示十亿 Token，用量与单价反向换算且未知和零保持语义',()=>{
-  const M=require('./model-comparison-core.js');
-  assert.equal(M.normalizeTokenUnit('B'),'B');
-  assert.equal(M.tokenAmountInUnit(1000,'B'),1);
-  assert.equal(M.unitPriceInTokenUnit(0.15,'B'),150);
-  assert.equal(M.formatTokenAmount(125,'B'),'0.13B');
-  assert.equal(M.formatTokenAmount(0.1,'B'),'0.0001000B');
-  assert.equal(M.formatUnitPrice(0.15,'B'),'¥150 / B');
-  assert.equal(M.formatUnitPrice(0,'B'),'¥0 / B');
-  assert.equal(M.tokenAmountInUnit(null,'B'),null);
-  assert.equal(M.formatTokenAmount('unknown','B'),'—');
-  assert.equal(M.getAttractiveUnitPriceThreshold('B'),150);
-  const F=require('./filter-state.js'),R=require('./offer-results.js');
-  assert.equal(F.normalizeState({tokenUnit:'B',monthlyTokenRange:{min:125}}).tokenUnit,'B');
-  assert.equal(R.quota(125,'B'),'0.13 B Token');
+test('B 表示十亿 Token，用量与单价反向换算且未知和零保持语义', () => {
+  const M = require('./model-comparison-core.js');
+  assert.equal(M.normalizeTokenUnit('B'), 'B');
+  assert.equal(M.tokenAmountInUnit(1000, 'B'), 1);
+  assert.equal(M.unitPriceInTokenUnit(0.15, 'B'), 150);
+  assert.equal(M.formatTokenAmount(125, 'B'), '0.13B');
+  assert.equal(M.formatTokenAmount(0.1, 'B'), '0.0001000B');
+  assert.equal(M.formatUnitPrice(0.15, 'B'), '¥150 / B');
+  assert.equal(M.formatUnitPrice(0, 'B'), '¥0 / B');
+  assert.equal(M.tokenAmountInUnit(null, 'B'), null);
+  assert.equal(M.formatTokenAmount('unknown', 'B'), '—');
+  assert.equal(M.getAttractiveUnitPriceThreshold('B'), 150);
+  const F = require('./filter-state.js'),
+    R = require('./offer-results.js');
+  assert.equal(
+    F.normalizeState({ tokenUnit: 'B', monthlyTokenRange: { min: 125 } }).tokenUnit,
+    'B'
+  );
+  assert.equal(R.quota(125, 'B'), '0.13 B Token');
 });
 
 test('shared rendering loads without the pricing runtime and keeps one owner per browser API', () => {
   const vm = require('node:vm');
-  const context = vm.createContext({require:require('node:module').createRequire(__filename)});
-  const coreSource = fs.readFileSync(path.join(__dirname,'model-comparison-core.js'),'utf8');
-  const runtimeSource = fs.readFileSync(path.join(__dirname,'model-comparison.js'),'utf8');
-  vm.runInContext(coreSource,context);
+  const context = vm.createContext({ require: require('node:module').createRequire(__filename) });
+  const coreSource = fs.readFileSync(path.join(__dirname, 'model-comparison-core.js'), 'utf8');
+  const runtimeSource = fs.readFileSync(path.join(__dirname, 'model-comparison.js'), 'utf8');
+  vm.runInContext(coreSource, context);
   const core = context.ModelComparisonCore;
-  assert.equal(context.ModelComparison,undefined);
-  assert.match(core.comparisonTableHtml(true,'<tr><td>静态正文</td></tr>'),/<tbody data-table-body="comparison"><tr><td>静态正文<\/td><\/tr><\/tbody>/);
-  vm.runInContext(runtimeSource,context);
-  assert.equal(context.ModelComparisonCore,core);
-  assert.deepEqual(Object.keys(context.ModelComparison),['mountModelComparisonView']);
-  assert.equal(typeof context.ModelComparison.mountModelComparisonView,'function');
-  assert.equal(context.mountModelComparisonView,undefined);
+  assert.equal(context.ModelComparison, undefined);
+  assert.match(
+    core.comparisonTableHtml(true, '<tr><td>静态正文</td></tr>'),
+    /<tbody data-table-body="comparison"><tr><td>静态正文<\/td><\/tr><\/tbody>/
+  );
+  vm.runInContext(runtimeSource, context);
+  assert.equal(context.ModelComparisonCore, core);
+  assert.deepEqual(Object.keys(context.ModelComparison), ['mountModelComparisonView']);
+  assert.equal(typeof context.ModelComparison.mountModelComparisonView, 'function');
+  assert.equal(context.mountModelComparisonView, undefined);
 });
 
 test('table rendering applies the selected benchmark to headers and rows without changing other columns', () => {
   const Core = require('./model-comparison-core.js');
-  const keys = ['artificialAnalysis','deepSWE','liveBench','arena'];
+  const keys = ['artificialAnalysis', 'deepSWE', 'liveBench', 'arena'];
   for (const benchmark of keys) {
-    const options = {benchmark,compactIdentity:true};
-    const head = Core.comparisonTableHeadHtml('comparison',true,options);
-    const row = Core.comparisonTableRowHtml(points[0],'yi',options);
+    const options = { benchmark, compactIdentity: true };
+    const head = Core.comparisonTableHeadHtml('comparison', true, options);
+    const row = Core.comparisonTableRowHtml(points[0], 'yi', options);
     for (const key of keys) {
-      for (const html of [head,row]) {
-        const cell = html.match(new RegExp('<t[hd]\\b[^>]*data-comparison-col="'+key+'"[^>]*>'))[0];
-        assert.equal(/\bhidden\b/.test(cell),key !== benchmark,`${benchmark}: ${key}`);
+      for (const html of [head, row]) {
+        const cell = html.match(
+          new RegExp('<t[hd]\\b[^>]*data-comparison-col="' + key + '"[^>]*>')
+        )[0];
+        assert.equal(/\bhidden\b/.test(cell), key !== benchmark, `${benchmark}: ${key}`);
       }
     }
-    assert.doesNotMatch(head,/<th[^>]*data-comparison-col="(?:tokenConsumptionRate|priceIndexCnyPerM|vendor)"[^>]*\bhidden\b/);
+    assert.doesNotMatch(
+      head,
+      /<th[^>]*data-comparison-col="(?:tokenConsumptionRate|priceIndexCnyPerM|vendor)"[^>]*\bhidden\b/
+    );
   }
-  assert.doesNotMatch(Core.comparisonTableHeadHtml('comparison',true),/<th\b[^>]* hidden(?: |>)/);
-  assert.doesNotMatch(Core.comparisonTableRowHtml(points[0],'yi'),/data-comparison-col="(?:artificialAnalysis|deepSWE|liveBench|arena)" hidden/);
-  assert.equal(Core.comparisonTableRowHtml(points[0],'yi',null),Core.comparisonTableRowHtml(points[0],'yi'));
-  assert.equal(Core.comparisonTableHeadHtml('comparison',true,null),Core.comparisonTableHeadHtml('comparison',true));
+  assert.doesNotMatch(Core.comparisonTableHeadHtml('comparison', true), /<th\b[^>]* hidden(?: |>)/);
+  assert.doesNotMatch(
+    Core.comparisonTableRowHtml(points[0], 'yi'),
+    /data-comparison-col="(?:artificialAnalysis|deepSWE|liveBench|arena)" hidden/
+  );
+  assert.equal(
+    Core.comparisonTableRowHtml(points[0], 'yi', null),
+    Core.comparisonTableRowHtml(points[0], 'yi')
+  );
+  assert.equal(
+    Core.comparisonTableHeadHtml('comparison', true, null),
+    Core.comparisonTableHeadHtml('comparison', true)
+  );
 });
 
 test('static table sorting declares only the active header and preserves the caller-provided body', () => {
   const Core = require('./model-comparison-core.js');
   const body = '<tr><td colspan="16">当前默认条件下没有匹配明细。</td></tr>';
-  for (const [direction,ariaSort] of [['asc','ascending'],['desc','descending']]) {
-    const html = Core.comparisonTableHtml(true,body,{sort:{key:'unitPriceCnyPerM',direction}});
-    assert.match(html,new RegExp('aria-sort="'+ariaSort+'" data-table-sort="comparison" data-sort-key="unitPriceCnyPerM"'));
-    assert.equal((html.match(/aria-sort="(?:ascending|descending)"/g)||[]).length,1);
-    assert.ok(html.includes('<tbody data-table-body="comparison">'+body+'</tbody>'));
+  for (const [direction, ariaSort] of [
+    ['asc', 'ascending'],
+    ['desc', 'descending'],
+  ]) {
+    const html = Core.comparisonTableHtml(true, body, {
+      sort: { key: 'unitPriceCnyPerM', direction },
+    });
+    assert.match(
+      html,
+      new RegExp(
+        'aria-sort="' + ariaSort + '" data-table-sort="comparison" data-sort-key="unitPriceCnyPerM"'
+      )
+    );
+    assert.equal((html.match(/aria-sort="(?:ascending|descending)"/g) || []).length, 1);
+    assert.ok(html.includes('<tbody data-table-body="comparison">' + body + '</tbody>'));
   }
-  assert.doesNotMatch(Core.comparisonTableHtml(true,body),/aria-sort="(?:ascending|descending)"/);
+  assert.doesNotMatch(Core.comparisonTableHtml(true, body), /aria-sort="(?:ascending|descending)"/);
 });

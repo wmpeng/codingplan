@@ -1,5 +1,8 @@
 (function (root, factory) {
-  const api = factory(root.EntityData || (typeof require === 'function' ? require('./entity-data.js') : null), root.NumberDisplay || (typeof require === 'function' ? require('./number-display.js') : null));
+  const api = factory(
+    root.EntityData || (typeof require === 'function' ? require('./entity-data.js') : null),
+    root.NumberDisplay || (typeof require === 'function' ? require('./number-display.js') : null)
+  );
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CodingPlanFilters = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (EntityData, Numbers) {
@@ -21,11 +24,10 @@
     excludedPlanStatuses: [],
     planStatusOnly: false,
     includeDiscontinued: false,
-    priceRanges: {},
     requestRanges: {},
-    multimodal: 'all',
+    imageInput: false,
     aaScoreMin: null,
-    deepSWEScoreMin: null
+    deepSWEScoreMin: null,
   });
 
   const STATUS_RANK = { open: 0, restricted: 1, delisted: 2 };
@@ -36,12 +38,15 @@
     return platform?.supportsDomestic === true;
   }
   // Keep existing in-session filters usable after the two middle states merge.
-  const normalizeStatus = status => status === 'limited' || status === 'paused' ? 'restricted' : status;
+  const normalizeStatus = (status) =>
+    status === 'limited' || status === 'paused' ? 'restricted' : status;
 
   function arrayOrNull(value) {
     if (value === null) return null;
     if (!Array.isArray(value)) return [];
-    return [...new Set(value.map(item => String(item == null ? '' : item).trim()).filter(Boolean))];
+    return [
+      ...new Set(value.map((item) => String(item == null ? '' : item).trim()).filter(Boolean)),
+    ];
   }
 
   function cloneRange(range) {
@@ -64,7 +69,13 @@
   }
 
   function nullableNumber(value, fallback) {
-    if (value === null || value === undefined || typeof value === 'boolean' || (typeof value === 'string' && !value.trim())) return fallback;
+    if (
+      value === null ||
+      value === undefined ||
+      typeof value === 'boolean' ||
+      (typeof value === 'string' && !value.trim())
+    )
+      return fallback;
     const number = Number(value);
     return Number.isFinite(number) ? number : fallback;
   }
@@ -77,45 +88,64 @@
   function normalizeState(raw, options) {
     const input = raw || {};
     const opts = options || {};
-    const base = opts.mode === 'full' ? {
-      ...DEFAULTS,
-      platformSlugs: null,
-      modelSlugs: null,
-      platformStatusMax: 'delisted',
-      includeDiscontinued: true
-    } : DEFAULTS;
+    const base =
+      opts.mode === 'full'
+        ? {
+            ...DEFAULTS,
+            platformSlugs: null,
+            modelSlugs: null,
+            platformStatusMax: 'delisted',
+            includeDiscontinued: true,
+          }
+        : DEFAULTS;
     const platformStatusMax = normalizeStatus(input.platformStatusMax);
     return {
-      platformSlugs: entitySelection(input.platformSlugs === undefined ? base.platformSlugs : input.platformSlugs),
+      platformSlugs: entitySelection(
+        input.platformSlugs === undefined ? base.platformSlugs : input.platformSlugs
+      ),
       // Empty model picks mean unrestricted, while preserving the cleared checklist.
       modelSlugs: arrayOrNull(input.modelSlugs === undefined ? base.modelSlugs : input.modelSlugs),
       modelMatch: input.modelMatch === 'all' ? 'all' : 'any',
       apiOnly: input.apiOnly === true,
       harnessApiRequired: input.harnessApiRequired === true,
-      usageEntry: ['codex', 'claude-code', 'third-party', 'program'].includes(input.usageEntry) ? input.usageEntry : 'any',
-      // Keep the existing URL/state field, but accept only one sort criterion.
-      priorities: [Array.isArray(input.priorities)
-        ? input.priorities.find(key => ['balanced', 'volume', 'cost', 'quality'].includes(key)) || 'balanced'
-        : input.preference === 'variety' ? 'quality' : ['cost', 'quality'].includes(input.preference) ? input.preference : 'balanced'],
+      usageEntry: ['codex', 'claude-code', 'third-party', 'program'].includes(input.usageEntry)
+        ? input.usageEntry
+        : 'any',
+      sort: ['balanced', 'volume', 'cost', 'quality'].includes(input.sort)
+        ? input.sort
+        : 'balanced',
       mainlandRequired: input.mainlandRequired === true,
-      modelGroup: ['sota-models', 'high-volume-models'].includes(input.modelGroup) ? input.modelGroup : 'any',
-      imageRequired: input.imageRequired === true,
-      domesticNetworkOnly: input.domesticNetworkOnly === true,
-      domesticPaymentOnly: input.domesticPaymentOnly === true,
-      preference: ['cost', 'quality', 'variety'].includes(input.preference) ? input.preference : 'balanced',
       monthlyTokenRange: cloneRange(input.monthlyTokenRange),
-      tokenUnit: ['M','B'].includes(input.tokenUnit) ? input.tokenUnit : 'yi',
+      tokenUnit: ['M', 'B'].includes(input.tokenUnit) ? input.tokenUnit : 'yi',
       budgetCny: cloneRange(input.budgetCny === undefined ? base.budgetCny : input.budgetCny),
-      platformStatusMax: STATUS_RANK[platformStatusMax] === undefined ? base.platformStatusMax : platformStatusMax,
-      excludedPlatformStatuses: [...new Set((arrayOrNull(input.excludedPlatformStatuses) || []).map(normalizeStatus).filter(status => status === 'restricted'))],
-      excludedPlanStatuses: [...new Set((arrayOrNull(input.excludedPlanStatuses) || []).map(normalizeStatus).filter(status => status === 'restricted'))],
+      platformStatusMax:
+        STATUS_RANK[platformStatusMax] === undefined ? base.platformStatusMax : platformStatusMax,
+      excludedPlatformStatuses: [
+        ...new Set(
+          (arrayOrNull(input.excludedPlatformStatuses) || [])
+            .map(normalizeStatus)
+            .filter((status) => status === 'restricted')
+        ),
+      ],
+      excludedPlanStatuses: [
+        ...new Set(
+          (arrayOrNull(input.excludedPlanStatuses) || [])
+            .map(normalizeStatus)
+            .filter((status) => status === 'restricted')
+        ),
+      ],
       planStatusOnly: input.planStatusOnly === true,
-      includeDiscontinued: input.includeDiscontinued === undefined ? base.includeDiscontinued : input.includeDiscontinued === true,
-      priceRanges: normalizeRangeMap(input.priceRanges === undefined ? base.priceRanges : input.priceRanges),
-      requestRanges: normalizeRangeMap(input.requestRanges === undefined ? base.requestRanges : input.requestRanges, ['fiveHours','weekly','monthly']),
-      multimodal: ['all', 'multimodal', 'text'].includes(input.multimodal) ? input.multimodal : 'all',
+      includeDiscontinued:
+        input.includeDiscontinued === undefined
+          ? base.includeDiscontinued
+          : input.includeDiscontinued === true,
+      requestRanges: normalizeRangeMap(
+        input.requestRanges === undefined ? base.requestRanges : input.requestRanges,
+        ['fiveHours', 'weekly', 'monthly']
+      ),
+      imageInput: input.imageInput === true,
       aaScoreMin: nullableNumber(input.aaScoreMin, base.aaScoreMin),
-      deepSWEScoreMin: nullableNumber(input.deepSWEScoreMin, base.deepSWEScoreMin)
+      deepSWEScoreMin: nullableNumber(input.deepSWEScoreMin, base.deepSWEScoreMin),
     };
   }
 
@@ -163,18 +193,13 @@
         state.platformStatusMax = 'delisted';
         state.excludedPlatformStatuses = [];
       } else state.excludedPlanStatuses = [];
-      state.imageRequired = false;
-      if (!pricing) state.mainlandRequired = false;
+      if (!platformHub) state.mainlandRequired = false;
       if (plansPage) state.apiOnly = false;
       else state.harnessApiRequired = false;
       if (full) state.usageEntry = 'any';
       if (platformHub) {
         state.platformSlugs = null;
         state.includeDiscontinued = false;
-        state.domesticNetworkOnly = state.domesticPaymentOnly = state.domesticNetworkOnly || state.domesticPaymentOnly;
-      } else {
-        state.domesticNetworkOnly = false;
-        state.domesticPaymentOnly = false;
       }
       if (!full) {
         state.includeDiscontinued = false;
@@ -183,26 +208,35 @@
       return state;
     }
     function createDefaults(config, tokenUnit = 'yi') {
-      const state = createDefaultState(config, {mode:full ? 'full' : 'home'});
+      const state = createDefaultState(config, { mode: full ? 'full' : 'home' });
       state.platformSlugs = plansPage ? [] : null;
       state.modelSlugs = platformHub || plansPage ? [] : null;
       state.tokenUnit = tokenUnit;
-      state.modelGroup = 'any';
       state.modelMatch = 'any';
-      state.mainlandRequired = pricing;
       if (purchaseTool) {
         state.platformStatusMax = 'restricted';
         state.includeDiscontinued = false;
       }
       return constrain(state);
     }
-    return {full, pricing, plansPage, platformHub, planStatusOnly, purchaseTool, createDefaults, constrain};
+    return {
+      full,
+      pricing,
+      plansPage,
+      platformHub,
+      planStatusOnly,
+      purchaseTool,
+      createDefaults,
+      constrain,
+    };
   }
 
   // 首页默认精选与目录精选模式共用实体投影；页面限制仍由 view policy 决定。
   function createFeaturedState(context, config, view, tokenUnit = 'yi') {
-    const state = createViewPolicy({mode:'full',view}).createDefaults(config,tokenUnit);
-    state.platformSlugs = (context.featuredPlatformSlugs || []).filter(slug => context.platforms.some(platform => platform.slug === slug));
+    const state = createViewPolicy({ mode: 'full', view }).createDefaults(config, tokenUnit);
+    state.platformSlugs = (context.featuredPlatformSlugs || []).filter((slug) =>
+      context.platforms.some((platform) => platform.slug === slug)
+    );
     state.modelSlugs = UI.modelPresetSlugs(context.modelGroups, 'featured', context.models || []);
     return state;
   }
@@ -210,7 +244,9 @@
   function toCny(value, currency, rate) {
     const number = nullableNumber(value, null);
     if (number === null) return null;
-    const normalized = String(currency || '¥').trim().toUpperCase();
+    const normalized = String(currency || '¥')
+      .trim()
+      .toUpperCase();
     if (['¥', '￥', 'CNY', 'RMB'].includes(normalized)) return number;
     if (['$', 'USD', 'US$'].includes(normalized)) {
       const factor = Number(rate);
@@ -244,27 +280,33 @@
   function catalogModelSelection(selected, match, models) {
     if (match === 'all' || !selected?.length || !models?.length) return selected;
     const slugs = new Set(selected);
-    return models.every(model => slugs.has(model.slug)) ? null : selected;
+    return models.every((model) => slugs.has(model.slug)) ? null : selected;
   }
 
   function platformStatusMatches(platform, state) {
     const status = platform.platformStatus || 'open';
-    return (STATUS_RANK[status] || 0) <= STATUS_RANK[state.platformStatusMax]
-      && !state.excludedPlatformStatuses.includes(status);
+    return (
+      (STATUS_RANK[status] || 0) <= STATUS_RANK[state.platformStatusMax] &&
+      !state.excludedPlatformStatuses.includes(status)
+    );
   }
 
   function planStatusMatches(plan, state) {
     const status = plan.planStatus || 'open';
-    return (state.includeDiscontinued || status !== 'delisted')
-      && (!state.planStatusOnly || !state.excludedPlanStatuses.includes(status));
+    return (
+      (state.includeDiscontinued || status !== 'delisted') &&
+      (!state.planStatusOnly || !state.excludedPlanStatuses.includes(status))
+    );
   }
 
   function modelMatch(models, selected, mode) {
     if (selected === null || !selected.length) return true;
-    const available = new Set((models || []).map(model => typeof model === 'string' ? model : model.slug));
+    const available = new Set(
+      (models || []).map((model) => (typeof model === 'string' ? model : model.slug))
+    );
     return mode === 'all'
-      ? selected.every(slug => available.has(slug))
-      : selected.some(slug => available.has(slug));
+      ? selected.every((slug) => available.has(slug))
+      : selected.some((slug) => available.has(slug));
   }
 
   // Store Token ranges in M; unit changes never alter the underlying requirement.
@@ -275,59 +317,90 @@
   }
 
   function monthlyOptions(plan, state, context) {
-    const rows = plan.monthlyTokenOptions || ((context && context.relationsByPlanSlug && context.relationsByPlanSlug.get(plan.slug)) || [])
-      .map(row => ({ modelSlug: row.modelSlug, value: row.usage && row.usage.monthlyTokenInM }));
-    return rows.filter(row => selectedMatch(row.modelSlug, state.modelSlugs));
+    const rows =
+      plan.monthlyTokenOptions ||
+      (
+        (context && context.relationsByPlanSlug && context.relationsByPlanSlug.get(plan.slug)) ||
+        []
+      ).map((row) => ({ modelSlug: row.modelSlug, value: row.usage && row.usage.monthlyTokenInM }));
+    return rows.filter((row) => selectedMatch(row.modelSlug, state.modelSlugs));
   }
 
   function monthlyPlanMatches(plan, state, context) {
     if (!state.monthlyTokenRange) return true;
     const rows = monthlyOptions(plan, state, context);
-    const matches = row => tokenInRange(row.value, state.monthlyTokenRange);
+    const matches = (row) => tokenInRange(row.value, state.monthlyTokenRange);
     return state.modelMatch === 'all' && state.modelSlugs?.length
-      ? state.modelSlugs.every(slug => rows.some(row => row.modelSlug === slug && matches(row)))
+      ? state.modelSlugs.every((slug) => rows.some((row) => row.modelSlug === slug && matches(row)))
       : rows.some(matches);
   }
 
   function formatMonthlyTokens(plan, state) {
     const rows = monthlyOptions(plan, state);
-    const values = rows.map(row => row.value).filter(value => typeof value === 'number' && Number.isFinite(value));
+    const values = rows
+      .map((row) => row.value)
+      .filter((value) => typeof value === 'number' && Number.isFinite(value));
     if (!values.length) return '未知';
     const unit = Numbers.tokenUnit(state.tokenUnit);
-    const format = value => Numbers.tokenAmount(value, state.tokenUnit);
-    const min = Math.min(...values), max = Math.max(...values);
+    const format = (value) => Numbers.tokenAmount(value, state.tokenUnit);
+    const min = Math.min(...values),
+      max = Math.max(...values);
     const text = `${format(min)}${min === max ? '' : '–' + format(max)} ${unit}`;
-    return text + (values.length + rows.filter(row => row.value === 'unlimited').length < rows.length ? '（部分未知）' : '');
+    return (
+      text +
+      (values.length + rows.filter((row) => row.value === 'unlimited').length < rows.length
+        ? '（部分未知）'
+        : '')
+    );
   }
 
   function filterPlans(plans, state, options) {
     const current = normalizeState(state);
     const opts = options || {};
     const rate = opts.usdToCnyRate;
-    if (current.planStatusOnly) current.modelSlugs = catalogModelSelection(current.modelSlugs, current.modelMatch, opts.context?.models);
-    const requiresModelRows = !!(current.modelSlugs?.length || current.monthlyTokenRange
-      || current.modelGroup !== 'any' || current.imageRequired || current.multimodal !== 'all'
-      || current.aaScoreMin !== null || current.deepSWEScoreMin !== null);
+    if (current.planStatusOnly)
+      current.modelSlugs = catalogModelSelection(
+        current.modelSlugs,
+        current.modelMatch,
+        opts.context?.models
+      );
+    const requiresModelRows = !!(
+      current.modelSlugs?.length ||
+      current.monthlyTokenRange ||
+      current.imageInput ||
+      current.aaScoreMin !== null ||
+      current.deepSWEScoreMin !== null
+    );
     // Catalog browsing and plan-level conditions do not require model details.
-    if (opts.context && Array.isArray(opts.context.plans) && (!current.planStatusOnly || requiresModelRows)) {
-      const ids = new Set(matchingOffers(opts.context, current, opts).map(offer => offer.plan.slug));
-      return (plans || []).filter(plan => ids.has(plan.slug));
+    if (
+      opts.context &&
+      Array.isArray(opts.context.plans) &&
+      (!current.planStatusOnly || requiresModelRows)
+    ) {
+      const ids = new Set(
+        matchingOffers(opts.context, current, opts).map((offer) => offer.plan.slug)
+      );
+      return (plans || []).filter((plan) => ids.has(plan.slug));
     }
-    return (plans || []).filter(plan => {
+    return (plans || []).filter((plan) => {
       if (current.apiOnly && plan.billingMode !== 'payg') return false;
       if (!planStatusMatches(plan, current)) return false;
       if (!selectedMatch(plan.platformSlug, current.platformSlugs)) return false;
-      if (!modelMatch(plan.supportedModels || plan.modelSlugs, current.modelSlugs, current.modelMatch)) return false;
-      const platform = opts.context && opts.context.platformBySlug
-        ? opts.context.platformBySlug.get(plan.platformSlug)
-        : null;
-      if (!current.planStatusOnly && platform && !platformStatusMatches(platform, current)) return false;
-      if (current.harnessApiRequired && EntityData.resolveHarnessApi(platform, plan) !== true) return false;
+      if (
+        !modelMatch(plan.supportedModels || plan.modelSlugs, current.modelSlugs, current.modelMatch)
+      )
+        return false;
+      const platform =
+        opts.context && opts.context.platformBySlug
+          ? opts.context.platformBySlug.get(plan.platformSlug)
+          : null;
+      if (!current.planStatusOnly && platform && !platformStatusMatches(platform, current))
+        return false;
+      if (current.harnessApiRequired && EntityData.resolveHarnessApi(platform, plan) !== true)
+        return false;
       if (!monthlyPlanMatches(plan, current, opts.context)) return false;
-      if (plan.billingMode !== 'payg' && !inRange(firstMonthCost(plan, rate), current.budgetCny)) return false;
-      for (const [key, range] of Object.entries(current.priceRanges)) {
-        if (!inRange(toCny(plan[key], plan.currency, rate), range)) return false;
-      }
+      if (plan.billingMode !== 'payg' && !inRange(firstMonthCost(plan, rate), current.budgetCny))
+        return false;
       for (const [key, range] of Object.entries(current.requestRanges)) {
         const quota = plan.requestQuota?.[key];
         if (quota === 'unlimited') {
@@ -345,17 +418,22 @@
     const opts = options || {};
     // Platform browsing can match catalog facts without requiring a live offer.
     if (opts.requireMatchingOffer !== false && opts.context && Array.isArray(opts.context.plans)) {
-      const ids = new Set(matchingOffers(opts.context, current, opts).map(offer => offer.platform.slug));
-      return (platforms || []).filter(platform => ids.has(platform.slug));
+      const ids = new Set(
+        matchingOffers(opts.context, current, { ...opts, mainlandModels: false }).map(
+          (offer) => offer.platform.slug
+        )
+      );
+      return (platforms || []).filter((platform) => ids.has(platform.slug));
     }
-    return (platforms || []).filter(platform => {
+    return (platforms || []).filter((platform) => {
       if (!selectedMatch(platform.slug, current.platformSlugs)) return false;
       if (!platformStatusMatches(platform, current)) return false;
-      if ((current.domesticNetworkOnly || current.domesticPaymentOnly) && !isMainlandPlatform(platform)) return false;
+      if (current.mainlandRequired && !isMainlandPlatform(platform)) return false;
       if (opts.context && opts.entityData && current.modelSlugs !== null) {
-        const models = typeof opts.entityData.platformModels === 'function'
-          ? opts.entityData.platformModels(opts.context, platform.slug)
-          : [];
+        const models =
+          typeof opts.entityData.platformModels === 'function'
+            ? opts.entityData.platformModels(opts.context, platform.slug)
+            : [];
         if (!modelMatch(models, current.modelSlugs, current.modelMatch)) return false;
       }
       return true;
@@ -365,66 +443,28 @@
   function scoreAtLeast(point, key, minimum) {
     if (minimum === null) return true;
     const score = point && point.scores && point.scores[key];
-    const exact = nullableNumber(score && (score.scoreExact === undefined ? score.score : score.scoreExact), null);
+    const exact = nullableNumber(
+      score && (score.scoreExact === undefined ? score.score : score.scoreExact),
+      null
+    );
     return exact !== null && exact >= minimum;
   }
 
   function filterPoints(points, state, options) {
-    const current = normalizeState(state);
-    const opts = options || {};
-    const rate = opts.usdToCnyRate;
-    const mainlandMatches = point => !current.mainlandRequired || (
-      isMainlandPlatform(opts.context?.platformBySlug?.get(point.platformSlug) || point) &&
-      isMainlandModel(opts.context?.modelBySlug?.get(point.modelSlug))
+    const ids = new Set(
+      matchingOffers(options.context, state, options).flatMap((offer) =>
+        offer.rows.map((row) => row.slug)
+      )
     );
-    if (opts.context && Array.isArray(opts.context.plans)) {
-      const ids = new Set(matchingOffers(opts.context, current, opts).flatMap(offer => offer.rows.map(row => row.slug)));
-      return (points || []).filter(point => ids.has(point.slug));
-    }
-    const modelGroups = new Map();
-    if (current.modelSlugs?.length && current.modelMatch === 'all') {
-      (points || []).forEach(point => {
-        if (!mainlandMatches(point)) return;
-        if (!planStatusMatches(point, current)) return;
-        if (current.monthlyTokenRange && point.billingMode !== 'payg' && !tokenInRange(point.monthlyTokenInM, current.monthlyTokenRange)) return;
-        const key = `${point.platformSlug || ''}::${point.billingMode || ''}::${point.planSlug || ''}`;
-        if (!modelGroups.has(key)) modelGroups.set(key, new Set());
-        modelGroups.get(key).add(point.modelSlug);
-      });
-    }
-    return (points || []).filter(point => {
-      if (!mainlandMatches(point)) return false;
-      if (current.apiOnly && point.billingMode !== 'payg') return false;
-      if (current.harnessApiRequired && point.supportsHarnessApi !== true) return false;
-      if (!planStatusMatches(point, current)) return false;
-      if (!selectedMatch(point.platformSlug, current.platformSlugs)) return false;
-      const platform = opts.context?.platformBySlug?.get(point.platformSlug) || point;
-      if (!current.planStatusOnly && !platformStatusMatches(platform, current)) return false;
-      if (!selectedMatch(point.modelSlug, current.modelSlugs)) return false;
-      if (current.monthlyTokenRange && point.billingMode !== 'payg' && !tokenInRange(point.monthlyTokenInM, current.monthlyTokenRange)) return false;
-      if (point.billingMode === 'payg' && current.monthlyTokenRange && current.budgetCny && !inRange(apiCost(point, current), current.budgetCny)) return false;
-      if (current.modelMatch === 'all' && current.modelSlugs?.length) {
-        const key = `${point.platformSlug || ''}::${point.billingMode || ''}::${point.planSlug || ''}`;
-        const available = modelGroups.get(key) || new Set();
-        if (!current.modelSlugs.length || !current.modelSlugs.every(slug => available.has(slug))) return false;
-      }
-      if (current.imageRequired && !EntityData.supportsImageInput(point)) return false;
-      if (current.multimodal === 'multimodal' && !EntityData.isMultimodal(point)) return false;
-      if (current.multimodal === 'text' && point.multimodal !== false) return false;
-      if (!scoreAtLeast(point, 'artificialAnalysis', current.aaScoreMin)) return false;
-      if (!scoreAtLeast(point, 'deepSWE', current.deepSWEScoreMin)) return false;
-      const monthly = point.monthlyFeeCny === undefined
-        ? toCny(point.originalMonthlyFee, point.originalCurrency, rate)
-        : point.monthlyFeeCny;
-      if (point.billingMode === 'subscription' && !inRange(monthly, current.budgetCny)) return false;
-      if (point.billingMode === 'subscription') {
-        for (const [key, range] of Object.entries(current.priceRanges)) {
-          const plan = opts.context?.planBySlug?.get(point.planSlug);
-          if (!plan || !inRange(toCny(plan[key], plan.currency, rate), range)) return false;
-        }
-      }
-      return true;
-    });
+    return points.filter((point) => ids.has(point.slug));
+  }
+
+  function filterFeaturedPoints(points, state, options) {
+    // Empty featured lists must not become the ordinary "unrestricted" filter.
+    if (!state.platformSlugs?.length || !state.modelSlugs?.length) return [];
+    return filterPoints(points, state, options).filter((point) =>
+      EntityData.isFeaturedOffer(point, options.context.featuredPlatformSlugs)
+    );
   }
 
   function targetTokens(state) {
@@ -434,7 +474,10 @@
 
   function apiCost(row, state) {
     const amount = targetTokens(state);
-    const unit = nullableNumber(row.usage ? row.usage.unitPriceCnyPerM : row.unitPriceCnyPerM, null);
+    const unit = nullableNumber(
+      row.usage ? row.usage.unitPriceCnyPerM : row.unitPriceCnyPerM,
+      null
+    );
     return amount === null || unit === null ? null : amount * unit;
   }
 
@@ -446,14 +489,17 @@
     if (entry === 'program') return plan.billingMode === 'payg';
     const harness = EntityData.resolveHarnessApi(platform, plan);
     if (entry === 'third-party') return harness;
-    if ((entry === 'codex' && platform.slug === 'codex') ||
-        (entry === 'claude-code' && platform.slug === 'claude')) return true;
+    if (
+      (entry === 'codex' && platform.slug === 'codex') ||
+      (entry === 'claude-code' && platform.slug === 'claude')
+    )
+      return true;
     return harness;
   }
 
   function matchingOffers(context, state, options) {
-    const s = normalizeState(state), opts = options || {};
-    const selectedGroup = (context.modelGroups || []).find(group => group.id === s.modelGroup);
+    const s = normalizeState(state),
+      opts = options || {};
     const offers = [];
     for (const plan of context.plans) {
       const platform = context.platformBySlug.get(plan.platformSlug);
@@ -462,30 +508,63 @@
       if (!selectedMatch(platform.slug, s.platformSlugs)) continue;
       if (!s.planStatusOnly && !platformStatusMatches(platform, s)) continue;
       if (s.mainlandRequired && !isMainlandPlatform(platform)) continue;
-      if ((s.domesticNetworkOnly || s.domesticPaymentOnly) && !isMainlandPlatform(platform)) continue;
       const supportsHarnessApi = EntityData.resolveHarnessApi(platform, plan);
       const toolSupport = toolCompatibility(platform, plan, s.usageEntry);
       if (toolSupport !== true && !(opts.allowUnconfirmedTool && toolSupport === null)) continue;
       if (s.harnessApiRequired && supportsHarnessApi !== true) continue;
       if (s.apiOnly && plan.billingMode !== 'payg') continue;
       const subscriptionCost = firstMonthCost(plan, opts.usdToCnyRate);
-      if (plan.billingMode !== 'payg' && !inRange(subscriptionCost, s.budgetCny) && !(opts.allowUnknown && subscriptionCost===null)) continue;
-      if (plan.billingMode !== 'payg' && Object.entries(s.priceRanges).some(([key, range]) => !inRange(toCny(plan[key], plan.currency, opts.usdToCnyRate), range))) continue;
-      if (Object.entries(s.requestRanges).some(([key, range]) => !tokenInRange(plan.requestQuota?.[key], range))) continue;
-      const rows = (context.relationsByPlanSlug.get(plan.slug) || []).filter(row => {
+      if (
+        plan.billingMode !== 'payg' &&
+        !inRange(subscriptionCost, s.budgetCny) &&
+        !(opts.allowUnknown && subscriptionCost === null)
+      )
+        continue;
+      if (
+        Object.entries(s.requestRanges).some(
+          ([key, range]) => !tokenInRange(plan.requestQuota?.[key], range)
+        )
+      )
+        continue;
+      const rows = (context.relationsByPlanSlug.get(plan.slug) || []).filter((row) => {
         const model = context.modelBySlug.get(row.modelSlug);
         if (!model || !selectedMatch(model.slug, s.modelSlugs)) return false;
-        if (s.mainlandRequired && !isMainlandModel(model)) return false;
-        if (s.modelGroup !== 'any' && (!selectedGroup || !selectedGroup.modelSlugs.includes(model.slug))) return false;
-        if (s.imageRequired && !EntityData.supportsImageInput(model)) return false;
-        if (s.multimodal === 'multimodal' && !EntityData.isMultimodal(model)) return false;
-        if (s.multimodal === 'text' && model.multimodal !== false) return false;
-        if (!scoreAtLeast(model, 'artificialAnalysis', s.aaScoreMin) || !scoreAtLeast(model, 'deepSWE', s.deepSWEScoreMin)) return false;
-        if (plan.billingMode === 'payg') return !(s.monthlyTokenRange && s.budgetCny) || inRange(apiCost(row, s), s.budgetCny) || (opts.allowUnknown && apiCost(row,s)===null);
-        return !s.monthlyTokenRange || tokenInRange(row.usage && row.usage.monthlyTokenInM, s.monthlyTokenRange) || (opts.allowUnknown && (row.usage?.monthlyTokenInM==null || row.usage.monthlyTokenInM==='unknown'));
+        if (s.mainlandRequired && opts.mainlandModels !== false && !isMainlandModel(model))
+          return false;
+        if (s.imageInput && !EntityData.supportsImageInput(model)) return false;
+        if (
+          !scoreAtLeast(model, 'artificialAnalysis', s.aaScoreMin) ||
+          !scoreAtLeast(model, 'deepSWE', s.deepSWEScoreMin)
+        )
+          return false;
+        if (plan.billingMode === 'payg')
+          return (
+            !(s.monthlyTokenRange && s.budgetCny) ||
+            inRange(apiCost(row, s), s.budgetCny) ||
+            (opts.allowUnknown && apiCost(row, s) === null)
+          );
+        return (
+          !s.monthlyTokenRange ||
+          tokenInRange(row.usage && row.usage.monthlyTokenInM, s.monthlyTokenRange) ||
+          (opts.allowUnknown &&
+            (row.usage?.monthlyTokenInM == null || row.usage.monthlyTokenInM === 'unknown'))
+        );
       });
-      if (!rows.length || (s.modelMatch === 'all' && s.modelSlugs?.length && !s.modelSlugs.every(slug => rows.some(row => row.modelSlug === slug)))) continue;
-      offers.push({ plan, platform, rows, firstMonthCost:subscriptionCost, supportsHarnessApi, toolSupport });
+      if (
+        !rows.length ||
+        (s.modelMatch === 'all' &&
+          s.modelSlugs?.length &&
+          !s.modelSlugs.every((slug) => rows.some((row) => row.modelSlug === slug)))
+      )
+        continue;
+      offers.push({
+        plan,
+        platform,
+        rows,
+        firstMonthCost: subscriptionCost,
+        supportsHarnessApi,
+        toolSupport,
+      });
     }
     return offers;
   }
@@ -523,7 +602,8 @@
     cloneControlState,
     readDefaults,
     createDefaultState,
-    createViewPolicy, createFeaturedState,
+    createViewPolicy,
+    createFeaturedState,
     catalogModelSelection,
     toCny,
     firstMonthCost,
@@ -534,11 +614,12 @@
     filterPlans,
     filterPlatforms,
     filterPoints,
+    filterFeaturedPoints,
     matchingOffers,
     toolCompatibility,
     targetTokens,
     apiCost,
     validateDefaults,
-    selectionLabel
+    selectionLabel,
   };
 });
