@@ -4,6 +4,172 @@ const D = require('./pricing-directory.js');
 const E = require('./entity-data.js');
 const M = require('./model-comparison-core.js');
 
+test('服务档位取原始综合单价最低行，保留峰谷、上下文、套餐、平台和模型边界', () => {
+  const point = {
+    platformSlug: 'vendor',
+    planSlug: 'plan',
+    modelSlug: 'model',
+    timeTier: '谷',
+    contextTier: '≤256K',
+    serviceTier: null,
+    slug: 'ordinary',
+    unitPriceCnyPerM: 1,
+    monthlyTokenInM: 10,
+    relationLabel: '模型 [谷]',
+    note: '普通档限制',
+  };
+  const contributor = {
+    ...point,
+    slug: 'contributor',
+    serviceTier: 'Contributor',
+    unitPriceCnyPerM: 0.12345678,
+    monthlyTokenInM: 80,
+    relationLabel: '模型 [Contributor] [谷]',
+    note: '需同意数据使用',
+  };
+  const boundaries = [
+    { timeTier: '峰' },
+    { contextTier: '>256K' },
+    { planSlug: 'other-plan' },
+    { platformSlug: 'other-vendor' },
+    { modelSlug: 'other-model' },
+  ].map((change, index) => ({ ...point, ...change, slug: 'boundary-' + index }));
+  const points = [point, contributor, ...boundaries];
+  const before = structuredClone(points);
+  assert.deepEqual(M.cheapestServiceRows(points), [contributor, ...boundaries]);
+  assert.equal(M.cheapestServiceRows(points)[0], contributor);
+  assert.deepEqual(points, before);
+  assert.deepEqual(M.cheapestServiceRows(points, ['ordinary']), points);
+});
+
+test('最低服务档保留真实零，未知不冒充低价，同价优先普通档并稳定选择', () => {
+  const row = (slug, price, serviceTier = 'Fast') => ({
+    slug,
+    platformSlug: 'v',
+    planSlug: 'p',
+    modelSlug: 'm',
+    serviceTier,
+    unitPriceCnyPerM: price,
+  });
+  const unknown = row('unknown', null);
+  const zero = row('free', 0, 'Free');
+  const ordinary = row('ordinary', 0.100000001, null);
+  const fast = row('fast', 0.100000002);
+  assert.deepEqual(M.cheapestServiceRows([unknown, fast, ordinary, zero]), [zero]);
+  assert.deepEqual(M.cheapestServiceRows([unknown, fast, ordinary]), [ordinary]);
+  assert.deepEqual(
+    M.cheapestServiceRows([row('fast', 1), row('standard', 1, null)]).map((p) => p.slug),
+    ['standard']
+  );
+  assert.deepEqual(
+    M.cheapestServiceRows([row('a', 1), row('b', 1)]).map((p) => p.slug),
+    ['a']
+  );
+  for (const invalid of [null, undefined, NaN, Infinity, -1, false, '']) {
+    assert.deepEqual(M.cheapestServiceRows([row('invalid', invalid), ordinary]), [ordinary]);
+  }
+  assert.deepEqual(
+    M.cheapestServiceRows([unknown, row('ordinary', null, null)]).map((p) => p.slug),
+    ['ordinary']
+  );
+});
+
+test('明细在搜索后取最低服务档，置顶和明确定位仍能显示指定原记录', () => {
+  const ordinary = {
+    slug: 'ordinary',
+    platformSlug: 'v',
+    planSlug: 'p',
+    modelSlug: 'm',
+    platformName: '平台',
+    planName: '套餐',
+    modelName: '模型',
+    relationLabel: '模型',
+    serviceTier: null,
+    unitPriceCnyPerM: 1,
+  };
+  const fast = {
+    ...ordinary,
+    slug: 'fast',
+    serviceTier: 'Fast',
+    relationLabel: '模型 [Fast]',
+    unitPriceCnyPerM: 2,
+  };
+  const points = [ordinary, fast],
+    sort = { key: 'unitPriceCnyPerM', direction: 'asc' };
+  const select = (matched, pins = [], options) =>
+    D.tableRows(matched, points, pins, M.sortComparisonRows, sort, options);
+  assert.deepEqual(select(points), [ordinary]);
+  assert.deepEqual(select(D.search(points, 'Fast')), [fast]);
+  assert.deepEqual(select(points, ['fast']), [fast, ordinary]);
+  assert.deepEqual(select(points, [], { retainSlugs: ['fast'] }), points);
+  assert.deepEqual(select([], [], { retainSlugs: ['fast'] }), []);
+});
+
+test('只有显式启用的精选表合并服务档，静态价格页与浏览器口径一致', () => {
+  const group = { id: 'test', title: '测试', kind: 'multi', modelSlugs: ['m'] };
+  const ordinary = {
+    slug: 'ordinary',
+    platformSlug: 'v',
+    planSlug: 'p',
+    modelSlug: 'm',
+    modelName: '模型',
+    platformName: '平台',
+    planName: '套餐',
+    relationLabel: '模型',
+    billingMode: 'subscription',
+    planStatus: 'open',
+    unitPriceCnyPerM: 1,
+  };
+  const fast = {
+    ...ordinary,
+    slug: 'fast',
+    serviceTier: 'Fast',
+    relationLabel: '模型 [Fast]',
+    unitPriceCnyPerM: 2,
+  };
+  const html = (options) =>
+    M.presetComparisonTableHtml(group, [ordinary, fast], 'M', 'all', options);
+  assert.match(html(), /共 2 条/);
+  assert.match(html({ cheapestServiceTiers: true }), /共 1 条/);
+  assert.doesNotMatch(html({ cheapestServiceTiers: true }), /data-point-id="fast"/);
+  const fs = require('node:fs'),
+    path = require('node:path');
+  const read = (name) =>
+    JSON.parse(fs.readFileSync(path.join(__dirname, '..', name + '.json'), 'utf8'));
+  const context = E.buildContext(read('platforms'), read('plans'), read('models'));
+  const config = read('config'),
+    preset = read('featured-catalog');
+  context.modelGroups = preset.groups;
+  context.featuredPlatformSlugs = preset.platformSlugs;
+  const snapshots = require('../../scripts/codingplan/tool-snapshots.js');
+  const filters = require('./filter-state.js');
+  const points = E.buildComparisonPoints(context, config.usdToCnyRate, {
+    includeUnknown: true,
+    priceBasis: 'firstMonth',
+  });
+  const matched = filters.filterPoints(points, filters.createPricingDefaultState(context, config), {
+    context,
+    usdToCnyRate: config.usdToCnyRate,
+  });
+  assert.deepEqual(
+    snapshots.pricingSelection(context, config).matched,
+    M.cheapestServiceRows(matched)
+  );
+  const featured = require('./featured-catalog.js').points(context, config);
+  const expected = preset.groups.map(
+    (g) =>
+      M.cheapestServiceRows(
+        M.buildPresetComparisonRows(featured, g, 'featured', preset.platformSlugs)
+      ).length
+  );
+  assert.deepEqual(
+    [...snapshots.presetHtml(context, config, preset).matchAll(/共 (\d+) 条/g)].map((m) =>
+      Number(m[1])
+    ),
+    expected
+  );
+});
+
 test('首月综合单价按售价比例换算，原始精度、常规月费与额度不变', () => {
   const context = { planBySlug: new Map([['p', { monthlyPrice: 100, firstMonthPrice: 25 }]]) };
   const points = [
@@ -111,7 +277,7 @@ test('已下架明细无开通链接，提示展示状态和首月价格，评�
   assert.match(row, /data-price-pin="retired"/);
   assert.match(row, /is-pinned/);
   assert.match(row, />42\.0</);
-  assert.equal((row.match(/<td\b/g) || []).length, 16);
+  assert.equal((row.match(/<td\b/g) || []).length, M.comparisonTableColumns(true).length);
   const tooltip = M.tooltipHtml(point, 'artificialAnalysis', 'vendor', 'M');
   assert.match(tooltip, /已下架/);
   assert.match(tooltip, /首月价格：¥10 \/ 首月/);

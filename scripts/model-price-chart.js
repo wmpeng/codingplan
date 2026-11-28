@@ -313,7 +313,7 @@
       `<div class="price-chart-metric"><small>综合单价 / ${Numbers.tokenUnit(tokenUnit)} Token</small><strong>${Numbers.tokenPrice(point.unitPriceCnyPerM, tokenUnit)}</strong></div>` +
       `<div class="price-chart-metric"><small>${esc(Scores.definitions[benchmark].short)} 评分</small><strong>${esc(Scores.format(point.scores[benchmark], benchmark))}</strong></div>` +
       `<div class="price-chart-actions"><button type="button" class="tool-button" data-chart-locate="${esc(point.slug)}">查看价格明细 ↓</button><button type="button" class="price-chart-clear" data-chart-clear>取消高亮</button></div></div>${members}` +
-      `<details class="price-chart-offer-note"><summary>价格、额度与适用条件</summary>${tooltipHtml(point)}${point.note ? `<p>${esc(point.note)}</p>` : ''}<p>评分来自对应模型的基准评测，平台实际配置与体验可能不同；优势前沿仅比较当前条件下的综合单价和评分。</p></details>`
+      `<details class="price-chart-offer-note"><summary>价格、额度与适用条件</summary>${tooltipHtml(point)}${point.note ? `<p>${UI.formatInlineMarkdown(point.note)}</p>` : ''}<p>评分来自对应模型的基准评测，平台实际配置与体验可能不同；优势前沿仅比较当前条件下的综合单价和评分。</p></details>`
     );
   }
 

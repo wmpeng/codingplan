@@ -20,35 +20,31 @@
         grid.innerHTML = preset.platformSlugs
           .map((slug) =>
             PlatformCatalog.buildPlatformCardHtml(context.platformBySlug.get(slug), plans, {
-              capabilitiesBeforeScores: true,
+              showHarnessApi: false,
               supportedModels: CodingPlanUI.prioritizeFeaturedModels(
                 EntityData.platformModels(context, slug),
                 preset.groups
               ),
               hasApiPlan: EntityData.buildApiPricingGroups(context, slug).length > 0,
               pinnedIds: pinned,
+              showPin: false,
               sanitizeUrl: C.url,
             })
           )
           .join('');
         modelRows.refresh();
       }
-      function pin(slug, placement = 'home_platforms') {
+      function pin(slug) {
         pinned = PlatformCatalog.togglePinnedId(pinned, slug);
         PlatformCatalog.writePinnedIdsToStorage(localStorage, pinned);
         platforms();
         PlatformDetail.syncPinUi();
-        window.CodingPlanEvents?.track('pin_change', {
-          entity_type: 'platform',
-          entity_slug: slug,
-          pinned: pinned.includes(slug),
-          placement,
-        });
       }
       platforms();
       PlatformDetail.init({
         getPlans: () => plans,
         getEntityContext: () => context,
+        getConfig: () => config,
         isPlatformPinned: (slug) => pinned.includes(slug),
         onTogglePlatformPin: pin,
         onJumpPlansTable: (name) => {
@@ -66,6 +62,7 @@
         hideHeading: true,
       });
       OfferResults.mount(document.getElementById('purchaseGuideResults'), context, config);
+      PlatformDetail.bindLinks(document.getElementById('purchaseGuideResults'), context);
       CodingPlanFilterUI.mount({ context, config, featuredPreset: preset });
       window.StaticContent?.ready();
       document.getElementById('homeLoading')?.remove();

@@ -2,16 +2,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=29c69035dc","plans.json":"/plans.json?v=493ad94832","models.json":"/models.json?v=0dea239138","config.json":"/config.json?v=cedd56011e","featured-catalog.json":"/featured-catalog.json?v=64e6a42b1e","changes.json":"/changes.json?v=3db0261529"}</script>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/event-collect.js?v=e3ae87fa58" defer></script>
-<script src="/scripts/event-collect-config.js?v=debe2af1eb" defer></script>
-<script src="/scripts/event-collect-site.js?v=ff7988b519" defer></script>
-<script src="/scripts/ui-core.js?v=baabc2df1d"></script>
-<script src="/scripts/ui-help.js?v=f49f233d60"></script>
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
-<script src="/scripts/site-navigation.js?v=642c426f18" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
 <script src="/scripts/change-notices.js?v=57cae05299"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
@@ -29,17 +25,17 @@
   <meta name="twitter:title" content="Claude Code：订阅价格、窗口规则与接入指南 - Coding Plan">
   <meta name="twitter:description" content="比较 Claude Pro（$20）、Max（$100）与 Ultra（$200）个人订阅价格、已验证 Ultra 五小时规则、Fable 额度边界与官方登录方式。">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/claude/","url":"https://codingplan.fyi/platforms/claude/","name":"Claude Code：订阅价格、窗口规则与接入指南 - Coding Plan","description":"比较 Claude Pro（$20）、Max（$100）与 Ultra（$200）个人订阅价格、已验证 Ultra 五小时规则、Fable 额度边界与官方登录方式。","inLanguage":"zh-CN","datePublished":"2026-10-27","dateModified":"2026-11-25","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Claude Code","item":"https://codingplan.fyi/platforms/claude/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/claude/","url":"https://codingplan.fyi/platforms/claude/","name":"Claude Code：订阅价格、窗口规则与接入指南 - Coding Plan","description":"比较 Claude Pro（$20）、Max（$100）与 Ultra（$200）个人订阅价格、已验证 Ultra 五小时规则、Fable 额度边界与官方登录方式。","inLanguage":"zh-CN","datePublished":"2026-10-27","dateModified":"2026-11-27","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Claude Code","item":"https://codingplan.fyi/platforms/claude/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=9a8d61c051">
-<link rel="stylesheet" href="/styles/tool-page.css?v=a470a974f3">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=2b0e57dfea">
-<link rel="stylesheet" href="/styles/design-system.css?v=fce58cf28f">
-<link rel="stylesheet" href="/styles/ui-components.css?v=0df58d0396">
-<link rel="stylesheet" href="/styles/ui-help.css?v=735be58543">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=8315d843fb">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -97,11 +93,11 @@
     <header class="guide-hero guide-hero--with-scores">
       <div class="guide-hero-copy">
 
-        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/claude/assets/logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>Claude Code</h1></div>
-        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 4.0 星">★ 4.0</span><span class="guide-fact" data-guide-fact="price">$20/月起</span><span class="guide-fact" data-guide-fact="models">15 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="需境外网络或境外支付条件，购买前请确认所在地与结算方式">需境外网络或支付</span><span class="harness-api-badge" data-harness-api="false" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div>
+        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/claude/assets/official-logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>Claude Code</h1></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 4.0 星">★ 4.0</span><span class="guide-fact" data-guide-fact="price">$20/月起</span><span class="guide-fact" data-guide-fact="models">15 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="需境外网络或境外支付条件，购买前请确认所在地与结算方式">需境外网络或支付</span><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div>
         <p class="guide-lead">Claude Code 是 Anthropic 官方编程智能体，通过个人 Pro（$20/月）、Max（$100/月）或 Ultra（$200/月）订阅登录使用。已验证 Ultra 账号无独立五小时限制，但仍受共享周额度与 Fable 专属周上限约束。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=claude">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=claude">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqclaudeup">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-11-25">2026-11-25</time><span>·</span>套餐与模型记录 <time datetime="2026-11-18">2026-11-18</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-11-27">2026-11-27</time><span>·</span>套餐与模型记录 <time datetime="2026-11-18">2026-11-18</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 4.0 星">★ 4.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">用量很大</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">支持 Claude 5.5 系列；额度参考含历史参数和外推假设，实际可用量以账号用量为准。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">3<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">Anthropic 官方 API，本身稳定性没问题。但需要境外网络环境，从中国大陆访问限制比较多。</p></li></ul></aside>
     </header>
@@ -118,17 +114,17 @@
 </ul>
 </section>
 <section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan is-featured">
-    <div class="guide-plan-head"><h3>Pro</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$20<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Pro</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$20<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>$20</dd></div><div><dt>按季支付</dt><dd>$60</dd></div><div><dt>按年支付</dt><dd>$200</dd></div></dl>
     <ul><li>原生 Claude 体验</li></ul>
     <p class="guide-plan-advice">个人入门体验档（$20/月），适合日常轻中度编码；注意 Fable 系列不再包含在 Pro 订阅额度内，首次调用即需另购 Usage Credits。</p>
   </article><article class="guide-plan is-featured">
-    <div class="guide-plan-head"><h3>Max</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$100<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Max</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$100<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>$100</dd></div><div><dt>按季支付</dt><dd>$300</dd></div><div><dt>按年支付</dt><dd>$1,200</dd></div></dl>
     <ul><li>原生 Claude 体验</li><li>Claude Platform 每月赠送 API Credits：$100（2026-10-07 公告；与订阅额度分开）</li></ul>
     <p class="guide-plan-advice">重度编码主力档（$100/月，原 Max 5×）：5 倍月费换 5 倍五小时与周用量，且解锁订阅内 Fable 额度（最高占共享周额度的 50%）。</p>
   </article><article class="guide-plan is-featured">
-    <div class="guide-plan-head"><h3>Ultra</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$200<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Ultra</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$200<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>$200</dd></div><div><dt>按季支付</dt><dd>$600</dd></div><div><dt>按年支付</dt><dd>$2,400</dd></div></dl>
     <ul><li>原生 Claude 体验</li><li>Claude Platform 每月赠送 API Credits：$200（2026-10-07 公告；与订阅额度分开）</li></ul>
     <p class="guide-plan-advice">持续高强度首选（$200/月，原 Max 20×）：月费为 Max 的 2 倍、周用量为 Max 的 2 倍，且已验证账号取消独立五小时限制，不再中途卡短窗口。</p>
@@ -172,6 +168,14 @@
 <li><strong>窗口与 Ultra 验证规则</strong>：Pro 与 Max 同时受 <strong>5 小时</strong>和<strong>每周</strong>窗口限制；<strong>已验证 Ultra 账号没有独立 5 小时限制</strong>，仅受共享周额度与 Fable 专属周上限约束（未验证 Ultra 账号仍有临时短窗口限制）。Ultra 验证由 Anthropic 按账号与付款历史自动判定（与手机号验证无关），可在 <code>Settings → Usage</code> 核对——没有 <code>Current session</code> 用量条即表示已验证。</li>
 <li><strong>估算口径说明</strong>：上表 Token 容量来自历史社区样本及模型、套餐倍率外推，<strong>并非官方固定 Token 配额</strong>；Ultra 五小时参考按周容量展示（不代表额外发放五小时额度），月参考按周用量换算，并非独立月池。</li>
 </ul>
+<h3>自动审批、压缩与缓存规则</h3>
+<p>以下均针对 <strong>Claude 个人版订阅（Pro / Max / Ultra）</strong> 登录使用 Claude Code 的场景：</p>
+<ul>
+<li><strong>自动审批模式（Auto mode）</strong>：按<a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">官方公告</a>，个人订阅下 Auto mode 风险分类器产生的额外 Token 开销<strong>不消耗订阅额度</strong>（审批放行后的正常读写与编码仍照常计额）。</li>
+<li><strong>自动压缩（Compact）</strong>：<strong>消耗订阅额度</strong>。压缩需单独发一次模型请求读取旧历史并生成摘要；按<a href="https://code.claude.com/docs/en/prompt-caching#compacting-the-conversation">官方缓存文档</a>，趁缓存尚在有效期内压缩可复用旧缓存，缓存过期后再压缩则需重新处理大量未缓存输入，成本明显更高。</li>
+<li><strong>修改思考深度与缓存</strong>：个人订阅直连下，<strong>新模型（Fable 5.1 及以后、Opus 5.5、Sonnet 5.5、Haiku 5.5）中途修改思考深度（effort）已不影响历史提示词缓存命中</strong>（旧模型仍可能失效；调高深度后产生的推理输出本身仍正常消耗额度）。</li>
+<li><strong>提示词缓存时长</strong>：个人订阅下的服务端提示词缓存时长为 <strong>1 小时</strong>；同一会话中途切换模型会使原模型缓存失效。</li>
+</ul>
 </section>
 <section id="tools" class="guide-section"><h2>接入方式</h2><ul>
 <li><strong>自有智能体 / 客户端</strong>：有，即官方 <strong>Claude Code</strong>（提供终端 CLI、IDE 扩展与桌面客户端），直接使用订阅对应的 Claude 账号登录即可。若当前为 Console 按量账户，可在终端运行 <code>/login</code> 切换。</li>
@@ -184,17 +188,19 @@
 <p>Ultra 相比 Max 的核心体验跃迁之一是取消 5 小时短窗口限制，但该权益依赖账号自动验证；打开 <code>Settings → Usage</code> 看是否已隐藏 <code>Current session</code> 用量条，即可判断是否生效。</p>
 <h3>Pro 用户调用 Fable 前先看 Usage Credits 余额</h3>
 <p>Pro 订阅月费不再包含 Fable 5 / 5.1 / 5.2 用量；若日常主力需要 Fable 系列，直接核算 Max（$100/月）与 Pro + 另购 Credits 的总成本再选档。</p>
+<h3>放心用自动审批、按需切深度，趁 1 小时缓存期内压缩</h3>
+<p>个人订阅下不必为了省额度关闭 Auto mode，分类器审批本身免费；使用 Opus / Sonnet 5.5 或 Fable 5.1+ 等新模型时，可按子任务复杂度随时调整思考深度，不必为了保缓存一直锁在最高档；长对话计划压缩时，尽量在 1 小时缓存有效期内完成，避免冷却后再触发高额未缓存输入重算。</p>
 </section>
 <section id="related" class="guide-section"><h2>继续比较</h2><p>希望使用 OpenAI 编程模型时，可比较 <strong>Codex</strong>；偏好编辑器与 Agent 一体化工作流时，可比较 <strong>Cursor</strong>。各平台的订阅和余额分别计费。</p>
-<div class="guide-related"><a class="guide-related-card" href="/platforms/codex/"><strong>Codex</strong><span>比较 Codex Free、Go、Plus 与 Pro $100/$200/$500 价格、GPT-6.2/Terra 权限、Fast/Ultrafast 消耗倍率与个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/cursor/"><strong>Cursor</strong><span>比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。</span><span>阅读平台介绍 →</span></a></div><ul class="guide-article-links"><li><a href="/articles/model_comparisons/latest/">2026年10月主流大模型能力对比：Kimi K3.1 Pro、DeepSeek V4.1 Flash、MiniMax M3.1 Flash、GPT-6 Astra 怎么选</a></li><li><a href="/articles/plan_comparisons/latest/">2026年10月 AI Coding Plan 与 API 平台对比：MiniMax M Plan、Kimi新会员、OpenCode Go Plus怎么选</a></li></ul></section>
-<section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://claude.com/pricing">Claude 官方订阅与价格</a><span>个人套餐及 Claude Code 权益。</span></li><li><a href="https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan">使用 Pro、Max 或 Ultra 订阅登录 Claude Code</a><span>订阅登录、共享用量与 API Key 计费区别。</span></li><li><a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra 套餐与账号验证</a><span>已验证账号取消五小时限制，未验证账号仍有临时限制；共享周额度继续适用。</span></li><li><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Claude 用量与长度限制</a><span>五小时和每周窗口，以及影响实际用量的因素。</span></li><li><a href="https://claude.com/product/claude-code">Claude Code 官方产品介绍</a><span>终端、IDE 和桌面等使用入口。</span></li><li><a href="https://www.anthropic.com/supported-countries">官方支持地区</a><span>购买与使用前确认所在地及账号资格。</span></li></ul><p>价格、账号验证规则与支持地区可能变化，购买前请核对 Anthropic 官方页面。</p>
+<div class="guide-related"><a class="guide-related-card" href="/platforms/codex/"><strong>Codex</strong><span>比较 Codex Free、Go、Plus 与 Pro $100/$200/$500 价格、GPT-6.2/Terra 权限、Fast/Ultrafast 消耗倍率与个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/cursor/"><strong>Cursor</strong><span>比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/google-ai/"><strong>Google AI / Gemini / Antigravity</strong><span>比较 Google AI / Gemini / Antigravity 免费个人版（$0）、Pro（$19.99/月）、Ultra 5×（$99.99/月）与 Ultra 20×（$199.99/月）价格、Gemini 与 Claude 双池参考用量及个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/trae-intl/"><strong>TRAE 国际版</strong><span>TRAE 国际版新 Lite、Pro、Pro+、Ultra 月费为8、20、60、200美元，月 Usage 与月费同额。了解旧订阅保价与迁移、Lite地区限制、模型计费及自定义API费用。</span><span>阅读平台介绍 →</span></a></div><ul class="guide-article-links"><li><a href="/articles/model_comparisons/latest/">2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选</a></li><li><a href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼</a></li></ul></section>
+<section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://claude.com/pricing">Claude 官方订阅与价格</a><span>个人套餐及 Claude Code 权益。</span></li><li><a href="https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan">使用 Pro、Max 或 Ultra 订阅登录 Claude Code</a><span>订阅登录、共享用量与 API Key 计费区别。</span></li><li><a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra 套餐与账号验证</a><span>已验证账号取消五小时限制，未验证账号仍有临时限制；共享周额度继续适用。</span></li><li><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Claude 用量与长度限制</a><span>五小时和每周窗口，以及影响实际用量的因素。</span></li><li><a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">Auto mode 默认启用与个人订阅免收分类器费用公告</a><span>说明 Pro、Max、Ultra 等个人订阅下自动审批分类器不额外计费。</span></li><li><a href="https://code.claude.com/docs/en/prompt-caching">Claude Code 提示词缓存文档</a><span>说明缓存有效期、压缩、修改思考深度与切换模型对缓存命中的影响。</span></li><li><a href="https://claude.com/product/claude-code">Claude Code 官方产品介绍</a><span>终端、IDE 和桌面等使用入口。</span></li><li><a href="https://www.anthropic.com/supported-countries">官方支持地区</a><span>购买与使用前确认所在地及账号资格。</span></li></ul><p>价格、账号验证规则与支持地区可能变化，购买前请核对 Anthropic 官方页面。</p>
 </section></main>
     </div>
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=f47a3666c1"></script>
-<script src="/scripts/sticky-table-header.js?v=1f55658880"></script>
+<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
+<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

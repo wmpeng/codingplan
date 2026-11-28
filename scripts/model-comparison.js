@@ -38,6 +38,12 @@
     tooltipHtml,
     comparisonTableHtml,
   } = Core;
+  const EXTRA_SORT_KEYS = [
+    'tokenConsumptionRate',
+    'priceIndexCnyPerM',
+    'fiveHourTokenInM',
+    'weeklyTokenInM',
+  ];
 
   async function loadPresetConfig() {
     try {
@@ -269,10 +275,11 @@
       const platformColors = buildVendorColorMap(platforms.map(([key]) => key));
       const modelColors = buildModelColorMap(models.map(([id]) => id));
       const focusRelationSlugs = new Set(mountOptions.focusRelationSlugs || []);
+      let locatedRelationSlug = null;
       container.classList.toggle('is-full-tool', mountOptions.mode === 'full');
       const state = {
         selectedColorKeys: new Set(),
-        legendExpanded: true,
+        legendExpanded: root.innerWidth > 760,
         filters: root.CodingPlanFilters.createDefaultState(root.appConfig, mountOptions),
         benchmark: 'artificialAnalysis',
         colorMode: 'vendor',
@@ -341,7 +348,7 @@
         state.benchmark =
           saved.benchmark || (Scores.keys.includes(saved.key) ? saved.key : 'artificialAnalysis');
         mountOptions.columns.checked =
-          saved.extraColumns === true || ['fiveHourTokenInM', 'weeklyTokenInM'].includes(saved.key);
+          saved.extraColumns === true || EXTRA_SORT_KEYS.includes(saved.key);
         container.classList.toggle('show-all-columns', mountOptions.columns.checked);
         state.colorMode = saved.colorMode || 'vendor';
         state.axisScale = saved.axisScale || 'log';
@@ -448,8 +455,7 @@
           ordered
             .map(({ slug: key, name: label }) => {
               const selected = state.selectedColorKeys.has(key);
-              const muted = state.selectedColorKeys.size && !selected;
-              return `<button type="button" class="usage-legend-item${selected ? ' is-selected' : ''}${muted ? ' is-muted' : ''}" data-color-key="${escapeHtml(key)}" aria-pressed="${selected}"><i style="background:${context.colors[key]}"></i><span>${escapeHtml(label)}</span></button>`;
+              return `<button type="button" class="usage-legend-item${selected ? ' is-selected' : ''}" data-color-key="${escapeHtml(key)}" aria-pressed="${selected}"><i style="background:${context.colors[key]}"></i><span>${escapeHtml(label)}</span></button>`;
             })
             .join('') +
           (ordered.length
@@ -461,6 +467,7 @@
       function renderDataTable(tableName, rows) {
         latestTableRows[tableName] = rows || [];
         const sort = tableSortState[tableName];
+        const retainSlugs = [mountOptions.focusRelationSlug, locatedRelationSlug];
         if (Directory)
           Url.replace(
             urlSchema,
@@ -475,8 +482,11 @@
             { remove: ['allScores', 'chartBilling'] }
           );
         let sorted = Directory
-          ? Directory.tableRows(rows, points, pins, sortComparisonRows, sort)
-          : sortComparisonRows(rows, sort.key, sort.direction);
+          ? Directory.tableRows(rows, points, pins, sortComparisonRows, sort, {
+              priceBasis,
+              retainSlugs,
+            })
+          : sortComparisonRows(rows, sort.key, sort.direction, { priceBasis });
         const scale = buildUnitPriceVisualScale(sorted, state.axisScale);
         const colors = state.colorMode === 'model' ? modelColors : platformColors;
         let renderKey = '';
@@ -522,12 +532,10 @@
             state.benchmark,
             featuredStyleKey,
           ]);
-          const label = `${state.featuredOnly ? '精选 ' + rows.length + ' 条明细' : rows.length + ' / ' + points.length + ' 条明细'}${pins.length ? ' · 置顶 ' + pins.length + ' 条' : ''}`;
+          const matchedRows = Core.cheapestServiceRows(rows, retainSlugs);
+          const totalRows = Core.cheapestServiceRows(points, retainSlugs).length;
+          const label = `${state.featuredOnly ? '精选 ' + matchedRows.length + ' 条明细' : matchedRows.length + ' / ' + totalRows + ' 条明细'}${pins.length ? ' · 置顶 ' + pins.length + ' 条' : ''}`;
           mountOptions.count.textContent = label;
-          root.CodingPlanEvents?.results({
-            result_count: rows.length,
-            result_key: JSON.stringify(rows.map((x) => x.slug)),
-          });
           if (tableRenderKey === renderKey) {
             if (tableScaleType !== state.axisScale) {
               const bySlug = new Map(sorted.map((point) => [point.slug, point]));
@@ -555,6 +563,7 @@
               .map((point) =>
                 comparisonTableRowHtml(point, state.tokenUnit, {
                   scale,
+                  priceBasis,
                   changes: context.changes,
                   noticeSeen,
                   focused: focusRelationSlugs.has(point.slug),
@@ -565,8 +574,18 @@
                 })
               )
               .join('')
-          : `<tr><td class="usage-table-empty" colspan="${comparisonTableColumns(Boolean(Directory)).length}">当前筛选下没有可展示的数据；请在上方调整条件，或点击“重置筛选”。</td></tr>`;
+          : `<tr><td class="usage-table-empty" colspan="${comparisonTableColumns(Boolean(Directory)).length}">当前筛选下没有可展示的数据；请在上方调整条件，或点击“${Directory ? '恢复默认' : '重置筛选'}”。</td></tr>`;
         UI.syncNotePreviews(body);
+        if (Directory) {
+          const priceHeaderBtn = container.querySelector(
+            `[data-table="${tableName}"] th[data-sort-key="price"] .table-sort-button`
+          );
+          if (priceHeaderBtn) {
+            const label =
+              priceHeaderBtn.querySelector('.usage-table-price-label') || priceHeaderBtn;
+            label.textContent = priceBasis === 'monthly' ? '每月价格' : '首月价格';
+          }
+        }
         container.querySelectorAll('[data-comparison-col]').forEach((cell) => {
           const key = cell.dataset.comparisonCol;
           cell.hidden = Scores.keys.includes(key) && key !== state.benchmark;
@@ -592,7 +611,7 @@
           container.classList.toggle('show-all-columns', mountOptions.columns.checked);
           if (
             !mountOptions.columns.checked &&
-            ['fiveHourTokenInM', 'weeklyTokenInM'].includes(tableSortState.comparison.key)
+            EXTRA_SORT_KEYS.includes(tableSortState.comparison.key)
           )
             tableSortState.comparison = { key: 'unitPriceCnyPerM', direction: 'asc' };
           renderDataTable('comparison', latestTableRows.comparison);
@@ -769,7 +788,7 @@
             state.benchmark,
             state.axisScale
           ).length;
-          counts.textContent = `额度图 ${usagePoints.length}/${totalUsage} · 智力图 ${intelligencePoints.length}/${totalIntelligence} · 明细 ${visibleFiltered.length}/${points.length}`;
+          counts.textContent = `额度图 ${usagePoints.length}/${totalUsage} · 智力图 ${intelligencePoints.length}/${totalIntelligence} · 明细 ${Directory ? Core.cheapestServiceRows(visibleFiltered).length : visibleFiltered.length}/${Directory ? Core.cheapestServiceRows(points).length : points.length}`;
         }
 
         const tokenUnitLabel = Numbers.tokenUnit(state.tokenUnit);
@@ -1015,6 +1034,7 @@
         }
         if (event.target.closest('[data-chart-clear]')) {
           state.selectedChartSlug = null;
+          locatedRelationSlug = null;
           render();
           return;
         }
@@ -1033,12 +1053,14 @@
         if (locate) {
           const slug = locate.dataset.chartLocate;
           if (Directory) {
+            locatedRelationSlug = slug;
             const sorted = Directory.tableRows(
               latestTableRows.comparison,
               points,
               pins,
               sortComparisonRows,
-              tableSortState.comparison
+              tableSortState.comparison,
+              { priceBasis, retainSlugs: [mountOptions.focusRelationSlug, locatedRelationSlug] }
             );
             const ordinary = sorted.filter(
               (point) => !pins.includes(point.slug) && !focusRelationSlugs.has(point.slug)
@@ -1081,12 +1103,6 @@
           pins = pins.includes(slug) ? pins.filter((id) => id !== slug) : [slug, ...pins];
           Directory.writePins(root.localStorage, pins);
           renderDataTable('comparison', latestTableRows.comparison);
-          root.CodingPlanEvents?.track('pin_change', {
-            entity_type: 'price_row',
-            entity_slug: slug,
-            pinned: pins.includes(slug),
-            placement: 'pricing',
-          });
           [...container.querySelectorAll('[data-price-pin]')]
             .find((button) => button.dataset.pricePin === slug)
             ?.focus({ preventScroll: true });

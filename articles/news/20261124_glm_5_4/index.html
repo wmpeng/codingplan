@@ -1,16 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=29c69035dc","plans.json":"/plans.json?v=493ad94832","models.json":"/models.json?v=0dea239138","config.json":"/config.json?v=cedd56011e","featured-catalog.json":"/featured-catalog.json?v=64e6a42b1e","changes.json":"/changes.json?v=3db0261529"}</script>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/event-collect.js?v=e3ae87fa58" defer></script>
-<script src="/scripts/event-collect-config.js?v=debe2af1eb" defer></script>
-<script src="/scripts/event-collect-site.js?v=ff7988b519" defer></script>
-<script src="/scripts/ui-core.js?v=baabc2df1d"></script>
-<script src="/scripts/ui-help.js?v=f49f233d60"></script>
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
-<script src="/scripts/site-navigation.js?v=642c426f18" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
 <script src="/scripts/article-toc.js?v=6437675c73" defer></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="utf-8" />
@@ -36,11 +32,11 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20261124_glm_5_4/#article", "url": "https://codingplan.fyi/articles/news/20261124_glm_5_4/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20261124_glm_5_4/"}, "headline": "GLM-5.4 发布：循环架构、视觉编程与更充裕的 Coding Plan 额度", "description": "11 月 23 日，智谱正式发布旗舰模型 GLM-5.4。按 Z.ai 官方发布页与国内模型文档的规格，这是智谱首款采用 Loop Transformer（循环 Transformer）架构的旗舰模型，补齐视频、图像、文本、文件多模态输入（输出仍为文本），提供 1M 上下文与 128K 最大输出。", "inLanguage": "zh-CN", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "image": "https://codingplan.fyi/articles/news/20261124_glm_5_4/assets/glm54-loop-architecture.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=9a8d61c051">
-<link rel="stylesheet" href="/styles/reading.css?v=39192bbab1">
-<link rel="stylesheet" href="/styles/design-system.css?v=fce58cf28f">
-<link rel="stylesheet" href="/styles/ui-components.css?v=0df58d0396">
-<link rel="stylesheet" href="/styles/ui-help.css?v=735be58543">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/reading.css?v=6550df5604">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="article-page">
@@ -111,6 +107,7 @@
 </div>
 </nav></aside>
       <article class="doc">
+
         <p class="doc-kicker">AI 行业快讯</p>
         <h1>GLM-5.4 发布：循环架构、视觉编程与更充裕的 Coding Plan 额度</h1>
         <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
@@ -124,7 +121,7 @@
 </ul>
 </div>
 </nav></details>
-        <p><strong>更新日期 2026.11.24</strong></p>
+        <div class="article-body"><p><strong>更新日期 2026.11.24</strong></p>
 <p>11 月 23 日，智谱正式发布旗舰模型 <strong>GLM-5.4</strong>。按 <a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方发布页</a>与<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4" rel="noopener noreferrer">国内模型文档</a>的规格，这是智谱首款采用 Loop Transformer（循环 Transformer）架构的旗舰模型，补齐视频、图像、文本、文件多模态输入（输出仍为文本），提供 <strong>1M 上下文</strong>与 <strong>128K 最大输出</strong>。目前国内外 GLM Coding Plan 的 Lite、Pro、Max 全部档位已直接可用，国际站同期列出 ZCode 与 Z.ai Chat 入口；按量 API 需待安全评估完成后上线，模型权重计划在安全加固后开放，两者均未给出具体日期。</p>
 <blockquote class="doc-blockquote">
 <p>本次核心变化：</p>
@@ -332,9 +329,11 @@
 <li><strong>尚未订阅，正考虑直接买连续包年，或准备彻底替掉现有顶级闭源主力</strong>：建议等可比的独立评测与公开仓库实测更充分后，再决定是否长期投入。</li>
 <li><strong>依赖按量 API 做线上服务集成，或计划私有化自部署</strong>：仍需分别等待按量 API 的开放与报价，或安全加固后的模型权重发布。</li>
 </ul>
-<p>产品入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261124_glm_5_4" rel="noopener noreferrer">智谱 GLM Coding Plan（国内站）</a> · <a href="https://api.dreamfree.space/c/s/cpyqzai/20261124_glm_5_4" rel="noopener noreferrer">Z.ai Coding Plan（国际站）</a></p>
+<p>产品入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261124_glm_5_4" rel="noopener noreferrer">智谱 GLM Coding Plan（国内站）</a> · <a href="https://api.dreamfree.space/c/s/cpyqzai/20261124_glm_5_4" rel="noopener noreferrer">Z.ai Coding Plan（国际站）</a></p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/zhipu/"><span>智谱 GLM Coding Plan</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>智谱 GLM Coding Plan 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=zhipu">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a><a class="article-reading-card" href="/articles/model_comparisons/latest/">2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选<span aria-hidden="true"> →</span></a></div></div></section></div>
       </article>
     </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 

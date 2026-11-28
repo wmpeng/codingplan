@@ -1,7 +1,12 @@
 (function (root) {
   'use strict';
 
-  function mount(host, search, count, { controls, pausedFields = null } = {}) {
+  function mount(
+    host,
+    search,
+    count,
+    { controls, pausedFields = null, featuredElement = null, onExitFeatured = null } = {}
+  ) {
     const surface = host.matches('.filter-state-bar')
       ? host
       : host.querySelector('.filter-state-bar');
@@ -46,6 +51,7 @@
     count.dataset.directoryResultCount = '';
     sentinel.parentElement.classList.add('directory-filter-region');
     let compact = false,
+      dense = false,
       stuck = false,
       enabled = true,
       frame,
@@ -86,7 +92,7 @@
     toggle.setAttribute('aria-controls', 'directoryFilterControls');
     grid.id = 'directoryFilterControls';
     const resetLabel = reset.textContent;
-    reset.setAttribute('aria-label', '重置筛选');
+    reset.setAttribute('aria-label', resetLabel);
 
     function add(spec) {
       const { label, picker: isPicker = false } = spec;
@@ -208,7 +214,7 @@
     }
     function showMenu(entry, open) {
       closeMenus(open ? entry : null);
-      if (!open || !compact) return;
+      if (!open || (!compact && !dense)) return;
       openEntry = entry;
       entry.menu.hidden = false;
       entry.trigger.setAttribute('aria-expanded', 'true');
@@ -226,16 +232,27 @@
       entry.original = original;
       entry.el.classList.toggle('directory-filter-original', original);
       if (!entry.isPicker) {
-        entry.menu.classList.toggle('filter-picker-menu', compact && !original);
-        entry.menu.hidden = compact && !original && openEntry !== entry;
+        const floating = (compact || dense) && !original;
+        entry.menu.classList.toggle('filter-picker-menu', floating);
+        entry.menu.hidden = floating && openEntry !== entry;
       }
     }
-    function setCompact(value) {
-      if (value === compact && host.dataset.directoryFiltersMounted) return;
-      closeMenus();
+    function setCompact(value, inPlace = !stuck) {
+      const nextDense = !value && inPlace && root.matchMedia('(max-width: 800px)').matches;
+      if (value === compact && nextDense === dense && host.dataset.directoryFiltersMounted) return;
+      const focused = document.activeElement;
+      const focusedEntry = entries.find(
+        (entry) => !entry.isPicker && entry.control.contains(focused)
+      );
+      const focusedTrigger = entries.find((entry) => !entry.isPicker && entry.trigger === focused);
+      const preservedPicker =
+        value === compact ? entries.find((entry) => entry.isPicker && entry.control.open) : null;
+      closeMenus(preservedPicker);
       compact = value;
-      reset.textContent = compact ? '重置' : resetLabel;
+      dense = nextDense;
+      reset.textContent = (compact || dense) && resetLabel !== '恢复默认' ? '重置' : resetLabel;
       host.classList.toggle('directory-filters-compact', compact);
+      host.classList.toggle('directory-filters-dense', dense);
       fitSignature = '';
       toggle.setAttribute('aria-expanded', String(!compact));
       toggle.setAttribute('aria-label', compact ? '展开筛选与展示设置' : '收起筛选与展示设置');
@@ -250,15 +267,38 @@
       } else {
         grid.append(filters, divider, display);
         searchGroup.append(search, count);
-        footer.append(utility);
+        (dense ? grid : footer).append(utility);
         utility.append(actions, toggle);
+        if (dense) searchMenu.append(search);
       }
       for (const entry of entries) {
-        setOriginal(entry, !compact);
+        // Small boolean controls remain directly available in the wrapped mobile layout.
+        setOriginal(
+          entry,
+          !compact && (!dense || entry.control.matches('label:has(input[type="checkbox"])'))
+        );
         if (!entry.isPicker) entry.trigger.setAttribute('aria-expanded', 'false');
       }
       for (const entry of entries) entry.el.classList.remove('directory-filter-overflow');
       filters.hidden = display.hidden = false;
+      // Resizing reuses the same editor, including its current value and keyboard focus.
+      if (focused === search) {
+        if (compact || dense) showMenu(searchEntry, true);
+        else search.focus({ preventScroll: true });
+      } else if (focused === searchButton && !compact && !dense) {
+        search.focus({ preventScroll: true });
+      } else if (focusedEntry) {
+        if (!focusedEntry.original) showMenu(focusedEntry, true);
+        focused.focus({ preventScroll: true });
+      } else if (focusedTrigger?.original) {
+        const control = focusedTrigger.control;
+        (control.matches('input, button, select, summary')
+          ? control
+          : control.querySelector('input, button, select, summary')
+        )?.focus({ preventScroll: true });
+      } else if (preservedPicker?.control.contains(focused)) {
+        focused.focus({ preventScroll: true });
+      }
       reserveHeight();
       schedule();
     }
@@ -269,7 +309,104 @@
       setCompact(!compact);
     });
 
+    const isPaused = () =>
+      Boolean(
+        pausedFields?.disabled || pausedFields?.classList.contains('is-paused') || search.disabled
+      );
+    function featuredEl() {
+      const control =
+        featuredElement || host.querySelector('[data-catalog-featured], .model-featured-controls');
+      const entry = entries.find(({ el }) => el.contains(control));
+      if (entry?.el.classList.contains('directory-filter-overflow')) return toggle;
+      // 完整态的外层使用 display: contents，定位与高亮必须落在可见控件上。
+      return entry && !entry.original ? entry.trigger : control;
+    }
+    let nudge = null,
+      nudgeTimer = null,
+      highlightedFeatured = null;
+    function clearNudge() {
+      clearTimeout(nudgeTimer);
+      nudgeTimer = null;
+      if (nudge) {
+        nudge.hidden = true;
+      }
+      if (highlightedFeatured) {
+        highlightedFeatured.classList.remove('is-featured-nudge');
+        highlightedFeatured = null;
+      }
+    }
+    function positionNudge() {
+      if (!nudge || nudge.hidden) return;
+      const anchorEl = featuredEl() || host;
+      const view = root.visualViewport;
+      const left = view?.offsetLeft || 0,
+        top = view?.offsetTop || 0;
+      const width = view?.width || root.innerWidth,
+        height = view?.height || root.innerHeight;
+      const minTop = Math.max(top + 8, (header?.getBoundingClientRect().bottom || 0) + 8);
+      const anchor = anchorEl.getBoundingClientRect();
+      const panelWidth = Math.min(320, width - 24);
+      nudge.style.width = panelWidth + 'px';
+      const point = root.CodingPlanUI.anchoredPanelPosition({
+        anchor,
+        panel: { width: panelWidth, height: nudge.getBoundingClientRect().height },
+        viewport: { left, top, width, height },
+        minTop,
+        preferredLeft: anchor.left,
+      });
+      nudge.style.left = point.left + 'px';
+      nudge.style.top = point.top + 'px';
+    }
+    function showNudge() {
+      const target = featuredEl();
+      if (!nudge) {
+        nudge = document.createElement('div');
+        nudge.className = 'directory-featured-nudge';
+        nudge.setAttribute('role', 'status');
+        nudge.setAttribute('aria-live', 'polite');
+        nudge.innerHTML =
+          '<span>当前已开启精选模式，筛选条件已暂停；关闭“显示精选”即可自定义筛选。</span>' +
+          '<button type="button" class="directory-featured-nudge-action" data-featured-nudge-exit>关闭精选</button>';
+        nudge.addEventListener('click', (event) => {
+          if (!event.target.closest('[data-featured-nudge-exit]')) return;
+          clearNudge();
+          if (typeof onExitFeatured === 'function') {
+            onExitFeatured();
+            return;
+          }
+          const catalogToggle = host.querySelector('[data-catalog-featured][aria-pressed="true"]');
+          if (catalogToggle) {
+            catalogToggle.click();
+            return;
+          }
+          const pressedModelBtn = host.querySelector(
+            '.model-featured-controls button[aria-pressed="true"]'
+          );
+          pressedModelBtn?.click();
+        });
+        host.append(nudge);
+      }
+      nudge.hidden = false;
+      if (target) {
+        highlightedFeatured = target;
+        target.classList.remove('is-featured-nudge');
+        void target.offsetWidth;
+        target.classList.add('is-featured-nudge');
+      }
+      positionNudge();
+      clearTimeout(nudgeTimer);
+      nudgeTimer = setTimeout(clearNudge, 3500);
+    }
+    function hitsRect(el, x, y) {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return (
+        r.width > 0 && r.height > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
+      );
+    }
+
     function syncState() {
+      if (!isPaused()) clearNudge();
       entries.forEach((entry) => {
         const [active, value] = entry.spec.read(entry.control);
         entry.el.dataset.active = String(!!active);
@@ -278,7 +415,7 @@
         entry.trigger.setAttribute('aria-label', title);
         if (!entry.isPicker)
           entry.trigger.disabled =
-            entry.control.inert || entry.control.matches('fieldset:disabled');
+            entry.control.inert || !!entry.control.closest('fieldset:disabled');
       });
       searchButton.classList.toggle('is-active', !!search.value);
       searchButton.title = search.value ? '搜索：' + search.value : searchLabel;
@@ -421,13 +558,14 @@
         const wasCompact = compact;
         host.classList.remove('directory-filters-stuck', 'directory-sticky-filters');
         toggle.hidden = true;
-        setCompact(false);
+        setCompact(false, true);
         fullHeight = host.getBoundingClientRect().height;
-        if (wasCompact) setCompact(true);
+        setCompact(wasCompact);
         host.classList.add('directory-filters-stuck');
       }
       // Defer a full-card measurement until the active editor/menu is released.
       if (!stuck || !editing) layoutSignature = layout;
+      setCompact(compact);
       if (!stuck && !compact) fullHeight = host.getBoundingClientRect().height;
       // Keep normal flow until the entire original card has passed the header.
       const nextStuck = enabled && sentinel.getBoundingClientRect().top + fullHeight <= top;
@@ -449,6 +587,7 @@
         Object.assign(backdrop.style, { top: bounds.top + 'px', height: bounds.height + 'px' });
       }
       if (openEntry) positionMenu(openEntry);
+      positionNudge();
     }
     function schedule() {
       cancelAnimationFrame(frame);
@@ -456,7 +595,35 @@
     }
     host.addEventListener('input', schedule);
     host.addEventListener('change', schedule);
-    host.addEventListener('click', schedule);
+    host.addEventListener('click', (event) => {
+      schedule();
+      if (nudge && nudge.contains(event.target)) return;
+      if (!isPaused()) {
+        clearNudge();
+        return;
+      }
+      const feat = featuredEl();
+      if (feat?.contains(event.target)) return;
+      const x = event.clientX,
+        y = event.clientY;
+      const pausedTargets = [
+        pausedFields,
+        search.disabled ? searchGroup : null,
+        search.disabled ? searchMenu : null,
+        searchButton.disabled ? searchButton : null,
+        reset.disabled ? reset : null,
+        ...entries
+          .filter((entry) => entry.spec.paused || entry.trigger?.disabled)
+          .flatMap((entry) =>
+            (compact || dense) && !entry.original ? [entry.trigger] : [entry.el, entry.control]
+          ),
+      ].filter(Boolean);
+      const hitPaused =
+        pausedFields?.contains(event.target) ||
+        (event.target === reset && reset.disabled) ||
+        pausedTargets.some((el) => hitsRect(el, x, y));
+      if (hitPaused) showNudge();
+    });
     host.addEventListener('focusin', schedule);
     host.addEventListener('focusout', schedule);
     root.addEventListener('codingplan:filters-changed', schedule);
@@ -483,11 +650,17 @@
         !openEntry.menu.contains(event.target)
       )
         closeMenus();
+      if (nudge && !nudge.hidden && !host.contains(event.target)) clearNudge();
     });
     host.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && openEntry) {
-        event.preventDefault();
-        closeMenus(null, true);
+      if (event.key === 'Escape') {
+        if (nudge && !nudge.hidden) {
+          clearNudge();
+        }
+        if (openEntry) {
+          event.preventDefault();
+          closeMenus(null, true);
+        }
       }
     });
     document.addEventListener('focusin', (event) => {

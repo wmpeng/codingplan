@@ -144,7 +144,6 @@
     color 0.16s ease,
     background 0.16s ease,
     border-color 0.16s ease,
-    opacity 0.16s ease,
     box-shadow 0.16s ease;
 }
 .usage-legend-item:hover,
@@ -208,13 +207,6 @@
   .usage-legend-toggle {
     min-height: 44px;
   }
-}
-.usage-legend-item.is-muted {
-  opacity: 0.42;
-}
-.usage-legend-item.is-muted:hover,
-.usage-legend-item.is-muted.is-hovered {
-  opacity: 1;
 }
 .usage-color-legend i {
   width: 9px;
@@ -700,50 +692,31 @@
 .usage-price-bar {
   display: flex;
   align-items: center;
-  width: 180px;
+  width: 100%;
   min-height: 20px;
 }
 .usage-price-bar-track {
-  position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
   width: 100%;
-  height: 10px;
+  height: 16px;
   overflow: hidden;
-  border: 1px solid #dce4ee;
-  border-radius: 999px;
-  background: repeating-linear-gradient(90deg, #f1f5f9 0, #f1f5f9 calc(25% - 1px), #dbe4ee 25%);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #f4f7fa 0, #f4f7fa calc(25% - 1px), #dbe4ee 25%);
 }
 .usage-price-bar-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
+  display: block;
+  flex: none;
   width: var(--usage-price-bar-width);
-  overflow: hidden;
+  height: 9px;
   border-radius: inherit;
   background: var(--usage-price-bar-color);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
   opacity: 0.82;
-  transition:
-    width 0.2s ease,
-    opacity 0.15s ease;
-}
-.usage-price-bar-fill::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 2px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  transform: translateY(-50%);
-}
-.usage-data-table tbody tr:hover .usage-price-bar-fill {
-  opacity: 1;
+  transition: width 0.2s ease;
 }
 .usage-price-bar-empty {
   display: inline-block;
-  width: 180px;
+  width: 100%;
   color: #9aa5b5;
   text-align: center;
 }
@@ -897,10 +870,6 @@
     min-width: 180px;
     width: 180px;
   }
-  .usage-price-bar,
-  .usage-price-bar-empty {
-    width: 152px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -974,14 +943,27 @@
 
 /* 完整价格页：固定列宽避免全量明细随窗口宽度逐格重新测量。 */
 .pricing-directory .usage-data-table {
-  --pricing-identity-width: 320px;
+  --pricing-platform-width: 180px;
+  --pricing-price-width: 112px;
+  --pricing-plan-width: 150px;
+  --pricing-model-width: 210px;
+  --pricing-visual-width: 180px;
+  --pricing-score-width: 108px;
   table-layout: fixed;
-  width: calc(2325px + var(--pricing-identity-width));
   min-width: 100%;
 }
-@media (max-width: 800px), (pointer: coarse) {
+@media (max-width: 1100px) {
   .pricing-directory .usage-data-table {
-    --pricing-identity-width: 340px;
+    --pricing-platform-width: 128px;
+    --pricing-price-width: 88px;
+    --pricing-model-width: 160px;
+  }
+}
+@media (max-width: 650px) {
+  .pricing-directory .usage-data-table {
+    --pricing-platform-width: 92px;
+    --pricing-price-width: 60px;
+    --pricing-model-width: 76px;
   }
 }
 .pricing-directory .usage-chart-card {
@@ -1040,24 +1022,49 @@
   padding: 8px 10px;
 }
 .pricing-directory [data-comparison-col='vendor'] {
-  width: var(--pricing-identity-width);
+  width: var(--pricing-platform-width);
   white-space: normal;
 }
-.pricing-directory th[data-comparison-col='price'] {
-  width: 160px;
+.pricing-directory [data-comparison-col='price'] {
+  width: var(--pricing-price-width);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .pricing-directory th[data-comparison-col='model'] {
-  width: 235px;
+  width: var(--pricing-model-width);
+}
+.pricing-directory th[data-comparison-col='plan'] {
+  width: var(--pricing-plan-width);
 }
 .pricing-directory th[data-comparison-col='tokenConsumptionRate'] {
   width: 130px;
+}
+.pricing-directory th[data-comparison-col='valueMultiple'] {
+  width: 112px;
+}
+.pricing-directory .value-multiple-button {
+  width: auto;
+  min-width: var(--control-compact-height);
+  height: var(--control-compact-height);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.pricing-directory .value-multiple-button > span {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
 }
 .pricing-directory
   th:is([data-comparison-col='unitPriceCnyPerM'], [data-comparison-col='priceIndexCnyPerM']) {
   width: 130px;
 }
 .pricing-directory th[data-comparison-col='unitPriceVisual'] {
-  width: 200px;
+  width: var(--pricing-visual-width);
 }
 .pricing-directory th[data-comparison-col='apiPricing'] {
   width: 280px;
@@ -1069,47 +1076,111 @@
 .pricing-directory th[data-comparison-col='monthlyTokenInM'] {
   width: 120px;
 }
-.pricing-directory th[data-comparison-col='artificialAnalysis'] {
-  width: 90px;
-}
-.pricing-directory th[data-comparison-col='deepSWE'] {
-  width: 120px;
+.pricing-directory
+  th:is(
+    [data-comparison-col='artificialAnalysis'],
+    [data-comparison-col='deepSWE'],
+    [data-comparison-col='liveBench'],
+    [data-comparison-col='arena']
+  ) {
+  width: var(--pricing-score-width);
 }
 .pricing-directory th[data-comparison-col='note'] {
   width: 640px;
 }
-.pricing-directory .usage-table-model {
+.pricing-directory :is(.usage-table-model, .usage-table-plan, .usage-platform-link) {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-@media (min-width: 651px) {
-  /* Let the intervening price column scroll away before the model sticks beside the identity. */
-  .pricing-directory .usage-data-table :is(th[data-comparison-col='model'], td.usage-table-model) {
-    position: sticky;
-    left: var(--pricing-identity-width);
-    border-right: 1px solid var(--border-light);
+.pricing-directory
+  .usage-data-table
+  :is([data-comparison-col='price'], [data-comparison-col='model']) {
+  position: sticky;
+}
+.pricing-directory .usage-data-table [data-comparison-col='price'] {
+  left: var(--pricing-platform-width);
+}
+.pricing-directory .usage-data-table [data-comparison-col='model'] {
+  left: calc(var(--pricing-platform-width) + var(--pricing-price-width));
+  border-right: 1px solid var(--border-light);
+}
+.pricing-directory
+  .usage-data-table
+  th:is([data-comparison-col='price'], [data-comparison-col='model']) {
+  z-index: 4;
+}
+.pricing-directory
+  .usage-data-table
+  td:is([data-comparison-col='price'], [data-comparison-col='model']) {
+  z-index: 2;
+}
+.pricing-directory .usage-data-table td.sticky-first {
+  border-right: 0;
+}
+.pricing-directory .usage-table-plan .usage-plan-link {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pricing-directory .usage-table-plan .usage-plan-link:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+.pricing-directory .usage-table-plan .usage-plan-link:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.pricing-directory .usage-platform-link {
+  font-weight: 600;
+}
+@media (max-width: 650px) {
+  /* 收紧固定区内边距，保留名称的文字宽度与置顶按钮命中区。 */
+  .pricing-directory .usage-data-table :is(th, td)[data-comparison-col='vendor'] {
+    padding-inline: 0;
   }
-  .pricing-directory .usage-data-table th[data-comparison-col='model'] {
-    z-index: 4;
+  .pricing-directory .usage-data-table :is(th, td)[data-comparison-col='price'] {
+    padding-inline: 2px;
   }
-  .pricing-directory .usage-data-table td.usage-table-model {
-    z-index: 2;
+  .pricing-directory .usage-data-table :is(th, td)[data-comparison-col='model'] {
+    padding-inline: 1px;
+  }
+  .pricing-directory .usage-data-table th .table-sort-button {
+    white-space: normal;
+  }
+  .pricing-directory .usage-table-price-label {
+    display: inline-block;
+    width: 2em;
+    vertical-align: middle;
   }
 }
 .pricing-directory .usage-table-note {
   min-width: 0;
 }
+.pricing-directory .usage-note-preview:not(.is-expanded) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.pricing-directory .usage-note-preview:not(.is-expanded) .usage-note-text {
+  flex: 1;
+  min-width: 0;
+}
+.pricing-directory .usage-note-preview.is-clamped:not(.is-expanded) .usage-note-text {
+  -webkit-line-clamp: 1;
+}
+.pricing-directory .usage-note-preview:not(.is-expanded) .usage-note-toggle {
+  flex-shrink: 0;
+  margin-top: 0;
+}
 .price-identity {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
+  gap: 4px;
 }
 .price-identity > div {
   min-width: 0;
-}
-.price-identity > .ui-help {
-  flex: 0 0 auto;
-  margin-left: auto;
+  align-self: center;
 }
 .price-identity .ui-icon-button {
   flex-shrink: 0;
@@ -1120,9 +1191,6 @@
   flex-wrap: wrap;
   gap: 3px 7px;
   overflow-wrap: anywhere;
-}
-.price-identity-title > span:not(.platform-featured-badge) {
-  color: var(--text-secondary);
 }
 .price-identity-meta {
   display: flex;
@@ -1192,7 +1260,7 @@
 .pricing-directory .pricing-chart-group {
   --chart-inline-padding: 22px;
   min-width: 0;
-  padding: 20px var(--chart-inline-padding) 14px;
+  padding: 0 var(--chart-inline-padding) 14px;
   background: #fff;
   border: 1px solid #dfe5ed;
   border-radius: 12px;
@@ -1239,7 +1307,8 @@
   position: absolute;
   z-index: -2;
   top: -8px;
-  height: 8px;
+  /* Cover the 8px gap and the 10px rounded corners so the chart border cannot peek through. */
+  height: 18px;
   left: calc(-1 * var(--chart-inline-padding) - 1px);
   right: calc(-1 * var(--chart-inline-padding) - 1px);
   background: var(--bg-primary);
@@ -1424,7 +1493,7 @@
 @media (max-width: 800px) {
   .pricing-directory .pricing-chart-group {
     --chart-inline-padding: 10px;
-    padding: 16px var(--chart-inline-padding) 10px;
+    padding: 0 var(--chart-inline-padding) 10px;
   }
   .pricing-directory .pricing-chart-group > .usage-chart-card {
     padding: 16px 0 10px;
@@ -1458,46 +1527,25 @@
     flex-basis: 100%;
   }
 }
-/* 固定价格列宽继续由原规则管理；总宽度随实际可见评分列计算。 */
+/* 明细始终显示一项评分，列宽与总宽共用同一变量，切换时保持布局稳定。 */
 .pricing-directory .usage-data-table {
-  --score-aa: 0px;
-  --score-swe: 0px;
-  --score-live: 0px;
-  --score-arena: 0px;
   --extra-width: 0px;
   width: calc(
-    1875px + var(--extra-width) + var(--score-aa) + var(--score-swe) + var(--score-live) +
-      var(--score-arena)
+    var(--pricing-platform-width) + var(--pricing-price-width) + var(--pricing-model-width) +
+      var(--pricing-visual-width) + var(--pricing-plan-width) + 1002px + var(--extra-width) +
+      var(--pricing-score-width)
   );
 }
 #pricingPage.show-all-columns .usage-data-table {
-  --extra-width: 500px;
+  --extra-width: 760px;
 }
+#pricingPage:not(.show-all-columns) [data-comparison-col='tokenConsumptionRate'],
+#pricingPage:not(.show-all-columns) [data-comparison-col='priceIndexCnyPerM'],
 #pricingPage:not(.show-all-columns) [data-comparison-col='fiveHourTokenInM'],
 #pricingPage:not(.show-all-columns) [data-comparison-col='weeklyTokenInM'],
 #pricingPage:not(.show-all-columns) [data-comparison-col='apiPricing'] {
   display: none;
 }
-.pricing-directory
-  .usage-data-table:has(th[data-comparison-col='artificialAnalysis']:not([hidden])) {
-  --score-aa: 90px;
-}
-.pricing-directory .usage-data-table:has(th[data-comparison-col='deepSWE']:not([hidden])) {
-  --score-swe: 120px;
-}
-.pricing-directory .usage-data-table:has(th[data-comparison-col='liveBench']:not([hidden])) {
-  --score-live: 110px;
-}
-.pricing-directory .usage-data-table:has(th[data-comparison-col='arena']:not([hidden])) {
-  --score-arena: 130px;
-}
-.pricing-directory th[data-comparison-col='liveBench'] {
-  width: 110px;
-}
-.pricing-directory th[data-comparison-col='arena'] {
-  width: 130px;
-}
-
 .price-chart-actions button,
 .price-chart-export {
   min-height: var(--control-compact-height);

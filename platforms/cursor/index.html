@@ -2,16 +2,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=29c69035dc","plans.json":"/plans.json?v=493ad94832","models.json":"/models.json?v=0dea239138","config.json":"/config.json?v=cedd56011e","featured-catalog.json":"/featured-catalog.json?v=64e6a42b1e","changes.json":"/changes.json?v=3db0261529"}</script>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/event-collect.js?v=e3ae87fa58" defer></script>
-<script src="/scripts/event-collect-config.js?v=debe2af1eb" defer></script>
-<script src="/scripts/event-collect-site.js?v=ff7988b519" defer></script>
-<script src="/scripts/ui-core.js?v=baabc2df1d"></script>
-<script src="/scripts/ui-help.js?v=f49f233d60"></script>
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
-<script src="/scripts/site-navigation.js?v=642c426f18" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
 <script src="/scripts/change-notices.js?v=57cae05299"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
@@ -29,17 +25,17 @@
   <meta name="twitter:title" content="Cursor：新旧套餐、第三方模型费用与接入指南 - Coding Plan">
   <meta name="twitter:description" content="比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/cursor/","url":"https://codingplan.fyi/platforms/cursor/","name":"Cursor：新旧套餐、第三方模型费用与接入指南 - Coding Plan","description":"比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。","inLanguage":"zh-CN","datePublished":"2026-10-13","dateModified":"2026-11-25","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Cursor","item":"https://codingplan.fyi/platforms/cursor/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/cursor/","url":"https://codingplan.fyi/platforms/cursor/","name":"Cursor：新旧套餐、第三方模型费用与接入指南 - Coding Plan","description":"比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。","inLanguage":"zh-CN","datePublished":"2026-10-13","dateModified":"2026-11-27","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Cursor","item":"https://codingplan.fyi/platforms/cursor/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=9a8d61c051">
-<link rel="stylesheet" href="/styles/tool-page.css?v=a470a974f3">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=2b0e57dfea">
-<link rel="stylesheet" href="/styles/design-system.css?v=fce58cf28f">
-<link rel="stylesheet" href="/styles/ui-components.css?v=0df58d0396">
-<link rel="stylesheet" href="/styles/ui-help.css?v=735be58543">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=8315d843fb">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -97,11 +93,11 @@
     <header class="guide-hero">
       <div class="guide-hero-copy">
 
-        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/cursor/assets/logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>Cursor</h1></div>
+        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/cursor/assets/official-logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>Cursor</h1></div>
         <div class="guide-facts" aria-label="平台速览"><span class="guide-fact" data-guide-fact="price">含免费档 · $8/月起</span><span class="guide-fact" data-guide-fact="models">19 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="需境外网络或境外支付条件，购买前请确认所在地与结算方式">需境外网络或支付</span></div>
         <p class="guide-lead">Cursor 将 AI 编程编辑器与本地/云端 Agent 深度集成在同一工作流中。新 X Subscription 按周共享 Grok 与 Composer 额度，Claude、GPT、Gemini 等第三方模型从首个请求起另付费，不包含在订阅月费内。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=cursor">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=cursor">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqcursor">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-11-25">2026-11-25</time><span>·</span>套餐与模型记录 <time datetime="2026-11-23">2026-11-23</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-11-27">2026-11-27</time><span>·</span>套餐与模型记录 <time datetime="2026-11-23">2026-11-23</time></p>
       </div>
 
     </header>
@@ -217,15 +213,15 @@
 <p>Auto 模式与子 Agent 可能自动路由到需另付费的第三方模型，日常建议在用量明细中检查真实调用模型，避免月尾出现意外额外账单。</p>
 </section>
 <section id="related" class="guide-section"><h2>继续比较</h2><p>如果更偏好原生命令行 Agent 订阅，可继续比较 <strong>Codex</strong> 与 <strong>Claude Code</strong>；如果看重按美元 Credits 在多模型间切换，可查看 <strong>Command Code</strong>。它们与 Cursor 的编辑器工作流、周共享池和第三方费用构成不同。</p>
-<div class="guide-related"><a class="guide-related-card" href="/platforms/codex/"><strong>Codex</strong><span>比较 Codex Free、Go、Plus 与 Pro $100/$200/$500 价格、GPT-6.2/Terra 权限、Fast/Ultrafast 消耗倍率与个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/claude/"><strong>Claude Code</strong><span>比较 Claude Pro（$20）、Max（$100）与 Ultra（$200）个人订阅价格、已验证 Ultra 五小时规则、Fable 额度边界与官方登录方式。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/command-code/"><strong>Command Code</strong><span>比较 Command Code Go、GOAT、Pro 与 Max 10×/20× 订阅价格、模型美元 Credits 额度、客户端限制与个人选档建议。</span><span>阅读平台介绍 →</span></a></div></section>
+<div class="guide-related"><a class="guide-related-card" href="/platforms/codex/"><strong>Codex</strong><span>比较 Codex Free、Go、Plus 与 Pro $100/$200/$500 价格、GPT-6.2/Terra 权限、Fast/Ultrafast 消耗倍率与个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/claude/"><strong>Claude Code</strong><span>比较 Claude Pro（$20）、Max（$100）与 Ultra（$200）个人订阅价格、已验证 Ultra 五小时规则、Fable 额度边界与官方登录方式。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/command-code/"><strong>Command Code</strong><span>比较 Command Code Go、GOAT、Pro 与 Max 10×/20× 订阅价格、模型美元 Credits 额度、客户端限制与个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/google-ai/"><strong>Google AI / Gemini / Antigravity</strong><span>比较 Google AI / Gemini / Antigravity 免费个人版（$0）、Pro（$19.99/月）、Ultra 5×（$99.99/月）与 Ultra 20×（$199.99/月）价格、Gemini 与 Claude 双池参考用量及个人选档建议。</span><span>阅读平台介绍 →</span></a></div><div class="guide-related-more" aria-label="更多相关平台"><span class="guide-related-more-label">更多相关平台：</span><a class="guide-related-chip" href="/platforms/qoder-cn/">Qoder 国内版</a><a class="guide-related-chip" href="/platforms/qoder-intl/">Qoder 国际版</a><a class="guide-related-chip" href="/platforms/trae-cn/">TRAE 国内版</a><a class="guide-related-chip" href="/platforms/trae-intl/">TRAE 国际版</a></div></section>
 <section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://cursor.com/pricing">Cursor 官网与当前价格</a><span>查看新个人订阅和开通入口。</span></li><li><a href="https://x.ai/news/x-subscription">X Subscription 发布与存量规则</a><span>区分新周共享池、第三方另付费和旧订阅保留。</span></li><li><a href="https://cursor.com/docs/models-and-pricing">Cursor 模型及逐档价格</a><span>模型费率与旧套餐表须结合新公告理解。</span></li><li><a href="https://cursor.com/help/account-and-billing/pricing">旧套餐价格与地区方案</a><span>Pro 系列与印度 Start 的存量参考。</span></li><li><a href="https://cursor.com/docs/cli/overview">Cursor CLI</a><span>查看终端与无界面任务方式。</span></li><li><a href="https://cursor.com/docs/sdk/typescript">Cursor SDK</a><span>官方 Agent SDK 的权限与使用说明。</span></li></ul><p>套餐价格与权益以官方当前页面和账户通知为准；新订阅与存量订阅规则不同，请按自身账户类型核对。</p>
 </section></main>
     </div>
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=f47a3666c1"></script>
-<script src="/scripts/sticky-table-header.js?v=1f55658880"></script>
+<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
+<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

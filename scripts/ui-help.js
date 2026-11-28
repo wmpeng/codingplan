@@ -26,8 +26,28 @@
       clearTimeout(closeTimer);
       closeTimer = null;
     };
-    const buttonFor = (target) => target?.closest?.('.ui-help-button');
-    const content = (button) => doc.getElementById(button.getAttribute('aria-controls'));
+    const isHarness = (node) => node?.matches?.('[data-harness-api]');
+    const buttonFor = (target) =>
+      target?.closest?.(
+        '.ui-help-button, [data-harness-api][data-harness-tooltip], [data-harness-api][title]'
+      );
+    const ensureHarnessTip = () => {
+      let tip = doc.getElementById('uiHarnessTooltip');
+      if (!tip && doc.body) {
+        tip = doc.createElement('span');
+        tip.className = 'ui-help-content ui-harness-tooltip';
+        tip.id = 'uiHarnessTooltip';
+        tip.setAttribute('popover', 'auto');
+        tip.setAttribute('role', 'tooltip');
+        doc.body.append(tip);
+      }
+      return tip;
+    };
+    const content = (button) =>
+      isHarness(button)
+        ? ensureHarnessTip()
+        : doc.getElementById(button.getAttribute('aria-controls'));
+    const anchorWrap = (button) => button?.closest?.('.ui-help') || button;
     const place = () => {
       if (!active?.isConnected) {
         active = null;
@@ -35,6 +55,7 @@
       }
       const box = active.getBoundingClientRect(),
         tip = content(active);
+      if (!tip) return;
       const scrollTop = tip.scrollTop;
       const view = doc.defaultView.visualViewport;
       const left = view?.offsetLeft || 0,
@@ -57,7 +78,8 @@
       if (active) {
         const tip = content(active);
         if (tip?.matches(':popover-open')) tip.hidePopover();
-        active.setAttribute('aria-expanded', 'false');
+        if (isHarness(active)) active.removeAttribute('aria-describedby');
+        else active.setAttribute('aria-expanded', 'false');
       }
       active = null;
       pinned = false;
@@ -65,21 +87,31 @@
     const show = (button) => {
       cancelClose();
       if (active !== button) close();
-      active = button;
       const tip = content(button);
+      if (!tip) return;
+      if (isHarness(button)) {
+        const text = button.dataset.harnessTooltip || button.getAttribute('title') || '';
+        if (!text) return;
+        button.dataset.harnessTooltip = text;
+        if (button.hasAttribute('title')) button.removeAttribute('title');
+        tip.textContent = text;
+        button.setAttribute('aria-describedby', tip.id);
+      } else {
+        button.setAttribute('aria-expanded', 'true');
+      }
+      active = button;
       if (!tip.matches(':popover-open')) tip.showPopover();
-      button.setAttribute('aria-expanded', 'true');
       place();
     };
     doc.addEventListener('pointerover', (event) => {
       if (event.pointerType !== 'mouse') return;
       const b = buttonFor(event.target);
       if (b) show(b);
-      else if (active?.closest('.ui-help').contains(event.target)) cancelClose();
+      else if (active && anchorWrap(active).contains(event.target)) cancelClose();
     });
     doc.addEventListener('pointerout', (event) => {
       if (!active || pinned || event.pointerType !== 'mouse') return;
-      const wrap = active.closest('.ui-help');
+      const wrap = anchorWrap(active);
       if (
         wrap.contains(event.target) &&
         !wrap.contains(event.relatedTarget) &&
@@ -97,8 +129,8 @@
       if (
         active &&
         !pinned &&
-        active.closest('.ui-help').contains(event.target) &&
-        !active.closest('.ui-help').contains(event.relatedTarget)
+        anchorWrap(active).contains(event.target) &&
+        !anchorWrap(active).contains(event.relatedTarget)
       )
         close();
     });
@@ -106,7 +138,7 @@
       if (
         event.target.closest('[data-ui-help-close]') &&
         active &&
-        content(active).contains(event.target)
+        content(active)?.contains(event.target)
       ) {
         const button = active;
         button.focus({ preventScroll: true });
@@ -121,7 +153,7 @@
           show(b);
           pinned = true;
         }
-      } else if (active && !active.closest('.ui-help').contains(event.target)) close();
+      } else if (active && !anchorWrap(active).contains(event.target)) close();
     });
     doc.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && active) {

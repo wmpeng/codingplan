@@ -152,6 +152,60 @@ test('图片输入筛选不纳入纯音频、图片输出、旧布尔标记或�
   );
 });
 
+test('只看在售默认关闭，开启后隐藏无在售置顶并保留存储，关闭恢复', () => {
+  const counts = new Map([
+    ['ordinary', 2],
+    ['featured-a', 1],
+    ['featured-b', 0],
+    ['pinned', 0],
+  ]);
+  const values = new Map(),
+    storage = {
+      getItem: (key) => values.get(key),
+      setItem: (key, value) => values.set(key, value),
+    };
+  Directory.writePins(storage, ['pinned', 'ordinary']);
+  const pins = Directory.readPins(storage, models);
+  const select = (state) => Directory.select(models, groups, state, pins, counts);
+  assert.equal(select({}).visible.length, models.length);
+  const onSale = select({ onSale: true });
+  assert.deepEqual(
+    onSale.visible.map((model) => model.slug),
+    ['ordinary', 'featured-a']
+  );
+  assert.equal(Directory.countLabel(onSale), '符合条件 2 个 · 置顶 1 个');
+  const filtered = select({ onSale: true, query: 'missing', imageInput: true, mainland: true });
+  assert.deepEqual(
+    filtered.visible.map((model) => model.slug),
+    ['ordinary']
+  );
+  assert.equal(Directory.countLabel(filtered), '符合条件 0 个 · 置顶 1 个');
+  assert.deepEqual(Directory.readPins(storage, models), ['pinned', 'ordinary']);
+  const restored = select({ onSale: false });
+  assert.equal(restored.visible.length, models.length);
+  assert.equal(restored.pinned.has('pinned'), true);
+});
+
+test('全部和单组精选暂停只看在售，关闭精选恢复原条件及置顶过滤', () => {
+  const counts = new Map([['featured-a', 1]]);
+  const pins = ['pinned'];
+  const state = { onSale: true };
+  for (const featuredMode of ['all', 'featured']) {
+    const featured = Directory.select(models, groups, { ...state, featuredMode }, pins, counts);
+    assert.deepEqual(
+      featured.visible.map((model) => model.slug),
+      ['pinned', 'featured-a', 'featured-b']
+    );
+    assert.equal(Directory.countLabel(featured), '精选 2 个 · 置顶 1 个');
+  }
+  const restored = Directory.select(models, groups, { ...state, featuredMode: '' }, pins, counts);
+  assert.deepEqual(
+    restored.visible.map((model) => model.slug),
+    ['featured-a']
+  );
+  assert.equal(Directory.countLabel(restored), '符合条件 1 个');
+});
+
 test('模型置顶独立持久化，失效值和存储失败不会破坏目录', () => {
   const values = new Map(),
     storage = {
@@ -191,6 +245,15 @@ test('模型收录平台数排除下架套餐及平台，保留受限渠道并�
       ])
     ),
   };
+  const counts = new Map(
+    models.map((model) => [model.slug, Catalog.modelPlatformCount(model, context)])
+  );
+  assert.deepEqual(
+    Directory.select(models, groups, { onSale: true }, [], counts).visible.map(
+      (model) => model.slug
+    ),
+    ['ordinary']
+  );
   const html = Catalog.modelCard(models[0], context);
   assert.match(html, /2 个平台收录/);
   assert.doesNotMatch(html, /data-model-pin|model-featured-badge/);
@@ -270,4 +333,68 @@ test('模型双向排序保留置顶和精选层级、未知评分排后，收�
     'ordinary',
     'unknown',
   ]);
+});
+
+test('0平台模型不输出死链，区分纯按量与订阅+按量平台计数，支持大陆可用筛选', () => {
+  const zeroHtml = Catalog.modelCard(
+    { slug: 'none', name: 'None', scores: {} },
+    {
+      planModels: [],
+      planBySlug: new Map(),
+      platformBySlug: new Map(),
+    }
+  );
+  assert.match(zeroHtml, /暂无在售平台收录/);
+  assert.doesNotMatch(zeroHtml, /\/(plans|pricing)\//);
+
+  const plans = [
+    { slug: 'sub1', platformSlug: 'p1', billingMode: 'subscription', planStatus: 'open' },
+    { slug: 'api1', platformSlug: 'p2', billingMode: 'payg', planStatus: 'open' },
+  ];
+  const ctx = {
+    planModels: plans.map((plan) => ({ modelSlug: 'mixed', planSlug: plan.slug })),
+    planBySlug: new Map(plans.map((plan) => [plan.slug, plan])),
+    platformBySlug: new Map([
+      ['p1', { platformStatus: 'open' }],
+      ['p2', { platformStatus: 'open' }],
+    ]),
+  };
+  const mixedCard = Catalog.modelCard({ slug: 'mixed', name: 'Mixed', scores: {} }, ctx);
+  assert.match(mixedCard, /2 个平台收录（1 个订阅）· 查看套餐/);
+  assert.match(mixedCard, /比较价格与额度（含按量）/);
+
+  const apiOnlyCtx = {
+    ...ctx,
+    planModels: [{ modelSlug: 'api-only', planSlug: 'api1' }],
+  };
+  const apiOnlyCard = Catalog.modelCard(
+    { slug: 'api-only', name: 'ApiOnly', scores: {} },
+    apiOnlyCtx
+  );
+  assert.doesNotMatch(apiOnlyCard, /\/plans\//);
+  assert.match(apiOnlyCard, /1 个按量 API 平台 · 比较价格与额度/);
+
+  const tableRows = Directory.tableRowsHtml(
+    {
+      visible: [
+        { slug: 'none', name: 'None', scores: {} },
+        { slug: 'mixed', name: 'Mixed', scores: {} },
+      ],
+      pinned: new Set(),
+      featured: new Set(),
+    },
+    ctx
+  );
+  assert.match(tableRows, /暂无在售方案/);
+  assert.match(tableRows, /订阅套餐（1）→/);
+
+  const domModels = [
+    { slug: 'cn', name: 'CN', supportsDomestic: true, scores: {} },
+    { slug: 'intl', name: 'Intl', supportsDomestic: false, scores: {} },
+    { slug: 'unk', name: 'Unk', supportsDomestic: null, scores: {} },
+  ];
+  assert.deepEqual(
+    Directory.select(domModels, [], { mainland: true }).visible.map((m) => m.slug),
+    ['cn']
+  );
 });

@@ -52,7 +52,7 @@ test('所有符合条件的套餐和API关系都保留，筛选不能跨套餐�
   for (const patch of [
     {},
     { platformSlugs: null, modelSlugs: null },
-    { modelSlugs: ['gpt-6-sol'] },
+    { modelSlugs: [preset.groups[0].modelSlugs[0]] },
     { budgetCny: { max: 100, min: null }, monthlyTokenRange: { min: 100, max: null } },
     { platformStatusMax: 'delisted', includeDiscontinued: true },
   ]) {

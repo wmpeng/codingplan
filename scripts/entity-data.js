@@ -42,7 +42,9 @@
     const supported = partial || value === true;
     const label = supported ? '可用于其他智能体框架' : '不可用于其他智能体框架';
     const status = supported ? 'true' : 'false';
-    return `<span class="harness-api-badge" data-harness-api="${status}" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">${label}</span>`;
+    const tipText =
+      '指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准';
+    return `<span class="harness-api-badge" data-harness-api="${status}" tabindex="0" title="${tipText}" data-harness-tooltip="${tipText}">${label}</span>`;
   }
 
   function platformHarnessApiBadge(platform, plans) {
@@ -255,6 +257,103 @@
     return plan.firstMonthPrice === 0 ? value : null;
   }
 
+  function contextRange(value) {
+    const amount = (n, unit) => Number(n) * (unit === 'M' ? 1e6 : 1e3);
+    const edge = /^(≤|>)(\d+(?:\.\d+)?)([KM])$/.exec(value || '');
+    if (edge) {
+      const n = amount(edge[2], edge[3]);
+      return edge[1] === '≤' ? [0, n, null] : [n, Infinity, null];
+    }
+    const middle = /^(\d+(?:\.\d+)?)([KM])<(输入|上下文)≤(\d+(?:\.\d+)?)([KM])$/.exec(value || '');
+    if (!middle) return null;
+    const lower = amount(middle[1], middle[2]),
+      upper = amount(middle[4], middle[5]);
+    return lower < upper ? [lower, upper, middle[3]] : null;
+  }
+
+  function includesContext(reference, requested) {
+    if (!reference) return true;
+    const outer = contextRange(reference),
+      inner = contextRange(requested);
+    return !!(
+      outer &&
+      inner &&
+      !(outer[2] && inner[2] && outer[2] !== inner[2]) &&
+      inner[0] >= outer[0] &&
+      inner[1] <= outer[1]
+    );
+  }
+
+  function sameTierCondition(key, left, right) {
+    if (key === 'contextTier' && (left || right)) {
+      const a = contextRange(left),
+        b = contextRange(right);
+      return !!(a && b && a.every((value, index) => value === b[index]));
+    }
+    const missing = key === 'serviceTier' ? '标准' : null;
+    return (left ?? missing) === (right ?? missing);
+  }
+
+  function officialReferenceTier(model, relation = {}) {
+    const reference = model?.officialPricing;
+    const fallback = reference?.tiers?.find((tier) => tier.id === reference.defaultTierId);
+    if (!fallback) return null;
+    const time = relation.timeTier ?? fallback.timeTier;
+    const context = relation.contextTier ?? fallback.contextTier;
+    const service = relation.serviceTier ?? fallback.serviceTier ?? '标准';
+    let candidates = reference.tiers.filter(
+      (tier) =>
+        (!tier.timeTier || tier.timeTier === time) &&
+        includesContext(tier.contextTier, context) &&
+        (tier.serviceTier ?? '标准') === service
+    );
+    // Prefer explicit matching conditions to wider, otherwise applicable quotes.
+    for (const [key, value] of [
+      ['timeTier', time],
+      ['contextTier', context],
+    ]) {
+      const exact = candidates.filter((tier) => sameTierCondition(key, tier[key], value));
+      if (exact.length) candidates = exact;
+    }
+    // Array order only resolves options within the same billing conditions (e.g. cache TTL).
+    const first = candidates[0];
+    if (
+      !first ||
+      candidates.some((tier) =>
+        ['timeTier', 'contextTier', 'serviceTier'].some(
+          (key) => !sameTierCondition(key, tier[key], first[key])
+        )
+      )
+    )
+      return null;
+    return candidates.find((tier) => tier.id === fallback.id) || first;
+  }
+
+  function referenceUnitPrice(tier) {
+    const price = tier?.unitPriceCnyPerM;
+    return typeof price === 'number' && Number.isFinite(price) && price >= 0 ? price : null;
+  }
+
+  function officialReferenceUnitPrice(model, relation) {
+    return referenceUnitPrice(officialReferenceTier(model, relation));
+  }
+
+  function comparisonValueMultiple(point) {
+    const reference = point?.officialUnitPriceCnyPerM;
+    const price = point?.unitPriceCnyPerM;
+    if (
+      typeof reference !== 'number' ||
+      !Number.isFinite(reference) ||
+      reference < 0 ||
+      typeof price !== 'number' ||
+      !Number.isFinite(price) ||
+      price <= 0
+    )
+      return null;
+    const multiple = reference / price;
+    return Number.isFinite(multiple) ? multiple : null;
+  }
+
   // Start from regular-price source points on every conversion; never compound
   // discounts or mutate quotas, budget prices, API quotes or entity records.
   function withComparisonPriceBasis(points, context, basis) {
@@ -287,6 +386,7 @@
       if (!plan || !model) continue;
       const platform = context.platformBySlug.get(plan.platformSlug);
       if (!platform) continue;
+      const referenceTier = officialReferenceTier(model, relation);
       const usage = relation.usage || {};
       const unit = displayNumber(usage.unitPriceCnyPerM);
       const windows = displayWindows(usage);
@@ -297,9 +397,12 @@
       }
       const billingMode = plan.billingMode;
       const fee = displayNumber(plan.firstMonthPrice);
+      const regularFee = displayNumber(plan.monthlyPrice);
       const displayCurrency = plan.currency || '¥';
       const rate = currencyRate(displayCurrency, usdToCnyRate);
       const monthlyFeeCny = fee !== null && rate ? Math.round(fee * rate * 1e6) / 1e6 : null;
+      const regularMonthlyFeeCny =
+        regularFee !== null && rate ? Math.round(regularFee * rate * 1e6) / 1e6 : null;
       if (
         !options?.includeUnknown &&
         (billingMode === 'payg' ? !unit : !((monthlyFeeCny && windows.monthly) || unit))
@@ -310,18 +413,34 @@
         platformSlug: platform.slug,
         planSlug: plan.slug,
         modelSlug: model.slug,
+        timeTier: relation.timeTier ?? null,
+        contextTier: relation.contextTier ?? null,
+        serviceTier: relation.serviceTier ?? null,
         platformName: platform.name,
         planName: plan.name,
         ...billingPresentation(model, relation),
         multimodal: model.multimodal,
         scores: comparisonScores(model.scores),
         tokenConsumptionRate: displayNumber(model.tokenConsumptionRate),
+        officialUnitPriceCnyPerM: referenceUnitPrice(referenceTier),
+        officialCacheWriteRatio: referenceTier?.cacheWriteRatio ?? null,
+        officialPricingTierLabel: referenceTier
+          ? [
+              referenceTier.name,
+              referenceTier.contextTier,
+              referenceTier.timeTier,
+              referenceTier.serviceTier,
+            ]
+              .filter(Boolean)
+              .join(' · ')
+          : null,
         billingMode,
         featured: plan.featured,
         supportsHarnessApi: resolveHarnessApi(platform, plan),
         planStatus: plan.planStatus,
         actionUrl: plan.action || platform.action || null,
         originalMonthlyFee: billingMode === 'subscription' ? fee : undefined,
+        regularMonthlyFee: billingMode === 'subscription' ? regularFee : undefined,
         originalCurrency:
           billingMode === 'subscription'
             ? displayCurrency
@@ -339,6 +458,7 @@
               }
             : null,
         monthlyFeeCny: billingMode === 'subscription' ? monthlyFeeCny : undefined,
+        regularMonthlyFeeCny: billingMode === 'subscription' ? regularMonthlyFeeCny : undefined,
         ...(billingMode === 'subscription'
           ? {
               fiveHourTokenInM: windows.fiveHours,
@@ -390,6 +510,9 @@
     buildComparisonPoints,
     displayPriceBasis,
     comparisonUnitPrice,
+    officialReferenceTier,
+    officialReferenceUnitPrice,
+    comparisonValueMultiple,
     withComparisonPriceBasis,
   };
 });

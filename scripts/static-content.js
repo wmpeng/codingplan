@@ -36,12 +36,13 @@
     ...(host.matches?.('[data-static-content]') ? [host] : []),
     ...host.querySelectorAll('[data-static-content]'),
   ];
+  const fallbackNotes = new WeakMap();
   function ready(host = doc) {
     for (const node of nodes(host)) {
       node.removeAttribute('data-static-content');
       node.removeAttribute('data-static-fallback');
-      if (node.previousElementSibling?.matches('[data-static-note]'))
-        node.previousElementSibling.remove();
+      fallbackNotes.get(node)?.remove();
+      fallbackNotes.delete(node);
       node.querySelectorAll('[data-static-disabled]').forEach((control) => {
         control.disabled = false;
         control.removeAttribute('data-static-disabled');
@@ -56,6 +57,7 @@
       note.className = 'tool-muted static-fallback-note';
       note.setAttribute('data-static-note', '');
       note.textContent = '当前显示发布时的默认内容，尚未应用筛选与个人显示设置。';
+      fallbackNotes.set(node, note);
       node.before(note);
     }
   }

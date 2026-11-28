@@ -6,6 +6,8 @@
   'use strict';
   const UI = globalThis.CodingPlanUI || require('./ui-core.js');
   const Scores = globalThis.BenchmarkScores || require('./benchmark-scores.js');
+  const Help =
+    globalThis.CodingPlanHelp || (typeof require === 'function' ? require('./ui-help.js') : null);
   const esc = UI.escapeHtml,
     url = (value) => UI.sanitizeUrl(value, '#');
   function validate(config, context) {
@@ -50,33 +52,58 @@
           : '输入模态待确认';
     return model.modalities.input.map((x) => names[x] || x).join(' / ') + '输入';
   }
+  function modelChannelCounts(model, context) {
+    const all = new Set(),
+      subscription = new Set(),
+      api = new Set();
+    for (const r of context.planModels) {
+      if (r.modelSlug !== model.slug) continue;
+      const p = context.planBySlug.get(r.planSlug);
+      const platform = p && context.platformBySlug.get(p.platformSlug);
+      if (!p || p.planStatus === 'delisted' || !platform || platform.platformStatus === 'delisted')
+        continue;
+      all.add(p.platformSlug);
+      if (p.billingMode === 'payg') api.add(p.platformSlug);
+      else subscription.add(p.platformSlug);
+    }
+    return { total: all.size, subscription: subscription.size, api: api.size };
+  }
   function modelPlatformCount(model, context) {
-    return new Set(
-      context.planModels
-        .filter((r) => r.modelSlug === model.slug)
-        .map((r) => context.planBySlug.get(r.planSlug))
-        .filter((p) => {
-          const platform = p && context.platformBySlug.get(p.platformSlug);
-          return (
-            p && p.planStatus !== 'delisted' && platform && platform.platformStatus !== 'delisted'
-          );
-        })
-        .map((p) => p.platformSlug)
-    ).size;
+    return modelChannelCounts(model, context).total;
+  }
+  function modelCardLinksHtml(model, counts) {
+    if (counts.total === 0) return '<p class="model-offers-empty">暂无在售平台收录</p>';
+    const plansHref = esc(UI.route('plans', { model: model.slug }));
+    const pricingHref = esc(UI.route('pricing', { model: model.slug }));
+    if (counts.subscription === 0)
+      return `<a class="model-price-link model-price-link--solo" href="${pricingHref}">${counts.total} 个按量 API 平台 · 比较价格与额度 →</a>`;
+    if (counts.subscription < counts.total)
+      return `<a class="model-offers-link" href="${plansHref}">${counts.total} 个平台收录（${counts.subscription} 个订阅）· 查看套餐 →</a><a class="model-price-link" href="${pricingHref}">比较价格与额度（含按量）→</a>`;
+    return `<a class="model-offers-link" href="${plansHref}">${counts.total} 个平台收录 · 查看套餐 →</a><a class="model-price-link" href="${pricingHref}">比较价格与额度 →</a>`;
   }
   function modelCard(model, context, options = {}) {
-    const supported = modelPlatformCount(model, context);
+    const counts = modelChannelCounts(model, context);
     const title = options.directory
       ? `<header class="model-card-header"><h3>${esc(model.name)}</h3><div class="model-card-aside">${options.featured ? '<span class="model-featured-badge">精选</span>' : ''}${UI.pinButton({ pinned: options.pinned, label: `${options.pinned ? '取消置顶' : '置顶'} ${model.name}`, attributes: { 'data-model-pin': model.slug } })}</div></header>`
       : `<h3>${esc(model.name)}</h3>`;
-    return `<article class="model-card${options.featured ? ' is-featured' : ''}${options.pinned ? ' is-pinned' : ''}" data-model-slug="${esc(model.slug)}">${title}<p class="model-modality">${esc(modalities(model))}</p><div class="model-scores">${Scores.keys.map((key) => Scores.cardHtml(model, key, context.benchmarks?.[key])).join('')}</div><a class="model-offers-link" href="${esc(UI.route('plans', { model: model.slug }))}">${supported} 个平台收录 · 查看套餐 →</a><a class="model-price-link" href="${esc(UI.route('pricing', { model: model.slug }))}">比较价格与额度 →</a></article>`;
+    return `<article class="model-card${options.featured ? ' is-featured' : ''}${options.pinned ? ' is-pinned' : ''}" data-model-slug="${esc(model.slug)}">${title}<p class="model-modality">${esc(modalities(model))}</p><div class="model-scores">${Scores.keys.map((key) => Scores.cardHtml(model, key, context.benchmarks?.[key])).join('')}</div>${modelCardLinksHtml(model, counts)}</article>`;
   }
   function modelGroups(config, context) {
     return config.groups
-      .map(
-        (g) =>
-          `<section class="featured-model-group"><div class="section-heading"><div class="featured-model-group-title"><h3>${esc(g.title)}</h3><span class="featured-model-group-description">${g.id === 'sota-models' ? '复杂任务 · 能力优先' : '日常高频 · 性价比优先'}</span></div><span>${g.modelSlugs.length} 个模型</span></div><div class="model-grid">${g.modelSlugs.map((s) => modelCard(context.modelBySlug.get(s), context)).join('')}</div></section>`
-      )
+      .map((g) => {
+        const isFlagship = g.id === 'sota-models';
+        const desc = isFlagship ? '复杂任务 · 能力优先' : '日常高频 · 性价比优先';
+        const helpHtml = Help
+          ? Help.html(
+              `featured-group-${g.id}-help`,
+              `${g.title}说明`,
+              isFlagship
+                ? '头部级模型指综合能力处于当前第一梯队的主力模型，通常适合复杂架构、多文件重构与高难度推理。'
+                : '甜品级模型指综合能力与单位成本更均衡的高性价比模型，通常适合日常高频编码与大吞吐任务。'
+            )
+          : '';
+        return `<section class="featured-model-group"><div class="section-heading"><div class="featured-model-group-title"><h3>${esc(g.title)}</h3><span class="featured-model-group-description">${desc}</span>${helpHtml}</div><span>${g.modelSlugs.length} 个模型</span></div><div class="model-grid">${g.modelSlugs.map((s) => modelCard(context.modelBySlug.get(s), context)).join('')}</div></section>`;
+      })
       .join('');
   }
   function points(context, config) {
@@ -91,7 +118,7 @@
     }));
   }
   function presetTableOptions(options = {}) {
-    return { limit: 6, modelFilter: true, ...options };
+    return { limit: 5, modelFilter: true, ...options };
   }
   function mountTables(host, preset, context, config, options = {}) {
     const Comparison = globalThis.ModelComparisonCore || require('./model-comparison-core.js');
@@ -194,6 +221,7 @@
     validate,
     score,
     modalities,
+    modelChannelCounts,
     modelPlatformCount,
     modelCard,
     modelGroups,

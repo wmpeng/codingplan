@@ -25,7 +25,7 @@ const views = [
     name: 'platforms',
     options: { mode: 'full', view: 'platforms' },
     platformSlugs: null,
-    modelSlugs: [],
+    modelSlugs: null,
     history: false,
     max: 'restricted',
     planOnly: false,
@@ -33,8 +33,8 @@ const views = [
   {
     name: 'plans',
     options: { mode: 'full', view: 'plans' },
-    platformSlugs: [],
-    modelSlugs: [],
+    platformSlugs: null,
+    modelSlugs: null,
     history: false,
     max: 'delisted',
     planOnly: true,
@@ -149,4 +149,29 @@ test('目录全选模型与不限等价，严格同时支持和部分选择不�
     assert.deepEqual(Filters.catalogModelSelection(selected, 'any', []), selected);
     assert.equal(JSON.stringify(selected), before);
   }
+});
+
+test('价格页静态快照与浏览器默认初始态保持逐条一致', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const E = require('./entity-data');
+  const Snapshots = require('../../scripts/codingplan/tool-snapshots');
+  const read = (n) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', n + '.json'), 'utf8'));
+  const config = read('config');
+  const preset = read('featured-catalog');
+  const context = E.buildContext(read('platforms'), read('plans'), read('models'));
+  context.modelGroups = preset.groups;
+  context.featuredPlatformSlugs = preset.platformSlugs;
+  const snapshot = Snapshots.pricingSelection(context, config);
+  const browserDefault = Filters.createPricingDefaultState(context, config, 'yi');
+  const browserMatched = require('./model-comparison-core').cheapestServiceRows(
+    Filters.filterPoints(snapshot.points, browserDefault, {
+      context,
+      usdToCnyRate: config.usdToCnyRate,
+    })
+  );
+  assert.deepEqual(
+    snapshot.matched.map((p) => p.slug),
+    browserMatched.map((p) => p.slug)
+  );
 });

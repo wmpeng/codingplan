@@ -4,17 +4,17 @@ const N = require('./number-display.js');
 const M = require('./model-comparison-core.js');
 const F = require('./filter-state.js');
 
-test('额度、次数、金额、单价和套餐费用共用数值分段规则', () => {
+test('非价格的额度、次数和金额按数值分段，不再保留特殊尾数', () => {
   const samples = [
     [1234.56, '1,235'],
     [100.1, '100'],
     [100.5, '101'],
-    [100.9, '100.90'],
-    [100.99, '100.99'],
-    [199.9, '199.90'],
-    [199.99, '199.99'],
-    [1999.9, '1,999.90'],
-    [1999.99, '1,999.99'],
+    [100.9, '101'],
+    [100.99, '101'],
+    [199.9, '200'],
+    [199.99, '200'],
+    [1999.9, '2,000'],
+    [1999.99, '2,000'],
     [199.89, '200'],
     [199.91, '200'],
     [199.89999, '200'],
@@ -40,20 +40,45 @@ test('额度、次数、金额、单价和套餐费用共用数值分段规则',
   ];
   for (const [value, expected] of samples) {
     for (const formatter of [N.tokens, N.count, N.amount]) assert.equal(formatter(value), expected);
-    const money = expected.startsWith('<') ? '<¥' + expected.slice(1) : '¥' + expected;
-    assert.equal(N.unitPrice(value), money);
-    assert.equal(N.monthlyFee(value), money);
   }
 });
 
-test('小数尾数例外按单位换算后的值判断，保留负数和字符串的既有语义', () => {
-  assert.equal(N.amount(-199.9), '-199.90');
-  assert.equal(N.tokens(-199.99), '-199.99');
+test('价格只按原值是否为整数选择精度，所有小数尾数统一两位', () => {
+  for (const [value, expected] of [
+    [0, '0'],
+    [-0, '0'],
+    [199, '199'],
+    [1234, '1,234'],
+    [199.9, '199.90'],
+    [199.99, '199.99'],
+    [283.2, '283.20'],
+    [289.52, '289.52'],
+    [579.92, '579.92'],
+    [1234.56, '1,234.56'],
+    [1.005, '1.01'],
+    [99.999, '100.00'],
+    [199.89999, '199.90'],
+    [0.0012, '0.00'],
+    [0.0001, '0.00'],
+    [1e-12, '0.00'],
+  ]) {
+    assert.equal(N.price(value), expected);
+    assert.equal(N.unitPrice(value), '¥' + expected);
+    assert.equal(N.monthlyFee(value, '$'), '$' + expected);
+  }
+});
+
+test('单位换算后分别应用价格与非价格规则，保留负数和字符串语义', () => {
+  assert.equal(N.amount(-199.9), '-200');
+  assert.equal(N.tokens(-199.99), '-200');
   assert.equal(N.unitPrice(-199.99), '—');
   assert.equal(N.monthlyFee('199.9000', '$'), '$199.90');
   assert.equal(N.monthlyFee('199.9900', '$'), '$199.99');
-  assert.equal(N.tokenAmount(19990, 'yi'), '199.90');
+  assert.equal(N.tokenAmount(19990, 'yi'), '200');
   assert.equal(N.tokenPrice(199.99, 'M'), '¥199.99');
+  assert.equal(N.tokenPrice(1.9999, 'yi'), '¥199.99');
+  assert.equal(N.tokenPrice(0.0012, 'M'), '¥0.00');
+  assert.equal(N.tokenPrice(0.0012, 'B'), '¥1.20');
 });
 
 test('不适用、未知、不限量和真实零保持独立含义', () => {
@@ -61,10 +86,12 @@ test('不适用、未知、不限量和真实零保持独立含义', () => {
   assert.equal(N.unitPrice('不适用'), '不适用');
   for (const value of [null, undefined, '', ' ', false, NaN, Infinity, 'unknown', {}]) {
     assert.equal(N.unitPrice(value), '—');
+    assert.equal(N.price(value), '—');
     assert.equal(N.tokens(value), '—');
   }
   assert.equal(N.tokens('unlimited'), '不限量');
   assert.equal(N.unitPrice(-1), '—');
+  assert.equal(N.price(-1), '—');
   assert.equal(N.tokens('unknown', '未知'), '未知');
   assert.equal(N.monthlyFee(0, '$'), '$0');
 });
@@ -80,11 +107,11 @@ test('单位换算后格式化，范围使用实际端点，原始数值不变',
   assert.equal(N.range([null, 'unknown'], N.tokens), null);
   const priceEnd = (value) => N.unitPrice(value, '');
   assert.equal(N.range([10.09, 61.07], N.unitPrice, priceEnd), '¥10.09～61.07');
-  assert.equal(N.range([0, 0.00001], N.unitPrice, priceEnd), '¥0～<0.0001');
+  assert.equal(N.range([0, 0.00001], N.unitPrice, priceEnd), '¥0～0.00');
   assert.equal(N.tokenAmount(1.23456, 'B'), '0.001235');
   assert.equal(M.formatTokenAmount(12345, 'M'), '12,345M');
   assert.equal(M.formatUnitPrice(0, 'M'), '¥0 / M');
-  assert.equal(M.formatUnitPrice(0.0001, 'M'), '¥0.0001000 / M');
+  assert.equal(M.formatUnitPrice(0.0001, 'M'), '¥0.00 / M');
   assert.equal(
     M.formatApiPricing({ inputPerM: 0, cachePerM: null, outputPerM: 1.2 }),
     '输入 ¥0 · 缓存 — · 输出 ¥1.20 / M'

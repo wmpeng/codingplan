@@ -22,6 +22,36 @@ function samplePlatform(overrides = {}) {
 }
 
 describe('buildDetailBodyHtml', () => {
+  it('links the title to the platform action and reads featured membership from the shared catalog', () => {
+    const platform = samplePlatform({ action: 'https://go.example/demo' });
+    const entityContext = fixtureContext(
+      { schemaVersion: 1, platforms: [platform] },
+      { schemaVersion: 1, plans: [] },
+      { schemaVersion: 1, models: [] },
+      { schemaVersion: 1, planModels: [] }
+    );
+    const featuredHtml = buildDetailBodyHtml(platform, {
+      entityContext: { ...entityContext, featuredPlatformSlugs: ['demo'] },
+    });
+    const header = featuredHtml.slice(0, featuredHtml.indexOf('</header>'));
+    assert.match(
+      header,
+      /class="platform-detail-name-link" href="https:\/\/go.example\/demo" target="_blank" rel="noopener noreferrer"/
+    );
+    assert.match(header, /Demo Platform<\/span><svg[^>]*class="link-icon"/);
+    assert.match(header, />去官网 /);
+    assert.equal((header.match(/href="https:\/\/go.example\/demo"/g) || []).length, 2);
+    assert.match(header, /class="platform-featured-badge">精选/);
+    assert.match(header, /class="platform-rating platform-detail-rating"/);
+    const plainHtml = buildDetailBodyHtml(platform, {
+      entityContext: { ...entityContext, featuredPlatformSlugs: [] },
+    });
+    assert.doesNotMatch(
+      plainHtml.slice(0, plainHtml.indexOf('</header>')),
+      /platform-featured-badge/
+    );
+    assert.doesNotMatch(buildDetailBodyHtml(samplePlatform()), /class="platform-detail-name-link"/);
+  });
   it('collapses inherited capability badges but keeps every active explicit override, including equal values and API plans', () => {
     const platform = samplePlatform({ supportsHarnessApi: true });
     for (const [override, expected] of [
@@ -305,7 +335,7 @@ describe('buildDetailBodyHtml', () => {
     assert.ok(html.includes('¥4.8'));
     assert.ok(html.includes('官方价格的 8 折'));
     assert.ok(html.includes('在价格与额度中查看'));
-    assert.ok(html.includes('href="/pricing/"'));
+    assert.ok(html.includes('href="/pricing/?platform=gongji"'));
     assert.ok(!html.includes('view=usage'));
     assert.ok(!html.includes('data-section="plans"'));
     const dimsAt = html.indexOf('data-section="dimensions"');
@@ -351,10 +381,11 @@ describe('buildDetailBodyHtml', () => {
     assert.ok(!html.includes('Old'));
     assert.ok(html.includes('600次/月'));
     assert.ok(html.includes('¥100'));
-    assert.ok(html.includes('首月'));
+    assert.ok(html.includes('首月 ¥90'));
     assert.ok(html.includes('platform-detail-price-sep'));
     assert.ok(html.includes('platform-detail-plan-rating'));
     assert.ok(html.includes('在套餐页面查看'));
+    assert.ok(html.includes('href="/pricing/?platform=x"'));
   });
 
   it('keeps price on one line without first-month when absent', () => {

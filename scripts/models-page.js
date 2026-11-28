@@ -13,6 +13,8 @@
       const search = document.getElementById('modelSearch'),
         sort = document.getElementById('modelSort');
       const imageInput = document.getElementById('modelImageInput'),
+        mainlandInput = document.getElementById('modelMainland'),
+        onSaleInput = document.getElementById('modelOnSale'),
         fields = document.getElementById('modelFilterFields');
       const reset = document.getElementById('modelReset'),
         buttons = [...document.querySelectorAll('[data-model-featured]')];
@@ -31,6 +33,8 @@
         sort: Url.choice('sort', Directory.sortKeys, 'default'),
         direction: Url.choice('dir', ['asc', 'desc'], ''),
         imageInput: Url.flag('image'),
+        mainland: Url.flag('domestic'),
+        onSale: Url.flag('onSale'),
         featuredMode: Url.choice(
           'featured',
           ['all', ...preset.groups.map((group) => group.id)],
@@ -44,6 +48,8 @@
       search.value = saved.query || '';
       sort.value = saved.sort || 'default';
       imageInput.checked = saved.imageInput === true;
+      mainlandInput.checked = saved.mainland === true;
+      onSaleInput.checked = saved.onSale === true;
       let direction =
         sort.value === 'default'
           ? 'asc'
@@ -63,6 +69,8 @@
             sort: sort.value,
             direction: sort.value === 'default' ? '' : direction,
             imageInput: imageInput.checked,
+            mainland: mainlandInput.checked,
+            onSale: onSaleInput.checked,
             featuredMode,
             view,
           },
@@ -77,6 +85,8 @@
             sort: sort.value,
             direction,
             imageInput: imageInput.checked,
+            mainland: mainlandInput.checked,
+            onSale: onSaleInput.checked,
           },
           pins,
           platformCounts
@@ -173,10 +183,6 @@
         document.getElementById('modelCount').textContent = Directory.countLabel(selection);
         root.StaticContent?.ready();
         host.dataset.mounted = '1';
-        root.CodingPlanEvents?.results({
-          result_count: selection.visible.length,
-          result_key: JSON.stringify(selection.visible.map((x) => x.slug)),
-        });
       }
       sort.addEventListener('input', () => {
         direction = Directory.defaultDirection(sort.value);
@@ -201,6 +207,8 @@
         featuredMode = '';
         sort.value = 'default';
         imageInput.checked = false;
+        mainlandInput.checked = false;
+        onSaleInput.checked = false;
         direction = 'asc';
         picker.sync();
         picker.close();
@@ -225,12 +233,6 @@
         pins = pins.includes(slug) ? pins.filter((id) => id !== slug) : [slug, ...pins];
         Directory.writePins(root.localStorage, pins);
         render();
-        root.CodingPlanEvents?.track('pin_change', {
-          entity_type: 'model',
-          entity_slug: slug,
-          pinned: pins.includes(slug),
-          placement: 'models',
-        });
         [...host.querySelectorAll('[data-model-pin]')]
           .find((item) => item.dataset.modelPin === slug)
           ?.focus({ preventScroll: true });
@@ -247,11 +249,25 @@
         search,
         document.getElementById('modelCount'),
         {
+          pausedFields: fields,
           controls: [
             {
-              element: fields,
+              element: onSaleInput.closest('label'),
+              label: '只看在售',
+              paused: true,
+              read: () => [onSaleInput.checked, onSaleInput.checked ? '开启' : '关闭'],
+            },
+            {
+              element: imageInput.closest('label'),
               label: '图片输入',
+              paused: true,
               read: () => [imageInput.checked, imageInput.checked ? '开启' : '关闭'],
+            },
+            {
+              element: mainlandInput.closest('label'),
+              label: '中国大陆可用',
+              paused: true,
+              read: () => [mainlandInput.checked, mainlandInput.checked ? '开启' : '关闭'],
             },
             {
               element: document.querySelector('.model-featured-controls'),

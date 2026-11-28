@@ -179,9 +179,106 @@
   }
 }
 
-/* Keep the featured badge beside typical plan names on desktop. */
-@media (min-width: 801px) {
+/* The platform and first-month cost stay visible while plan details scroll. */
+#plansPage {
+  --plan-platform-width: 180px;
+  --plan-price-width: 112px;
+}
+#plansPage .tool-table {
+  min-width: 1750px;
+}
+#plansPage.show-all-columns .tool-table {
+  min-width: 2618px;
+}
+#plansPage .tool-table [data-plan-col='platform'] {
+  width: var(--plan-platform-width);
+  left: 0;
+}
+#plansPage
+  .tool-table
+  :is(
+    [data-plan-col='firstMonthPrice'],
+    [data-plan-col='monthlyPrice'],
+    [data-plan-col='quarterlyPrice'],
+    [data-plan-col='yearlyPrice']
+  ) {
+  width: var(--plan-price-width);
+}
+#plansPage .tool-table [data-plan-col='firstMonthPrice'] {
+  left: var(--plan-platform-width);
+  border-right: 1px solid var(--border-light);
+}
+#plansPage .tool-table :is([data-plan-col='platform'], [data-plan-col='firstMonthPrice']) {
+  position: sticky;
+  z-index: 2;
+  background: var(--plan-row-bg, #fff);
+}
+#plansPage .tool-table thead :is([data-plan-col='platform'], [data-plan-col='firstMonthPrice']) {
+  z-index: 3;
+  background: var(--tool-soft);
+}
+#plansPage .tool-table [data-plan-col='identity'] {
+  width: 230px;
+}
+/* 状态行由 flex gap 留间距，避免标签外边距重复占用列宽。 */
+#plansPage .plan-meta > .tool-tag {
+  margin: 0;
+}
+/* The flexible last column absorbs wide-screen space without widening the fixed columns. */
+#plansPage .tool-table [data-plan-col='note'] {
+  width: auto;
+  min-width: 640px;
+}
+#plansPage .plan-platform {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+#plansPage .plan-platform > .ui-pin-button {
+  flex: 0 0 auto;
+}
+#plansPage .plan-platform-link {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--control-compact-height);
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#plansPage :is(.plan-platform-link, a.plan-title):hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+#plansPage :is(.plan-platform-link, a.plan-title):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  #plansPage .plan-platform-link {
+    min-height: 44px;
+  }
+}
+@media (max-width: 650px) {
+  #plansPage {
+    --plan-platform-width: 128px;
+    --plan-price-width: 88px;
+  }
+  #plansPage .tool-table {
+    min-width: 1624px;
+  }
+  #plansPage.show-all-columns .tool-table {
+    min-width: 2468px;
+  }
   #plansPage .tool-table [data-plan-col='identity'] {
-    width: 280px;
+    width: 180px;
+  }
+  #plansPage .tool-table :is([data-plan-col='platform'], [data-plan-col='firstMonthPrice']) {
+    padding-inline: 6px;
+  }
+  #plansPage .plan-platform {
+    gap: 4px;
   }
 }

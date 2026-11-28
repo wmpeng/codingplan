@@ -98,7 +98,7 @@ test('套餐精选只读明确标记，独立于模型名单和搜索，保留�
     new Set(ids(selection)),
     new Set(['selected', 'no-models', 'restricted', 'unselected', 'delisted'])
   );
-  assert.deepEqual(selection.effectiveState.modelSlugs, []);
+  assert.equal(selection.effectiveState.modelSlugs, null);
   assert.equal(JSON.stringify(saved), snapshot);
   for (const patch of [{ modelGroups: [] }, { modelGroups: [{ modelSlugs: ['other'] }] }]) {
     const changed = Directory.select(rows, saved, {

@@ -75,34 +75,24 @@
           host.setAttribute('aria-busy', 'false');
           empty.hidden = selection.visible.length > 0;
           showing.innerHTML = root.PlatformHub.countHtml(selection, featuredOnly);
-          root.CodingPlanEvents?.results({
-            result_count: selection.visible.length,
-            result_key: JSON.stringify([state, selection.visible.map((x) => x.slug)]),
-          });
           if (root.PlatformDetail && root.PlatformDetail.syncPinUi) root.PlatformDetail.syncPinUi();
         }
 
         search.addEventListener('input', render);
-        function togglePin(id, placement) {
+        function togglePin(id) {
           pinnedIds = root.PlatformCatalog.sanitizePinnedIds(
             root.PlatformCatalog.togglePinnedId(pinnedIds, id),
             platforms
           );
           root.PlatformCatalog.writePinnedIdsToStorage(root.localStorage, pinnedIds);
           render();
-          root.CodingPlanEvents?.track('pin_change', {
-            entity_type: 'platform',
-            entity_slug: id,
-            pinned: pinnedIds.includes(id),
-            placement,
-          });
         }
         host.removeEventListener('click', toggleModels);
         root.PlatformCatalog.bindPlatformCardActions(host, {
           onTogglePin: (id, event) => {
             event.preventDefault();
             event.stopPropagation();
-            togglePin(id, 'platforms');
+            togglePin(id);
           },
           onOpen: (id, card) => {
             const platform = context.platformBySlug.get(id);
@@ -114,6 +104,7 @@
           root.PlatformDetail.init({
             getPlans: () => plans,
             getEntityContext: () => context,
+            getConfig: () => appConfig,
             onJumpPlansTable: (platformName) => {
               window.location.href = root.CodingPlanUI.route('plans', {
                 platform: platforms.find((item) => item.name === platformName)?.slug,

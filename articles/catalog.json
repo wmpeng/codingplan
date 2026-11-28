@@ -89,7 +89,7 @@
       "updatedAt": "2026-10-24",
       "description": "对比22款主流模型的综合能力、网页开发、代码修改、长程Agent与任务成本，结合Kimi K3.1 Pro、DeepSeek 1017、MiniMax M3.1 Flash及海外旗舰的表现，按实际任务选择主力。",
       "kicker": "模型评测 · Coding Plan",
-      "url": "/articles/model_comparisons/latest/",
+      "url": "/articles/model_comparisons/20261024/",
       "archiveUrl": "/articles/model_comparisons/20261024/",
       "platformSlugs": [
         "claude",
@@ -102,6 +102,29 @@
       "cover": {
         "src": "/articles/model_comparisons/20261024/assets/aa-intelligence.png",
         "alt": "AA Intelligence Index v4.3.2，2026年10月24日，指定22款模型及各自配置"
+      }
+    },
+    {
+      "series": "model_comparisons",
+      "slug": "20261125",
+      "title": "2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选",
+      "publishedAt": "2026-11-25",
+      "updatedAt": "2026-11-27",
+      "description": "对比28款主流模型的综合、编程、长程Agent、前端与知识表现，结合Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4及GLM-5.4的能力、接入与费用边界，按任务选择主力。",
+      "kicker": "模型评测 · Coding Plan",
+      "url": "/articles/model_comparisons/latest/",
+      "archiveUrl": "/articles/model_comparisons/20261125/",
+      "platformSlugs": [
+        "claude",
+        "codex",
+        "deepseek-official",
+        "kimi",
+        "minimax",
+        "zhipu"
+      ],
+      "cover": {
+        "src": "/articles/model_comparisons/20261125/assets/aa-intelligence.png",
+        "alt": "AA Intelligence Index v5.0.2，2026年11月25日读取，27款有成绩候选模型按整数分降序"
       }
     },
     {
@@ -357,6 +380,24 @@
       }
     },
     {
+      "series": "news",
+      "slug": "20261127_gemini_models_subscriptions",
+      "title": "Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？",
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-27",
+      "description": "梳理 Gemini 4 Argon、Carbon、Hydrogen、Neon 的分工与 API 价格，比较 Google AI 订阅在 Gemini 应用和 Antigravity 中的模型权限、额度、试用与地区限制，并说明 11 月底的移除和调价安排。",
+      "kicker": "AI 行业快讯",
+      "url": "/articles/news/20261127_gemini_models_subscriptions/",
+      "archiveUrl": "/articles/news/20261127_gemini_models_subscriptions/",
+      "platformSlugs": [
+        "google-ai"
+      ],
+      "cover": {
+        "src": "/articles/news/20261127_gemini_models_subscriptions/assets/aa-neon-launch-cost.png",
+        "alt": "AA 首发分析中的 Gemini 4 Neon 每任务成本与综合能力对比"
+      }
+    },
+    {
       "series": "plan_comparisons",
       "slug": "20260519",
       "title": "2026年5月主流AI Coding Plan平台全解析：能力、价格与选型指南",
@@ -441,7 +482,7 @@
       "updatedAt": "2026-10-26",
       "description": "比较12个平台的订阅与按量API，梳理MiniMax M Plan、Kimi新会员、OpenCode Go Plus等变化，分清模型权限、额度窗口、参考成本与购买限制，按任务和预算选择方案。",
       "kicker": "平台对比 · Coding Plan",
-      "url": "/articles/plan_comparisons/latest/",
+      "url": "/articles/plan_comparisons/20261026/",
       "archiveUrl": "/articles/plan_comparisons/20261026/",
       "platformSlugs": [
         "bytedance-ark",
@@ -456,6 +497,34 @@
       "cover": {
         "src": "/articles/plan_comparisons/20261026/assets/plan-changes-20261026.png",
         "alt": "2026年10月AI编程套餐六项变化"
+      }
+    },
+    {
+      "series": "plan_comparisons",
+      "slug": "20261126",
+      "title": "2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼",
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-26",
+      "description": "对比14个AI编程平台与3个免费入口，梳理GLM-5.4接入、OpenCode提额、百炼降价，以及Codex、Claude Code、Antigravity的价格、共享额度与地区限制，按模型、预算和使用路径选套餐。",
+      "kicker": "平台对比 · Coding Plan",
+      "url": "/articles/plan_comparisons/latest/",
+      "archiveUrl": "/articles/plan_comparisons/20261126/",
+      "platformSlugs": [
+        "bytedance-ark",
+        "bytedance-ark-agent",
+        "claude",
+        "codex",
+        "command-code",
+        "deepseek-official",
+        "google-ai",
+        "kimi",
+        "minimax",
+        "opencode",
+        "zhipu"
+      ],
+      "cover": {
+        "src": "/articles/plan_comparisons/20261126/assets/plan-changes-20261126.png",
+        "alt": "2026年11月AI编程套餐六项关键变化"
       }
     }
   ]

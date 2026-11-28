@@ -21,17 +21,29 @@
       globalThis.ChangeNotices ||
       (typeof require === 'function' ? require('./change-notices.js') : null);
 
-    let options = {
+    const defaultOptions = {
       getPlans: () => [],
       getEntityContext: () => null,
-      onJumpPlansTable: () => {},
-      isPlatformPinned: () => false,
-      onTogglePlatformPin: () => {},
+      getConfig: () => null,
+      onJumpPlansTable: (_name, slug) => {
+        globalThis.location.href = UI.route('plans', { platform: slug });
+      },
+      isPlatformPinned: (slug) =>
+        PlatformCatalog.readPinnedIdsFromStorage(globalThis.localStorage).includes(slug),
+      onTogglePlatformPin: (slug) => {
+        const pins = PlatformCatalog.readPinnedIdsFromStorage(globalThis.localStorage);
+        PlatformCatalog.writePinnedIdsToStorage(
+          globalThis.localStorage,
+          PlatformCatalog.togglePinnedId(pins, slug)
+        );
+      },
       escapeHtml: null,
     };
+    let options = { ...defaultOptions };
 
     let openPlatformId = null;
     let openPlatformName = null;
+    let openPlatformRef = null;
     let triggerEl = null;
     let releaseModal = null;
     let modelRows = null;
@@ -70,11 +82,30 @@
       return Numbers.unitPrice(value, currency || '¥');
     }
 
-    function buildApiPricingSectionHtml(groups, modelGroups, showHarnessApi = true) {
+    function currentTokenUnit() {
+      const unit = globalThis.CodingPlanDisplaySettings?.getTokenUnit?.();
+      return unit === 'B' || unit === 'M' || unit === 'yi' ? unit : 'yi';
+    }
+
+    function formatApiPricingUnitPrice(value, tokenUnit) {
+      return Numbers.tokenPrice(value, tokenUnit, '—');
+    }
+
+    function buildApiPricingSectionHtml(
+      groups,
+      modelGroups,
+      showHarnessApi = true,
+      platformSlug = '',
+      tokenUnit = currentTokenUnit()
+    ) {
       const validGroups = Array.isArray(groups)
         ? groups.filter((group) => group && Array.isArray(group.rows) && group.rows.length)
         : [];
       if (!validGroups.length) return '';
+      const unitLabel = Numbers.tokenUnit(tokenUnit);
+      const pricingHref = platformSlug
+        ? UI.route('pricing', { platform: platformSlug })
+        : '/pricing/';
       const content = validGroups
         .map((group) => {
           const ordered = UI.prioritizeFeaturedModels(
@@ -84,21 +115,23 @@
           const rows = ordered
             .map(({ row }) => {
               const prices = [
-                ['输入', row.inputPerM, row.currency],
+                ['输入', formatApiPrice(row.inputPerM, row.currency)],
                 ...(row.cacheWritePerM === undefined
                   ? []
-                  : [['缓存写入', row.cacheWritePerM, row.currency]]),
+                  : [['缓存写入', formatApiPrice(row.cacheWritePerM, row.currency)]]),
                 [
                   row.cacheWritePerM === undefined ? '缓存' : '缓存读取',
-                  row.cachePerM,
-                  row.currency,
+                  formatApiPrice(row.cachePerM, row.currency),
                 ],
-                ['输出', row.outputPerM, row.currency],
-                ['综合单价', row.unitPriceCnyPerM, '¥'],
+                ['输出', formatApiPrice(row.outputPerM, row.currency)],
+                [
+                  `综合单价（/${unitLabel}）`,
+                  formatApiPricingUnitPrice(row.unitPriceCnyPerM, tokenUnit),
+                ],
               ]
                 .map(
-                  ([label, value, currency]) =>
-                    `<div class="platform-detail-api-price"><dt>${label}</dt><dd>${esc(formatApiPrice(value, currency))}</dd></div>`
+                  ([label, text]) =>
+                    `<div class="platform-detail-api-price"><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`
                 )
                 .join('');
               return (
@@ -128,29 +161,40 @@
       return (
         `<section class="platform-detail-section" data-section="api-pricing" aria-labelledby="platformDetailApiPricingHeading">` +
         `<h3 id="platformDetailApiPricingHeading" class="platform-detail-section-title">按量 API 定价</h3>` +
-        `<p class="platform-detail-api-unit">单位：每百万 Token；综合价按站点统一工作负载计算</p>` +
+        `<p class="platform-detail-api-unit">原价：每百万 Token；综合单价按站点统一工作负载及当前单位（${esc(unitLabel)} Token）计算</p>` +
         content +
-        `<a class="tool-button platform-detail-api-link" href="/pricing/">在价格与额度中查看 →</a>` +
+        `<a class="tool-button platform-detail-api-link" href="${esc(pricingHref)}">在价格与额度中查看 →</a>` +
         `</section>`
       );
     }
 
-    function formatPlanPriceHtml(plan) {
-      const monthly = formatMoney(plan && plan.monthlyPrice, plan && plan.currency);
-      if (!monthly) return '-';
-      const first = formatMoney(plan && plan.firstMonthPrice, plan && plan.currency);
-      if (
-        typeof plan.firstMonthPrice === 'number' &&
-        first &&
-        plan.firstMonthPrice !== plan.monthlyPrice
-      ) {
+    function convertedCnyHint(amount, currency, usdToCnyRate) {
+      const normalized = String(currency || '')
+        .trim()
+        .toUpperCase();
+      if (!['$', 'USD', 'US$'].includes(normalized)) return '';
+      const rate = Number(usdToCnyRate);
+      if (!Number.isFinite(rate) || rate <= 0) return '';
+      return `（约 ${formatMoney(amount * rate, '¥')}）`;
+    }
+
+    function formatPlanPriceHtml(plan, usdToCnyRate) {
+      const monthly = Numbers.finite(plan && plan.monthlyPrice);
+      const first = Numbers.finite(plan && plan.firstMonthPrice);
+      const currency = plan && plan.currency;
+      if (first !== null && monthly !== null && first !== monthly) {
+        const firstText = `${formatMoney(first, currency)}${convertedCnyHint(first, currency, usdToCnyRate)}`;
+        const monthlyText = formatMoney(monthly, currency);
         return (
-          `<span class="platform-detail-price-main">${esc(monthly)}</span>` +
+          `<span class="platform-detail-price-main">首月 ${esc(firstText)}</span>` +
           `<span class="platform-detail-price-sep" aria-hidden="true"> · </span>` +
-          `<span class="platform-detail-price-first">首月 ${esc(first)}</span>`
+          `<span class="platform-detail-price-first">常规 ${esc(monthlyText)}</span>`
         );
       }
-      return `<span class="platform-detail-price-main">${esc(monthly)}</span>`;
+      const primary = first !== null ? first : monthly;
+      if (primary === null) return '-';
+      const primaryText = `${formatMoney(primary, currency)}${convertedCnyHint(primary, currency, usdToCnyRate)}`;
+      return `<span class="platform-detail-price-main">${esc(primaryText)}</span>`;
     }
 
     function formatCountShort(n) {
@@ -211,7 +255,32 @@
       );
     }
 
-    function buildPlansSectionHtml(plans, platform, entityContext, showHarnessApi = true) {
+    function formatPlanTokenSummary(plan, entityContext, tokenUnit) {
+      if (!plan || !entityContext?.relationsByPlanSlug) return '';
+      const relations = entityContext.relationsByPlanSlug.get(plan.slug) || [];
+      if (!relations.length) return '';
+      const finiteValues = relations
+        .map((row) => Numbers.finite(row.usage?.monthlyTokenInM))
+        .filter((value) => value !== null && value >= 0);
+      if (finiteValues.length) {
+        const min = Math.min(...finiteValues),
+          max = Math.max(...finiteValues);
+        const minText = Numbers.tokenAmount(min, tokenUnit);
+        const maxText = Numbers.tokenAmount(max, tokenUnit);
+        return `月额度 ${minText}${min === max ? '' : '–' + maxText} ${Numbers.tokenUnit(tokenUnit)}`;
+      }
+      if (relations.some((row) => row.usage?.monthlyTokenInM === 'unlimited'))
+        return '月额度 不限量';
+      return formatPlanQuota(plan) ? '' : '月额度 未知';
+    }
+
+    function buildPlansSectionHtml(
+      plans,
+      platform,
+      entityContext,
+      showHarnessApi = true,
+      { usdToCnyRate = null, tokenUnit = currentTokenUnit() } = {}
+    ) {
       const active = activePlansOnly(plans);
       if (active.length === 0) return '';
 
@@ -233,11 +302,13 @@
               ).map((model) => model.name)
             : plan.modelLabels;
           const modelsHtml = buildModelTagsHtml(modelLabels, `${plan.name} 支持模型`);
-          const quota = formatPlanQuota(plan);
+          const tokenSummary = formatPlanTokenSummary(plan, entityContext, tokenUnit);
+          const requestSummary = formatPlanQuota(plan);
+          const quota = [tokenSummary, requestSummary].filter(Boolean).join(' · ');
           const quotaHtml = quota
             ? `<div class="platform-detail-plan-quota">${esc(quota)}</div>`
             : '';
-          const priceHtml = formatPlanPriceHtml(plan);
+          const priceHtml = formatPlanPriceHtml(plan, usdToCnyRate);
           return (
             `<div class="platform-detail-plan-item">` +
             `<div class="platform-detail-plan-main">` +
@@ -257,13 +328,19 @@
         })
         .join('');
 
+      const pricingHref = platform?.slug
+        ? UI.route('pricing', { platform: platform.slug })
+        : '/pricing/';
       return (
         `<section class="platform-detail-section" data-section="plans" aria-labelledby="platformDetailPlansHeading">` +
         `<h3 id="platformDetailPlansHeading" class="platform-detail-section-title">套餐</h3>` +
         `<div class="platform-detail-plans-list" aria-label="在售套餐">` +
         rows +
         `</div>` +
+        `<div class="platform-detail-actions">` +
         `<button type="button" class="platform-detail-jump-plans" data-jump-plans="1">在套餐页面查看 →</button>` +
+        `<a class="platform-detail-jump-pricing" href="${esc(pricingHref)}">在价格与额度查看 →</a>` +
+        `</div>` +
         `</section>`
       );
     }
@@ -367,23 +444,31 @@
           `<p class="platform-detail-overview">${overviewCopyHtml}</p>` +
           `</section>`
         : '';
+      const featured = context.entityContext?.featuredPlatformSlugs?.includes(platformId);
+      const titleHtml = actionUrl
+        ? `<a class="platform-detail-name-link" href="${esc(actionUrl)}" target="_blank" rel="noopener noreferrer"><span class="platform-name-text">${name}</span>${PlatformCatalog.EXTERNAL_LINK_ICON}</a>`
+        : name;
 
       return (
         `<header class="platform-detail-header${discontinued ? ' is-discontinued' : ''}">` +
         `<div class="platform-detail-title-row">` +
-        `<h2 id="platformDetailTitle" class="platform-detail-title">${name}</h2>` +
+        `<div class="platform-detail-heading"><h2 id="platformDetailTitle" class="platform-detail-title">${titleHtml}</h2>` +
         (Notices?.platformInfo(context.entityContext?.changes, platformId) || '') +
+        `</div>` +
         pinHtml +
+        `</div>` +
+        `<div class="platform-detail-secondary">` +
+        `<div class="platform-detail-meta">` +
+        (featured ? '<span class="platform-featured-badge">精选</span>' : '') +
+        `<span class="platform-rating platform-detail-rating" aria-label="${rating > 0 ? `${rating} 星` : '待评定'}">${rating > 0 ? stars : '待评定'}</span>` +
+        statusHtml +
+        EntityData.platformHarnessApiBadge(platform, rawPlans) +
+        `</div><div class="platform-detail-links">` +
         actionLink +
         (PlatformCatalog.getPlatformGuideUrl(platformId)
           ? `<a class="platform-guide-link" href="${esc(PlatformCatalog.getPlatformGuideUrl(platformId))}">查看完整介绍 →</a>`
           : '') +
-        `</div>` +
-        `<div class="platform-detail-meta">` +
-        `<span class="platform-detail-rating" aria-label="${rating > 0 ? `${rating} 星` : '待评定'}">${rating > 0 ? stars : '待评定'}</span>` +
-        statusHtml +
-        EntityData.platformHarnessApiBadge(platform, rawPlans) +
-        `</div>` +
+        `</div></div>` +
         `</header>` +
         overviewHtml +
         `<section class="platform-detail-section" data-section="dimensions" aria-label="平台评价">` +
@@ -393,9 +478,14 @@
         buildApiPricingSectionHtml(
           context.apiPricingGroups,
           context.entityContext?.modelGroups,
-          showPlanHarnessApi
+          showPlanHarnessApi,
+          platformId,
+          context.tokenUnit || currentTokenUnit()
         ) +
-        buildPlansSectionHtml(vendorPlans, platform, context.entityContext, showPlanHarnessApi)
+        buildPlansSectionHtml(vendorPlans, platform, context.entityContext, showPlanHarnessApi, {
+          usdToCnyRate: context.usdToCnyRate,
+          tokenUnit: context.tokenUnit || currentTokenUnit(),
+        })
       );
     }
 
@@ -407,6 +497,14 @@
 
     function bodyEl() {
       return typeof document !== 'undefined' ? document.getElementById('platformDetailBody') : null;
+    }
+
+    function ensureOverlay() {
+      if (typeof document === 'undefined' || overlayEl()) return;
+      document.body.insertAdjacentHTML(
+        'beforeend',
+        '<div id="platformDetailOverlay" class="platform-detail-overlay" hidden><div class="platform-detail-backdrop" data-platform-detail-close="1"></div><div class="platform-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="platformDetailTitle" tabindex="-1"><button type="button" class="platform-detail-close" id="platformDetailClose" aria-label="收起快速查看">收起</button><div id="platformDetailBody"></div></div></div>'
+      );
     }
 
     function closeBtnEl() {
@@ -459,22 +557,17 @@
         event.stopPropagation();
         const id = (pinBtn.getAttribute('data-platform-id') || openPlatformId || '').trim();
         if (id && typeof options.onTogglePlatformPin === 'function') {
-          options.onTogglePlatformPin(id, 'platform_detail');
+          options.onTogglePlatformPin(id);
         }
         syncPinUi();
         return;
       }
       if (target.closest && target.closest('[data-jump-plans="1"]')) {
         const vendorName = openPlatformName;
-        const platformSlug = openPlatformId;
+        const platformId = openPlatformId;
         close();
         if (typeof options.onJumpPlansTable === 'function' && vendorName) {
-          globalThis.CodingPlanEvents?.track(
-            'navigation_click',
-            { target: 'plans', platform_slug: platformSlug, placement: 'platform_detail' },
-            true
-          );
-          options.onJumpPlansTable(vendorName);
+          options.onJumpPlansTable(vendorName, platformId);
         }
       }
     }
@@ -483,8 +576,9 @@
       if (typeof document === 'undefined') return;
       if (!closeBound) {
         const overlay = overlayEl();
+        if (!overlay) return;
         const closeBtn = closeBtnEl();
-        if (overlay) overlay.addEventListener('click', onOverlayClick);
+        overlay.addEventListener('click', onOverlayClick);
         if (closeBtn) {
           closeBtn.innerHTML = UI.collapseIcon;
           closeBtn.classList.add('ui-icon-button', 'ui-icon-button--outlined');
@@ -496,15 +590,30 @@
 
     function init(userOptions) {
       options = {
-        getPlans: () => [],
-        getEntityContext: () => null,
-        onJumpPlansTable: () => {},
-        isPlatformPinned: () => false,
-        onTogglePlatformPin: () => {},
-        escapeHtml: null,
+        ...defaultOptions,
         ...(userOptions || {}),
       };
       bindChromeOnce();
+    }
+
+    function bindLinks(host, context) {
+      host.addEventListener('click', (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        const link = event.target.closest('a[data-platform-detail]');
+        if (!link || !host.contains(link)) return;
+        const platform = context.platformBySlug.get(link.dataset.platformDetail);
+        if (!platform) return;
+        event.preventDefault();
+        open(platform, { triggerEl: link });
+      });
     }
 
     function isOpen() {
@@ -527,7 +636,32 @@
       releaseModal = null;
       openPlatformId = null;
       openPlatformName = null;
+      openPlatformRef = null;
       triggerEl = null;
+    }
+
+    function renderOpenBody(platform) {
+      const plans = typeof options.getPlans === 'function' ? options.getPlans() || [] : [];
+      const entityContext =
+        typeof options.getEntityContext === 'function' ? options.getEntityContext() : null;
+      const config =
+        (typeof options.getConfig === 'function' ? options.getConfig() : null) ||
+        globalThis.appConfig;
+      const apiPricingGroups =
+        entityContext && typeof EntityData.buildApiPricingGroups === 'function'
+          ? EntityData.buildApiPricingGroups(entityContext, platform && platform.slug)
+          : [];
+      return buildDetailBodyHtml(platform, {
+        plans,
+        entityContext,
+        apiPricingGroups,
+        usdToCnyRate: config?.usdToCnyRate,
+        tokenUnit: currentTokenUnit(),
+        isPinned:
+          typeof options.isPlatformPinned === 'function'
+            ? !!options.isPlatformPinned(platform && platform.slug)
+            : false,
+      });
     }
 
     function open(platform, openOpts) {
@@ -535,41 +669,20 @@
       const opts = openOpts || {};
       if (isOpen()) close();
 
+      ensureOverlay();
       bindChromeOnce();
-
-      const plans = typeof options.getPlans === 'function' ? options.getPlans() || [] : [];
-      const entityContext =
-        typeof options.getEntityContext === 'function' ? options.getEntityContext() : null;
-      const apiPricingGroups =
-        entityContext && typeof EntityData.buildApiPricingGroups === 'function'
-          ? EntityData.buildApiPricingGroups(entityContext, platform && platform.slug)
-          : [];
-      const html = buildDetailBodyHtml(platform, {
-        plans,
-        entityContext,
-        apiPricingGroups,
-        isPinned:
-          typeof options.isPlatformPinned === 'function'
-            ? !!options.isPlatformPinned(platform && platform.slug)
-            : false,
-      });
 
       const body = bodyEl();
       const overlay = overlayEl();
       if (!body || !overlay) return;
 
-      body.innerHTML = html;
+      body.innerHTML = renderOpenBody(platform);
       overlay.hidden = false;
       overlay.classList.add('is-open');
 
-      globalThis.CodingPlanEvents?.track('detail_open', {
-        entity_type: 'platform',
-        platform_slug: platform.slug,
-        placement: location.pathname,
-      });
-      overlay.dataset.collectPlatform = platform.slug;
       openPlatformId = platform.slug || null;
       openPlatformName = platform.name || null;
+      openPlatformRef = platform;
       triggerEl = opts.triggerEl || null;
 
       releaseModal = globalThis.CodingPlanDialogs.activate(overlay, {
@@ -581,8 +694,20 @@
       modelRows = UI.observeModelTagRows(body);
     }
 
+    if (typeof globalThis.addEventListener === 'function') {
+      globalThis.addEventListener('codingplan:token-unit-changed', () => {
+        if (!isOpen() || !openPlatformRef) return;
+        const body = bodyEl();
+        if (!body) return;
+        modelRows?.disconnect();
+        body.innerHTML = renderOpenBody(openPlatformRef);
+        modelRows = UI.observeModelTagRows(body);
+      });
+    }
+
     return {
       init,
+      bindLinks,
       open,
       close,
       isOpen,

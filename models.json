@@ -3,10 +3,10 @@
   "benchmarks": {
     "artificialAnalysis": {
       "name": "Artificial Analysis Intelligence Index",
-      "version": "v5.0.1",
-      "sourceUrl": "https://artificialanalysis.ai/models",
-      "fetchedAt": "2026-11-23T15:46:16Z",
-      "availableConfigurations": 766
+      "version": "v5.0.2",
+      "sourceUrl": "https://artificialanalysis.ai/models/gpt-5-6-sol",
+      "fetchedAt": "2026-11-28T07:47:06Z",
+      "availableConfigurations": 768
     },
     "deepSWE": {
       "name": "DeepSWE",
@@ -22,7 +22,7 @@
       "sourceUrl": "https://livebench.ai/",
       "releaseDate": "2026-11-06",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-25T16:25:07Z",
+      "fetchedAt": "2026-11-28T07:39:42Z",
       "dataUrl": "https://livebench.ai/data/20261106/table.csv",
       "availableConfigurations": 41
     },
@@ -30,19 +30,19 @@
       "name": "Arena Agent Overall — Net Improvement",
       "sourceUrl": "https://arena.ai/leaderboard/agent",
       "datasetUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "revision": "62968a5a5be5cdfafef2b0fcab3a66fcd5f53190",
+      "revision": "4e9c2f140324df03c630a1fe91aaeacfb241f1ca",
       "license": "CC-BY-4.0",
       "publishedAt": "2026-11-22",
-      "fetchedAt": "2026-11-25T16:25:07Z",
+      "fetchedAt": "2026-11-28T07:39:42Z",
       "availableConfigurations": 69
     }
   },
   "coverage": {
-    "artificialAnalysisScores": 56,
+    "artificialAnalysisScores": 57,
     "deepSWEScores": 28,
     "liveBenchScores": 37,
     "arenaScores": 57,
-    "multimodalKnown": 176
+    "multimodalKnown": 179
   },
   "models": [
     {
@@ -82,7 +82,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-fable-5-1",
@@ -100,7 +101,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 49,
-          "scoreExact": 49.1602124158081,
+          "scoreExact": 49.2782199915657,
           "configuration": "Claude Fable 5.1 (Max, Default Fallback)",
           "modelSlug": "claude-fable-5-1",
           "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-1"
@@ -125,8 +126,9 @@
           "confidenceUpperExact": 15.229943655913274
         }
       },
-      "tokenConsumptionRate": 1.1453582240254134,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 1.138225974757134,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-haiku-4-5",
@@ -153,8 +155,9 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.2452900777268705,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.24376263422431715,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-opus-4-5",
@@ -176,7 +179,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-opus-4-6",
@@ -198,7 +202,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-opus-4-7",
@@ -220,7 +225,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-opus-4-8",
@@ -250,7 +256,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-opus-5",
@@ -294,8 +301,9 @@
           "confidenceUpperExact": 7.478220139202706
         }
       },
-      "tokenConsumptionRate": 1.146593960069328,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 1.1394540157609203,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-sonnet-4-5",
@@ -317,7 +325,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-sonnet-4-6",
@@ -347,7 +356,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "claude-sonnet-5",
@@ -386,7 +396,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v3-2",
@@ -407,7 +418,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v4-1-flash",
@@ -429,7 +441,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v4-flash-0731",
@@ -458,7 +471,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v4-flash-fast",
@@ -472,7 +486,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v4-flash-vision-exp",
@@ -494,7 +509,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v4-preview",
@@ -508,7 +524,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v4-pro-0813",
@@ -542,7 +559,37 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.9588214351950461,
+      "officialPricing": {
+        "defaultTierId": "peak",
+        "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "tiers": [
+          {
+            "id": "peak",
+            "name": "高峰：周一至周五09:00—12:00、14:00—18:00（北京时间，排除中国法定节假日）",
+            "timeTier": "峰",
+            "pricing": {
+              "inputPerM": 9.0,
+              "cachePerM": 0.3,
+              "outputPerM": 27.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.8663250000000005
+          },
+          {
+            "id": "off-peak",
+            "name": "空闲：高峰以外时段（北京时间，含周末及中国法定节假日）",
+            "timeTier": "谷",
+            "pricing": {
+              "inputPerM": 4.5,
+              "cachePerM": 0.15,
+              "outputPerM": 13.5,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.43316250000000023
+          }
+        ]
+      },
+      "tokenConsumptionRate": 0.9528507673846329,
       "supportsDomestic": true
     },
     {
@@ -564,7 +611,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-2-0-lite",
@@ -587,7 +635,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-2-0-mini",
@@ -610,7 +659,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-2-0",
@@ -624,7 +674,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-2-1-turbo",
@@ -647,7 +698,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-2-1-pro",
@@ -670,7 +722,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-code",
@@ -692,7 +745,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-evolving",
@@ -715,7 +769,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seedance-2-0",
@@ -740,7 +795,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seedream-5-0-lite",
@@ -762,7 +818,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "ernie-5-1",
@@ -776,7 +833,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "fugu-ultra",
@@ -798,7 +856,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-1-pro",
@@ -839,7 +898,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-flash-preview",
@@ -863,7 +923,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-1-flash-lite",
@@ -892,8 +953,9 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.15451343042974186,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.15355126132141805,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-5-flash",
@@ -925,7 +987,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-5-flash-lite",
@@ -954,8 +1017,9 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.29425868028722907,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.2924263048669109,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-6-flash",
@@ -987,7 +1051,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-7-flash",
@@ -1028,7 +1093,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-3-8-flash",
@@ -1048,7 +1114,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 31,
-          "scoreExact": 30.8468119957291,
+          "scoreExact": 30.695296844214,
           "configuration": "Gemini 3.8 Flash (High)",
           "modelSlug": "gemini-3-8-flash",
           "sourceUrl": "https://artificialanalysis.ai/models/gemini-3-8-flash"
@@ -1081,8 +1147,9 @@
           "confidenceUpperExact": 2.4750368283525006
         }
       },
-      "tokenConsumptionRate": 0.9608299548711658,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.954846779827042,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "glm-4-7",
@@ -1103,7 +1170,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5",
@@ -1124,7 +1192,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5-turbo",
@@ -1145,7 +1214,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5-1",
@@ -1166,7 +1236,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5-2",
@@ -1204,7 +1275,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5-2-fast",
@@ -1218,7 +1290,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5-3",
@@ -1235,7 +1308,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 32,
-          "scoreExact": 31.653381843882,
+          "scoreExact": 31.5523717428719,
           "configuration": "GLM-5.3 (Max)",
           "modelSlug": "glm-5-3",
           "sourceUrl": "https://artificialanalysis.ai/models/glm-5-3"
@@ -1261,7 +1334,24 @@
           "confidenceUpperExact": 1.0651960210809905
         }
       },
-      "tokenConsumptionRate": 1.155512023376587,
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 8.0,
+              "cachePerM": 2.0,
+              "outputPerM": 28.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.4285
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.1483165454812514,
       "supportsDomestic": true
     },
     {
@@ -1280,8 +1370,8 @@
       "scores": {
         "artificialAnalysis": {
           "score": 28,
-          "scoreExact": 27.803889160883,
-          "configuration": "GLM-5.3-Flash",
+          "scoreExact": 27.742995221489,
+          "configuration": "GLM-5.3-Flash (Max)",
           "modelSlug": "glm-5-3-flash",
           "sourceUrl": "https://artificialanalysis.ai/models/glm-5-3-flash"
         },
@@ -1313,7 +1403,24 @@
           "confidenceUpperExact": -3.0225025842418938
         }
       },
-      "tokenConsumptionRate": 1.3033024633839285,
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 0.8,
+              "cachePerM": 0.23,
+              "outputPerM": 2.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.27120750000000005
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.2951866810497803,
       "supportsDomestic": true
     },
     {
@@ -1337,7 +1444,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "gpt-4-1",
@@ -1359,7 +1467,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-4o",
@@ -1381,7 +1490,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-6-astra",
@@ -1432,7 +1542,73 @@
           "confidenceUpperExact": 16.688768618098653
         }
       },
-      "tokenConsumptionRate": 0.5047266191056092,
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 12.5,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 12.356450000000002
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 25.0,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 16.585200000000007
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 20.0,
+              "cacheWritePerM": 25.0,
+              "cachePerM": 2.0,
+              "outputPerM": 75.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 23.862900000000003
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 20.0,
+              "cacheWritePerM": 50.0,
+              "cachePerM": 2.0,
+              "outputPerM": 75.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 32.320400000000014
+          }
+        ]
+      },
+      "tokenConsumptionRate": 0.5015836407916758,
       "supportsDomestic": false
     },
     {
@@ -1451,7 +1627,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 44,
-          "scoreExact": 44.1555010304265,
+          "scoreExact": 44.1049959799214,
           "configuration": "GPT-6 Sol (Max)",
           "modelSlug": "gpt-6-sol",
           "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-sol"
@@ -1469,8 +1645,9 @@
           "confidenceUpperExact": 8.01696912403721
         }
       },
-      "tokenConsumptionRate": 0.5233381611249904,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.520079287055332,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-6-luna",
@@ -1513,8 +1690,9 @@
           "confidenceUpperExact": 0.796616617119293
         }
       },
-      "tokenConsumptionRate": 0.7312215274595115,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.7266681448628912,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-mini",
@@ -1536,7 +1714,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-2",
@@ -1558,7 +1737,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-2-codex",
@@ -1580,7 +1760,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-3-codex",
@@ -1602,7 +1783,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-4",
@@ -1632,7 +1814,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-4-mini",
@@ -1654,7 +1837,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-5",
@@ -1684,7 +1868,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-6",
@@ -1698,7 +1883,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-6-luna",
@@ -1733,8 +1919,9 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.5729987840588444,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.5694306687979563,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-6-sol",
@@ -1773,7 +1960,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-6-terra",
@@ -1791,7 +1979,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 32,
-          "scoreExact": 32.3433563656461,
+          "scoreExact": 32.242346264636,
           "configuration": "GPT-5.6 Terra (Max)",
           "modelSlug": "gpt-5-6-terra",
           "sourceUrl": "https://artificialanalysis.ai/models/gpt-5-6-terra"
@@ -1824,8 +2012,9 @@
           "confidenceUpperExact": -1.7383511105862461
         }
       },
-      "tokenConsumptionRate": 0.6433656313887308,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.639359335404247,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-image-2-0",
@@ -1847,7 +2036,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "grok-code-fast-1",
@@ -1868,7 +2058,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "grok-4-5",
@@ -1898,7 +2089,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "grok-4-6",
@@ -1949,8 +2141,9 @@
           "confidenceUpperExact": 0.8314434135229724
         }
       },
-      "tokenConsumptionRate": 0.5674363598843114,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 0.5642295916175843,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "hy-2-0",
@@ -1964,7 +2157,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "hy3",
@@ -1994,7 +2188,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "hy4-preview",
@@ -2024,7 +2219,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "inkling",
@@ -2042,8 +2238,8 @@
       },
       "scores": {
         "artificialAnalysis": {
-          "score": 12,
-          "scoreExact": 12.4781698715401,
+          "score": 13,
+          "scoreExact": 12.5286749220451,
           "configuration": "Inkling (Xhigh)",
           "modelSlug": "inkling",
           "sourceUrl": "https://artificialanalysis.ai/models/inkling"
@@ -2068,8 +2264,9 @@
           "confidenceUpperExact": -16.93451073309962
         }
       },
-      "tokenConsumptionRate": 0.4977585025193811,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.4946589152977548,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "inkling-small",
@@ -2106,8 +2303,9 @@
           "confidenceUpperExact": -16.133059828403745
         }
       },
-      "tokenConsumptionRate": 0.35657553746069487,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.35435510933367426,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2",
@@ -2128,7 +2326,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2-5",
@@ -2151,7 +2350,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2-6",
@@ -2174,7 +2374,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2-6-code",
@@ -2188,7 +2389,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2-7-code",
@@ -2219,7 +2421,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2-7-code-highspeed",
@@ -2242,7 +2445,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k3",
@@ -2293,8 +2497,9 @@
           "confidenceUpperExact": 0.5107158532397741
         }
       },
-      "tokenConsumptionRate": 0.38521051910250476,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 0.38281177835452596,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k3-1-pro",
@@ -2312,8 +2517,8 @@
       },
       "scores": {
         "artificialAnalysis": {
-          "score": 46,
-          "scoreExact": 46.4526236744189,
+          "score": 47,
+          "scoreExact": 46.553633775429,
           "configuration": "Kimi K3.1 Pro",
           "modelSlug": "kimi-k3-1-pro",
           "sourceUrl": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
@@ -2338,7 +2543,69 @@
           "confidenceUpperExact": 5.051265198752526
         }
       },
-      "tokenConsumptionRate": 0.7015333273819293,
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.kimi.com/docs/pricing/chat",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 13.0,
+              "cacheWritePerM": 13.0,
+              "cachePerM": 1.3,
+              "outputPerM": 68.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.2155750000000007
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 13.0,
+              "cacheWritePerM": 26.0,
+              "cachePerM": 1.3,
+              "outputPerM": 68.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.862325000000001
+          },
+          {
+            "id": "highspeed-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 26.0,
+              "cacheWritePerM": 26.0,
+              "cachePerM": 1.3,
+              "outputPerM": 136.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 3.2023250000000014
+          },
+          {
+            "id": "highspeed-1h",
+            "name": "缓存1小时",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 26.0,
+              "cacheWritePerM": 52.0,
+              "cachePerM": 1.3,
+              "outputPerM": 136.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 4.495825000000003
+          }
+        ]
+      },
+      "tokenConsumptionRate": 0.6971648158927392,
       "supportsDomestic": true
     },
     {
@@ -2360,7 +2627,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "ling-3-0-flash",
@@ -2381,7 +2649,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "ling-3-0-flash-sante",
@@ -2402,7 +2671,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "longcat-2-0",
@@ -2423,7 +2693,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-omni",
@@ -2445,7 +2716,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-pro",
@@ -2466,7 +2738,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-6-flash",
@@ -2484,7 +2757,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 27,
-          "scoreExact": 26.7276981444568,
+          "scoreExact": 26.8287082454669,
           "configuration": "MiMo-V2.6-Flash",
           "modelSlug": "mimo-v2-6-flash",
           "sourceUrl": "https://artificialanalysis.ai/models/mimo-v2-6-flash"
@@ -2502,8 +2775,9 @@
           "confidenceUpperExact": -0.8354054282149107
         }
       },
-      "tokenConsumptionRate": 1.2800080020908038,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.2720372764743075,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-6-pro",
@@ -2523,7 +2797,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 30,
-          "scoreExact": 29.8897833093321,
+          "scoreExact": 29.9402883598371,
           "configuration": "MiMo-V2.6-Pro",
           "modelSlug": "mimo-v2-6-pro",
           "sourceUrl": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
@@ -2548,8 +2822,9 @@
           "confidenceUpperExact": 1.9376338437260288
         }
       },
-      "tokenConsumptionRate": 1.1757758361562383,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.1684541736656917,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-5",
@@ -2571,7 +2846,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-5-pro",
@@ -2592,7 +2868,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-5-tts",
@@ -2613,7 +2890,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "minimax-m2-5",
@@ -2634,7 +2912,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "minimax-m2-7",
@@ -2655,7 +2934,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "minimax-m3",
@@ -2674,7 +2954,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 19,
-          "scoreExact": 18.8789083859255,
+          "scoreExact": 19.0483629313801,
           "configuration": "MiniMax-M3",
           "modelSlug": "minimax-m3",
           "sourceUrl": "https://artificialanalysis.ai/models/minimax-m3"
@@ -2692,8 +2972,9 @@
           "confidenceUpperExact": -9.254434070243487
         }
       },
-      "tokenConsumptionRate": 0.8881125347990151,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 0.8872884187551222,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "muse-spark-1-1",
@@ -2734,7 +3015,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "muse-spark-1-2",
@@ -2775,7 +3057,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "muse-spark-1-3",
@@ -2819,8 +3102,9 @@
           "confidenceUpperExact": 2.182705985169754
         }
       },
-      "tokenConsumptionRate": 0.884832526222855,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.87932259404153,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "nemotron-3-ultra",
@@ -2855,8 +3139,9 @@
           "confidenceUpperExact": -13.271217940053774
         }
       },
-      "tokenConsumptionRate": 0.4998167444841095,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.4967043404035836,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-235b-a22b",
@@ -2877,7 +3162,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-coder",
@@ -2891,7 +3177,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-coder-next",
@@ -2912,7 +3199,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-coder-plus",
@@ -2926,7 +3214,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-max-2026-01-23",
@@ -2940,7 +3229,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-5",
@@ -2954,7 +3244,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-5-plus",
@@ -2977,7 +3268,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-6-flash",
@@ -3000,7 +3292,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-6-max-preview",
@@ -3021,7 +3314,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-6-plus",
@@ -3044,7 +3338,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-7-flash",
@@ -3067,7 +3362,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-7-max",
@@ -3097,7 +3393,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-7-plus",
@@ -3129,7 +3426,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-8-27b",
@@ -3173,8 +3471,9 @@
           "confidenceUpperExact": -4.524658236226415
         }
       },
-      "tokenConsumptionRate": 1.0663199340011835,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.0617460439558832,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-8-flash-next",
@@ -3192,8 +3491,8 @@
       },
       "scores": {
         "artificialAnalysis": {
-          "score": 29,
-          "scoreExact": 28.5750026655353,
+          "score": 28,
+          "scoreExact": 28.4739925645252,
           "configuration": "Qwen3.8-Flash-Next",
           "modelSlug": "qwen3-8-flash-next",
           "sourceUrl": "https://artificialanalysis.ai/models/qwen3-8-flash-next"
@@ -3211,8 +3510,9 @@
           "confidenceUpperExact": -3.896003608830762
         }
       },
-      "tokenConsumptionRate": 1.4344171191972022,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.4274656011170177,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-8-max",
@@ -3259,7 +3559,8 @@
         }
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-8-max-0902",
@@ -3277,7 +3578,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 34,
-          "scoreExact": 33.6545627367888,
+          "scoreExact": 33.6861915246676,
           "configuration": "Qwen3.8 Max (0902)",
           "modelSlug": "qwen3-8-max",
           "sourceUrl": "https://artificialanalysis.ai/models/qwen3-8-max"
@@ -3286,8 +3587,9 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 1.6586290714521914,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.6489997628442847,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen3-6-35b-a3b",
@@ -3310,7 +3612,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "sensenova-6-7-flash-lite",
@@ -3324,7 +3627,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "sensenova-u1-fast",
@@ -3345,7 +3649,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "step-3-5-flash",
@@ -3359,7 +3664,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "step-3-5-flash-2603",
@@ -3380,7 +3686,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "step-3-7-flash",
@@ -3402,7 +3709,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "step-router-v1",
@@ -3416,7 +3724,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "hy-t1",
@@ -3430,7 +3739,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "gpt-6-1-sol",
@@ -3448,7 +3758,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 55,
-          "scoreExact": 54.6087338138148,
+          "scoreExact": 54.6592388643199,
           "configuration": "GPT-6.1 Sol (Max)",
           "modelSlug": "gpt-6-1-sol",
           "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-1-sol"
@@ -3473,7 +3783,73 @@
           "confidenceUpperExact": 12.155913349675485
         }
       },
-      "tokenConsumptionRate": 0.6586552935021261,
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.8285200000000006
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.6742700000000013
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.2,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.487040000000001
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.2,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 5.178540000000003
+          }
+        ]
+      },
+      "tokenConsumptionRate": 0.6545537874085839,
       "supportsDomestic": false
     },
     {
@@ -3492,7 +3868,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 51,
-          "scoreExact": 51.3265188577015,
+          "scoreExact": 51.3907865344692,
           "configuration": "GPT-6.1 Terra (Max)",
           "modelSlug": "gpt-6-1-terra",
           "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-1-terra"
@@ -3508,7 +3884,73 @@
         },
         "arena": null
       },
-      "tokenConsumptionRate": 0.5815425616405617,
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 1.0,
+              "cacheWritePerM": 1.25,
+              "cachePerM": 0.05,
+              "outputPerM": 5.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.9142600000000003
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 1.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.05,
+              "outputPerM": 5.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.3371350000000006
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.1,
+              "outputPerM": 7.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.7435200000000004
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.1,
+              "outputPerM": 7.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.5892700000000013
+          }
+        ]
+      },
+      "tokenConsumptionRate": 0.5779212435038159,
       "supportsDomestic": false
     },
     {
@@ -3527,7 +3969,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 59,
-          "scoreExact": 59.1060336078904,
+          "scoreExact": 59.1249717392035,
           "configuration": "Claude Opus 5.5 (Max, Default Fallback)",
           "modelSlug": "claude-opus-5-5",
           "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
@@ -3552,7 +3994,41 @@
           "confidenceUpperExact": 21.183334024295267
         }
       },
-      "tokenConsumptionRate": 1.683088668411441,
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.2,
+              "outputPerM": 20.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.657040000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 8.0,
+              "cachePerM": 0.2,
+              "outputPerM": 20.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.671940000000002
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.6726079230237338,
       "supportsDomestic": false
     },
     {
@@ -3571,7 +4047,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 55,
-          "scoreExact": 54.54133407109,
+          "scoreExact": 54.7282014953324,
           "configuration": "Claude Sonnet 5.5 (Max, Default Fallback)",
           "modelSlug": "claude-sonnet-5-5",
           "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
@@ -3596,7 +4072,41 @@
           "confidenceUpperExact": 18.11040429770023
         }
       },
-      "tokenConsumptionRate": 2.7714759855941273,
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.8285200000000006
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 4.0,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.335970000000001
+          }
+        ]
+      },
+      "tokenConsumptionRate": 2.7542177539285473,
       "supportsDomestic": false
     },
     {
@@ -3614,8 +4124,8 @@
       },
       "scores": {
         "artificialAnalysis": {
-          "score": 36,
-          "scoreExact": 36.4845435880142,
+          "score": 37,
+          "scoreExact": 36.5350486385192,
           "configuration": "Claude Haiku 5.5 (Max)",
           "modelSlug": "claude-haiku-5-5",
           "sourceUrl": "https://artificialanalysis.ai/models/claude-haiku-5-5"
@@ -3640,8 +4150,9 @@
           "confidenceUpperExact": 0.628906281411366
         }
       },
-      "tokenConsumptionRate": 2.194420145892916,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 2.1807552931407037,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2-8-preview",
@@ -3664,7 +4175,8 @@
         "arena": null
       },
       "tokenConsumptionRate": 0.829390511420922,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "step-5-preview",
@@ -3682,7 +4194,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 29,
-          "scoreExact": 28.5283090216016,
+          "scoreExact": 28.5161663448339,
           "configuration": "Step 5 Preview",
           "modelSlug": "step-5",
           "sourceUrl": "https://artificialanalysis.ai/models/step-5"
@@ -3707,8 +4219,9 @@
           "confidenceUpperExact": -3.7397251537073988
         }
       },
-      "tokenConsumptionRate": 1.1019676113964505,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.095105559398057,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "longcat-2-5-preview",
@@ -3730,7 +4243,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "grok-4-7",
@@ -3748,7 +4262,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 35,
-          "scoreExact": 35.4850117067196,
+          "scoreExact": 35.3663261006589,
           "configuration": "Grok 4.7 (Xhigh)",
           "modelSlug": "grok-4-7",
           "sourceUrl": "https://artificialanalysis.ai/models/grok-4-7"
@@ -3773,8 +4287,9 @@
           "confidenceUpperExact": 2.818868652532654
         }
       },
-      "tokenConsumptionRate": 1.0151299004281873,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.0088085947111936,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mistral-large-4",
@@ -3817,8 +4332,9 @@
           "confidenceUpperExact": -4.237995368237344
         }
       },
-      "tokenConsumptionRate": 0.7958471474072291,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.790891335229264,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "space-bunny",
@@ -3841,7 +4357,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemma-4-31b",
@@ -3877,7 +4394,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-oss-120b",
@@ -3903,8 +4421,9 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.713388006165638,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.7089456745193065,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-oss-20b",
@@ -3925,7 +4444,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "mistral-large-3",
@@ -3947,7 +4467,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "nemotron-3-nano",
@@ -3968,7 +4489,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "nemotron-3-super",
@@ -3989,7 +4511,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-4-argon",
@@ -4006,8 +4529,8 @@
       },
       "scores": {
         "artificialAnalysis": {
-          "score": 50,
-          "scoreExact": 50.4121935905389,
+          "score": 51,
+          "scoreExact": 50.513203691549,
           "configuration": "Gemini 4 Argon (High)",
           "modelSlug": "gemini-4-argon",
           "sourceUrl": "https://artificialanalysis.ai/models/gemini-4-argon"
@@ -4032,8 +4555,9 @@
           "confidenceUpperExact": 11.205088397475311
         }
       },
-      "tokenConsumptionRate": 1.130083255218109,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 1.1230461245623418,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-2-1-pro-0915",
@@ -4056,7 +4580,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5-3-flashx",
@@ -4079,7 +4604,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "doubao-seed-2-1-lite",
@@ -4103,7 +4629,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "ling-3-1-flash",
@@ -4124,7 +4651,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glyph-cluster",
@@ -4138,7 +4666,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-8-omni-flash",
@@ -4162,7 +4691,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "gpt-5-4-nano",
@@ -4184,7 +4714,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "mai-code-1-1-flash",
@@ -4206,7 +4737,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "sensenova-6-8-flash-lite",
@@ -4228,7 +4760,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "minimax-m3-1-flash-preview",
@@ -4251,7 +4784,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "spark-x2-5",
@@ -4265,7 +4799,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "spark-x2-flash",
@@ -4279,7 +4814,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-5-397b-a17b",
@@ -4301,7 +4837,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-5-35b-a3b",
@@ -4323,7 +4860,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-4-7-flash",
@@ -4344,7 +4882,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "composer-2-5",
@@ -4358,7 +4897,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "deepseek-v4-1-flash-1017",
@@ -4375,8 +4915,8 @@
       },
       "scores": {
         "artificialAnalysis": {
-          "score": 33,
-          "scoreExact": 32.5896393532027,
+          "score": 32,
+          "scoreExact": 32.4041772319906,
           "configuration": "DeepSeek V4.1 Flash 1017 (Max)",
           "modelSlug": "deepseek-v4-1-flash-1017",
           "sourceUrl": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"
@@ -4401,7 +4941,37 @@
           "confidenceUpperExact": 1.1636923541282647
         }
       },
-      "tokenConsumptionRate": 1.349496921076955,
+      "officialPricing": {
+        "defaultTierId": "peak",
+        "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "tiers": [
+          {
+            "id": "peak",
+            "name": "高峰：周一至周五09:00—12:00、14:00—18:00（北京时间，排除中国法定节假日）",
+            "timeTier": "峰",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.04,
+              "outputPerM": 8.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.1773100000000001
+          },
+          {
+            "id": "off-peak",
+            "name": "空闲：高峰以外时段（北京时间，含周末及中国法定节假日）",
+            "timeTier": "谷",
+            "pricing": {
+              "inputPerM": 1.0,
+              "cachePerM": 0.02,
+              "outputPerM": 4.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.08865500000000005
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.3410934816760756,
       "supportsDomestic": true
     },
     {
@@ -4419,7 +4989,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 18,
-          "scoreExact": 17.7307282547205,
+          "scoreExact": 17.6630199213872,
           "configuration": "Beam 1.0",
           "modelSlug": "reflection-beam",
           "sourceUrl": "https://artificialanalysis.ai/models/reflection-beam"
@@ -4437,8 +5007,9 @@
           "confidenceUpperExact": -6.482508862158371
         }
       },
-      "tokenConsumptionRate": 0.33253562029621087,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.330464890907986,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "cat-jam",
@@ -4452,7 +5023,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "muse-spark-open",
@@ -4488,8 +5060,9 @@
         },
         "arena": null
       },
-      "tokenConsumptionRate": 0.6452187116146756,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.6412008763319982,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "nemotron-3-5-super-vl",
@@ -4523,8 +5096,9 @@
         },
         "arena": null
       },
-      "tokenConsumptionRate": 0.7908350556691462,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.7859104542398201,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-8-max-prime",
@@ -4538,7 +5112,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "muse-wonder",
@@ -4558,7 +5133,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 44,
-          "scoreExact": 43.5748225998431,
+          "scoreExact": 43.7263377513583,
           "configuration": "Muse Wonder (Max)",
           "modelSlug": "muse-wonder",
           "sourceUrl": "https://artificialanalysis.ai/models/muse-wonder"
@@ -4576,8 +5151,9 @@
           "confidenceUpperExact": 1.6007274768595732
         }
       },
-      "tokenConsumptionRate": 0.9328962653882631,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.9270870359553861,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "minimax-m3-1-flash",
@@ -4621,7 +5197,24 @@
           "confidenceUpperExact": -2.542501741720844
         }
       },
-      "tokenConsumptionRate": 1.3418701857336588,
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 1.0,
+              "cachePerM": 0.1,
+              "outputPerM": 4.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.16427500000000003
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.3354560481439777,
       "supportsDomestic": true
     },
     {
@@ -4644,7 +5237,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "ling-3-1-flash-1019",
@@ -4661,7 +5255,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 30,
-          "scoreExact": 29.570119369837,
+          "scoreExact": 29.654715329433,
           "configuration": "Ling 3.1 Flash 1019",
           "modelSlug": "ling-3-1-flash",
           "sourceUrl": "https://artificialanalysis.ai/models/ling-3-1-flash"
@@ -4670,8 +5264,9 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 2.1822309874924506,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 2.16864203773221,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "hy4",
@@ -4689,7 +5284,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 35,
-          "scoreExact": 34.5552385392508,
+          "scoreExact": 34.5713610139983,
           "configuration": "Tencent Hy4",
           "modelSlug": "tencent-hy4",
           "sourceUrl": "https://artificialanalysis.ai/models/tencent-hy4"
@@ -4707,8 +5302,9 @@
           "confidenceUpperExact": 7.290574112153095
         }
       },
-      "tokenConsumptionRate": 0.7580440574409577,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 0.7533236485238197,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-6-flash-rl",
@@ -4732,7 +5328,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mimo-v2-6-pro-rl",
@@ -4756,7 +5353,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "crouton-alpha",
@@ -4779,7 +5377,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "iceman-contributor",
@@ -4800,7 +5399,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "qwen-3-8-flash",
@@ -4823,7 +5423,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "claude-fable-5-2",
@@ -4841,7 +5442,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 65,
-          "scoreExact": 64.563595756626,
+          "scoreExact": 64.7656159586463,
           "configuration": "Claude Fable 5.2 (Max, Default Fallback)",
           "modelSlug": "claude-fable-5-2",
           "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-2"
@@ -4866,8 +5467,9 @@
           "confidenceUpperExact": 30.44373822056684
         }
       },
-      "tokenConsumptionRate": 2.658716753563562,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 2.642160683835856,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-4-carbon",
@@ -4887,7 +5489,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 60,
-          "scoreExact": 60.025738829526,
+          "scoreExact": 60.1267489305361,
           "configuration": "Gemini 4 Carbon (High)",
           "modelSlug": "gemini-4-carbon",
           "sourceUrl": "https://artificialanalysis.ai/models/gemini-4-carbon"
@@ -4912,7 +5514,24 @@
           "confidenceUpperExact": 16.81566293982571
         }
       },
-      "tokenConsumptionRate": 1.1922332234115156,
+      "officialPricing": {
+        "defaultTierId": "standard-promotion-20261130",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard-promotion-20261130",
+            "name": "活动价（截至2026-11-30；时区未公布）",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.6593700000000007
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.1848090792818213,
       "supportsDomestic": false
     },
     {
@@ -4933,7 +5552,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 54,
-          "scoreExact": 53.9192287317542,
+          "scoreExact": 54.0707438832693,
           "configuration": "Gemini 4 Hydrogen (Xhigh)",
           "modelSlug": "gemini-4-hydrogen",
           "sourceUrl": "https://artificialanalysis.ai/models/gemini-4-hydrogen"
@@ -4958,7 +5577,24 @@
           "confidenceUpperExact": 15.351187941494091
         }
       },
-      "tokenConsumptionRate": 1.4994770881865536,
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 1.5,
+              "cachePerM": 0.075,
+              "outputPerM": 7.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.2445275000000005
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.4901397087181165,
       "supportsDomestic": false
     },
     {
@@ -4982,7 +5618,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "gpt-6-2-astra",
@@ -5000,7 +5637,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 62,
-          "scoreExact": 62.1387990593969,
+          "scoreExact": 62.189304109902,
           "configuration": "GPT-6.2 Astra (Max)",
           "modelSlug": "gpt-6-2-astra",
           "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-2-astra"
@@ -5025,8 +5662,9 @@
           "confidenceUpperExact": 16.8155834694289
         }
       },
-      "tokenConsumptionRate": 0.3984490354660907,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.3959678572791808,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gpt-6-2-sol",
@@ -5069,8 +5707,9 @@
           "confidenceUpperExact": 13.841471851779765
         }
       },
-      "tokenConsumptionRate": 0.39195166889193955,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.3895109503944283,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "qwen-4-max",
@@ -5089,7 +5728,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 43,
-          "scoreExact": 42.8914543287565,
+          "scoreExact": 42.7904442277464,
           "configuration": "Qwen4 Max",
           "modelSlug": "qwen4-max",
           "sourceUrl": "https://artificialanalysis.ai/models/qwen4-max"
@@ -5114,8 +5753,9 @@
           "confidenceUpperExact": 8.653381765617281
         }
       },
-      "tokenConsumptionRate": 1.0191002245501517,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.0127541952657013,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "hy4-flash",
@@ -5137,7 +5777,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "inkling-2-small",
@@ -5155,7 +5796,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 31,
-          "scoreExact": 30.6286781498958,
+          "scoreExact": 30.6791832004009,
           "configuration": "Inkling 2 Small",
           "modelSlug": "inkling-2-small",
           "sourceUrl": "https://artificialanalysis.ai/models/inkling-2-small"
@@ -5180,8 +5821,9 @@
           "confidenceUpperExact": 2.226048440747605
         }
       },
-      "tokenConsumptionRate": 1.4545372139396586,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 1.4454796791333462,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "muse-ember",
@@ -5199,7 +5841,7 @@
       "scores": {
         "artificialAnalysis": {
           "score": 36,
-          "scoreExact": 36.0212987864912,
+          "scoreExact": 36.0920058571983,
           "configuration": "Muse Ember (Max)",
           "modelSlug": "muse-ember",
           "sourceUrl": "https://artificialanalysis.ai/models/muse-ember"
@@ -5217,8 +5859,9 @@
           "confidenceUpperExact": 0.7108551814036046
         }
       },
-      "tokenConsumptionRate": 0.820425645562732,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 0.8153167808534211,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-4-neon",
@@ -5237,8 +5880,8 @@
       },
       "scores": {
         "artificialAnalysis": {
-          "score": 61,
-          "scoreExact": 61.3982491392674,
+          "score": 62,
+          "scoreExact": 61.5497642907825,
           "configuration": "Gemini 4 Neon (Xhigh)",
           "modelSlug": "gemini-4-neon",
           "sourceUrl": "https://artificialanalysis.ai/models/gemini-4-neon"
@@ -5263,7 +5906,24 @@
           "confidenceUpperExact": 20.79235165909371
         }
       },
-      "tokenConsumptionRate": 1.3754175167573714,
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 3.0,
+              "cachePerM": 0.15,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.489055000000001
+          }
+        ]
+      },
+      "tokenConsumptionRate": 1.3668526674624542,
       "supportsDomestic": false
     },
     {
@@ -5287,7 +5947,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "mai-code-2",
@@ -5309,7 +5970,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "mai-code-2-flash",
@@ -5331,7 +5993,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "inkling-2-mini",
@@ -5374,8 +6037,9 @@
           "confidenceUpperExact": -4.969307465195089
         }
       },
-      "tokenConsumptionRate": 1.474408262045907,
-      "supportsDomestic": false
+      "tokenConsumptionRate": 1.4652269884255336,
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "longcat-2-5",
@@ -5397,7 +6061,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "glm-5-3-flashx-legal",
@@ -5420,7 +6085,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "ripple-65b-preview",
@@ -5441,7 +6107,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "glimpse-1-0",
@@ -5464,7 +6131,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "ternary-bonsai-27b",
@@ -5486,27 +6154,49 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "ernie-5-5-flash-preview",
       "name": "ERNIE-5.5-Flash-Preview",
-      "multimodal": "unknown",
-      "modalities": null,
+      "multimodal": false,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
       "scores": {
-        "artificialAnalysis": null,
+        "artificialAnalysis": {
+          "score": 31,
+          "scoreExact": 31.2872256906399,
+          "configuration": "ERNIE 5.5 Flash Preview",
+          "modelSlug": "ernie-5-5-flash",
+          "sourceUrl": "https://artificialanalysis.ai/models/ernie-5-5-flash"
+        },
         "deepSWE": null,
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "tokenConsumptionRate": 1.3307691830741137,
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "ernie-light-dt-1-0",
       "name": "ERNIE-Light-DT-1.0",
-      "multimodal": "unknown",
-      "modalities": null,
+      "multimodal": false,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
       "scores": {
         "artificialAnalysis": null,
         "deepSWE": null,
@@ -5514,7 +6204,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "sensenova-6-8-flash",
@@ -5536,7 +6227,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
     },
     {
       "slug": "gemini-2-5-pro",
@@ -5560,7 +6252,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "gemini-2-5-flash",
@@ -5584,7 +6277,8 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false
+      "supportsDomestic": false,
+      "officialPricing": null
     },
     {
       "slug": "kimi-k2-0905",
@@ -5605,7 +6299,33 @@
         "arena": null
       },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true
+      "supportsDomestic": true,
+      "officialPricing": null
+    },
+    {
+      "slug": "doubao-seed-2-0-mini-0428",
+      "name": "Doubao-Seed-2.0-Mini-0428",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "speech",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true,
+      "officialPricing": null
     }
   ]
 }

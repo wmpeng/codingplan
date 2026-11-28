@@ -1,4 +1,4 @@
-/* 平台卡片与快速详情：首页和完整平台中心共用。 */
+/* 平台卡片、快速详情与首页介绍入口。 */
 .platform-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -261,7 +261,8 @@
   margin-right: -8px;
 }
 
-body .platform-card .platform-card-links .platform-guide-link {
+body .platform-card .platform-card-links .platform-guide-link,
+body .offer-result-actions > .platform-guide-link {
   padding: 4px 0;
   opacity: 1;
   text-decoration: none;
@@ -269,7 +270,9 @@ body .platform-card .platform-card-links .platform-guide-link {
 }
 
 body .platform-card .platform-card-links .platform-guide-link:hover,
-body .platform-card .platform-card-links .platform-guide-link:focus-visible {
+body .platform-card .platform-card-links .platform-guide-link:focus-visible,
+body .offer-result-actions > .platform-guide-link:hover,
+body .offer-result-actions > .platform-guide-link:focus-visible {
   color: var(--accent-primary, #0f766e);
   text-decoration: underline;
 }
@@ -376,14 +379,62 @@ body .platform-card:focus-visible .platform-card-hint {
 
 .platform-detail-title-row {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.platform-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.platform-detail-heading > :not(h2),
+.platform-detail-title-row > [data-platform-pin] {
+  flex-shrink: 0;
+}
+.platform-detail-name-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.platform-detail-name-link:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.platform-detail-name-link .link-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+.platform-detail-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
-  margin-bottom: 10px;
+  gap: 10px 16px;
+}
+.platform-detail-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-left: auto;
+}
+.platform-detail-links .platform-guide-link {
+  font-size: 13px;
 }
 
 .platform-detail-title {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 22px;
   font-weight: 650;
   line-height: 1.25;
@@ -407,13 +458,7 @@ body .platform-card:focus-visible .platform-card-hint {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-}
-
-.platform-detail-rating {
-  color: #f59e0b;
-  letter-spacing: 1px;
-  font-size: 14px;
+  gap: 8px;
 }
 
 .platform-detail-rush {
@@ -777,6 +822,32 @@ body .platform-card:focus-visible .platform-card-hint {
   display: none;
 }
 
+.platform-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+
+.platform-detail-actions .platform-detail-jump-plans {
+  margin-top: 0;
+}
+
+.platform-detail-jump-pricing {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--accent-primary, #0f766e);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.platform-detail-jump-pricing:hover {
+  text-decoration: underline;
+}
+
 .platform-detail-jump-plans {
   display: inline-flex;
   align-items: center;
@@ -822,6 +893,21 @@ body .platform-card:focus-visible .platform-card-hint {
 }
 
 /* 快速详情与目录使用同一套表面和文本颜色。 */
+@media (max-width: 600px) {
+  .platform-detail-header {
+    padding-right: 0;
+  }
+  .platform-detail-title-row {
+    padding-right: calc(var(--control-icon-size) + 8px);
+    gap: 8px;
+  }
+  .platform-detail-heading {
+    gap: 5px;
+  }
+  .platform-detail-links {
+    margin-left: 0;
+  }
+}
 .platform-card .platform-rating {
   color: #3f5d80;
   background: #f0f4f9;

@@ -1307,7 +1307,9 @@
           "url": "https://api-docs.deepseek.com/zh-cn/guides/search/"
         }
       ],
-      "relatedChanges": []
+      "relatedChanges": [
+        "deepseek-server-tools-free-20261118"
+      ]
     },
     {
       "slug": "ark-coding-invitation-end-20261119",
@@ -3122,6 +3124,9 @@
       "sources": [
         {
           "url": "https://docs.trae.cn/ide_use-trae-bao-for-free-with-no-credits-required"
+        },
+        {
+          "url": "https://www.trae.cn/pricing"
         }
       ],
       "relatedChanges": []
@@ -3174,6 +3179,9 @@
       "sources": [
         {
           "url": "https://docs.trae.cn/ide_discount-on-trae-paid-subscription"
+        },
+        {
+          "url": "https://www.trae.cn/pricing"
         }
       ],
       "relatedChanges": []
@@ -4505,6 +4513,9 @@
       "sources": [
         {
           "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.4%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261124%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare"
         }
       ],
       "relatedChanges": []
@@ -4622,6 +4633,9 @@
       "sources": [
         {
           "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.4%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261124%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare"
         }
       ],
       "relatedChanges": []
@@ -4932,6 +4946,9 @@
       "sources": [
         {
           "url": "https://console.suanli.cn/models"
+        },
+        {
+          "url": "https://maas.suanli.cn/"
         }
       ],
       "relatedChanges": []
@@ -5479,6 +5496,79 @@
         }
       ],
       "relatedChanges": []
+    },
+    {
+      "slug": "deepseek-server-tools-free-20261118",
+      "title": "DeepSeek模型内搜索与网页抓取恢复免工具费",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-18",
+        "description": "北京时间12:00起。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "模型内服务端工具",
+          "before": "每1000次成功工具请求5元，另计模型Token费。",
+          "after": "免工具调用费，工具结果仍计入模型上下文Token；独立Search/Fetch API仍各5元/千次成功请求。"
+        }
+      ],
+      "audience": "通过模型触发服务端搜索、网页抓取的用户；独立Search/Fetch API不在免费范围。",
+      "summary": "自2026年11月18日12:00（北京时间）起，模型内搜索与网页抓取免工具调用费，工具结果仍按模型上下文Token计费；独立Search/Fetch API仍各5元/千次成功请求。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "deepseek-official",
+          "planSlug": "deepseek-official-api",
+          "label": "DeepSeek · 按量 API"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ],
+      "relatedChanges": [
+        "deepseek-server-tools-billing-20261101"
+      ]
+    },
+    {
+      "slug": "gemini-api-carbon-promo-end-20261201",
+      "title": "Gemini API Carbon 优惠价结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "官方未公布切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Gemini Developer API 标准价",
+          "before": "截至2026年11月30日，输入／缓存读取／输出为$2／$0.10／$10每百万Token。",
+          "after": "2026年12月1日起，输入／缓存读取／输出为$4／$0.20／$20每百万Token。"
+        }
+      ],
+      "audience": "适用于Gemini Developer API付费标准服务的Gemini 4 Carbon模型Token计费；不代替GitHub Copilot等平台的独立规则。官方未公布切换时刻和时区。",
+      "summary": "Gemini Developer API的Carbon标准价将于12月1日从输入／缓存读取／输出$2／$0.10／$10，调整为$4／$0.20／$20每百万Token。切换时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "gemini-4-carbon",
+          "label": "Gemini 4 Carbon"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing"
+        }
+      ],
+      "relatedChanges": [
+        "github-gemini-4-carbon-promo-end-20261201"
+      ]
     }
   ]
 }

@@ -1,0 +1,195 @@
+<!-- Generated platform guide; edit data/platforms/pages/content instead. -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/change-notices.js?v=57cae05299"></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿里·百炼 Token Plan：套餐价格、Credits 估算额度与接入指南 - Coding Plan</title>
+  <meta name="description" content="比较阿里云百炼 Token Plan Lite、Essential、Standard 与 Pro 的价格、Credits 月额度和参考用量，说明新客优惠、夜间折扣、独立 Harness 费用与接入方式。">
+  <link rel="canonical" href="https://codingplan.fyi/platforms/aliyun-bailian/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Coding Plan">
+  <meta property="og:title" content="阿里·百炼 Token Plan：套餐价格、Credits 估算额度与接入指南 - Coding Plan">
+  <meta property="og:description" content="比较阿里云百炼 Token Plan Lite、Essential、Standard 与 Pro 的价格、Credits 月额度和参考用量，说明新客优惠、夜间折扣、独立 Harness 费用与接入方式。">
+  <meta property="og:url" content="https://codingplan.fyi/platforms/aliyun-bailian/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="阿里·百炼 Token Plan：套餐价格、Credits 估算额度与接入指南 - Coding Plan">
+  <meta name="twitter:description" content="比较阿里云百炼 Token Plan Lite、Essential、Standard 与 Pro 的价格、Credits 月额度和参考用量，说明新客优惠、夜间折扣、独立 Harness 费用与接入方式。">
+  <link rel="icon" href="/favicon.ico?v=260924a">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/aliyun-bailian/","url":"https://codingplan.fyi/platforms/aliyun-bailian/","name":"阿里·百炼 Token Plan：套餐价格、Credits 估算额度与接入指南 - Coding Plan","description":"比较阿里云百炼 Token Plan Lite、Essential、Standard 与 Pro 的价格、Credits 月额度和参考用量，说明新客优惠、夜间折扣、独立 Harness 费用与接入方式。","inLanguage":"zh-CN","datePublished":"2026-11-28","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"阿里·百炼 Token Plan","item":"https://codingplan.fyi/platforms/aliyun-bailian/"}]}]}</script>
+
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="platform-guide">
+  <a class="guide-skip" href="#guide-content">跳到介绍正文</a>
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/" aria-current="page">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="面包屑"><a href="/">Coding Plan</a><span>/</span><a href="/platforms/">平台介绍</a><span>/</span><span aria-current="page">阿里·百炼 Token Plan</span></nav>
+    <header class="guide-hero guide-hero--with-scores">
+      <div class="guide-hero-copy">
+
+        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/aliyun-bailian/assets/official-logo.png" alt="" width="44" height="44" decoding="async"></span><h1>阿里·百炼 Token Plan</h1></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 4.0 星">★ 4.0</span><span class="guide-fact" data-guide-fact="price">¥39/月起</span><span class="guide-fact" data-guide-fact="models">12 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
+        <p class="guide-lead">阿里云百炼面向个人的多模型 Credits 订阅，当前月费从 ¥39 到 ¥312，可在 Qwen Code、Claude Code 等工具中使用。Lite 与 Essential 有截至 2026 年 11 月 30 日的新用户限时价；Standard 与 Pro 另附独立计费的 Harness 工具权益。</p>
+        <div class="guide-actions"><a class="guide-button" href="/plans/?platform=aliyun-bailian">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=aliyun-bailian">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqbailiant">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+        <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-26">2026-11-26</time></p>
+      </div>
+      <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 4.0 星">★ 4.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">开放购买，夜间抵扣成本更低；具体活动以官方公告为准。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">精确模型积分抵扣未全部公开，不能用按量API人民币价替代。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">阿里云官方服务，稳定性强。</p></li></ul></aside>
+    </header>
+    <div class="guide-layout">
+      <div class="guide-toc-wrap">
+        <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#credits"><span>05</span>额度规则与参考用量</a><a href="#tools"><span>06</span>接入方式</a><a href="#tips"><span>07</span>使用建议</a><a href="#related"><span>08</span>继续比较</a><a href="#sources"><span>09</span>官方资料</a></nav>
+      </div>
+      <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>阿里·百炼 Token Plan 是按 Credits 抵扣的多模型订阅，适合希望国内直连、人民币付费，并在现有编程工具中切换千问、DeepSeek、GLM 的个人开发者。个人版目前使用北京地域；它与同厂的 <a href="/platforms/aliyun-bailian-coding/">百炼 Coding Plan</a> 分开订阅和计量。</p>
+<ul>
+<li><strong>适合优先考虑</strong>：想按整月安排用量、不愿被独立周额度打断，或需要把文本与其他模型能力接入同一工具的人。</li>
+<li><strong>建议先比较</strong>：只需要 Coding Plan 那组固定模型、主要看重请求次数额度，或希望调用自定义应用后端的开发者；后者应选择通用按量 API。</li>
+<li><strong>订阅前确认</strong>：个人版输入与输出可用于服务改进、模型优化；套餐仅限本人交互式使用，同一实名主体限购一份个人版，且暂不支持退订或周期内降配。</li>
+</ul>
+</section>
+<section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="aliyun-token-first-subscription-discount-end-20261130" data-change-date="2026-12-01"><h3><a href="/updates/#change-aliyun-token-first-subscription-discount-end-20261130">阿里Token Plan新用户售价优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-01</p><p>阿里Token Plan新用户售价优惠结束：从未购买个人版账号的Lite / Essential限时新用户价19.5 / 39.5元每月。 → 新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期后以官方届时公布的规则为准。</p></article></div></section>
+<section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥39<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥19.50</dd></div><div><dt>按季支付</dt><dd>¥117</dd></div><div><dt>按年支付</dt><dd>¥468</dd></div></dl>
+    <ul><li>并发 Agent 1–2 个</li></ul>
+    <p class="guide-plan-advice">低门槛试用档：¥39/月含 20,000 Credits；符合资格的新客限时 ¥19.5。适合先验证常用模型的实际消耗，频繁用满再升级。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Essential</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥79<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥39.50</dd></div><div><dt>按季支付</dt><dd>¥237</dd></div><div><dt>按年支付</dt><dd>¥948</dd></div></dl>
+    <ul><li>并发 Agent 2–3 个</li></ul>
+    <p class="guide-plan-advice">中等用量可优先考虑：¥79/月含 45,000 Credits，相对 Lite 约 2.03 倍月费换 2.25 倍额度；新客限时 ¥39.5。无需 Harness 时先看这一档是否够用。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Standard</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥139<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥139</dd></div><div><dt>按季支付</dt><dd>¥417</dd></div><div><dt>按年支付</dt><dd>¥1,668</dd></div></dl>
+    <ul><li>AgentStudio Harness 权益独立于 Credits</li><li>独立Harness月赠搜索100次、网页解析1000次、代码解释器100次</li><li>Harness免费额用尽后88折后付费</li><li>并发 Agent 3–4 个</li></ul>
+    <p class="guide-plan-advice">需要 Harness 或更多并发时选：¥139/月含 80,000 Credits，并附工具免费额；纯模型用量的每万 Credits 成本约 ¥17.38，与 Essential 的约 ¥17.56 接近。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Pro</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥312<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥312</dd></div><div><dt>按季支付</dt><dd>¥936</dd></div><div><dt>按年支付</dt><dd>¥3,744</dd></div></dl>
+    <ul><li>AgentStudio Harness 权益独立于 Credits</li><li>独立Harness月赠搜索500次、网页解析5000次、代码解释器500次</li><li>Harness免费额用尽后88折后付费</li><li>并发 Agent 6–8 个</li></ul>
+    <p class="guide-plan-advice">高用量档：¥312/月含 200,000 Credits，按当前月价折合每万 Credits ¥15.6，为四档最低；适合能持续用满且需要更高并发的人，轻度使用不必为单位成本升档。</p>
+  </article></div><p class="guide-muted">部分周期金额按月价或季价换算，仅作比较；是否提供该周期订阅以平台实际提供为准。“不适用”表示没有可用价格，0 表示免费。</p><p>个人先从 <strong>Lite</strong> 验证消耗；日常经常超过 20,000 Credits 时，<strong>Essential</strong> 比另买小额补充更值得先算。Standard 的模型 Credits 单位成本与 Essential 接近，主要看 Harness 和并发是否有用；<strong>Pro 按当前月价的每万 Credits 成本最低</strong>，但需要用得足够多才能兑现。</p>
+<p>Lite、Essential 新用户限时价截至 <strong>2026-11-30 23:59:59（UTC+8）</strong>，要求同一用户全部关联账号都未购买过个人版。优惠持续月数未公布，订单与续费金额以结算页为准；上述单位成本比较采用 ¥39 / ¥79 / ¥139 / ¥312 的当前月价。</p>
+</section>
+<section id="models" class="guide-section"><h2>支持模型</h2><div class="guide-model-matrix" data-guide-model-matrix data-platform-slug="aliyun-bailian" style="--guide-matrix-plan-count: 4">
+    <div class="guide-model-controls tool-result-bar" data-guide-model-controls hidden><input type="search" data-guide-model-search aria-label="搜索模型" placeholder="搜索模型" aria-controls="guideModelMatrix"><button type="button" class="tool-button guide-featured-toggle" data-guide-model-featured aria-pressed="false" aria-controls="guideModelMatrix">仅看精选</button><span class="guide-muted" data-guide-model-count role="status" aria-live="polite"></span></div>
+    <p id="guideModelMatrixHelp" class="sr-only">勾号表示支持，横线表示本站未收录该套餐与模型的支持关系，不代表平台明确不支持。模型名按升序、降序、精选顺序循环排序；套餐按支持优先、未收录优先、精选顺序循环排序。</p>
+    <div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐支持模型" aria-describedby="guideModelMatrixHelp"><table id="guideModelMatrix"><caption class="sr-only">套餐支持模型</caption><thead><tr><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="name" disabled>模型</button></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="aliyun-token-personal-lite" disabled>Lite</button><span class="guide-matrix-plan-meta">¥39/月 · 12个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="aliyun-token-personal-essential" disabled>Essential</button><span class="guide-matrix-plan-meta">¥79/月 · 12个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="aliyun-token-personal-standard" disabled>Standard</button><span class="guide-matrix-plan-meta">¥139/月 · 12个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="aliyun-token-personal-pro" disabled>Pro</button><span class="guide-matrix-plan-meta">¥312/月 · 12个</span></th></tr></thead><tbody><tr class="is-featured" data-guide-model-slug="glm-5-3" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="glm-5-3" aria-pressed="false" aria-label="置顶 GLM-5.3" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">GLM-5.3</span><span class="guide-featured-tag">头部级</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr class="is-featured" data-guide-model-slug="deepseek-v4-1-flash-1017" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-1-flash-1017" aria-pressed="false" aria-label="置顶 DeepSeek-V4.1-Flash-1017" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4.1-Flash-1017</span><span class="guide-featured-tag">甜品级</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-3-8-max" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-3-8-max" aria-pressed="false" aria-label="置顶 Qwen-3.8-Max" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen-3.8-Max</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-3-8-flash" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-3-8-flash" aria-pressed="false" aria-label="置顶 Qwen-3.8-Flash" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen-3.8-Flash</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-3-7-max" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-3-7-max" aria-pressed="false" aria-label="置顶 Qwen-3.7-Max" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen-3.7-Max</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-3-7-plus" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-3-7-plus" aria-pressed="false" aria-label="置顶 Qwen-3.7-Plus" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen-3.7-Plus</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-3-6-flash" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-3-6-flash" aria-pressed="false" aria-label="置顶 Qwen-3.6-Flash" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen-3.6-Flash</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="deepseek-v4-1-flash" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-1-flash" aria-pressed="false" aria-label="置顶 DeepSeek-V4.1-Flash" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4.1-Flash</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="deepseek-v4-pro-0813" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-pro-0813" aria-pressed="false" aria-label="置顶 DeepSeek-V4-Pro-0813" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4-Pro-0813</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="deepseek-v4-flash-0731" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-flash-0731" aria-pressed="false" aria-label="置顶 DeepSeek-V4-Flash-0731" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4-Flash-0731</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="glm-5-2" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="glm-5-2" aria-pressed="false" aria-label="置顶 GLM-5.2" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">GLM-5.2</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-4-max" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-4-max" aria-pressed="false" aria-label="置顶 Qwen4-Max" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen4-Max</span></div></div></th><td data-guide-plan-slug="aliyun-token-personal-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-essential" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="aliyun-token-personal-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr></tbody></table></div>
+    <div class="guide-model-footer"><button type="button" class="tool-button" data-guide-model-expand aria-expanded="false" aria-controls="guideModelMatrix" hidden>展开全部模型</button></div>
+  </div><p class="guide-muted">模型记录日期：2026-11-26。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><p>套餐型号与百炼模型广场、Coding Plan 各有自己的支持范围，接入时应使用 Token Plan 对应的模型 ID。<code>qwen4-max-preview</code> 已路由至正式 <code>qwen4-max</code>，按正式版抵扣；旧预览折扣已结束。需要稳定比较指定模型时，直接选定模型 ID；<code>auto</code> 会自动选择底层模型。</p>
+</section>
+<section id="credits" class="guide-section"><h2>额度规则与参考用量</h2><p>四档按订阅月发放 Credits，无独立周限额。不同模型、时段和上下文档位共享同一月额度，Credits 与 Token 的换算随输入、缓存读取和输出消耗变化。</p>
+<div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐参考额度"><table aria-label="套餐参考额度"><caption>套餐参考额度</caption><thead><tr><th scope="col">套餐</th><th scope="col">每 5 小时</th><th scope="col">每周</th></tr></thead><tbody><tr><th scope="row">Lite</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Essential</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Standard</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Pro</th><td>无独立限制</td><td>无独立限制</td></tr></tbody></table></div><ul>
+<li><strong>参考量为条件估算</strong>：表中按北京地域 API 人民币单价 ×100 估算 Credits 抵扣，并非官方公布的统一套餐系数。负载采用输出占比 0.5%、输入缓存命中率 95%，未计缓存写入及额外工具费用；实际使用与控制台消耗可能不同，各行不能相加。</li>
+<li><strong>按订阅月重置</strong>：重置日取决于订阅日期，剩余额度不结转。额度用尽后先抵扣已购用量包，再阻断需要 Credits 的调用，不自动转按量收费。</li>
+<li><strong>夜间优惠</strong>：北京时间 22:00 至次日 08:00，指定千问型号四折、指定 DeepSeek 型号五折；适用型号见官方权益页，整体活动结束时间未公布。上表有峰谷行的型号已计入对应优惠。</li>
+</ul>
+<h3>Harness 工具另有账单</h3>
+<p>Standard、Pro 附赠的 AgentStudio Harness 工具权益使用普通百炼 <code>sk-</code> Key，免费额耗尽后按目录价 <strong>88 折后付费</strong>，不抵扣套餐 Credits 或用量包。模型接口触发的内置工具则可能计入 Credits；同名“搜索”等能力走不同接入路径时，费用归属也不同。</p>
+</section>
+<section id="tools" class="guide-section"><h2>接入方式</h2><p>阿里有官方开源编程工具 <strong>Qwen Code</strong>，提供终端、桌面和 IDE 插件接入；Token Plan 同时支持 Claude Code 等第三方智能体工具，无需绑定单一客户端。百炼 CLI 可辅助配置所选工具。</p>
+<p>在 Token Plan 订阅页获取专属 <code>sk-sp-</code> API Key，再按工具选择协议：</p>
+<div class="guide-table-wrap" tabindex="0" role="region" aria-label="补充资料表"><table>
+<thead>
+<tr>
+<th>协议</th>
+<th>Base URL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenAI 兼容</td>
+<td><code>https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1</code></td>
+</tr>
+<tr>
+<td>Anthropic 兼容</td>
+<td><code>https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic</code></td>
+</tr>
+</tbody></table>
+</div><p>Token Plan、Coding Plan 与百炼按量 API 的密钥和端点需要成套配置。套餐允许在编程、智能体工具中交互式使用，不适用于 Dify、n8n 等工作流平台、自动化脚本、自定义后端或非交互批量调用。图像、视频等能力另需按官方扩展指南接入。</p>
+</section>
+<section id="tips" class="guide-section"><h2>使用建议</h2><h3>月额度经常不够时，先算升档再算用量包</h3>
+<p>每个用量包 ¥100、20,000 Credits，有效订阅下最多同时持有 5 个，有效期一个月且到期作废。按当前月价，Lite 升 Essential 多 ¥40 获得整月 25,000 Credits 差额，通常比反复加包划算；临近周期结束才偶发超额时，再按剩余天数和实际缺口比较。升级会按剩余时长折算差价和新增额度，不会立即补发新档整月额度。</p>
+<h3>区分月 Credits 封顶与 Harness 后付费</h3>
+<p>模型额度耗尽会停止调用，但 Harness 免费额用完仍会继续后付费。需要控制整月开支时，除了看 Credits，还要检查 Harness 工具用量；不要把“套餐已付费”理解成工具费用也已封顶。</p>
+<h3>更换预览模型配置后，重新观察实际抵扣</h3>
+<p><code>qwen4-max-preview</code> 旧配置仍能返回结果，却已按正式 Qwen4 Max 计费。把模型 ID 改为 <code>qwen4-max</code>，用代表性任务观察控制台 Credits，避免按预览期折扣预估预算。</p>
+</section>
+<section id="related" class="guide-section"><h2>继续比较</h2><p>同厂优先对照 <strong>百炼 Coding Plan</strong> 的请求制额度、固定模型与限量购买条件；跨厂可比较 <strong>方舟 Agent Plan</strong> 的积分规则，以及 <strong>方舟 Coding Plan</strong> 的编程工具订阅。</p>
+<div class="guide-related"><a class="guide-related-card" href="/platforms/aliyun-bailian-coding/"><strong>阿里·百炼 Coding Plan</strong><span>了解阿里云百炼 Coding Plan Pro 首月 ¥39.90、续费 ¥200/月的价格条件，比较支持模型、五小时/周/月请求限制，说明限量购买及第三方编程工具接入。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/bytedance-ark-agent/"><strong>字节·方舟 Agent Plan</strong><span>比较字节·方舟 Agent Plan Small（¥40/月，首两月¥9.9）、Medium（¥200/月，首两月¥49.9）、Large（¥500/月）与 Max（¥1,000/月）价格、AFP 积分抵扣规则与模型活动系数，说明与 Coding Plan 的核心区别。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/bytedance-ark/"><strong>字节·方舟 Coding Plan</strong><span>比较字节·方舟 Coding Plan Lite（¥40/月）与 Pro（¥200/月）价格、多模型支持、专用端点与参考用量，提供个人选档建议。</span><span>阅读平台介绍 →</span></a></div></section>
+<section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://help.aliyun.com/zh/model-studio/token-plan-personal-overview">Token Plan 个人版订阅与权益</a><span>套餐价格、新用户资格、月额度、模型范围及夜间优惠。</span></li><li><a href="https://help.aliyun.com/zh/model-studio/token-plan-usage-quota">Token Plan 用量与额度</a><span>Credits 消耗、订阅月重置、用量包和超额处理。</span></li><li><a href="https://help.aliyun.com/zh/model-studio/token-plan-overview">Token Plan 概览</a><span>支持的编程工具、百炼 CLI 配置与模型扩展接入。</span></li><li><a href="https://help.aliyun.com/zh/model-studio/more-tools">通用接入指南</a><span>OpenAI、Anthropic 协议端点与工具使用范围。</span></li><li><a href="https://help.aliyun.com/zh/model-studio/qwen-code">Qwen Code 接入指南</a><span>官方 Qwen Code 的终端、桌面与 IDE 插件接入。</span></li><li><a href="https://help.aliyun.com/zh/model-studio/token-plan-harness-benefits">个人版 Harness 权益</a><span>工具免费额、88 折后付费和普通百炼 API Key 的使用边界。</span></li><li><a href="https://help.aliyun.com/zh/model-studio/token-plan-permissions-and-usage">Token Plan 权限与使用规范</a><span>实名购买限制、个人使用范围、密钥规范及数据使用政策。</span></li></ul></section></main>
+    </div>
+    <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
+<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

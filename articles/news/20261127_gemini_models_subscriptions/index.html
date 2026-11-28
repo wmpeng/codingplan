@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/article-toc.js?v=6437675c73" defer></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？</title>
+  <meta name="description" content="梳理 Gemini 4 Argon、Carbon、Hydrogen、Neon 的分工与 API 价格，比较 Google AI 订阅在 Gemini 应用和 Antigravity 中的模型权限、额度、试用与地区限制，并说明 11 月底的移除和调价安排。" />
+  <link rel="canonical" href="https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Coding Plan" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/" />
+  <meta property="og:title" content="Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？" />
+  <meta property="og:description" content="梳理 Gemini 4 Argon、Carbon、Hydrogen、Neon 的分工与 API 价格，比较 Google AI 订阅在 Gemini 应用和 Antigravity 中的模型权限、额度、试用与地区限制，并说明 11 月底的移除和调价安排。" />
+  <meta property="article:published_time" content="2026-11-27" />
+  <meta property="article:modified_time" content="2026-11-27" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？" />
+  <meta name="twitter:description" content="梳理 Gemini 4 Argon、Carbon、Hydrogen、Neon 的分工与 API 价格，比较 Google AI 订阅在 Gemini 应用和 Antigravity 中的模型权限、额度、试用与地区限制，并说明 11 月底的移除和调价安排。" />
+  <meta property="og:image" content="https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/assets/aa-neon-launch-cost.png" />
+  <meta property="og:image:alt" content="AA 首发分析中的 Gemini 4 Neon 每任务成本与综合能力对比" />
+  <meta name="twitter:image" content="https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/assets/aa-neon-launch-cost.png" />
+  <meta name="twitter:image:alt" content="AA 首发分析中的 Gemini 4 Neon 每任务成本与综合能力对比" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/#article", "url": "https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/"}, "headline": "Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？", "description": "梳理 Gemini 4 Argon、Carbon、Hydrogen、Neon 的分工与 API 价格，比较 Google AI 订阅在 Gemini 应用和 Antigravity 中的模型权限、额度、试用与地区限制，并说明 11 月底的移除和调价安排。", "inLanguage": "zh-CN", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "image": "https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/assets/aa-neon-launch-cost.png"}</script>
+  <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/reading.css?v=6550df5604">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="article-page">
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/" aria-current="page">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="doc-wrap">
+    <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
+      <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
+      <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
+      <span aria-current="page" title="Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？">Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？</span>
+    </nav>
+    <div class="doc-layout">
+      <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#_1">一、四款模型，分别解决什么问题</a><ul>
+<li><a href="#argon-carbon">Argon：这一代的起点，如今地位已被 Carbon 替代</a></li>
+<li><a href="#carbon">Carbon：愿意花更多时间，专门啃少数极难的硬骨头</a></li>
+<li><a href="#hydrogen">Hydrogen：简单常规任务首选，免费入口就能用</a></li>
+<li><a href="#neon">Neon：速度与深度兼得，最适合当开发主力</a></li>
+</ul>
+</li>
+<li><a href="#neon_1">二、Neon 的综合分更高，思考档位仍要选对</a></li>
+<li><a href="#api-11-12">三、API 价格，11 月和 12 月要分开看</a><ul>
+<li><a href="#_2">百万上下文与百万输出，怎样理解</a></li>
+</ul>
+</li>
+<li><a href="#gemini-antigravity">四、订阅怎么选：先区分 Gemini 应用与 Antigravity 桌面应用</a><ul>
+<li><a href="#_3">额度按计算消耗计，不再是一张固定日次数表</a></li>
+<li><a href="#_4">普通试用与家庭共享，限制也不同</a></li>
+<li><a href="#_5">黑五优惠与地区资格，按当前账号判断</a></li>
+</ul>
+</li>
+<li><a href="#api">五、自己写应用，API 仍要单独考虑</a></li>
+<li><a href="#hydrogen-neon-carbon">六、怎么选：Hydrogen 跑日常，Neon 当主力，Carbon 啃难题</a></li>
+</ul>
+</div>
+</nav></aside>
+      <article class="doc">
+
+        <p class="doc-kicker">AI 行业快讯</p>
+        <h1>Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？</h1>
+        <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#_1">一、四款模型，分别解决什么问题</a><ul>
+<li><a href="#argon-carbon">Argon：这一代的起点，如今地位已被 Carbon 替代</a></li>
+<li><a href="#carbon">Carbon：愿意花更多时间，专门啃少数极难的硬骨头</a></li>
+<li><a href="#hydrogen">Hydrogen：简单常规任务首选，免费入口就能用</a></li>
+<li><a href="#neon">Neon：速度与深度兼得，最适合当开发主力</a></li>
+</ul>
+</li>
+<li><a href="#neon_1">二、Neon 的综合分更高，思考档位仍要选对</a></li>
+<li><a href="#api-11-12">三、API 价格，11 月和 12 月要分开看</a><ul>
+<li><a href="#_2">百万上下文与百万输出，怎样理解</a></li>
+</ul>
+</li>
+<li><a href="#gemini-antigravity">四、订阅怎么选：先区分 Gemini 应用与 Antigravity 桌面应用</a><ul>
+<li><a href="#_3">额度按计算消耗计，不再是一张固定日次数表</a></li>
+<li><a href="#_4">普通试用与家庭共享，限制也不同</a></li>
+<li><a href="#_5">黑五优惠与地区资格，按当前账号判断</a></li>
+</ul>
+</li>
+<li><a href="#api">五、自己写应用，API 仍要单独考虑</a></li>
+<li><a href="#hydrogen-neon-carbon">六、怎么选：Hydrogen 跑日常，Neon 当主力，Carbon 啃难题</a></li>
+</ul>
+</div>
+</nav></details>
+        <div class="article-body"><p><strong>更新日期 2026.11.27</strong></p>
+<p>从 9 月 30 日宣布 Argon，到 11 月 18 日推出 Neon，Google 在不到两个月里连发了四款 Gemini 4 模型。一般场景下，四款模型的分工很明确：<strong>简单常规任务用 Hydrogen，开发主力选 Neon，少数极困难的长程任务再交给 Carbon</strong>；最早登场的 Argon 定位已经基本被 Carbon 替代，即将退出 Antigravity 的模型列表。</p>
+<p>这套分工和 Google 的<a href="https://aistudio.google.com/docs/choosing-a-model" rel="noopener noreferrer">模型选择指南</a>一致。真正容易踩坑的是订阅入口：<strong>付费 Google AI Pro 已经能在 Antigravity 桌面应用里用上 Carbon，但在 Gemini 应用（包括移动端和桌面端）里选 Carbon 仍需要 Ultra。</strong> 两边的模型权限和用量都是分开算的。</p>
+<h2 id="_1">一、四款模型，分别解决什么问题</h2>
+<p>Argon 和 Carbon 都是先小范围开放给可信安全防御者，两周后才面向开发者和普通用户，因此首次宣布与广泛开放是两个日期。以下日期均为 2026 年：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>首次宣布或受限推出</th>
+<th>广泛开放</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 4 Argon</td>
+<td>9 月 30 日</td>
+<td>10 月 13 日</td>
+<td>深度推理、复杂编程和专业知识工作</td>
+</tr>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td>10 月 28 日</td>
+<td>11 月 10 日</td>
+<td>困难的长程工程、科学研究与反复验证</td>
+</tr>
+<tr>
+<td>Gemini 4 Hydrogen</td>
+<td>11 月 12 日</td>
+<td>11 月 12 日</td>
+<td>日常编程、快速执行和多代理中的具体任务</td>
+</tr>
+<tr>
+<td>Gemini 4 Neon</td>
+<td>11 月 18 日</td>
+<td>11 月 18 日</td>
+<td>复杂交互式工程、文档分析与知识工作</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="argon-carbon">Argon：这一代的起点，如今地位已被 Carbon 替代</h3>
+<p>Argon 的重点是持续推进多步任务：读懂代码和文档，调查问题，再经过多轮修改与验证交出结果。Google 在<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" rel="noopener noreferrer">首次公告</a>中介绍了大规模代码迁移、内存优化等内部应用；<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/" rel="noopener noreferrer">10 月 13 日的开放公告</a>进一步展示了 Chromium 跨文件重构、ADK Python 性能优化等案例。</p>
+<p>给一个陌生仓库改功能，模型需要理解旧接口、查清调用关系、跑测试，发现判断不对还要掉头调整方案。相比单次生成代码片段，Argon 主打的就是这种跨多轮操作的工作连续性。</p>
+<p>按<a href="https://deepmind.google/models/model-cards/gemini-4-argon/" rel="noopener noreferrer">官方模型卡</a>，Argon 是原生多模态稀疏 MoE 模型（由不同专家模块分担计算），支持文本、视觉和音频输入。不过随着更强的 Carbon 和更顺手的 Neon 上线，简单理解，Argon 的位置已经被 Carbon 替代——<a href="https://antigravity.google/docs/models" rel="noopener noreferrer">Antigravity 已通知</a>将于 <strong>11 月 30 日移除它</strong>，Gemini API 目前仍列有 Argon。新建工作流不用再选 Argon，直接从 Hydrogen、Neon、Carbon 里挑就行。</p>
+<h3 id="carbon">Carbon：愿意花更多时间，专门啃少数极难的硬骨头</h3>
+<p>Carbon 基于 Argon，进一步加强长程编程、科学推理和复杂知识工作。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" rel="noopener noreferrer">11 月 10 日的官方介绍</a>明确提到，它会投入更多 token 深入探索、验证假设，并运行更长的检查循环。</p>
+<p>它适合目标明确、但解法路径还不清楚的难题，比如追查跨模块故障、设计复杂迁移方案，或分析一批带图表和工程图的材料。Google 展示的案例包括通过 Antigravity 多代理协作，把历史照片、工程图和规划材料转成可交互的三维场景。</p>
+<p>Carbon 的代价是等待时间和额度消耗。让它在后台啃一个卡壳很久的硬骨头很值；但如果改个按钮、调段文案也叫它出手，纯粹是白等加浪费额度。一般场景下把它留给少数极困难的任务就行，不需要事事都开旗舰。</p>
+<h3 id="hydrogen">Hydrogen：简单常规任务首选，免费入口就能用</h3>
+<p>Hydrogen 主打快速完成具体任务：读代码、搜文件、修常见 bug、跑测试、整理多模态材料。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" rel="noopener noreferrer">官方发布页</a>给出的数据显示，在默认 high 思考档下，相对 Gemini 3.8 Flash，任务完成速度达到 2.5 倍，Terminal-Bench 4.1 成绩从 18.2% 提升到 57%。</p>
+<p>它也很适合作为多代理协作中的执行者。Antigravity 的 Orchestrator 会让更强的模型负责规划和复核，再把搜索、编辑、构建与测试交给 Hydrogen。按 Google 在 Terminal-Bench 4.0 的组合评测，这种分工能做到接近 Carbon 单独执行的成功率，同时少消耗 24% 配额、速度快 19%。</p>
+<p>官方还展示了一个办公案例：让 Hydrogen 根据 YouTube 视频和设计模板生成 Google Slides 演示稿，再自己检查并修正文字重叠等排版问题。既能看懂素材，又能调工具自查成品，日常杂活交给它已经很够用。</p>
+<p>Hydrogen 的覆盖面也最广：Gemini API 有免费层，Antigravity 免费个人版和 Plus 都能用。Gemini 应用免费版聊天默认是 Auto 自动选择，会在 Hydrogen 和更轻量的模型之间切换；付费 Plus 可以手动指定 Hydrogen。</p>
+<h3 id="neon">Neon：速度与深度兼得，最适合当开发主力</h3>
+<p>Neon 卡在 Hydrogen 与 Carbon 之间，把推理深度、响应速度和消耗平衡得最好。它面向多文件调试、仓库重构、密集文档分析等高频核心工作——任务够复杂，需要靠谱的判断，同时人还在屏幕前等着反馈、随时准备追问和改需求。</p>
+<p>按 <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" rel="noopener noreferrer">Neon 公告</a>，它支持 PDF、表格、图表、音频和视频等输入，能在长会话里持续调工具、改代码。它和 Hydrogen 都是从 Carbon 适配而来（官方未公开具体参数量和蒸馏细节）。</p>
+<p>Neon 的编程成绩也很直观地体现了执行框架的影响：同一个模型在 SWE-sweep 上，用 mini-SWE 框架是 <strong>12.8%</strong>，换用 Antigravity 框架直接拉到 <strong>39.0%</strong>。工具编排、上下文管理和验证回路同样决定产出质量，不能只盯着裸模型看。</p>
+<p>目前付费 Pro 和 Ultra 在 Gemini 应用和 Antigravity 桌面应用里都能用 Neon。手头有 Pro 订阅的话，日常开发直接把主力模型定在 Neon 就行，简单常规改动再切到 Hydrogen 省额度。</p>
+<h2 id="neon_1">二、Neon 的综合分更高，思考档位仍要选对</h2>
+<p>截至 11 月 27 日，<a href="https://artificialanalysis.ai/providers/google" rel="noopener noreferrer">Artificial Analysis 的 Google 模型页</a>采用 Intelligence Index v5.0.2，综合了知识工作、编程、科学推理等评估。以下统一取该页面的对应配置：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>思考档位</th>
+<th style="text-align: right;">AA Intelligence Index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 4 Neon</td>
+<td>xhigh</td>
+<td style="text-align: right;"><strong>62</strong></td>
+</tr>
+<tr>
+<td>Gemini 4 Neon</td>
+<td>high</td>
+<td style="text-align: right;"><strong>60</strong></td>
+</tr>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td>high</td>
+<td style="text-align: right;"><strong>60</strong></td>
+</tr>
+<tr>
+<td>Gemini 4 Hydrogen</td>
+<td>xhigh</td>
+<td style="text-align: right;"><strong>54</strong></td>
+</tr>
+<tr>
+<td>Gemini 4 Hydrogen</td>
+<td>high</td>
+<td style="text-align: right;"><strong>51</strong></td>
+</tr>
+<tr>
+<td>Gemini 4 Argon（AI Studio）</td>
+<td>high</td>
+<td style="text-align: right;"><strong>51</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>从榜单看，Neon 的综合分已经明显甩开 Argon，开到 xhigh 档还略高于 Carbon high；就连轻量的 Hydrogen，在 high 档也追平了 Argon。新工作流里，Argon 已经没有明显的优先选用理由。62 对 60 差距很小（指数本身不是正确率），少数极难的长程任务仍值得优先交给 Carbon，日常开发主力选 Neon 更划算。</p>
+<p>思考档位直接决定效果、耗时和消耗。API 中，Carbon 默认 medium、最高 high；Neon 和 Hydrogen 默认 high，还多一个更深的 xhigh。常规改动先用中低档就行，碰到推理反复卡住或复杂约束冲突，再往上加档。</p>
+<p>不同入口的默认档位也不一样。Antigravity 中，Neon 默认 medium，第四档显示为 Extra（对应 CLI 的 xhigh）；Gemini 应用手选模型提供 Low、Medium、High，默认是 Low。同叫 Neon，不同端默认的思考深度不同，体感速度和质量自然会有差别。</p>
+<figure class="doc-figure"><img loading="lazy" decoding="async" alt="AA 首发分析中的 Gemini 4 Neon 每任务成本与综合能力对比" src="/articles/news/20261127_gemini_models_subscriptions/assets/aa-neon-launch-cost.png" /></figure>
+<p class="img-source">图片来源：<a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain" rel="noopener noreferrer">Artificial Analysis 的 Neon 首发分析</a>（11 月 18 日首发配图，保留美元成本坐标及各模型思考档位；正文比较的是 Neon xhigh 与 Carbon high，Carbon 按非优惠标准价计算。图内历史分数与上方 11 月 27 日最新榜单略有差异）。</p>
+<p>AA 这份首发分析里，Neon xhigh 的每任务成本比 Carbon high 低约 <strong>17%</strong>，但 Neon xhigh 生成的输出 token 其实还多约 15%，省下来的钱主要靠更低的标准单价。实际算账不能只看每百万 token 标价，最终花多少钱还得结合输出量、调用轮次和返工率一起看。</p>
+<h2 id="api-11-12">三、API 价格，11 月和 12 月要分开看</h2>
+<p>以下采用<a href="https://aistudio.google.com/docs/pricing" rel="noopener noreferrer">官方 Standard 定价</a>，单位为<strong>美元／百万 token</strong>：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型与价格时段</th>
+<th style="text-align: right;">未缓存输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出，含思考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Argon，至 11 月 30 日</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Argon，12 月 1 日起</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Carbon，至 11 月 30 日</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Carbon，12 月 1 日起</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Hydrogen</td>
+<td style="text-align: right;">1.50</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">7.50</td>
+</tr>
+<tr>
+<td>Neon</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Argon、Carbon 的首发优惠价将在 12 月 1 日翻倍。</strong> 按相同 token 单价算，Neon 现在比 Carbon 贵 50%，到 12 月 1 日就会反过来比 Carbon 便宜 25%。上面 AA 的每任务成本分析用的是 Carbon 非优惠价，和 11 月底的限时优惠价要分开看。</p>
+<p>按一个固定用量算笔账：一段工作流多次调用，累计处理 100 万未缓存输入 + 10 万含思考输出（不含额外收费工具），Hydrogen 要 <strong>2.25 美元</strong>、Neon 要 <strong>4.50 美元</strong>、Carbon 当前 <strong>3 美元</strong>，12 月起涨到 <strong>6 美元</strong>。</p>
+<p>四款模型都支持隐式缓存，命中的输入 token 单价直降 95%，长会话和重复读仓库时能不能命中缓存影响很大。搜索等工具会另计费用；缓存折扣也只省输入部分的钱，输出依然按原价算。</p>
+<h3 id="_2">百万上下文与百万输出，怎样理解</h3>
+<p>四款 API 都接受文本、图片、音频、视频和 PDF，原生输出为文本。前面提到的图片、视频或三维场景，都是模型调用其他工具协作完成的，不要和基础模型自身的输出能力混在一起。</p>
+<p>它们的 <strong>1,048,576 token 窗口由输入、思考和输出共同占用</strong>。默认同步生成上限是 65,536 token（含思考）；需要继续生成时，要调高预算并配合<a href="https://aistudio.google.com/docs/long-decode" rel="noopener noreferrer">长输出续接或后台执行</a>。输入塞得越满，留给思考和输出的空间就越少。</p>
+<p>具体产品里能用多大上下文，还受订阅和客户端限制：Gemini 应用免费版是 32K、Plus 是 128K，Pro 和 Ultra 是 1M；Antigravity 当前的 Neon 文档列出最高 512K。并不是每个入口都能直接用满 1M。</p>
+<h2 id="gemini-antigravity">四、订阅怎么选：先区分 Gemini 应用与 Antigravity 桌面应用</h2>
+<p>Google 的消费级 AI 订阅同时覆盖 <strong>Gemini 应用（包括移动端和桌面端）</strong>和面向开发的 <strong>Antigravity 桌面应用</strong>，两边的模型权限和额度分开算。按<a href="https://gemini.google/us/subscriptions/?hl=en" rel="noopener noreferrer">美国区订阅页</a>、<a href="https://support.google.com/googleone/answer/18648722?hl=en" rel="noopener noreferrer">Gemini 应用模型帮助</a>及 <a href="https://antigravity.google/docs/models" rel="noopener noreferrer">Antigravity 当前权限表</a>，个人基础方案公开常价如下：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>套餐</th>
+<th style="text-align: right;">月费（美元）</th>
+<th>Gemini 应用模型</th>
+<th>Antigravity 桌面应用的 Gemini 模型</th>
+<th style="text-align: right;">云存储</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td style="text-align: right;">0</td>
+<td>Auto 自动选择</td>
+<td>Hydrogen</td>
+<td style="text-align: right;">15GB</td>
+</tr>
+<tr>
+<td>AI Plus</td>
+<td style="text-align: right;">4.99</td>
+<td>Hydrogen</td>
+<td>Hydrogen 基础档</td>
+<td style="text-align: right;">400GB</td>
+</tr>
+<tr>
+<td>AI Pro</td>
+<td style="text-align: right;">19.99</td>
+<td>Hydrogen、Neon</td>
+<td>付费版含 Hydrogen、Neon、Carbon；Argon 将于 11 月 30 日移除</td>
+<td style="text-align: right;">5TB</td>
+</tr>
+<tr>
+<td>AI Ultra 5x</td>
+<td style="text-align: right;">99.99</td>
+<td>Hydrogen、Neon、Carbon</td>
+<td>同上，更高用量</td>
+<td style="text-align: right;">20TB</td>
+</tr>
+<tr>
+<td>AI Ultra 20x</td>
+<td style="text-align: right;">199.99</td>
+<td>Hydrogen、Neon、Carbon</td>
+<td>同上，更高用量</td>
+<td style="text-align: right;">30TB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pro 另有<a href="https://one.google.com/about/google-ai-plans/?gl=US&amp;hl=en" rel="noopener noreferrer">公开年付方案</a>，<strong>199.99 美元／年</strong>，摊下来约 <strong>16.67 美元／月</strong>（一次付清全年，按月付仍是 19.99 美元）。表里列的是基础存储规格，另可选更高存储版本。</p>
+<p><strong>如果是冲着在 Antigravity 里用 Carbon 去的，付费 Pro 就够了，没必要直接上 Ultra。</strong> Ultra 真正多出来的价值，是更高的用量上限，以及在 Gemini 应用里也能直接选 Carbon。要不要多花钱升级，看你平时容不容易顶到 Pro 的额度上限就行。</p>
+<h3 id="_3">额度按计算消耗计，不再是一张固定日次数表</h3>
+<p><a href="https://support.google.com/gemini/answer/16275805?hl=en" rel="noopener noreferrer">Gemini 应用当前规则</a>把模型、提示复杂度、功能和对话长度都折算进算力消耗，额度每 5 小时刷新，同时受周上限约束。短问答扣得少，长对话、文件分析、Deep Research 和视频任务扣得快。</p>
+<p>Gemini 应用里，Plus 用量是免费版的 <strong>2 倍</strong>，Pro 是 <strong>4 倍</strong>；Ultra 5x、20x 则是以 <strong>Pro 为基准</strong>（注意分母不同，按算力计量也不对应固定的每日条数）。</p>
+<p><a href="https://antigravity.google/docs/plans?hl=en" rel="noopener noreferrer">Antigravity 的规则</a>另算：Free 和 Plus 的基础额度每周刷新；付费 Pro、Ultra 是 5 小时窗口加周上限。里面的 Gemini 模型走<a href="https://antigravity.google/blog/changes-to-antigravity-plans/" rel="noopener noreferrer">共享额度池</a>，其他厂商模型另池计算。在几个 Gemini 模型之间切换只会改变消耗速度，不会多出一份独立额度。</p>
+<p>Google 也明确，<a href="https://support.google.com/googleone/answer/16286513?hl=en" rel="noopener noreferrer">各产品有各自的 AI 使用限制</a>，Gemini 应用、Antigravity 和 Flow 的额度各算各的。Pro、Ultra 基础额度用完后，可以另购 AI credits 续用支持的产品，按量额外扣费。</p>
+<h3 id="_4">普通试用与家庭共享，限制也不同</h3>
+<p>普通免费或促销的 Pro 试用，额度和模型范围往往比正式付费版缩水（部分符合资格的高级设备捆绑试用除外），不能把正式 Pro 的 Carbon、Neon 权限直接套到试用账号上，具体差异见 <a href="https://antigravity.google/docs/plans?hl=en" rel="noopener noreferrer">Antigravity 套餐说明</a>。</p>
+<p>家庭组最多可与另外 5 人共享部分权益，但<a href="https://support.google.com/googleone/answer/9004015?hl=en" rel="noopener noreferrer">官方家庭帮助</a>明确写着，存储由家庭共用，<strong>Flow 和 Antigravity 的使用额度同样由家庭共用</strong>。买一份订阅拉五位家人进来，不会变出六份独立编程额度。此外，Pro 附带的 YouTube Premium Lite 仅限管理者本人，Ultra 的 YouTube Premium Family 还有同住要求。</p>
+<p>组建家庭组要求管理者成年、成员在同一国家。共享存储不会让家人看见彼此的文件，AI 功能和用量则按各产品自己的共享规则执行。</p>
+<p>其他附加福利按自己用不用得上来看就行：Pro 带 5TB 存储、Gemini Notebook 和更深的 Google 应用集成；Flow 的创作点数只能用在 Flow 里，不能当 Antigravity token；YouTube、Google Home 等权益受地区限制，没必要把用不上的福利硬折算成“回本”。</p>
+<h3 id="_5">黑五优惠与地区资格，按当前账号判断</h3>
+<p>Google 订阅负责人 <a href="https://x.com/vikaskansalHQ/status/2123833450297995624" rel="noopener noreferrer">Vikas Kansal 此前公布</a>，现有 AI 或存储订阅用户可提前参加 Plus 与年付 Pro <strong>最高优惠 50%</strong>的活动，具体折扣视当前套餐而定。早鸟窗口写到 11 月 26 日，现在（11 月 27 日）能不能拿到优惠以及续费条件如何，直接看自己账号的结账页最准。</p>
+<p>地区也要按产品分开看。<a href="https://support.google.com/gemini/answer/16275805?hl=en" rel="noopener noreferrer">Google AI 计划的支持列表</a>包含香港、澳门，但 <a href="https://antigravity.google/docs/faq" rel="noopener noreferrer">Antigravity 当前列表</a>没有中国大陆、香港、澳门。Antigravity 要求年满 18 岁，Gemini 应用和其他功能的年龄门槛则因地区而异。能买到 Google AI 订阅，不代表里面的 Antigravity 在同一地区就能直接用。</p>
+<p>需要进一步看编程入口、套餐和使用限制，可查看 <a href="/platforms/google-ai/" rel="noopener noreferrer">Google AI / Gemini / Antigravity 介绍</a>。</p>
+<h2 id="api">五、自己写应用，API 仍要单独考虑</h2>
+<p>AI Studio 网页体验、Google AI 订阅基础额度、额外 AI credits 和开发者 Cloud 赠金，是彼此独立的几套权益。自己写应用走 API key 发请求，看的是项目的免费层或按量计费规则；买了 Pro 或 Ultra，不代表外部应用调 API 就能免单。</p>
+<p>官方<a href="https://aistudio.google.com/docs/choosing-a-model" rel="noopener noreferrer">模型选择指南</a>写得很清楚：Hydrogen 有免费 API 层，Neon、Carbon 需要付费 API 层；AI Studio 网页则另有对应的订阅体验权限。如果习惯用聚合平台，<a href="https://api.dreamfree.space/c/s/cpyqopenrouter/20261127_gemini_models_subscriptions" rel="noopener noreferrer">OpenRouter</a> 上也已经接入了 <a href="https://openrouter.ai/google/gemini-4-neon" rel="noopener noreferrer">Gemini 4 Neon</a>，按该平台规则独立计费。</p>
+<p>旧教程里常见的个人版 Gemini CLI 登录和每日次数也过时了。<a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en" rel="noopener noreferrer">Google 停用说明</a>明确，个人、Pro、Ultra 的旧 Code Assist／Gemini CLI Google 登录接入已于 6 月 18 日停止，建议迁移到 Antigravity。要在第三方编程客户端里接 Gemini，按<a href="https://antigravity.google/docs/faq" rel="noopener noreferrer">官方接入说明</a>走独立 API key 就行。</p>
+<h2 id="hydrogen-neon-carbon">六、怎么选：Hydrogen 跑日常，Neon 当主力，Carbon 啃难题</h2>
+<p>整体看下来，一般场景按三档分工最省心：<strong>简单常规任务用 Hydrogen，开发主力直接选 Neon，只有少数极困难的长程任务才交给 Carbon</strong>。Argon 的定位已经被 Carbon 接替，即将退出 Antigravity，新工作流不用再考虑它。</p>
+<ul>
+<li><strong>简单常规任务、日常问答、快速原型</strong>：直接用 Hydrogen（免费入口就能跑）；需要更高的 Gemini 应用额度和云存储，再上 Plus（4.99 美元／月）。</li>
+<li><strong>日常主力开发、多文件调试与重构</strong>：主力模型定在 Neon，开付费 Pro（19.99 美元／月）就能在 Gemini 应用和 Antigravity 桌面应用里同时用上，Antigravity 里的 Carbon 权限也已经含在里面。</li>
+<li><strong>少数极困难的长程工程、深度研究</strong>：把难题交给 Carbon；只有经常撞到 Pro 用量上限，或者必须在 Gemini 应用里用 Carbon 时，再考虑升级 Ultra 5x 或 20x。</li>
+<li><strong>开发自己的应用、接第三方客户端</strong>：单独算 API 成本、缓存命中和工具费用，别拿消费订阅的模型名单去套 API 权益。</li>
+</ul>
+<p>近期有两个时间点要留意：<strong>11 月 30 日 Antigravity 正式移除 Argon</strong>（定位由 Carbon 接替，API 侧目前仍保留）；<strong>12 月 1 日 Argon 和 Carbon 的 API 优惠价结束、单价翻倍</strong>，之后 Neon 的按量单价会比 Carbon 便宜 25%。</p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/google-ai/"><span>Google AI / Gemini / Antigravity</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>Google AI / Gemini / Antigravity 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=google-ai">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
+      </article>
+    </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

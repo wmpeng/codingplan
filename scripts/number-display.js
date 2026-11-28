@@ -29,19 +29,21 @@
     if (number === 0) return '0';
     if (magnitude < 0.0001) return number > 0 ? '<0.0001' : '>-0.0001';
     if (magnitude < 0.01) return significant.format(number);
-    // Check the decimal suffix without introducing floating-point remainder noise.
-    if (magnitude >= 100 && /\.(?:9|99)$/.test(String(magnitude))) return decimal.format(number);
     return (magnitude >= 100 || Number.isInteger(number) ? integer : decimal).format(number);
   }
   const tokens = (value, unknown) => (value === 'unlimited' ? '不限量' : format(value, unknown));
   const count = format;
   const amount = format;
+  function price(value, unknown = '—') {
+    const number = finite(value);
+    if (number === null || number < 0) return unknown;
+    return (Number.isInteger(number) ? integer : decimal).format(number);
+  }
   function money(value, currency, unknown) {
     if (value === '不适用') return value;
     const number = finite(value);
     if (number === null || number < 0) return unknown;
-    const text = format(number);
-    return text.startsWith('<') ? `<${currency}${text.slice(1)}` : `${currency}${text}`;
+    return `${currency}${price(number)}`;
   }
   const unitPrice = (value, currency = '¥', unknown = '—') => money(value, currency, unknown);
   const monthlyFee = (value, currency = '¥', unknown = '—') => money(value, currency, unknown);
@@ -68,6 +70,7 @@
     tokens,
     count,
     amount,
+    price,
     unitPrice,
     monthlyFee,
     tokenFactor,

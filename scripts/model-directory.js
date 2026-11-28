@@ -22,7 +22,6 @@
   }
   const { sanitizePins, readPins, writePins } = UI.pinStore(pinKey);
   function select(models, groups, state = {}, pins = [], platformCounts = new Map()) {
-    const pinned = new Set(sanitizePins(pins, models));
     const featured = new Set(UI.modelPresetSlugs(groups, 'featured', models));
     const enabledGroups = groups.filter((group) => group.enabled !== false);
     const group = enabledGroups.find((group) => group.id === state.featuredMode);
@@ -32,6 +31,12 @@
         : group
           ? new Set(UI.modelPresetSlugs(groups, group.id, models))
           : null;
+    const onSaleOnly = state.onSale === true && !modeSlugs;
+    const pinned = new Set(
+      sanitizePins(pins, models).filter(
+        (slug) => !onSaleOnly || (platformCounts.get(slug) || 0) > 0
+      )
+    );
     const query = String(state.query || '')
       .trim()
       .toLocaleLowerCase();
@@ -39,7 +44,9 @@
       modeSlugs
         ? modeSlugs.has(model.slug)
         : (!query || `${model.name} ${model.slug}`.toLocaleLowerCase().includes(query)) &&
-          (!state.imageInput || EntityData.supportsImageInput(model))
+          (!state.imageInput || EntityData.supportsImageInput(model)) &&
+          (!state.mainland || model.supportsDomestic === true) &&
+          (!onSaleOnly || (platformCounts.get(model.slug) || 0) > 0)
     );
     const matchedIds = new Set(matched.map((model) => model.slug));
     const order = new Map(models.map((model, index) => [model.slug, index]));
@@ -100,7 +107,18 @@
           label: `${pinned ? '取消置顶' : '置顶'} ${model.name}`,
           attributes: { 'data-model-pin': model.slug },
         });
-        return `<tr data-model-slug="${esc(model.slug)}" class="${featured ? 'is-featured' : ''}${pinned ? ' is-pinned' : ''}"><th scope="row"><div class="model-table-identity">${pin}<div><span class="model-table-name">${esc(model.name)}</span>${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div></div></th><td>${esc(Catalog.modalities(model))}</td>${Scores.keys.map((key) => `<td class="model-table-score">${Scores.cardHtml(model, key, context.benchmarks?.[key])}</td>`).join('')}<td class="model-table-platforms">${Catalog.modelPlatformCount(model, context)}</td><td class="model-table-actions"><a href="${esc(UI.route('plans', { model: model.slug }))}">查看套餐 →</a><a href="${esc(UI.route('pricing', { model: model.slug }))}">价格与额度 →</a></td></tr>`;
+        const counts = Catalog.modelChannelCounts(model, context);
+        const plansHref = esc(UI.route('plans', { model: model.slug }));
+        const pricingHref = esc(UI.route('pricing', { model: model.slug }));
+        const actionsHtml =
+          counts.total === 0
+            ? '<span class="model-offers-empty">暂无在售方案</span>'
+            : counts.subscription === 0
+              ? `<a href="${pricingHref}">价格与额度（按量）→</a>`
+              : counts.subscription < counts.total
+                ? `<a href="${plansHref}">订阅套餐（${counts.subscription}）→</a><a href="${pricingHref}">价格与额度 →</a>`
+                : `<a href="${plansHref}">查看套餐 →</a><a href="${pricingHref}">价格与额度 →</a>`;
+        return `<tr data-model-slug="${esc(model.slug)}" class="${featured ? 'is-featured' : ''}${pinned ? ' is-pinned' : ''}"><th scope="row"><div class="model-table-identity">${pin}<div><span class="model-table-name">${esc(model.name)}</span>${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div></div></th><td>${esc(Catalog.modalities(model))}</td>${Scores.keys.map((key) => `<td class="model-table-score">${Scores.cardHtml(model, key, context.benchmarks?.[key])}</td>`).join('')}<td class="model-table-platforms">${counts.total}</td><td class="model-table-actions">${actionsHtml}</td></tr>`;
       })
       .join('');
   }

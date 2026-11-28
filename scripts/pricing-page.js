@@ -5,13 +5,22 @@
     try {
       const data = await root.CodingPlanToolPage.load();
       const preset = await root.CodingPlanToolPage.loadPreset();
+      const plans = root.EntityData.buildPlanCatalog(data.context).filter(
+        (plan) => plan.billingMode === 'subscription'
+      );
+      root.PlatformDetail.init({
+        getPlans: () => plans,
+        getEntityContext: () => data.context,
+        getConfig: () => data.config,
+      });
+      root.PlatformDetail.bindLinks(host, data.context);
       root.FeaturedCatalog.validate(preset, data.context);
       root.FeaturedCatalog.mountTables(
         document.getElementById('pricingPresets'),
         preset,
         data.context,
         data.config,
-        { hideHeading: true }
+        { hideHeading: true, cheapestServiceTiers: true }
       );
       root.CodingPlanToolPage.filters(data, 'pricing');
       const results = document.createElement('div');
@@ -61,6 +70,7 @@
         preset,
         filterState,
         focusRelationSlugs,
+        focusRelationSlug: relation,
         directory: root.PricingDirectory,
         getFilterView,
         methodHost: methodContent,

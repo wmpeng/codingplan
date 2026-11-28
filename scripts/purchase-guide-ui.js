@@ -238,7 +238,6 @@
       pending = true;
       return;
     }
-    if (!active && !applied && !pending) root.CodingPlanEvents?.track('guide_start');
     pending = false;
     active = true;
     render();
@@ -332,7 +331,6 @@
         controller.setState(result.state, 'guide');
         render();
         showAppliedSummary();
-        root.CodingPlanEvents?.track('guide_complete');
         document.getElementById('purchaseGuideResults').scrollIntoView({ behavior: 'smooth' });
         return;
       }

@@ -113,7 +113,7 @@
     }
     const imageInputAction = () => modelShortcutAction(imageInputSlugs, '支持图片输入');
     const mainlandModelAction = () =>
-      modelShortcutAction(mainlandModelSlugs, `${Controls.mainlandLabel}模型`);
+      modelShortcutAction(mainlandModelSlugs, Controls.mainlandLabel);
     function selectImageInputModels(source = 'manual') {
       const { slugs } = imageInputAction();
       if (!slugs.length) {
@@ -514,9 +514,6 @@
       pendingAll = false;
       state.tokenUnit = root.CodingPlanDisplaySettings?.getTokenUnit() || state.tokenUnit;
       const clean = Filters.cloneState(state);
-      root.dispatchEvent(
-        new CustomEvent('codingplan:filters-changing', { detail: { state: clean, source, full } })
-      );
       if (!full) {
         root.__codingplanUnifiedFiltersState = clean;
         root.__codingplanHomeApi?.setUnifiedFilters(clean);
@@ -758,6 +755,15 @@
         return;
       } else if (el.dataset.filterAction === 'restore-defaults') {
         controller.restoreDefaults();
+        return;
+      } else if (el.hasAttribute('data-picker-close')) {
+        const d = el.closest('details[open]');
+        if (d) {
+          pendingAll = false;
+          render();
+          d.open = false;
+          d.querySelector('summary')?.focus();
+        }
         return;
       } else return;
       publish();

@@ -1,16 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=29c69035dc","plans.json":"/plans.json?v=493ad94832","models.json":"/models.json?v=0dea239138","config.json":"/config.json?v=cedd56011e","featured-catalog.json":"/featured-catalog.json?v=64e6a42b1e","changes.json":"/changes.json?v=3db0261529"}</script>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/event-collect.js?v=e3ae87fa58" defer></script>
-<script src="/scripts/event-collect-config.js?v=debe2af1eb" defer></script>
-<script src="/scripts/event-collect-site.js?v=ff7988b519" defer></script>
-<script src="/scripts/ui-core.js?v=baabc2df1d"></script>
-<script src="/scripts/ui-help.js?v=f49f233d60"></script>
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
-<script src="/scripts/site-navigation.js?v=642c426f18" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
 <script src="/scripts/article-toc.js?v=6437675c73" defer></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="utf-8" />
@@ -36,11 +32,11 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20261017_deepseek_v4_1_flash_1017/#article", "url": "https://codingplan.fyi/articles/news/20261017_deepseek_v4_1_flash_1017/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20261017_deepseek_v4_1_flash_1017/"}, "headline": "DeepSeek V4.1 Flash 1017 更新：编程与 Agent 提升，搜索 API 正式开放", "description": "DeepSeek V4.1 Flash 1017 加强编程与 Agent 能力，token 单价保持不变。结合官方基准、LiveBench 和社区实测，了解性能与任务成本的变化，以及 Search、Fetch 搜索接口的收费和接入边界。", "inLanguage": "zh-CN", "datePublished": "2026-10-18", "dateModified": "2026-10-18", "image": "https://codingplan.fyi/articles/news/20261017_deepseek_v4_1_flash_1017/assets/deepseek-v41-flash-1017-benchmarks-cn.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=9a8d61c051">
-<link rel="stylesheet" href="/styles/reading.css?v=39192bbab1">
-<link rel="stylesheet" href="/styles/design-system.css?v=fce58cf28f">
-<link rel="stylesheet" href="/styles/ui-components.css?v=0df58d0396">
-<link rel="stylesheet" href="/styles/ui-help.css?v=735be58543">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/reading.css?v=6550df5604">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="article-page">
@@ -110,6 +106,7 @@
 </div>
 </nav></aside>
       <article class="doc">
+
         <p class="doc-kicker">AI 行业快讯</p>
         <h1>DeepSeek V4.1 Flash 1017 更新：编程与 Agent 提升，搜索 API 正式开放</h1>
         <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
@@ -122,7 +119,7 @@
 </ul>
 </div>
 </nav></details>
-        <p><strong>更新日期 2026.10.18</strong></p>
+        <div class="article-body"><p><strong>更新日期 2026.10.18</strong></p>
 <p>10 月 17 日，DeepSeek 将网页端、APP 和 API 同步更新到 <strong>DeepSeek-V4.1-Flash-1017</strong>。现有 API 用户仍然调用 <code>deepseek-flash</code>，模型 token 单价保持不变。</p>
 <blockquote class="doc-blockquote">
 <p>这次更新的三个重点：</p>
@@ -366,9 +363,11 @@
 <p><strong>处理高难算法、关键代码或长时间无人值守维护</strong>，继续保留测试和人工验收；并行开发还要协调浏览器等共享资源。1017 的进步足以让现有 Flash 用户重新试一轮自己的任务，也值得关注它在更大规模独立评测中的表现。</p>
 <p><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" rel="noopener noreferrer">模型权重</a>已按 MIT 许可开放。需要接入官方服务，可从 <a href="https://api.dreamfree.space/c/s/cpyqdeepseek/20261017_deepseek_v4_1_flash_1017" rel="noopener noreferrer">DeepSeek API 按量入口</a> 进入。</p>
 <p>费用折合人民币的第三方数据按 1 美元约 7 元估算；官方人民币价格直接采用原价。</p>
-<p>主要资料：<a href="https://api-docs.deepseek.com/zh-cn/updates/" rel="noopener noreferrer">DeepSeek 更新日志</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" rel="noopener noreferrer">官方模型卡</a>、<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" rel="noopener noreferrer">模型与价格</a>、<a href="https://api-docs.deepseek.com/zh-cn/guides/search/" rel="noopener noreferrer">搜索与抓取指南</a>、<a href="https://livebench.ai/" rel="noopener noreferrer">LiveBench 2.0</a>、<a href="https://ibragim.dev/leaderboard/" rel="noopener noreferrer">个人编码任务评测</a>。</p>
+<p>主要资料：<a href="https://api-docs.deepseek.com/zh-cn/updates/" rel="noopener noreferrer">DeepSeek 更新日志</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" rel="noopener noreferrer">官方模型卡</a>、<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" rel="noopener noreferrer">模型与价格</a>、<a href="https://api-docs.deepseek.com/zh-cn/guides/search/" rel="noopener noreferrer">搜索与抓取指南</a>、<a href="https://livebench.ai/" rel="noopener noreferrer">LiveBench 2.0</a>、<a href="https://ibragim.dev/leaderboard/" rel="noopener noreferrer">个人编码任务评测</a>。</p></div>
+        <div class="article-navigation"><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>找到适合你的模型</strong><p>比较模型能力、模态与套餐支持。</p><a class="tool-button primary" href="/models/">查看模型目录 →</a></div></div></section></div>
       </article>
     </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 

@@ -195,7 +195,7 @@
       } else state.excludedPlanStatuses = [];
       if (!platformHub) state.mainlandRequired = false;
       if (plansPage) state.apiOnly = false;
-      else state.harnessApiRequired = false;
+      if (!plansPage) state.harnessApiRequired = false;
       if (full) state.usageEntry = 'any';
       if (platformHub) {
         state.platformSlugs = null;
@@ -209,8 +209,8 @@
     }
     function createDefaults(config, tokenUnit = 'yi') {
       const state = createDefaultState(config, { mode: full ? 'full' : 'home' });
-      state.platformSlugs = plansPage ? [] : null;
-      state.modelSlugs = platformHub || plansPage ? [] : null;
+      state.platformSlugs = null;
+      state.modelSlugs = null;
       state.tokenUnit = tokenUnit;
       state.modelMatch = 'any';
       if (purchaseTool) {
@@ -229,6 +229,20 @@
       createDefaults,
       constrain,
     };
+  }
+
+  // 价格页全量超过 2,700 条报价，直接全量渲染会导致散点图过度拥挤，
+  // 因此价格页裸地址默认与「恢复默认」统一回到精选平台 × 精选模型范围。
+  function createPricingDefaultState(context, config, tokenUnit = 'yi') {
+    const state = createViewPolicy({ mode: 'full', view: 'pricing' }).createDefaults(
+      config,
+      tokenUnit
+    );
+    state.platformSlugs = (context.featuredPlatformSlugs || []).filter((slug) =>
+      context.platforms.some((platform) => platform.slug === slug)
+    );
+    state.modelSlugs = UI.modelPresetSlugs(context.modelGroups, 'featured', context.models || []);
+    return state;
   }
 
   // 价格目录精选包含独立精选的订阅套餐；普通默认筛选仍只选择精选平台。
@@ -608,6 +622,7 @@
     readDefaults,
     createDefaultState,
     createViewPolicy,
+    createPricingDefaultState,
     createFeaturedState,
     catalogModelSelection,
     toCny,

@@ -2,6 +2,32 @@
   "schemaVersion": 1,
   "platforms": [
     {
+      "slug": "bytedance-ark-agent",
+      "name": "字节·方舟 Agent Plan",
+      "rating": 5,
+      "summary": "四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。",
+      "detail": "当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。",
+      "dimensions": {
+        "value": {
+          "score": 5,
+          "reason": "开放购买，额度与模型抵扣规则明确。"
+        },
+        "models": {
+          "score": 5,
+          "reason": "当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。"
+        },
+        "stability": {
+          "score": 5,
+          "reason": "火山引擎官方服务，整体稳定。"
+        }
+      },
+      "platformStatus": "open",
+      "supportsHarnessApi": true,
+      "updatedAt": "2026-11-28",
+      "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
+      "supportsDomestic": true
+    },
+    {
       "slug": "bytedance-ark",
       "name": "字节·方舟 Coding Plan",
       "rating": 5,
@@ -23,34 +49,8 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-28",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhou",
-      "supportsDomestic": true
-    },
-    {
-      "slug": "bytedance-ark-agent",
-      "name": "字节·方舟 Agent Plan",
-      "rating": 5,
-      "summary": "四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。",
-      "detail": "当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。",
-      "dimensions": {
-        "value": {
-          "score": 5,
-          "reason": "开放购买，额度与模型抵扣规则明确。"
-        },
-        "models": {
-          "score": 5,
-          "reason": "当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。"
-        },
-        "stability": {
-          "score": 4,
-          "reason": "火山引擎官方服务，整体稳定。"
-        }
-      },
-      "platformStatus": "open",
-      "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
-      "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
       "supportsDomestic": true
     },
     {
@@ -76,7 +76,7 @@
       "platformStatus": "open",
       "action": "https://api.dreamfree.space/c/s/cpyqdeepseek",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-09",
+      "updatedAt": "2026-11-28",
       "supportsDomestic": true
     },
     {
@@ -153,7 +153,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-09",
+      "updatedAt": "2026-11-28",
       "action": "https://api.dreamfree.space/c/s/cpyqminimax",
       "supportsDomestic": true
     },
@@ -260,6 +260,32 @@
       "supportsHarnessApi": null,
       "updatedAt": "2026-11-26",
       "supportsDomestic": false
+    },
+    {
+      "slug": "command-code",
+      "name": "Command Code",
+      "rating": 5,
+      "summary": "Go、GOAT、Pro与两档Max多模型订阅，按实际模型价格与上下文档扣减Credits。",
+      "detail": "不同套餐支持名单独立；上下文阶梯、免费请求限制与地区条件需逐项比较。",
+      "dimensions": {
+        "value": {
+          "score": 5,
+          "reason": "Go 仅 $1/月并含 $10 Credits；各档套餐包含额度高于订阅价格，优惠模型还能进一步放大可用量。"
+        },
+        "models": {
+          "score": 5,
+          "reason": "不同套餐支持名单独立；上下文阶梯、免费请求限制与地区条件需逐项比较。"
+        },
+        "stability": {
+          "score": 3,
+          "reason": "实际价格和可用性可能随上游变化；Go 套餐只能在 Command Code 客户端内使用，稳定性较弱。"
+        }
+      },
+      "platformStatus": "open",
+      "supportsHarnessApi": true,
+      "updatedAt": "2026-11-26",
+      "action": "https://api.dreamfree.space/c/s/cpcommandcode",
+      "supportsDomestic": true
     },
     {
       "slug": "zhipu-coding-legacy",
@@ -427,32 +453,6 @@
       "supportsDomestic": true
     },
     {
-      "slug": "aliyun-bailian-coding",
-      "name": "阿里·百炼 Coding Plan",
-      "rating": 4,
-      "summary": "Pro 套餐性价比高，但供应有限。",
-      "detail": "Coding Plan Pro 性价比较高，但供应有限；具体开放情况以官方页面为准。",
-      "dimensions": {
-        "value": {
-          "score": 5,
-          "reason": "套餐性价比较高，但供应有限。"
-        },
-        "models": {
-          "score": 4,
-          "reason": "支持 Qwen 系列编程模型。"
-        },
-        "stability": {
-          "score": 5,
-          "reason": "阿里云官方服务，稳定性强。"
-        }
-      },
-      "platformStatus": "restricted",
-      "supportsHarnessApi": true,
-      "updatedAt": "2026-10-19",
-      "action": "https://api.dreamfree.space/c/s/cpyqbailianc",
-      "supportsDomestic": true
-    },
-    {
       "slug": "xiaomi-mimo",
       "name": "小米·MiMo",
       "rating": 4,
@@ -476,32 +476,6 @@
       "supportsHarnessApi": true,
       "updatedAt": "2026-10-24",
       "action": "https://api.dreamfree.space/c/s/cpyqmimo",
-      "supportsDomestic": true
-    },
-    {
-      "slug": "command-code",
-      "name": "Command Code",
-      "rating": 5,
-      "summary": "Go、GOAT、Pro与两档Max多模型订阅，按实际模型价格与上下文档扣减Credits。",
-      "detail": "不同套餐支持名单独立；上下文阶梯、免费请求限制与地区条件需逐项比较。",
-      "dimensions": {
-        "value": {
-          "score": 5,
-          "reason": "Go 仅 $1/月并含 $10 Credits；各档套餐包含额度高于订阅价格，优惠模型还能进一步放大可用量。"
-        },
-        "models": {
-          "score": 5,
-          "reason": "不同套餐支持名单独立；上下文阶梯、免费请求限制与地区条件需逐项比较。"
-        },
-        "stability": {
-          "score": 3,
-          "reason": "实际价格和可用性可能随上游变化；Go 套餐只能在 Command Code 客户端内使用，稳定性较弱。"
-        }
-      },
-      "platformStatus": "open",
-      "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
-      "action": "https://api.dreamfree.space/c/s/cpcommandcode",
       "supportsDomestic": true
     },
     {
@@ -613,7 +587,7 @@
       "dimensions": {
         "value": {
           "score": null,
-          "reason": "常规¥59起；从未付费的个人账号首次月付Pro限量¥19.9，含2000 Credits，无额外赠额；具体Token用量未知。"
+          "reason": "常规¥59起；Pro含2000通用Credits，19.9元首购已结束；当前符合首次付费资格的个人月付另赠2000 Qwen专属Credits，具体Token用量未知。"
         },
         "models": {
           "score": null,
@@ -625,7 +599,7 @@
         }
       },
       "supportsHarnessApi": false,
-      "updatedAt": "2026-11-18",
+      "updatedAt": "2026-11-28",
       "action": "https://api.dreamfree.space/c/s/cpyqqodercn",
       "supportsDomestic": true
     },
@@ -734,32 +708,6 @@
       "supportsDomestic": false
     },
     {
-      "slug": "github",
-      "name": "GitHub",
-      "rating": 3,
-      "summary": "Copilot个人方案现按AI Credits计费，新增Max；免费与学生档仅Auto选择。",
-      "dimensions": {
-        "value": {
-          "score": 2,
-          "reason": "现在按使用量计费，额度非常少，已经完全无性价比。"
-        },
-        "models": {
-          "score": 5,
-          "reason": "用量按模型Token价格与当前基础/Flex积分计算，部分老年付仍有过渡口径。"
-        },
-        "stability": {
-          "score": 5,
-          "reason": "GitHub 官方服务，与 IDE 深度集成，稳定性出色。"
-        }
-      },
-      "platformStatus": "open",
-      "supportsHarnessApi": false,
-      "detail": "用量按模型Token价格与当前基础/Flex积分计算，部分老年付仍有过渡口径。",
-      "updatedAt": "2026-11-23",
-      "action": "https://api.dreamfree.space/c/s/cpyqghcopilot",
-      "supportsDomestic": false
-    },
-    {
       "slug": "cursor",
       "name": "Cursor",
       "rating": 0,
@@ -783,6 +731,58 @@
       "supportsHarnessApi": null,
       "updatedAt": "2026-11-23",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
+      "supportsDomestic": false
+    },
+    {
+      "slug": "aliyun-bailian-coding",
+      "name": "阿里·百炼 Coding Plan",
+      "rating": 4,
+      "summary": "Pro 套餐性价比高，但供应有限。",
+      "detail": "Coding Plan Pro 性价比较高，但供应有限；具体开放情况以官方页面为准。",
+      "dimensions": {
+        "value": {
+          "score": 5,
+          "reason": "套餐性价比较高，但供应有限。"
+        },
+        "models": {
+          "score": 4,
+          "reason": "支持 Qwen 系列编程模型。"
+        },
+        "stability": {
+          "score": 5,
+          "reason": "阿里云官方服务，稳定性强。"
+        }
+      },
+      "platformStatus": "restricted",
+      "supportsHarnessApi": true,
+      "updatedAt": "2026-10-19",
+      "action": "https://api.dreamfree.space/c/s/cpyqbailianc",
+      "supportsDomestic": true
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "rating": 3,
+      "summary": "Copilot个人方案现按AI Credits计费，新增Max；免费与学生档仅Auto选择。",
+      "dimensions": {
+        "value": {
+          "score": 2,
+          "reason": "现在按使用量计费，额度非常少，已经完全无性价比。"
+        },
+        "models": {
+          "score": 5,
+          "reason": "用量按模型Token价格与当前基础/Flex积分计算，部分老年付仍有过渡口径。"
+        },
+        "stability": {
+          "score": 5,
+          "reason": "GitHub 官方服务，与 IDE 深度集成，稳定性出色。"
+        }
+      },
+      "platformStatus": "open",
+      "supportsHarnessApi": false,
+      "detail": "用量按模型Token价格与当前基础/Flex积分计算，部分老年付仍有过渡口径。",
+      "updatedAt": "2026-11-23",
+      "action": "https://api.dreamfree.space/c/s/cpyqghcopilot",
       "supportsDomestic": false
     },
     {
@@ -921,7 +921,7 @@
       "supportsHarnessApi": true,
       "summary": "Step Plan按月Credits计费，支持Step-5 Preview和Flash系列；每日限量，部分周期购买受限。",
       "detail": "Step-5-Preview高峰时段消耗双倍Credits；具体Token抵扣未公开。",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-28",
       "action": "https://api.dreamfree.space/c/s/cpyqstepfun",
       "supportsDomestic": true
     },

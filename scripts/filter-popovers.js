@@ -181,9 +181,12 @@
         const left = viewport?.offsetLeft || 0,
           top = viewport?.offsetTop || 0;
         const mobile = root.innerWidth <= 800;
-        const panelWidth = mobile
-          ? width - 28
-          : Math.min(menu.classList.contains('budget-menu') ? 350 : 380, width - 28);
+        const drawer = root.innerWidth <= 650 && picker.matches('[data-picker]');
+        const panelWidth = drawer
+          ? width
+          : mobile
+            ? width - 28
+            : Math.min(menu.classList.contains('budget-menu') ? 350 : 380, width - 28);
         const minTop = Math.max(
           top + 14,
           Math.min(
@@ -191,17 +194,20 @@
             (document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0) + 8
           )
         );
+        const maxHeight = drawer
+          ? Math.min(Math.round(height * 0.85), top + height - minTop)
+          : Math.min(620, top + height - minTop - 14);
         Object.assign(menu.style, {
           position: 'fixed',
           width: `${panelWidth}px`,
-          maxHeight: `${Math.min(620, top + height - minTop - 14)}px`,
+          maxHeight: `${maxHeight}px`,
           right: 'auto',
           bottom: 'auto',
         });
         const anchor = picker.querySelector('summary').getBoundingClientRect();
         const panelHeight = menu.getBoundingClientRect().height;
-        menu.style.left = `${mobile ? left + 14 : Math.max(left + 14, Math.min(anchor.left, left + width - panelWidth - 14))}px`;
-        menu.style.top = `${Math.max(minTop, Math.min(mobile ? top + height - panelHeight - 18 : anchor.bottom + 8, top + height - panelHeight - 14))}px`;
+        menu.style.left = `${drawer ? left : mobile ? left + 14 : Math.max(left + 14, Math.min(anchor.left, left + width - panelWidth - 14))}px`;
+        menu.style.top = `${drawer ? Math.max(minTop, top + height - panelHeight) : Math.max(minTop, Math.min(mobile ? top + height - panelHeight - 18 : anchor.bottom + 8, top + height - panelHeight - 14))}px`;
       });
   }
   root.CodingPlanFilterPopovers = {

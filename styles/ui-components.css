@@ -313,6 +313,44 @@ body :is(.platform-guide-link, .platform-card-hint) {
 /* 三张主表的精选标记保持紧凑，卡片沿用原尺寸。 */
 body
   :is(
+    #plansPage .tool-table,
+    .pricing-directory .usage-data-table,
+    .model-directory-table,
+    .guide-model-matrix table,
+    .guide-quota-table
+  )
+  tbody
+  tr.is-featured:not(.is-pinned) {
+  --plan-row-bg: var(--featured-row-background);
+}
+body
+  :is(
+    #plansPage .tool-table,
+    .pricing-directory .usage-data-table,
+    .model-directory-table,
+    .guide-model-matrix table,
+    .guide-quota-table
+  )
+  tbody
+  tr.is-featured:not(.is-pinned)
+  > :is(td, th) {
+  background: var(--featured-row-background);
+}
+body
+  :is(
+    #plansPage .tool-table,
+    .pricing-directory .usage-data-table,
+    .model-directory-table,
+    .guide-model-matrix table,
+    .guide-quota-table
+  )
+  tbody
+  tr.is-featured:not(.is-pinned):hover
+  > :is(td, th) {
+  background: var(--featured-hover);
+}
+body
+  :is(
     .model-directory-table .model-featured-badge,
     #plansPage .tool-table .platform-featured-badge,
     .pricing-directory .usage-data-table .platform-featured-badge
@@ -600,12 +638,12 @@ body .model-preset-divider {
   margin: 0 3px;
   background: var(--segment-border);
 }
-body .model-featured-controls .model-preset-segments {
-  --segment-background: #fffaf2;
-  --segment-color: #946c35;
-  --segment-selected: #ffefd5;
-  --segment-selected-color: #765022;
-  --segment-border: #e4d1b2;
+body :is(.model-featured-controls, #homeModelPicker) .model-preset-segments {
+  --segment-background: var(--featured-background);
+  --segment-color: var(--featured-color);
+  --segment-selected: var(--featured-selected);
+  --segment-selected-color: var(--featured-selected-color);
+  --segment-border: var(--featured-border);
 }
 body .settings-unit-options {
   display: flex;
@@ -674,7 +712,14 @@ body .filter-picker-menu .model-preset-segments {
   --segment-height: var(--control-compact-height);
 }
 /* 同级布尔条件共用外框，内部继续保留开关/复选框的原语义。 */
-body :is(.platform-access-filter, .plan-harness-filter, .model-image-input-filter) {
+body
+  :is(
+    .platform-access-filter,
+    .plan-harness-filter,
+    .model-on-sale-filter,
+    .model-image-input-filter,
+    .model-mainland-filter
+  ) {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -687,7 +732,14 @@ body :is(.platform-access-filter, .plan-harness-filter, .model-image-input-filte
   font: 400 13px/1.5 var(--font-ui);
   cursor: pointer;
 }
-body :is(.platform-access-filter, .plan-harness-filter, .model-image-input-filter):hover {
+body
+  :is(
+    .platform-access-filter,
+    .plan-harness-filter,
+    .model-on-sale-filter,
+    .model-image-input-filter,
+    .model-mainland-filter
+  ):hover {
   border-color: var(--border-strong);
 }
 /* 文字折叠与链接可有不同外观，但触摸尺寸采用同一基准。 */

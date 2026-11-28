@@ -35,44 +35,16 @@
   position: relative;
   min-width: 0;
 }
-.tool-page .table-header-identity {
-  white-space: nowrap;
+.table-header-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 8px;
+  background: var(--bg-primary);
 }
-#plansPage .table-header-identity .plan-identity-heading {
-  display: inline-flex;
-  vertical-align: middle;
-}
-.tool-page .table-header-identity .plan-columns-control {
-  display: inline-flex;
-  vertical-align: middle;
-  margin-left: 8px;
+.tool-page .table-header-tools .plan-columns-control {
   min-height: var(--control-compact-height);
-  padding: 0 8px;
-  border: 1px solid #dce4ee;
-  border-radius: 6px;
-  background: #edf2f8;
-  color: #61738a;
-  font-size: 12px;
-  gap: 6px;
-}
-.tool-page .table-header-identity .plan-columns-control:hover {
-  background: #e4ebf5;
-}
-.tool-page .table-header-identity .plan-columns-control:has(input:checked) {
-  color: var(--accent-primary);
-}
-.tool-page .table-header-identity .plan-columns-switch {
-  width: 30px;
-  height: 18px;
-  margin-left: 0;
-}
-.tool-page .table-header-identity .plan-columns-switch::before {
-  width: 12px;
-  height: 12px;
-}
-.tool-page
-  .table-header-identity
-  .plan-columns-control:has(input:checked)
-  .plan-columns-switch::before {
-  transform: translateX(12px);
+  padding-inline: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
 }

@@ -5,6 +5,7 @@
 })(globalThis, function () {
   'use strict';
   const UI = globalThis.CodingPlanUI || require('./ui-core.js');
+  const Comparison = globalThis.ModelComparisonCore || require('./model-comparison-core.js');
   const pinKey = 'codingplanPinnedPriceRows';
   function cycleSort(sort, key) {
     if (sort.key !== key) return { key, direction: 'asc' };
@@ -25,13 +26,17 @@
         )
       : points;
   }
-  function tableRows(matched, all, pins, sortRows, sort) {
+  function tableRows(matched, all, pins, sortRows, sort, sortOptions) {
     const ids = new Set(matched.map((point) => point.slug)),
       pinned = new Set(sanitizePins(pins, all));
     return sortRows(
-      all.filter((point) => ids.has(point.slug) || pinned.has(point.slug)),
+      Comparison.cheapestServiceRows(
+        all.filter((point) => ids.has(point.slug) || pinned.has(point.slug)),
+        [...pinned, ...(sortOptions?.retainSlugs || [])]
+      ),
       sort.key,
-      sort.direction
+      sort.direction,
+      sortOptions
     ).sort((a, b) => Number(pinned.has(b.slug)) - Number(pinned.has(a.slug)));
   }
   function paginate(rows, pins, index, size = 200) {

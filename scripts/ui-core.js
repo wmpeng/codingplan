@@ -15,6 +15,37 @@
     const url = typeof value === 'string' ? value.trim() : '';
     return /^(https?:\/\/|\/(?!\/))/i.test(url) ? url : fallback;
   }
+  function formatInlineMarkdown(text) {
+    if (text === null || text === undefined) return '';
+    const linkPlaceholders = [];
+    const withLinkPlaceholders = String(text).replace(
+      /\[([^\]]+)\]\(([^\s)]+)\)/g,
+      (match, label, url) => {
+        const safeUrl = sanitizeUrl(url);
+        if (!safeUrl) return match;
+        const external = /^https?:\/\//i.test(safeUrl);
+        const placeholder = `__INLINE_MD_LINK_${linkPlaceholders.length}__`;
+        linkPlaceholders.push(
+          external
+            ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+            : `<a href="${escapeHtml(safeUrl)}">${escapeHtml(label)}</a>`
+        );
+        return placeholder;
+      }
+    );
+    let formatted = escapeHtml(withLinkPlaceholders);
+    formatted = formatted.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    formatted = formatted.replace(/__INLINE_MD_LINK_(\d+)__/g, (_, index) => {
+      return linkPlaceholders[Number(index)] || '';
+    });
+    return formatted;
+  }
+  function formatInlineMarkdownPreserveBreaks(text) {
+    return formatInlineMarkdown(text)
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .replace(/\n/g, '<br>');
+  }
   function route(page, params = {}) {
     const query = new URLSearchParams();
     for (const [key, value] of Object.entries(params))
@@ -277,10 +308,11 @@
     if (attrName && !/^data-[a-z][a-z0-9-]*$/.test(attrName))
       throw new Error(`不支持的备注属性: ${attrName}`);
     const attr = attrName ? ` ${attrName}="${escapeHtml(attrValue ?? '')}"` : '';
-    return `<div class="usage-note-preview${expanded ? ' is-expanded' : ''}" data-note-preview${attr}><div class="usage-note-text">${escapeHtml(text)}</div><button type="button" class="usage-note-toggle" data-note-toggle aria-expanded="${expanded}" hidden>${expanded ? '收起' : '展开'}</button></div>`;
+    return `<div class="usage-note-preview${expanded ? ' is-expanded' : ''}" data-note-preview${attr}><div class="usage-note-text">${formatInlineMarkdown(text)}</div><button type="button" class="usage-note-toggle" data-note-toggle aria-expanded="${expanded}" hidden>${expanded ? '收起' : '展开'}</button></div>`;
   }
   function syncNotePreviews(container) {
     if (!container) return;
+    const items = [];
     container.querySelectorAll('[data-note-preview]').forEach((box) => {
       const text = box.querySelector('.usage-note-text');
       const button = box.querySelector('[data-note-toggle]');
@@ -288,7 +320,13 @@
       const expanded = box.classList.contains('is-expanded');
       box.classList.remove('is-expanded');
       box.classList.add('is-clamped');
-      const overflow = text.clientHeight > 0 && text.scrollHeight > text.clientHeight + 1;
+      items.push({ box, text, button, expanded, overflow: false });
+    });
+    items.forEach((item) => {
+      item.overflow =
+        item.text.clientHeight > 0 && item.text.scrollHeight > item.text.clientHeight + 1;
+    });
+    items.forEach(({ box, button, expanded, overflow }) => {
       box.classList.toggle('is-clamped', overflow);
       box.classList.toggle('is-expanded', overflow && expanded);
       button.hidden = !overflow;
@@ -310,6 +348,8 @@
   return {
     escapeHtml,
     escapeHtmlPreserveBreaks,
+    formatInlineMarkdown,
+    formatInlineMarkdownPreserveBreaks,
     sanitizeUrl,
     route,
     statusLabels,

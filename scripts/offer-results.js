@@ -156,7 +156,7 @@
       : item.costRange && item.costRange.min !== item.costRange.max
         ? '估算范围'
         : '估算';
-    return `<article class="offer-result offer-card-refined${api ? ' offer-api' : ''}" data-offer-id="${esc(item.id)}" data-plan-slug="${esc(item.plan.slug)}" data-collect-platform="${esc(item.platform.slug)}"><div class="offer-result-heading"><div><h3 class="offer-title">${title}</h3>${capabilities}</div><div class="offer-price${item.cost == null ? ' is-unknown' : ''}"><div class="offer-price-line"><span>${esc(priceText).replace('～', '<wbr>～')}</span>${item.cost != null ? `<small>/ ${api ? '月' : '首月'}</small>` : ''}</div>${api && item.cost != null ? `<div class="offer-price-note">${estimateLabel}</div>` : ''}${originalPrice}</div></div>${modelTags}${details}<div class="offer-result-actions"><details class="offer-reasons"><summary>匹配说明与限制</summary><ul>${[...item.reasons, ...item.cautions].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details></div></article>`;
+    return `<article class="offer-result offer-card-refined${api ? ' offer-api' : ''}" data-offer-id="${esc(item.id)}" data-plan-slug="${esc(item.plan.slug)}"><div class="offer-result-heading"><div><h3 class="offer-title">${title}</h3>${capabilities}</div><div class="offer-price${item.cost == null ? ' is-unknown' : ''}"><div class="offer-price-line"><span>${esc(priceText).replace('～', '<wbr>～')}</span>${item.cost != null ? `<small>/ ${api ? '月' : '首月'}</small>` : ''}</div>${api && item.cost != null ? `<div class="offer-price-note">${estimateLabel}</div>` : ''}${originalPrice}</div></div>${modelTags}${details}<div class="offer-result-actions"><details class="offer-reasons"><summary>匹配说明与限制</summary><ul>${[...item.reasons, ...item.cautions].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>${P.buildPlatformDetailLinkHtml(item.platform.slug)}</div></article>`;
   }
   function mount(host, context, config) {
     let lastResult,
@@ -247,7 +247,7 @@
       } else
         content.innerHTML = result.candidates.length
           ? `<div class="offer-results-grid" data-matching-grid>${result.candidates.map((x) => card(x, state, context.modelGroups)).join('')}</div>${foldedCount > 0 ? '<button type="button" class="tool-button offer-expand" data-expand-offers></button>' : ''}`
-          : `<div class="tool-empty"><h3>暂无同时符合条件的方案</h3><p>${result.modelConflict ? esc(result.modelConflict) : '下面是按所选排序取舍后的备选，原筛选条件保持不变。'}</p><button type="button" class="tool-button" data-reset-results>默认推荐</button></div>${result.alternatives.length ? `<div class="offer-results-grid" data-alternative-grid>${result.alternatives.map((item) => `<section class="offer-alternative"><p class="offer-sacrifice">需要放宽：${esc(item.sacrifices.join('、'))}${item.sacrifices.includes('月预算') ? `（原上限 ${money(state.budgetCny?.max)}，此方案 ${money(item.cost)}／${item.plan.billingMode === 'payg' ? '月' : '首月'}）` : ''}${item.sacrifices.includes('月用量') ? `（原目标 ${quota(globalThis.CodingPlanFilters.targetTokens(state), state.tokenUnit)}／月）` : ''}</p>${card(item, item.relaxedState, context.modelGroups)}</section>`).join('')}</div>` : '<p>保留平台范围和使用方式后，暂时也没有可推荐的备选。可以回到筛选区调整这两项。</p>'}`;
+          : `<div class="tool-empty"><h3>暂无同时符合条件的方案</h3><p>${result.modelConflict ? esc(result.modelConflict) : '下面是按所选排序取舍后的备选，原筛选条件保持不变。'}</p><button type="button" class="tool-button" data-reset-results>恢复默认</button></div>${result.alternatives.length ? `<div class="offer-results-grid" data-alternative-grid>${result.alternatives.map((item) => `<section class="offer-alternative"><p class="offer-sacrifice">需要放宽：${esc(item.sacrifices.join('、'))}${item.sacrifices.includes('月预算') ? `（原上限 ${money(state.budgetCny?.max)}，此方案 ${money(item.cost)}／${item.plan.billingMode === 'payg' ? '月' : '首月'}）` : ''}${item.sacrifices.includes('月用量') ? `（原目标 ${quota(globalThis.CodingPlanFilters.targetTokens(state), state.tokenUnit)}／月）` : ''}</p>${card(item, item.relaxedState, context.modelGroups)}</section>`).join('')}</div>` : '<p>保留平台范围和使用方式后，暂时也没有可推荐的备选。可以回到筛选区调整这两项。</p>'}`;
       content
         .querySelectorAll('[data-matching-grid] > [data-offer-id]')
         .forEach((el) => (el.hidden = !showAll && !initialIds.has(el.dataset.offerId)));
@@ -281,25 +281,13 @@
           focused.focus({ preventScroll: true });
         globalThis.scrollTo({ ...scroll, behavior: 'instant' });
       }
-      globalThis.dispatchEvent(
-        new CustomEvent('codingplan:results-rendered', {
-          detail: { result_count: result.candidates.length, result_key: JSON.stringify(state) },
-        })
-      );
       lastFilterKey = filterKey;
       lastPreference = priorityKey;
     };
     host.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.hasAttribute('data-restart-guide'))
-        globalThis.dispatchEvent(new Event('codingplan:guide-restart'));
       if (b.hasAttribute('data-reset-results')) globalThis.CodingPlanHomeFilters.reset();
-      if (b.dataset.relax) {
-        const change = lastResult.conflicts.find((x) => x.key === b.dataset.relax);
-        if (change)
-          globalThis.CodingPlanHomeFilters.setState({ [change.key]: change.value }, 'manual');
-      }
     });
     host.addEventListener('click', (e) => {
       const expand = e.target.closest('[data-expand-offers]');

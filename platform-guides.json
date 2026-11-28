@@ -8,6 +8,18 @@
     "https://www.codingplan.fyi"
   ],
   "pages": {
+    "aliyun-bailian-coding": {
+      "title": "阿里·百炼 Coding Plan",
+      "url": "/platforms/aliyun-bailian-coding/"
+    },
+    "aliyun-bailian": {
+      "title": "阿里·百炼 Token Plan",
+      "url": "/platforms/aliyun-bailian/"
+    },
+    "bytedance-ark-agent": {
+      "title": "字节·方舟 Agent Plan",
+      "url": "/platforms/bytedance-ark-agent/"
+    },
     "bytedance-ark": {
       "title": "字节·方舟 Coding Plan",
       "url": "/platforms/bytedance-ark/"
@@ -32,6 +44,10 @@
       "title": "DeepSeek 官方 API",
       "url": "/platforms/deepseek-official/"
     },
+    "google-ai": {
+      "title": "Google AI / Gemini / Antigravity",
+      "url": "/platforms/google-ai/"
+    },
     "kimi": {
       "title": "Kimi Code",
       "url": "/platforms/kimi/"
@@ -43,6 +59,34 @@
     "opencode": {
       "title": "OpenCode Go",
       "url": "/platforms/opencode/"
+    },
+    "qoder-cn": {
+      "title": "Qoder 国内版",
+      "url": "/platforms/qoder-cn/"
+    },
+    "qoder-intl": {
+      "title": "Qoder 国际版",
+      "url": "/platforms/qoder-intl/"
+    },
+    "tencent-cloud-hy": {
+      "title": "腾讯云 · Hy Token Plan",
+      "url": "/platforms/tencent-cloud-hy/"
+    },
+    "tencent-cloud": {
+      "title": "腾讯云 · 通用 Token Plan",
+      "url": "/platforms/tencent-cloud/"
+    },
+    "trae-cn": {
+      "title": "TRAE 国内版",
+      "url": "/platforms/trae-cn/"
+    },
+    "trae-intl": {
+      "title": "TRAE 国际版",
+      "url": "/platforms/trae-intl/"
+    },
+    "xiaomi-mimo": {
+      "title": "小米 MiMo Token Plan",
+      "url": "/platforms/xiaomi-mimo/"
     },
     "zhipu": {
       "title": "智谱 GLM Coding Plan",

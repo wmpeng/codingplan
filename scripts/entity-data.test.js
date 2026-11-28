@@ -52,6 +52,206 @@ test('display price basis defaults to first month without changing the regular s
   }
 });
 
+test('value multiple uses the model default reference tier and current comparison price basis', () => {
+  const context = fixture();
+  const model = context.modelBySlug.get('model-a');
+  model.officialPricing = {
+    defaultTierId: 'standard',
+    tiers: [
+      { id: 'long', unitPriceCnyPerM: 20 },
+      { id: 'standard', unitPriceCnyPerM: 8 },
+    ],
+  };
+  context.planBySlug.get('plan-a').firstMonthPrice = 5;
+  const options = { includeUnknown: true, priceBasis: 'monthly' };
+  const monthly = EntityData.buildComparisonPoints(context, 6.8, options)[0];
+  const firstMonth = EntityData.buildComparisonPoints(context, 6.8, {
+    ...options,
+    priceBasis: 'firstMonth',
+  })[0];
+  assert.equal(monthly.officialUnitPriceCnyPerM, 8);
+  assert.equal(
+    EntityData.comparisonValueMultiple(firstMonth),
+    EntityData.comparisonValueMultiple(monthly) * 2
+  );
+  context.planBySlug.get('plan-a').billingMode = 'payg';
+  const api = EntityData.buildComparisonPoints(context, 6.8, {
+    ...options,
+    priceBasis: 'firstMonth',
+  })[0];
+  assert.equal(
+    EntityData.comparisonValueMultiple(api),
+    EntityData.comparisonValueMultiple(monthly)
+  );
+  assert.equal(EntityData.officialReferenceUnitPrice({}), null);
+  assert.equal(
+    EntityData.officialReferenceUnitPrice({
+      officialPricing: { ...model.officialPricing, defaultTierId: 'missing' },
+    }),
+    null
+  );
+  for (const unitPriceCnyPerM of [null, 0, -1, Infinity]) {
+    assert.equal(EntityData.comparisonValueMultiple({ ...monthly, unitPriceCnyPerM }), null);
+  }
+  assert.equal(
+    EntityData.comparisonValueMultiple({ ...monthly, officialUnitPriceCnyPerM: null }),
+    null
+  );
+  assert.equal(EntityData.comparisonValueMultiple({ ...monthly, officialUnitPriceCnyPerM: 0 }), 0);
+});
+
+function officialModel(tiers, defaultTierId = tiers[0]?.id) {
+  return { officialPricing: { defaultTierId, tiers } };
+}
+
+test('official references match peak/off-peak and exact service without silently using a default', () => {
+  const peak = { id: 'peak', timeTier: '峰', unitPriceCnyPerM: 8 };
+  const valley = { id: 'valley', timeTier: '谷', unitPriceCnyPerM: 4 };
+  const model = officialModel([peak, valley]);
+  assert.equal(EntityData.officialReferenceTier(model), peak);
+  assert.equal(EntityData.officialReferenceTier(model, { timeTier: '谷' }), valley);
+  assert.equal(EntityData.officialReferenceUnitPrice(model, { timeTier: '谷' }), 4);
+  for (const serviceTier of ['Fast', 'Ultrafast', '原厂直供', '标准路由']) {
+    assert.equal(EntityData.officialReferenceTier(model, { serviceTier }), null, serviceTier);
+  }
+  const universal = {
+    id: 'universal',
+    name: '名称含 Fast 峰 12小时，不参与匹配',
+    unitPriceCnyPerM: 2,
+  };
+  assert.equal(
+    EntityData.officialReferenceTier(officialModel([universal]), {
+      timeTier: '谷',
+      contextTier: '>1M',
+      serviceTier: '标准',
+    }),
+    universal
+  );
+  const standard = { id: 'standard', serviceTier: '标准', unitPriceCnyPerM: 3 };
+  const highspeed = { id: 'highspeed', serviceTier: '高速', unitPriceCnyPerM: 6 };
+  assert.equal(
+    EntityData.officialReferenceTier(officialModel([standard, highspeed]), { serviceTier: '高速' }),
+    highspeed
+  );
+});
+
+test('official context matching requires full containment on the same axis and prefers exact ranges', () => {
+  const short = { id: 'short', contextTier: '≤272K', unitPriceCnyPerM: 1 };
+  const long = { id: 'long', contextTier: '>272K', unitPriceCnyPerM: 2 };
+  const model = officialModel([short, long]);
+  assert.equal(EntityData.officialReferenceTier(model, { contextTier: '>272K' }), long);
+  assert.equal(EntityData.officialReferenceTier(model, { contextTier: '272K<上下文≤512K' }), long);
+  assert.equal(
+    EntityData.officialReferenceTier(model, { contextTier: '≤512K' }),
+    null,
+    'a range crossing the pricing boundary cannot borrow one side'
+  );
+  const input = { id: 'input', contextTier: '128K<输入≤512K', unitPriceCnyPerM: 3 };
+  assert.equal(
+    EntityData.officialReferenceTier(officialModel([input]), { contextTier: '256K<上下文≤512K' }),
+    null
+  );
+  const broad = { id: 'broad', contextTier: '≤2M', unitPriceCnyPerM: 9 };
+  const exact = { id: 'exact', contextTier: '≤1000K', unitPriceCnyPerM: 4 };
+  assert.equal(
+    EntityData.officialReferenceTier(officialModel([broad, exact]), { contextTier: '≤1M' }),
+    exact
+  );
+  const nested = { id: 'nested', contextTier: '≤512K', unitPriceCnyPerM: 5 };
+  assert.equal(
+    EntityData.officialReferenceTier(officialModel([broad, nested]), { contextTier: '≤272K' }),
+    null,
+    'different applicable context tiers remain ambiguous'
+  );
+});
+
+test('official cache options use the default when eligible and otherwise preserve array order', () => {
+  const short30m = {
+    id: 'short-first',
+    name: '缓存30分钟',
+    contextTier: '≤272K',
+    cacheWriteRatio: 1,
+    unitPriceCnyPerM: 2,
+  };
+  const short12h = {
+    id: 'short-default',
+    name: '缓存12小时',
+    contextTier: '≤272K',
+    cacheWriteRatio: 0.5,
+    unitPriceCnyPerM: 3,
+  };
+  const long12h = {
+    id: 'z-long',
+    name: '缓存12小时',
+    contextTier: '>272K',
+    cacheWriteRatio: 0.5,
+    unitPriceCnyPerM: 6,
+  };
+  const long30m = {
+    id: 'a-long',
+    name: '缓存30分钟',
+    contextTier: '>272K',
+    cacheWriteRatio: 1,
+    unitPriceCnyPerM: 4,
+  };
+  const model = officialModel([short30m, short12h, long12h, long30m], short12h.id);
+  assert.equal(EntityData.officialReferenceTier(model), short12h);
+  assert.equal(EntityData.officialReferenceTier(model, { contextTier: '≤272K' }), short12h);
+  assert.equal(EntityData.officialReferenceTier(model, { contextTier: '>272K' }), long12h);
+  assert.equal(EntityData.officialReferenceTier(officialModel([short30m], 'missing')), null);
+  assert.equal(EntityData.officialReferenceTier({ officialPricing: null }), null);
+  assert.equal(
+    EntityData.officialReferenceUnitPrice(officialModel([{ ...short30m, unitPriceCnyPerM: null }])),
+    null
+  );
+
+  const context = fixture();
+  context.modelBySlug.get('model-a').officialPricing = model.officialPricing;
+  const relation = context.planModels[0];
+  relation.contextTier = '>272K';
+  const point = EntityData.buildComparisonPoints(context, 6.8, { includeUnknown: true })[0];
+  assert.equal(point.officialUnitPriceCnyPerM, long12h.unitPriceCnyPerM);
+  assert.equal(point.officialCacheWriteRatio, long12h.cacheWriteRatio);
+  assert.match(point.officialPricingTierLabel, /缓存12小时.*>272K/);
+});
+
+test('real official references distinguish DeepSeek valley, GPT long context and Kimi highspeed', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const docs = ['platforms', 'plans', 'models'].map((name) =>
+    JSON.parse(fs.readFileSync(path.join(__dirname, '..', `${name}.json`), 'utf8'))
+  );
+  const context = EntityData.buildContext(...docs);
+  const deepseek = context.modelBySlug.get('deepseek-v4-1-flash-1017');
+  const valley = EntityData.officialReferenceTier(deepseek, { timeTier: '谷' });
+  assert.equal(valley.timeTier, '谷');
+  const points = EntityData.buildComparisonPoints(context, 6.8, {
+    includeUnknown: true,
+    priceBasis: 'firstMonth',
+  });
+  const goat = points.find((point) => point.slug === 'commandcode-goat--deepseek-v4-1-flash--gu');
+  assert.equal(goat.officialUnitPriceCnyPerM, valley.unitPriceCnyPerM);
+  assert.equal(EntityData.comparisonValueMultiple(goat).toFixed(2), '9.80');
+  const official = points.find(
+    (point) =>
+      point.platformSlug === 'deepseek-official' &&
+      point.modelSlug === deepseek.slug &&
+      point.timeTier === '谷' &&
+      !point.serviceTier
+  );
+  assert.ok(official);
+  assert.ok(Math.abs(EntityData.comparisonValueMultiple(official) - 1) < 1e-10);
+  const gpt = EntityData.officialReferenceTier(context.modelBySlug.get('gpt-6-1-sol'), {
+    contextTier: '>272K',
+  });
+  assert.equal(gpt.contextTier, '>272K');
+  assert.equal(gpt.name, '缓存30分钟');
+  const kimi = EntityData.officialReferenceTier(context.modelBySlug.get('kimi-k3-1-pro'), {
+    serviceTier: '高速',
+  });
+  assert.equal(kimi.serviceTier, '高速');
+});
+
 test('nested public plans unfold parent identities without changing the document', () => {
   const platforms = { schemaVersion: 1, platforms: [{ slug: 'platform-a' }] };
   const models = { schemaVersion: 1, models: [{ slug: 'model-a' }] };
@@ -115,7 +315,7 @@ test('inventory ignores every billing tier while detailed rows retain all varian
     planSlug: plan.slug,
     modelSlug: 'model-a',
     timeTier,
-    contextTier: '256K',
+    contextTier: '≤256K',
     serviceTier: '高速',
     usage: { unitPriceCnyPerM: i + 1 },
   }));
@@ -128,9 +328,13 @@ test('inventory ignores every billing tier while detailed rows retain all varian
   const rows = EntityData.buildApiPricingGroups(context, plan.platformSlug)[0].rows;
   assert.equal(rows.length, 2);
   assert.equal(rows[0].modelName, 'Model A');
-  assert.equal(rows[0].tierLabel, '[高速] [256K] [谷]');
-  assert.equal(rows[1].relationLabel, 'Model A [高速] [256K] [峰]');
+  assert.equal(rows[0].tierLabel, '[高速] [≤256K] [谷]');
+  assert.equal(rows[1].relationLabel, 'Model A [高速] [≤256K] [峰]');
   assert.equal(EntityData.buildComparisonPoints(context, 7).length, 2);
+  const point = EntityData.buildComparisonPoints(context, 7)[0];
+  assert.equal(point.timeTier, '谷');
+  assert.equal(point.contextTier, '≤256K');
+  assert.equal(point.serviceTier, '高速');
   plan.planStatus = 'delisted';
   assert.deepEqual(EntityData.platformModels(context, plan.platformSlug), []);
 });
@@ -259,7 +463,7 @@ function fixture() {
           planSlug: 'plan-a',
           modelSlug: 'model-b',
           timeTier: null,
-          contextTier: '256K',
+          contextTier: '≤256K',
           serviceTier: null,
           usage: {},
           note: null,

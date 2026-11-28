@@ -101,3 +101,10 @@ body :is(.ui-help-button, .model-image-input-info):focus-visible {
     height: 44px;
   }
 }
+[data-harness-api] {
+  cursor: help;
+}
+[data-harness-api]:focus-visible {
+  outline: 2px solid #68788f;
+  outline-offset: 2px;
+}

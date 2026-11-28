@@ -87,9 +87,10 @@
           .join('')}</tr></thead><tbody>${body}</tbody></table>`
       : '<p class="plan-quota-empty">暂无所选模型的 Token 额度明细。</p>';
     const explanation = [
-      plan.note ? `<p>${esc(plan.note)}</p>` : '',
+      plan.note ? `<p>${UI.formatInlineMarkdown(plan.note)}</p>` : '',
       ...[...notes].map(
-        ([note, names]) => `<div><strong>${esc(names.join('、'))}</strong><p>${esc(note)}</p></div>`
+        ([note, names]) =>
+          `<div><strong>${esc(names.join('、'))}</strong><p>${UI.formatInlineMarkdown(note)}</p></div>`
       ),
     ].join('');
     return `<div class="plan-quota-heading"><h2>${esc(plan.platformName + ' ' + plan.name)} · 额度明细</h2></div>${requestQuota ? `<div class="plan-quota-requests"><span>请求额度</span>${requestQuota}</div>` : ''}${table}<div class="plan-quota-footer">${items.length ? '<span>各模型参考额度不相加。</span>' : ''}<a href="${esc(UI.route('pricing', { platform: plan.platformSlug, plan: plan.slug }))}">完整价格与额度 →</a></div>${explanation ? `<details class="plan-quota-notes" data-plan-quota-notes="${esc(plan.slug)}"${notesOpen ? ' open' : ''}><summary>额度说明与限制</summary><div>${explanation}</div></details>` : ''}`;

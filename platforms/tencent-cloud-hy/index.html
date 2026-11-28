@@ -1,0 +1,174 @@
+<!-- Generated platform guide; edit data/platforms/pages/content instead. -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/change-notices.js?v=57cae05299"></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>腾讯云 Hy Token Plan：套餐价格、混元额度与接入指南 - Coding Plan</title>
+  <meta name="description" content="腾讯云 Hy Token Plan 每月 ¥28 起，比较混元专属四档套餐的价格和参考用量，说明 Hy3 默认与固定版本计费、Hy4 活动及第三方编程工具接入。">
+  <link rel="canonical" href="https://codingplan.fyi/platforms/tencent-cloud-hy/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Coding Plan">
+  <meta property="og:title" content="腾讯云 Hy Token Plan：套餐价格、混元额度与接入指南 - Coding Plan">
+  <meta property="og:description" content="腾讯云 Hy Token Plan 每月 ¥28 起，比较混元专属四档套餐的价格和参考用量，说明 Hy3 默认与固定版本计费、Hy4 活动及第三方编程工具接入。">
+  <meta property="og:url" content="https://codingplan.fyi/platforms/tencent-cloud-hy/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="腾讯云 Hy Token Plan：套餐价格、混元额度与接入指南 - Coding Plan">
+  <meta name="twitter:description" content="腾讯云 Hy Token Plan 每月 ¥28 起，比较混元专属四档套餐的价格和参考用量，说明 Hy3 默认与固定版本计费、Hy4 活动及第三方编程工具接入。">
+  <link rel="icon" href="/favicon.ico?v=260924a">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/tencent-cloud-hy/","url":"https://codingplan.fyi/platforms/tencent-cloud-hy/","name":"腾讯云 Hy Token Plan：套餐价格、混元额度与接入指南 - Coding Plan","description":"腾讯云 Hy Token Plan 每月 ¥28 起，比较混元专属四档套餐的价格和参考用量，说明 Hy3 默认与固定版本计费、Hy4 活动及第三方编程工具接入。","inLanguage":"zh-CN","datePublished":"2026-11-28","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"腾讯云 · Hy Token Plan","item":"https://codingplan.fyi/platforms/tencent-cloud-hy/"}]}]}</script>
+
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="platform-guide">
+  <a class="guide-skip" href="#guide-content">跳到介绍正文</a>
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/" aria-current="page">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="面包屑"><a href="/">Coding Plan</a><span>/</span><a href="/platforms/">平台介绍</a><span>/</span><span aria-current="page">腾讯云 · Hy Token Plan</span></nav>
+    <header class="guide-hero">
+      <div class="guide-hero-copy">
+
+        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/tencent-cloud-hy/assets/official-logo.png" alt="" width="44" height="44" decoding="async"></span><h1>腾讯云 · Hy Token Plan</h1></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact" data-guide-fact="price">¥28/月起</span><span class="guide-fact" data-guide-fact="models">4 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
+        <p class="guide-lead">腾讯云 Hy Token Plan 是面向个人 AI 工具的混元专属订阅，每月 ¥28 起。只使用 Hy 系列模型时，Lite 是门槛最低的选择；需要 DeepSeek、GLM 或 Kimi 时，应比较独立的通用 Token Plan。</p>
+        <div class="guide-actions"><a class="guide-button" href="/plans/?platform=tencent-cloud-hy">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=tencent-cloud-hy">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqtengxunt">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+        <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-18">2026-11-18</time></p>
+      </div>
+
+    </header>
+    <div class="guide-layout">
+      <div class="guide-toc-wrap">
+        <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>额度规则与参考用量</a><a href="#tools"><span>06</span>接入方式</a><a href="#tips"><span>07</span>使用建议</a><a href="#related"><span>08</span>继续比较</a><a href="#sources"><span>09</span>官方资料</a></nav>
+      </div>
+      <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>腾讯云 Hy Token Plan 是混元模型专属的个人订阅，每月 ¥28 起。已经确定使用 Hy 系列模型时，它比通用套餐的起步月费更低；Lite 适合先验证模型效果和自己的实际消耗。</p>
+<ul>
+<li><strong>适合优先考虑</strong>：主要在编程工具中使用 Hy3、Hy4 或 Hy4 Flash，需要国内访问和人民币订阅的人。</li>
+<li><strong>需要多品牌时换产品线</strong>：DeepSeek、GLM、Kimi、MiniMax 属于<a href="/platforms/tencent-cloud/">通用 Token Plan</a>；Hy 专属套餐不覆盖这些模型。</li>
+<li><strong>先看工作流限制</strong>：仅用于官方允许的 AI 工具场景，禁止自建应用后端、自动化脚本和非交互式批量调用；不支持账号共享、退款或降配。</li>
+</ul>
+</section>
+<section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="tencent-hy-preview-discount-end-20261130" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-hy-preview-discount-end-20261130">腾讯 Hy4 Preview / 固定 Hy3 新优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>腾讯 Hy4 Preview / 固定 Hy3 新优惠结束：Hy4 Preview输入/缓存/输出96/3.9/198；Hy Token Plan固定hy3-202608为12/4/72积分每百万Token。 → 上述11月4日新活动于2026年11月30日12:00（北京时间）结束；届时按实际规则核对恢复，不改变套餐售价和月额度。</p><p class="change-notice-audience">适用：Hy4 Preview适用通用与Hy个人版；固定hy3-202608仅Hy Token Plan。</p></article><article class="change-notice" data-change-notice="tencent-hy4-flash-discount-end-20261130" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-hy4-flash-discount-end-20261130">腾讯Hy4 Flash五折限时折扣到期 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>腾讯Hy4 Flash五折折扣规则：活动输入/缓存/输出5/0.2/20积分每百万Token。 → Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，活动到期后是否延期以官方届时公告为准。</p></article><article class="change-notice" data-change-notice="tencent-hy4-launch-discount-end-20261117" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-hy4-launch-discount-end-20261117">腾讯 Hy4 正式版二五折延期至11月30日 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>腾讯 Hy4 正式版二五折结束：Hy4正式版输入/缓存/输出30/1.5/90积分每百万Token，限通用与Hy Token Plan个人版。 → Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后以官方届时公布的价格和规则为准。</p></article><article class="change-notice" data-change-notice="tencent-hy4-preview-retirement-20261207" data-change-date="2026-12-07"><h3><a href="/updates/#change-tencent-hy4-preview-retirement-20261207">腾讯Hy4 Preview预告12月7日下线 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-07</p><p>腾讯Hy4 Preview预告12月7日下线：当前仍提供Hy4 Preview。 → 腾讯通用与Hy Token Plan预告Hy4 Preview于2026年12月7日下线，具体时刻未公布；其他模型不受此预告自动影响。</p></article></div></section>
+<section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥28<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥28</dd></div><div><dt>按季支付</dt><dd>¥84</dd></div><div><dt>按年支付</dt><dd>¥336</dd></div></dl>
+    <ul><li>560积分/月</li></ul>
+    <p class="guide-plan-advice">个人入门首选：¥28/月、560 积分，覆盖与高档相同的 Hy 模型。Hy4 系列的单位抵扣价不随档位变化，先确认实际月消耗即可。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Standard</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥78<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥78</dd></div><div><dt>按季支付</dt><dd>¥234</dd></div><div><dt>按年支付</dt><dd>¥936</dd></div></dl>
+    <ul><li>1560积分/月</li></ul>
+    <p class="guide-plan-advice">¥78/月、1,560 积分，适合 Lite 月量不足的人。Hy3 默认路由每百万 Token 为 15.6 积分，略低于 Lite 的 16 积分；Hy4 系列主要按比例扩量。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Pro</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥238<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥238</dd></div><div><dt>按季支付</dt><dd>¥714</dd></div><div><dt>按年支付</dt><dd>¥2,856</dd></div></dl>
+    <ul><li>4760积分/月</li></ul>
+    <p class="guide-plan-advice">¥238/月、4,760 积分，适合每日持续使用的个人。Hy3 默认路由每百万 Token 为 14.875 积分；若使用固定 hy3-202608 或 Hy4，升档主要买更多月积分。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Max</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥468<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>¥468</dd></div><div><dt>按季支付</dt><dd>¥1,404</dd></div><div><dt>按年支付</dt><dd>¥5,616</dd></div></dl>
+    <ul><li>9360积分/月</li></ul>
+    <p class="guide-plan-advice">¥468/月、9,360 积分，适合长期重度用户。Hy3 默认路由每百万 Token 为 14.4 积分，四档最低；Hy4 系列没有额外单位优惠，轻中度个人不建议直接选。</p>
+  </article></div><p class="guide-muted">部分周期金额按月价或季价换算，仅作比较；是否提供该周期订阅以平台实际提供为准。“不适用”表示没有可用价格，0 表示免费。</p><p>四档均为每元 20 积分。使用 Hy4 系列或固定 <code>hy3-202608</code> 时，<strong>Lite 与高档单位性价比持平</strong>，只在月量或速率不够时升档；使用默认 <code>hy3</code> 时，高档的统一抵扣单价略低，但仍应先确认能用完更多月量。</p>
+</section>
+<section id="models" class="guide-section"><h2>支持模型</h2><div class="guide-model-matrix" data-guide-model-matrix data-platform-slug="tencent-cloud-hy" style="--guide-matrix-plan-count: 4">
+
+    <p id="guideModelMatrixHelp" class="sr-only">勾号表示支持，横线表示本站未收录该套餐与模型的支持关系，不代表平台明确不支持。模型名按升序、降序、精选顺序循环排序；套餐按支持优先、未收录优先、精选顺序循环排序。</p>
+    <div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐支持模型" aria-describedby="guideModelMatrixHelp"><table id="guideModelMatrix"><caption class="sr-only">套餐支持模型</caption><thead><tr><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="name" disabled>模型</button></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="tencent-cloud-hy-lite" disabled>Lite</button><span class="guide-matrix-plan-meta">¥28/月 · 4个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="tencent-cloud-hy-standard" disabled>Standard</button><span class="guide-matrix-plan-meta">¥78/月 · 4个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="tencent-cloud-hy-pro" disabled>Pro</button><span class="guide-matrix-plan-meta">¥238/月 · 4个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="tencent-cloud-hy-max" disabled>Max</button><span class="guide-matrix-plan-meta">¥468/月 · 4个</span></th></tr></thead><tbody><tr data-guide-model-slug="hy4" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="hy4" aria-pressed="false" aria-label="置顶 Hy4" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Hy4</span></div></div></th><td data-guide-plan-slug="tencent-cloud-hy-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-max" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="hy4-preview" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="hy4-preview" aria-pressed="false" aria-label="置顶 Hy4-preview" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Hy4-preview</span></div></div></th><td data-guide-plan-slug="tencent-cloud-hy-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-max" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="hy3" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="hy3" aria-pressed="false" aria-label="置顶 Hy3" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Hy3</span></div></div></th><td data-guide-plan-slug="tencent-cloud-hy-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-max" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="hy4-flash" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="hy4-flash" aria-pressed="false" aria-label="置顶 Hy4-Flash" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Hy4-Flash</span></div></div></th><td data-guide-plan-slug="tencent-cloud-hy-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-standard" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="tencent-cloud-hy-max" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr></tbody></table></div>
+    <div class="guide-model-footer"><button type="button" class="tool-button" data-guide-model-expand aria-expanded="false" aria-controls="guideModelMatrix" hidden>展开全部模型</button></div>
+  </div><p class="guide-muted">模型记录日期：2026-11-18。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><p><code>hy3-preview</code> 请求会路由至 Hy3。默认 <code>hy3</code> / <code>hy3-preview</code> 与固定 <code>hy3-202608</code> 虽然底层同属 Hy3，计价方式不同，选择时保留完整模型 ID。Hy 专属套餐当前不支持图片、视频等多模态能力。</p>
+<p>Hy4 preview 计划于 <strong>2026-12-07</strong> 下线，需要长期稳定的模型入口时优先验证 Hy4 或 Hy4 Flash，迁移安排以届时官方公告为准。</p>
+</section>
+<section id="usage" class="guide-section"><h2>额度规则与参考用量</h2><div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐积分额度"><table aria-label="套餐积分额度"><caption>套餐积分额度</caption><thead><tr><th scope="col">套餐</th><th scope="col">每 5 小时</th><th scope="col">每周</th></tr></thead><tbody><tr><th scope="row">Lite</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Standard</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Pro</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Max</th><td>无独立限制</td><td>无独立限制</td></tr></tbody></table></div><p>表中月积分是套餐额度；Token 数是按当前抵扣价、95% 输入缓存命中率和 0.5% 输出占比计算的参考量。Hy3 默认路由按总 Token 统一抵扣，固定版本与 Hy4 系列分别计算输入、缓存和输出。低缓存命中、长输出等负载会改变分项计价模型的实际可用量。</p>
+<p>同一 Hy 套餐的各模型共用月积分，不能把多行用量相加。五小时、周额度不限量仍受月池及动态速率限制。额度按订阅月重置、不结转；当前月耗尽后，续费不会立即恢复额度，可等待下一周期或升配。</p>
+<p>通用与 Hy 套餐可以各持有一档，共用密钥与端点、各自计算有效期。相同 Model ID 同时受两个套餐支持时，优先扣本周期较早到期的套餐，而非固定先扣 Hy 池。</p>
+</section>
+<section id="tools" class="guide-section"><h2>接入方式</h2><p>腾讯提供 <strong>CodeBuddy</strong> 编程工具和 <strong>WorkBuddy</strong> 桌面智能体，也支持在 Claude Code、OpenCode、Cline、Cursor 等第三方工具中配置 Hy 模型。WorkBuddy 中可添加自定义模型提供商，选择“Hy Token Plan（个人版）”；其自带会员额度与本套餐分开。</p>
+<p>Token Plan 控制台生成的 <code>sk-tp-</code> API Key 同时用于通用和 Hy 两条产品线。OpenAI 兼容 Base URL 为 <code>https://tokenhub.tencentmaas.com/plan/v3</code>，Anthropic 兼容 Base URL 为 <code>https://tokenhub.tencentmaas.com/plan/anthropic</code>，模型名使用小写官方 Model ID。</p>
+<p>Claude Code 的 <code>ANTHROPIC_MODEL</code> 填 Hy 套餐支持的型号；子代理报模型不支持时，可将 <code>CLAUDE_CODE_SUBAGENT_MODEL</code> 也设为同一型号。这里调用的是 Hy 模型，工具界面的 Claude 别名不会改变底层服务。</p>
+</section>
+<section id="tips" class="guide-section"><h2>使用建议</h2><h3>Hy3 按负载选调用名</h3>
+<p>默认 <code>hy3</code> 对输入、缓存和输出使用同一积分单价；<code>hy3-202608</code> 按类型分别抵扣。高缓存、少输出的代码负载可优先比较固定版本，输出占比高时则重新按分项价算账。本页把两种路由分行展示，额度不能相加。</p>
+<h3>Hy4 活动结束会缩短可用量</h3>
+<p>当前 Hy4 为 2.5 折、Hy4 Flash 为五折，Hy4 preview 与固定 <code>hy3-202608</code> 另有分项优惠，均至 <strong>2026-11-30 12:00（北京时间）</strong>。活动调整的是模型积分消耗，月积分池不变；按当前优惠估算的 Token 量不适用于结束后的常规价。</p>
+<h3>两条产品线一起用时留意到期日</h3>
+<p>共用模型按较早到期池抵扣；只想增加 Hy 用量时，先比较升级现有 Hy 档位与新增通用套餐的成本和模型需求。两者共享 API Key，重置密钥会影响全部接入端。</p>
+</section>
+<section id="related" class="guide-section"><h2>继续比较</h2><p>需要混元之外的模型时先看腾讯通用 Token Plan；希望更换模型体系，可比较方舟 Coding Plan 与智谱的编程订阅。</p>
+<div class="guide-related"><a class="guide-related-card" href="/platforms/tencent-cloud/"><strong>腾讯云 · 通用 Token Plan</strong><span>腾讯云通用 Token Plan 每月 ¥39 起，比较 Lite、Standard、Pro、Max 的价格、多模型参考用量与选档建议，说明 DeepSeek 路由、峰谷抵扣和第三方工具接入限制。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/bytedance-ark/"><strong>字节·方舟 Coding Plan</strong><span>比较字节·方舟 Coding Plan Lite（¥40/月）与 Pro（¥200/月）价格、多模型支持、专用端点与参考用量，提供个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/zhipu/"><strong>智谱 GLM Coding Plan</strong><span>比较智谱 GLM Coding Plan 新Lite、新Pro、新Max 套餐价格、GLM-5.4/5.3 支持与积分参考用量，获取个人选档建议与工具接入方式。</span><span>阅读平台介绍 →</span></a></div></section>
+<section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://cloud.tencent.com/document/product/1823/130060">Token Plan 个人版套餐概览</a><span>Hy 专属套餐、支持模型、工具场景及购买限制。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/133811">Token Plan 个人版积分抵扣规则</a><span>Hy3 两种计价、Hy4 分项抵扣与双套餐扣减顺序。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/130119">Token Plan 个人版快速入门</a><span>共用密钥、协议端点、用量查看、升配与续费。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/140042">Token Plan 限时优惠活动</a><span>Hy4、Hy4 Flash、Hy4 preview 和固定 Hy3 的活动期限。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/130070">Token Plan 接入 Claude Code</a><span>Anthropic 兼容配置与子代理模型设置。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/130064">Token Plan 接入 WorkBuddy</a><span>在自定义模型配置中选择 Hy Token Plan 提供商。</span></li></ul></section></main>
+    </div>
+    <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
+<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

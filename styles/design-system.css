@@ -623,7 +623,7 @@ body :is(.platform-summary, .platform-score-desc, .dim-reason, .platform-detail-
   font-size: 13px;
   line-height: 1.7;
 }
-body .platform-card .platform-rating {
+body :is(.platform-card, .platform-detail-meta) .platform-rating {
   background: var(--bg-tertiary);
   padding: 4px 8px;
   border-radius: 6px;
@@ -635,7 +635,7 @@ body .platform-card .platform-rating {
 body #featuredPlatforms .platform-summary {
   min-height: calc(1.7em * 2);
 }
-body .platform-card .platform-rating[aria-label='待评定'] {
+body :is(.platform-card, .platform-detail-meta) .platform-rating[aria-label='待评定'] {
   color: var(--text-secondary);
   background: var(--bg-tertiary);
   font-weight: 400;
@@ -690,6 +690,11 @@ body .platform-name-link .link-icon {
 body .platform-detail-title-row h2 {
   font-size: 24px;
   font-weight: 600;
+}
+@media (max-width: 600px) {
+  body .platform-detail-title-row h2 {
+    font-size: 20px;
+  }
 }
 body .platform-detail-dim {
   background: var(--bg-tertiary);
@@ -1168,15 +1173,6 @@ body.article-page .articles-item-main a:hover {
     justify-content: flex-start;
   }
 }
-@media (max-width: 650px) {
-  /* 窄屏留出完整阅读宽度，固定首列会盖住最右侧的备注操作。 */
-  body .usage-data-table th.sticky-first {
-    left: auto;
-  }
-  body .usage-data-table td.sticky-first {
-    position: static;
-  }
-}
 @media (forced-colors: active) {
   body :is(a, button, input, select, summary):focus-visible {
     outline: 2px solid Highlight;
@@ -1378,7 +1374,7 @@ body .update-entry li + li {
 /* 导航内容对齐工具页，顶栏背景覆盖整个视口，避免滚动内容从两侧露出。 */
 html:has(body > .site-header) {
   overflow-x: clip;
-  scroll-padding-top: 96px;
+  scroll-padding-top: var(--site-scroll-padding-top, 96px);
 }
 body:has(> .site-header) {
   padding-top: 0;
@@ -1575,7 +1571,13 @@ body .site-header .toggle-switch:has(input:focus-visible) {
     flex: 0 1 auto;
     width: auto;
     overflow-x: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+  }
+  body .site-header .tool-nav::-webkit-scrollbar {
+    display: none;
   }
   body .site-header .tool-nav a {
     padding: 10px 14px;

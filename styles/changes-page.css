@@ -131,6 +131,38 @@ body .updates-main > .content-list-header {
 .change-audience > span {
   margin-right: 10px;
 }
+.change-primary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 10px 0 0;
+}
+.change-primary a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  min-height: var(--control-compact-height);
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+}
+.change-primary a::after {
+  content: '→';
+  flex: none;
+  font-size: 16px;
+}
+.change-primary a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.change-primary a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 .change-values {
   margin: 0 0 12px;
   color: var(--text-primary);

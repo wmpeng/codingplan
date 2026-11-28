@@ -37,8 +37,8 @@
     }
   ],
   "platformSlugs": [
-    "bytedance-ark",
     "bytedance-ark-agent",
+    "bytedance-ark",
     "deepseek-official",
     "kimi",
     "zhipu",
@@ -46,6 +46,7 @@
     "opencode",
     "codex",
     "claude",
-    "google-ai"
+    "google-ai",
+    "command-code"
   ]
 }

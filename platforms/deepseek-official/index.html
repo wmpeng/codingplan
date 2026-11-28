@@ -2,44 +2,40 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=29c69035dc","plans.json":"/plans.json?v=493ad94832","models.json":"/models.json?v=0dea239138","config.json":"/config.json?v=cedd56011e","featured-catalog.json":"/featured-catalog.json?v=64e6a42b1e","changes.json":"/changes.json?v=3db0261529"}</script>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/event-collect.js?v=e3ae87fa58" defer></script>
-<script src="/scripts/event-collect-config.js?v=debe2af1eb" defer></script>
-<script src="/scripts/event-collect-site.js?v=ff7988b519" defer></script>
-<script src="/scripts/ui-core.js?v=baabc2df1d"></script>
-<script src="/scripts/ui-help.js?v=f49f233d60"></script>
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
-<script src="/scripts/site-navigation.js?v=642c426f18" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
 <script src="/scripts/change-notices.js?v=57cae05299"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DeepSeek 官方 API：峰谷单价、工具计费与接入指南 - Coding Plan</title>
-  <meta name="description" content="查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷按量价格、空闲五折时段、Search/Fetch 工具费用及智能体框架接入方式。">
+  <meta name="description" content="查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷价格、空闲五折时段、独立搜索 API 收费与模型内搜索免费规则，以及智能体框架接入方式。">
   <link rel="canonical" href="https://codingplan.fyi/platforms/deepseek-official/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Coding Plan">
   <meta property="og:title" content="DeepSeek 官方 API：峰谷单价、工具计费与接入指南 - Coding Plan">
-  <meta property="og:description" content="查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷按量价格、空闲五折时段、Search/Fetch 工具费用及智能体框架接入方式。">
+  <meta property="og:description" content="查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷价格、空闲五折时段、独立搜索 API 收费与模型内搜索免费规则，以及智能体框架接入方式。">
   <meta property="og:url" content="https://codingplan.fyi/platforms/deepseek-official/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="DeepSeek 官方 API：峰谷单价、工具计费与接入指南 - Coding Plan">
-  <meta name="twitter:description" content="查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷按量价格、空闲五折时段、Search/Fetch 工具费用及智能体框架接入方式。">
+  <meta name="twitter:description" content="查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷价格、空闲五折时段、独立搜索 API 收费与模型内搜索免费规则，以及智能体框架接入方式。">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/deepseek-official/","url":"https://codingplan.fyi/platforms/deepseek-official/","name":"DeepSeek 官方 API：峰谷单价、工具计费与接入指南 - Coding Plan","description":"查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷按量价格、空闲五折时段、Search/Fetch 工具费用及智能体框架接入方式。","inLanguage":"zh-CN","datePublished":"2026-10-24","dateModified":"2026-11-25","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"DeepSeek 官方 API","item":"https://codingplan.fyi/platforms/deepseek-official/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/deepseek-official/","url":"https://codingplan.fyi/platforms/deepseek-official/","name":"DeepSeek 官方 API：峰谷单价、工具计费与接入指南 - Coding Plan","description":"查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷价格、空闲五折时段、独立搜索 API 收费与模型内搜索免费规则，以及智能体框架接入方式。","inLanguage":"zh-CN","datePublished":"2026-10-24","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"DeepSeek 官方 API","item":"https://codingplan.fyi/platforms/deepseek-official/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=9a8d61c051">
-<link rel="stylesheet" href="/styles/tool-page.css?v=a470a974f3">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=2b0e57dfea">
-<link rel="stylesheet" href="/styles/design-system.css?v=fce58cf28f">
-<link rel="stylesheet" href="/styles/ui-components.css?v=0df58d0396">
-<link rel="stylesheet" href="/styles/ui-help.css?v=735be58543">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=8315d843fb">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -97,18 +93,18 @@
     <header class="guide-hero guide-hero--with-scores">
       <div class="guide-hero-copy">
 
-        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/deepseek-official/assets/logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>DeepSeek 官方 API</h1></div>
-        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">按量计费</span><span class="guide-fact" data-guide-fact="models">2 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
+        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/deepseek-official/assets/official-logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>DeepSeek 官方 API</h1></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">按量计费</span><span class="guide-fact" data-guide-fact="models">2 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
         <p class="guide-lead">DeepSeek 官方开放平台按量 API，直接按实际输入、缓存与输出 Token 计费，无需固定月费；空闲时段全价五折，原生支持 OpenAI 与 Anthropic 两种协议接入各类编程工具。</p>
         <div class="guide-actions"><a class="guide-button" href="/pricing/?platform=deepseek-official">查看 API 价格 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqdeepseek">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-11-25">2026-11-25</time><span>·</span>套餐与模型记录 <time datetime="2026-11-09">2026-11-09</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-28">2026-11-28</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 5.0 星">★ 5.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">第一梯队模型中，最便宜的之一；空闲时段价格再降一半；按量标价透明，高峰翻倍后成本优势会收窄。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">当前V4.1 Flash 1017与V4 Pro按峰谷价格分别展示；V4 Pro继续提供服务。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">官方通道，稳定性强。</p></li></ul></aside>
     </header>
     <div class="guide-layout">
       <div class="guide-toc-wrap">
         <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
-        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#pricing"><span>02</span>按量价格</a><a href="#models"><span>03</span>支持模型</a><a href="#tools-billing"><span>04</span>搜索与抓取另计费用</a><a href="#tools"><span>05</span>接入方式</a><a href="#tips"><span>06</span>使用建议</a><a href="#related"><span>07</span>继续比较</a><a href="#sources"><span>08</span>官方资料</a></nav>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#pricing"><span>02</span>按量价格</a><a href="#models"><span>03</span>支持模型</a><a href="#tools-billing"><span>04</span>搜索与抓取怎么收费</a><a href="#tools"><span>05</span>接入方式</a><a href="#tips"><span>06</span>使用建议</a><a href="#related"><span>07</span>继续比较</a><a href="#sources"><span>08</span>官方资料</a></nav>
       </div>
       <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>DeepSeek 官方 API 按实际 Token 消耗计费，无需绑定固定月费，适合用量波动大、偏好官方直连稳定性，或希望利用空闲时段五折低价的个人开发者与自建应用。</p>
 <ul>
@@ -117,7 +113,7 @@
 <li><strong>使用前确认</strong>：开放平台 API 与免费网页对话相互独立，充值余额按实际输入、缓存、输出与工具请求扣减，无固定 Token 包上限。</li>
 </ul>
 </section>
-<section id="pricing" class="guide-section"><h2>按量价格</h2><div class="guide-table-wrap" tabindex="0" role="region" aria-label="按量 API价格（每百万 Token）"><table aria-label="按量 API价格（每百万 Token）"><caption>按量 API价格（每百万 Token）</caption><thead><tr><th scope="col">模型</th><th scope="col">档位</th><th scope="col">输入</th><th scope="col">缓存读取</th><th scope="col">输出</th></tr></thead><tbody><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[谷]</td><td>¥1</td><td>¥0.02</td><td>¥4</td></tr><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[峰]</td><td>¥2</td><td>¥0.04</td><td>¥8</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[谷]</td><td>¥4.50</td><td>¥0.15</td><td>¥13.50</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[峰]</td><td>¥9</td><td>¥0.30</td><td>¥27</td></tr></tbody></table></div><p>Search 与 Fetch 各按每 1000 次成功请求 5 元计费；仅 HTTP 200 且有结果计费，失败、空结果和超时不计费。DeepSeek Harness、Claude Code、Codex 的服务端工具调用同样计费；不包含在模型 Token 费率中。</p><ul class="guide-muted"><li>DeepSeek-V4.1-Flash-1017 · [谷]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。空闲按表列价，为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4.1-Flash-1017 · [峰]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。高峰按表列价。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4-Pro-0813 · [谷]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。空闲时段价格为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4-Pro-0813 · [峰]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。高峰为北京时间周一至周五 09:00–12:00、14:00–18:00。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li></ul><ul>
+<section id="pricing" class="guide-section"><h2>按量价格</h2><div class="guide-table-wrap" tabindex="0" role="region" aria-label="按量 API价格（每百万 Token）"><table aria-label="按量 API价格（每百万 Token）"><caption>按量 API价格（每百万 Token）</caption><thead><tr><th scope="col">模型</th><th scope="col">档位</th><th scope="col">输入</th><th scope="col">缓存读取</th><th scope="col">输出</th></tr></thead><tbody><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[谷]</td><td>¥1</td><td>¥0.02</td><td>¥4</td></tr><tr><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>[峰]</td><td>¥2</td><td>¥0.04</td><td>¥8</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[谷]</td><td>¥4.50</td><td>¥0.15</td><td>¥13.50</td></tr><tr><th scope="row">DeepSeek-V4-Pro-0813</th><td>[峰]</td><td>¥9</td><td>¥0.30</td><td>¥27</td></tr></tbody></table></div><p>独立 Search API 与 Fetch API 各按每 1000 次成功请求 5 元计费；失败、空结果与超时不计费。自2026年11月18日12:00（北京时间）起，模型内触发的服务端搜索与网页抓取免工具调用费，工具结果仍按模型上下文 Token 计费。</p><ul class="guide-muted"><li>DeepSeek-V4.1-Flash-1017 · [谷]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。空闲按表列价，为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4.1-Flash-1017 · [峰]：API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。高峰按表列价。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4-Pro-0813 · [谷]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。空闲时段价格为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li><li>DeepSeek-V4-Pro-0813 · [峰]：官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。高峰为北京时间周一至周五 09:00–12:00、14:00–18:00。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时</li></ul><ul>
 <li><strong>峰谷时段规则</strong>：高峰时段为北京时间工作日（不含中国法定节假日）<strong>09:00–12:00</strong> 与 <strong>14:00–18:00</strong>；其余时段及法定节假日全天为<strong>空闲时段，单价为高峰的一半</strong>。</li>
 <li><strong>计费口径</strong>：输入区分缓存命中与未命中，输出单独计费；价格以每百万 Token 标示。上表按峰谷拆行展示同一模型在不同时段的价格。</li>
 </ul>
@@ -127,13 +123,13 @@
     <p id="guideModelMatrixHelp" class="sr-only">勾号表示支持，横线表示本站未收录该套餐与模型的支持关系，不代表平台明确不支持。模型名按升序、降序、精选顺序循环排序；套餐按支持优先、未收录优先、精选顺序循环排序。</p>
     <div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐支持模型" aria-describedby="guideModelMatrixHelp"><table id="guideModelMatrix"><caption class="sr-only">套餐支持模型</caption><thead><tr><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="name" disabled>模型</button></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="deepseek-official-api" disabled>按量 API</button><span class="guide-matrix-plan-meta">2个</span></th></tr></thead><tbody><tr class="is-featured" data-guide-model-slug="deepseek-v4-1-flash-1017" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-1-flash-1017" aria-pressed="false" aria-label="置顶 DeepSeek-V4.1-Flash-1017" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4.1-Flash-1017</span><span class="guide-featured-tag">甜品级</span></div></div></th><td data-guide-plan-slug="deepseek-official-api" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="deepseek-v4-pro-0813" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-pro-0813" aria-pressed="false" aria-label="置顶 DeepSeek-V4-Pro-0813" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4-Pro-0813</span></div></div></th><td data-guide-plan-slug="deepseek-official-api" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr></tbody></table></div>
     <div class="guide-model-footer"><button type="button" class="tool-button" data-guide-model-expand aria-expanded="false" aria-controls="guideModelMatrix" hidden>展开全部模型</button></div>
-  </div><p class="guide-muted">模型记录日期：2026-11-09。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><ul>
+  </div><p class="guide-muted">模型记录日期：2026-11-28。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><ul>
 <li><strong><code>deepseek-flash</code></strong>：当前对应服务版本 <strong>DeepSeek-V4.1-Flash-1017</strong>（旧 Flash 兼容名仍可请求，但实际由当前版本承接）。</li>
 <li><strong><code>deepseek-v4-pro</code></strong>：对应 <strong>DeepSeek-V4-Pro</strong>，输入能力与单价均不同于 Flash。</li>
 </ul>
 </section>
-<section id="tools-billing" class="guide-section"><h2>搜索与抓取另计费用</h2><p>模型 Token 费用与服务端工具费用分开结算：<strong>Search 与 Fetch 各为每千次成功请求 ¥5</strong>（仅 HTTP 200 且返回结果计费；空结果、失败与超时不收费）。</p>
-<p>在 DeepSeek Harness、Claude Code、Codex 等客户端接入 DeepSeek API 时，由服务端触发的 Search / Fetch 同样按成功次数计费，运行自动代理任务时需将其纳入预算。</p>
+<section id="tools-billing" class="guide-section"><h2>搜索与抓取怎么收费</h2><p>直接调用独立 <strong>Search API 与 Fetch API</strong>，各按每千次成功请求 <strong>¥5</strong> 计费（仅 HTTP 200 且返回结果计费；空结果、失败与超时不收费）。</p>
+<p>自 <strong>2026-11-18 12:00（北京时间）<strong>起，通过模型接口触发的</strong>服务端搜索与网页抓取不再单收工具调用费</strong>，包括联网工具、Anthropic 与 Responses 接口的 <code>web_search</code>。工具结果会进入模型上下文，仍按 Token 用量计费；具体费用取决于调用的接口，不能只看使用的是哪个客户端。</p>
 </section>
 <section id="tools" class="guide-section"><h2>接入方式</h2><ul>
 <li><strong>自有智能体 / 客户端</strong>：官方提供 <strong>DeepSeek Harness</strong> 生态集成，本产品核心为开放平台按量 API，无强制绑定客户端。</li>
@@ -147,21 +143,21 @@
 </section>
 <section id="tips" class="guide-section"><h2>使用建议</h2><h3>错峰跑批处理与重构，直接省一半账单</h3>
 <p>工作日 09:00–12:00 与 14:00–18:00 单价是空闲时段的 2 倍；将代码库全量分析、批量单测或文档生成挪到晚上、午休或周末，可把实际成本压到一半。</p>
-<h3>盯紧自动代理里的 Search / Fetch 额外开销</h3>
-<p>Search 与 Fetch 按成功请求次数单独收费（¥5 / 千次），高轮次自主 Agent 若频繁联网检索，工具费可能超过模型本身 Token 费，建议在控制台分项查看账单。</p>
+<h3>分清独立搜索 API 与模型内搜索</h3>
+<p>独立 Search / Fetch API 仍按次收费；模型内服务端搜索免工具调用费，但检索结果越长，后续上下文 Token 消耗通常越多。核算自动代理预算时，按实际接口分别看工具费与 Token 费。</p>
 <h3>先跑小任务看缓存命中率，再跟包月订阅比价</h3>
 <p>编程任务大部分支出取决于缓存命中率与输出占比；先用真实项目跑一两天看实际账单，再对比方舟 Coding Plan（¥40/月起）决定继续按量还是转订阅。</p>
 </section>
 <section id="related" class="guide-section"><h2>继续比较</h2><p>使用量稳定且主要在个人编程工具中工作时，可将实际账单与 <strong>字节·方舟 Coding Plan</strong> 订阅比较；同时核对两者的 DeepSeek 版本、共享额度和适用范围。</p>
-<div class="guide-related"><a class="guide-related-card" href="/platforms/bytedance-ark/"><strong>字节·方舟 Coding Plan</strong><span>比较字节·方舟 Coding Plan Lite（¥40/月）与 Pro（¥200/月）价格、多模型支持、专用端点与参考用量，提供个人选档建议。</span><span>阅读平台介绍 →</span></a></div><ul class="guide-article-links"><li><a href="/articles/model_comparisons/latest/">2026年10月主流大模型能力对比：Kimi K3.1 Pro、DeepSeek V4.1 Flash、MiniMax M3.1 Flash、GPT-6 Astra 怎么选</a></li><li><a href="/articles/plan_comparisons/latest/">2026年10月 AI Coding Plan 与 API 平台对比：MiniMax M Plan、Kimi新会员、OpenCode Go Plus怎么选</a></li></ul></section>
-<section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://platform.deepseek.com/">DeepSeek 开放平台</a><span>创建 API Key、充值并查看账单。</span></li><li><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">模型与价格</a><span>模型版本、峰谷单价和额外工具计费。</span></li><li><a href="https://api-docs.deepseek.com/zh-cn/">首次调用 API</a><span>兼容接口与请求示例。</span></li></ul><p>单价、峰谷时段定义与工具费率可能调整，充值与接入前请核对 DeepSeek 开放平台最新定价页。</p>
+<div class="guide-related"><a class="guide-related-card" href="/platforms/bytedance-ark/"><strong>字节·方舟 Coding Plan</strong><span>比较字节·方舟 Coding Plan Lite（¥40/月）与 Pro（¥200/月）价格、多模型支持、专用端点与参考用量，提供个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/bytedance-ark-agent/"><strong>字节·方舟 Agent Plan</strong><span>比较字节·方舟 Agent Plan Small（¥40/月，首两月¥9.9）、Medium（¥200/月，首两月¥49.9）、Large（¥500/月）与 Max（¥1,000/月）价格、AFP 积分抵扣规则与模型活动系数，说明与 Coding Plan 的核心区别。</span><span>阅读平台介绍 →</span></a></div><ul class="guide-article-links"><li><a href="/articles/model_comparisons/latest/">2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选</a></li><li><a href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼</a></li></ul></section>
+<section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://platform.deepseek.com/">DeepSeek 开放平台</a><span>创建 API Key、充值并查看账单。</span></li><li><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">模型与价格</a><span>模型版本、峰谷单价，以及独立 API 与模型内服务端工具的不同收费规则。</span></li><li><a href="https://api-docs.deepseek.com/zh-cn/">首次调用 API</a><span>兼容接口与请求示例。</span></li></ul><p>单价、峰谷时段定义与工具费率可能调整，充值与接入前请核对 DeepSeek 开放平台最新定价页。</p>
 </section></main>
     </div>
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=f47a3666c1"></script>
-<script src="/scripts/sticky-table-header.js?v=1f55658880"></script>
+<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
+<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

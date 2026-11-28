@@ -19,16 +19,15 @@
     const fieldsHome = fields?.parentNode,
       fieldsNext = fields?.nextSibling;
     scroll.dataset.stickyHeaderMounted = '1';
-    const identity = header.rows[0].cells[0];
-    if (fields) {
-      identity.classList.add('table-header-identity');
-      identity.append(fields);
-      listen(fields, 'click', (event) => event.stopPropagation());
-      listen(fields, 'keydown', (event) => event.stopPropagation());
-    }
     const anchor = document.createElement('div');
     anchor.className = 'table-header-anchor';
     scroll.before(anchor);
+    const tools = fields ? document.createElement('div') : null;
+    if (tools) {
+      tools.className = 'table-header-tools';
+      tools.append(fields);
+      anchor.append(tools);
+    }
     anchor.append(scroll);
     const overlay = document.createElement('div');
     overlay.className = 'sticky-table-header';
@@ -98,9 +97,7 @@
       Object.assign(backdrop.style, {
         top: baseTop + 'px',
         height: gap + headBox.height + border * 2 + 'px',
-        ...(backdropBox
-          ? { left: `${backdropBox.left}px`, width: `${backdropBox.width}px` }
-          : {}),
+        ...(backdropBox ? { left: `${backdropBox.left}px`, width: `${backdropBox.width}px` } : {}),
       });
       if (!visible) return;
       Object.assign(overlay.style, {
@@ -120,7 +117,11 @@
         const sourceButtons = cell.querySelectorAll('.table-sort-button'),
           copyButtons = target.querySelectorAll('.table-sort-button');
         sourceButtons.forEach((button, i) => {
-          if (copyButtons[i]) copyButtons[i].className = button.className;
+          if (copyButtons[i]) {
+            copyButtons[i].className = button.className;
+            if (copyButtons[i].textContent !== button.textContent)
+              copyButtons[i].textContent = button.textContent;
+          }
         });
         if (cell.hasAttribute('aria-sort'))
           target.setAttribute('aria-sort', cell.getAttribute('aria-sort'));
@@ -129,9 +130,6 @@
         target.style.minWidth = `${width}px`;
         target.style.maxWidth = `${width}px`;
       });
-      if (fields)
-        copy.querySelector('.plan-columns-control input').checked =
-          fields.querySelector('input').checked;
       syncing = true;
       overlay.scrollLeft = scroll.scrollLeft;
       syncing = false;
@@ -140,15 +138,6 @@
       if (!destroyed && !frame) frame = requestAnimationFrame(update);
     };
     listen(scroll, 'scroll', schedule, { passive: true });
-    const copyFields = copy.querySelector('.plan-columns-control');
-    listen(copyFields, 'click', (event) => event.stopPropagation());
-    listen(copyFields, 'keydown', (event) => event.stopPropagation());
-    listen(copyFields?.querySelector('input'), 'change', (event) => {
-      const input = fields.querySelector('input');
-      input.checked = event.target.checked;
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-      schedule();
-    });
     listen(
       overlay,
       'scroll',
@@ -182,6 +171,7 @@
     observer.observe(scroll);
     observer.observe(table);
     observer.observe(header);
+    if (tools) observer.observe(tools);
     if (filters) observer.observe(filters);
     const mutations = new MutationObserver(schedule);
     mutations.observe(header, {
@@ -204,7 +194,6 @@
             fields,
             fieldsNext?.parentNode === fieldsHome ? fieldsNext : null
           );
-        if (fields) identity.classList.remove('table-header-identity');
         anchor.before(scroll);
         anchor.remove();
         delete scroll.dataset.stickyHeaderMounted;

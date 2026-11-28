@@ -1,0 +1,177 @@
+<!-- Generated platform guide; edit data/platforms/pages/content instead. -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/change-notices.js?v=57cae05299"></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qoder 国际版：Lite 与 Pro 怎么选、Credits 与接入指南 - Coding Plan</title>
+  <meta name="description" content="Qoder 国际版 Lite 每月10美元含1000 Credits，Pro 每月20美元开放完整模型名单。比较 Pro+、Ultra、限时赠额及 CLI、ACP、SDK 的使用边界，具体 Token 用量未知。">
+  <link rel="canonical" href="https://codingplan.fyi/platforms/qoder-intl/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Coding Plan">
+  <meta property="og:title" content="Qoder 国际版：Lite 与 Pro 怎么选、Credits 与接入指南 - Coding Plan">
+  <meta property="og:description" content="Qoder 国际版 Lite 每月10美元含1000 Credits，Pro 每月20美元开放完整模型名单。比较 Pro+、Ultra、限时赠额及 CLI、ACP、SDK 的使用边界，具体 Token 用量未知。">
+  <meta property="og:url" content="https://codingplan.fyi/platforms/qoder-intl/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Qoder 国际版：Lite 与 Pro 怎么选、Credits 与接入指南 - Coding Plan">
+  <meta name="twitter:description" content="Qoder 国际版 Lite 每月10美元含1000 Credits，Pro 每月20美元开放完整模型名单。比较 Pro+、Ultra、限时赠额及 CLI、ACP、SDK 的使用边界，具体 Token 用量未知。">
+  <link rel="icon" href="/favicon.ico?v=260924a">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/qoder-intl/","url":"https://codingplan.fyi/platforms/qoder-intl/","name":"Qoder 国际版：Lite 与 Pro 怎么选、Credits 与接入指南 - Coding Plan","description":"Qoder 国际版 Lite 每月10美元含1000 Credits，Pro 每月20美元开放完整模型名单。比较 Pro+、Ultra、限时赠额及 CLI、ACP、SDK 的使用边界，具体 Token 用量未知。","inLanguage":"zh-CN","datePublished":"2026-11-28","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Qoder 国际版","item":"https://codingplan.fyi/platforms/qoder-intl/"}]}]}</script>
+
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
+<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
+<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
+<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
+<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="platform-guide">
+  <a class="guide-skip" href="#guide-content">跳到介绍正文</a>
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/" aria-current="page">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="面包屑"><a href="/">Coding Plan</a><span>/</span><a href="/platforms/">平台介绍</a><span>/</span><span aria-current="page">Qoder 国际版</span></nav>
+    <header class="guide-hero">
+      <div class="guide-hero-copy">
+
+        <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/qoder-intl/assets/official-logo.png" alt="" width="44" height="44" decoding="async"></span><h1>Qoder 国际版</h1></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 3.0 星">★ 3.0</span><span class="guide-fact" data-guide-fact="price">$10/月起</span><span class="guide-fact" data-guide-fact="models">11 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div>
+        <p class="guide-lead">Qoder 国际版提供编辑器、CLI 与官方 Agent 集成。只用 Lite 指定模型可从10美元入门；希望自由选择完整模型名单，Pro 更合适。高档位主要增加 Credits，总量需求比档位名称更值得关注。</p>
+        <div class="guide-actions"><a class="guide-button" href="/plans/?platform=qoder-intl">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=qoder-intl">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqqoderintl">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+        <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-26">2026-11-26</time></p>
+      </div>
+
+    </header>
+    <div class="guide-layout">
+      <div class="guide-toc-wrap">
+        <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>额度规则与参考用量</a><a href="#tools"><span>06</span>接入方式</a><a href="#tips"><span>07</span>使用建议</a><a href="#related"><span>08</span>继续比较</a><a href="#sources"><span>09</span>官方资料</a></nav>
+      </div>
+      <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>Qoder 国际版是一套带编辑器、终端 Agent 与官方集成能力的开发工具。<strong>Lite 每月10美元</strong>适合接受限定模型的轻量用户；<strong>Pro 每月20美元</strong>是希望使用完整模型名单的个人起点。国际版当前可在中国大陆使用，购买时仍应核对账号资格、税费与实际支付方式。</p>
+<ul>
+<li><strong>适合优先考虑</strong>：看重 Qoder 的代码库理解、Agent 与跨客户端工作流，愿意按 Credits 管理消耗的人。</li>
+<li><strong>建议先比较</strong>：只想购买某个模型的外部 API 额度，或追求已知固定 Token 配额的人。</li>
+<li><strong>订阅前确认</strong>：Lite 的模型权限、不同客户端的可选范围和限时活动适用产品；“同属 Qoder”不等于每个入口功能相同。</li>
+</ul>
+</section>
+<section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="qoder-intl-ultimate-phase2-end-20261130" data-change-date="2026-11-30"><h3><a href="/updates/#change-qoder-intl-ultimate-phase2-end-20261130">Qoder国际版Ultimate第二阶段夜间优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>Qoder国际版Ultimate第二阶段夜间优惠结束：第二阶段于11月6日16:00 UTC起重启；符合资格的Pro Trial与付费用户每日14:00–00:00 UTC，Ultimate系数0.4×，常规2×。 → Ultimate第二阶段夜间二折于11月30日00:00 UTC（北京时间08:00）结束（第一阶段已结束）；Lite套餐不能选择Ultimate。</p></article><article class="change-notice" data-change-notice="qoder-intl-hungerg-free-end-20261201" data-change-date="2026-12-01"><h3><a href="/updates/#change-qoder-intl-hungerg-free-end-20261201">Qoder国际版HungerG免费期结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-01</p><p>HungerG免费期：11月23日24:00至11月30日24:00（UTC+8），Qoder及Qoder IDE个人用户调用HungerG不消耗Credits，有每日公平使用上限。 → 免费期结束后按届时公布的Credits系数计费，常规系数尚未公布；不影响其他模型、平台与客户端的活动。</p><p class="change-notice-audience">适用：仅Qoder国际版Free、Pro Trial、Lite、Pro、Pro+、Ultra个人用户；Qoder与Qoder IDE适用，其他客户端及团队企业不适用。</p></article></div></section>
+<section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$10<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>$10</dd></div><div><dt>按季支付</dt><dd>$30</dd></div><div><dt>按年支付</dt><dd>$120</dd></div></dl>
+    <ul><li>1,000 Credits/月</li><li>完整Agent功能，限定可选模型</li></ul>
+    <p class="guide-plan-advice">最低成本入门：10美元/月含1000 Credits及完整Agent功能，但模型经过限定；只用本档支持型号时更划算，别按Pro名单购买。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Pro</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$20<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>$20</dd></div><div><dt>按季支付</dt><dd>$60</dd></div><div><dt>按年支付</dt><dd>$240</dd></div></dl>
+    <ul><li>2,000 Credits/月</li><li>Quest、Repo Wiki、知识卡片</li></ul>
+    <p class="guide-plan-advice">个人通用首选：20美元/月含2000 Credits并开放完整模型名单；比Lite多付10美元，主要换来模型选择范围和翻倍基础额度。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Pro+</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$60<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>$60</dd></div><div><dt>按季支付</dt><dd>$180</dd></div><div><dt>按年支付</dt><dd>$720</dd></div></dl>
+    <ul><li>6,000 Credits/月</li><li>Quest、Repo Wiki、知识卡片</li></ul>
+    <p class="guide-plan-advice">适合已用满Pro的重度Agent用户：60美元/月含6000 Credits，月费和基础额度同为Pro的3倍，升级理由应是需要更多总量。</p>
+  </article><article class="guide-plan">
+    <div class="guide-plan-head"><h3>Ultra</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可用于其他智能体框架</span></div><p class="guide-price">$200<small>/ 月</small></p>
+    <dl><div><dt>首月价格</dt><dd>$200</dd></div><div><dt>按季支付</dt><dd>$600</dd></div><div><dt>按年支付</dt><dd>$2,400</dd></div></dl>
+    <ul><li>20,000 Credits/月</li><li>Quest、Repo Wiki、知识卡片</li></ul>
+    <p class="guide-plan-advice">适合持续长任务：200美元/月含20000 Credits，单位基础Credits与Pro相同，且首次订阅无首购加赠；个人不建议只为追求高档位购买。</p>
+  </article></div><p class="guide-muted">部分周期金额按月价或季价换算，仅作比较；是否提供该周期订阅以平台实际提供为准。“不适用”表示没有可用价格，0 表示免费。</p><p><strong>限定模型够用选 Lite，想自由选模型从 Pro 开始；Pro+ 和 Ultra 按总消耗升级。</strong> 四档常规月费对应的基础 Credits 都是每美元100 Credits，单看基础额度没有越高档越便宜的优势。</p>
+<p>个人月付的首购与续费加赠另算，赠额有效期为30天，年付、团队及企业不适用。首次订阅 Ultra 没有首购加赠；不能把 Lite、Pro、Pro+ 的首购翻倍优惠当作 Ultra 同样享有的权益。国际版赠额可用于本档支持的模型，与国内版部分 Qwen 专属赠额不同。</p>
+<p>Pro 试用及付费个人用户还可在 Qoder、Qoder IDE 或手机端每天手动领取 100 Credits；每笔自领取起有效30天，错过不能补领，活动结束时间尚未公布。</p>
+<p>开源项目维护者和活跃贡献者可申请 Developer Pass Ultra。审核通过后，没有有效付费个人订阅的用户可获一个月 Ultra（含 20,000 Credits）；已有付费个人订阅的用户可获 20,000 加购 Credits，有效期三个月。团队和企业席位不适用，但成员可以个人账号申请。</p>
+</section>
+<section id="models" class="guide-section"><h2>支持模型</h2><div class="guide-model-matrix" data-guide-model-matrix data-platform-slug="qoder-intl" style="--guide-matrix-plan-count: 4">
+    <div class="guide-model-controls tool-result-bar" data-guide-model-controls hidden><input type="search" data-guide-model-search aria-label="搜索模型" placeholder="搜索模型" aria-controls="guideModelMatrix"><button type="button" class="tool-button guide-featured-toggle" data-guide-model-featured aria-pressed="false" aria-controls="guideModelMatrix">仅看精选</button><button type="button" class="tool-button" data-guide-model-differences aria-pressed="false" aria-controls="guideModelMatrix">仅看差异</button><span class="guide-muted" data-guide-model-count role="status" aria-live="polite"></span></div>
+    <p id="guideModelMatrixHelp" class="sr-only">勾号表示支持，横线表示本站未收录该套餐与模型的支持关系，不代表平台明确不支持。模型名按升序、降序、精选顺序循环排序；套餐按支持优先、未收录优先、精选顺序循环排序。</p>
+    <div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐支持模型" aria-describedby="guideModelMatrixHelp"><table id="guideModelMatrix"><caption class="sr-only">套餐支持模型</caption><thead><tr><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="name" disabled>模型</button></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="qoder-intl-lite" disabled>Lite</button><span class="guide-matrix-plan-meta">$10/月 · 9个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="qoder-intl-pro" disabled>Pro</button><span class="guide-matrix-plan-meta">$20/月 · 11个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="qoder-intl-pro-plus" disabled>Pro+</button><span class="guide-matrix-plan-meta">$60/月 · 11个</span></th><th scope="col" aria-sort="none"><button type="button" class="table-sort-button" data-guide-model-sort="qoder-intl-ultra" disabled>Ultra</button><span class="guide-matrix-plan-meta">$200/月 · 11个</span></th></tr></thead><tbody><tr class="is-featured" data-guide-model-slug="glm-5-3" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="glm-5-3" aria-pressed="false" aria-label="置顶 GLM-5.3" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">GLM-5.3</span><span class="guide-featured-tag">头部级</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr class="is-featured" data-guide-model-slug="kimi-k3-1-pro" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="kimi-k3-1-pro" aria-pressed="false" aria-label="置顶 Kimi-K3.1-Pro" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Kimi-K3.1-Pro</span><span class="guide-featured-tag">头部级</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="0"><span aria-hidden="true">—</span><span class="sr-only">未收录</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr class="is-featured" data-guide-model-slug="deepseek-v4-1-flash-1017" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-1-flash-1017" aria-pressed="false" aria-label="置顶 DeepSeek-V4.1-Flash-1017" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4.1-Flash-1017</span><span class="guide-featured-tag">甜品级</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr class="is-featured" data-guide-model-slug="glm-5-3-flash" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="glm-5-3-flash" aria-pressed="false" aria-label="置顶 GLM-5.3-Flash" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">GLM-5.3-Flash</span><span class="guide-featured-tag">甜品级</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr class="is-featured" data-guide-model-slug="kimi-k2-8-preview" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="kimi-k2-8-preview" aria-pressed="false" aria-label="置顶 Kimi-K2.8-Preview" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Kimi-K2.8-Preview</span><span class="guide-featured-tag">甜品级</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr class="is-featured" data-guide-model-slug="minimax-m3-1-flash" data-guide-featured="1"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="minimax-m3-1-flash" aria-pressed="false" aria-label="置顶 MiniMax-M3.1-Flash" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">MiniMax-M3.1-Flash</span><span class="guide-featured-tag">甜品级</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-3-8-flash-next" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-3-8-flash-next" aria-pressed="false" aria-label="置顶 Qwen-3.8-Flash-Next" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen-3.8-Flash-Next</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-3-8-max" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-3-8-max" aria-pressed="false" aria-label="置顶 Qwen-3.8-Max" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen-3.8-Max</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="deepseek-v4-pro-0813" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="deepseek-v4-pro-0813" aria-pressed="false" aria-label="置顶 DeepSeek-V4-Pro-0813" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">DeepSeek-V4-Pro-0813</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="kimi-k3" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="kimi-k3" aria-pressed="false" aria-label="置顶 Kimi-K3" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Kimi-K3</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr><tr data-guide-model-slug="qwen-4-max" data-guide-featured="0"><th scope="row"><div class="guide-matrix-model-wrap"><button hidden type="button" class="ui-icon-button ui-pin-button guide-matrix-pin-btn" data-guide-model-pin="qwen-4-max" aria-pressed="false" aria-label="置顶 Qwen4-Max" title="置顶"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><div class="guide-matrix-model-main"><span class="guide-matrix-model-name">Qwen4-Max</span></div></div></th><td data-guide-plan-slug="qoder-intl-lite" data-guide-supported="0"><span aria-hidden="true">—</span><span class="sr-only">未收录</span></td><td data-guide-plan-slug="qoder-intl-pro" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-pro-plus" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td><td data-guide-plan-slug="qoder-intl-ultra" data-guide-supported="1"><span aria-hidden="true">✓</span><span class="sr-only">支持</span></td></tr></tbody></table></div>
+    <div class="guide-model-footer"><button type="button" class="tool-button" data-guide-model-expand aria-expanded="false" aria-controls="guideModelMatrix" hidden>展开全部模型</button></div>
+  </div><p class="guide-muted">模型记录日期：2026-11-26。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><p>Lite 支持 Auto、Efficient 与本档指定模型，不能直接套用 Pro 的完整名单，也不含 Fast 或 Ultimate 服务档位。Auto、Efficient 等是服务或路由选项，具体模型及当前参考消耗系数以实际任务的选择器为准。</p>
+</section>
+<section id="usage" class="guide-section"><h2>额度规则与参考用量</h2><p><strong>Credits 的具体 Token 用量未知。</strong> 模型参考消耗系数可帮助比较相似任务，但最终消耗还取决于参数、上下文和工具活动，不能把1000 Credits直接视为固定数量的 Token。</p>
+<p>订阅基础 Credits 在当期结束后到期，不结转；赠额和加购包另有到期时间。同账号在官方客户端中使用会消耗相应额度，模型之间的参考量也不能相加。</p>
+<p>付费个人用户的 Efficient 当前限时免 Credits，结束时间未公布；子 Agent 改用具体模型仍可能消耗 Credits。HungerG 体验至 <strong>2026年11月30日24:00（UTC+8）</strong>，仅国际版 Qoder 与 Qoder IDE 的个人用户适用；每日上限数值未公开，达到上限后当日无法靠付费继续使用。其真实模型身份及活动后的消耗系数尚未公布。</p>
+</section>
+<section id="tools" class="guide-section"><h2>接入方式</h2><p><strong>有自有客户端</strong>：Qoder、Qoder IDE、JetBrains 插件和 Qoder CLI，并有官方 Agent SDK。不同客户端使用同一账号时，仍要分别确认实际模型列表与功能。</p>
+<p><strong>个人订阅不能作为通用模型 API 供给其他智能体框架。</strong> 官方 ACP 可以把 Qoder CLI 作为完整 Agent 放进兼容编辑器，Agent SDK 可以通过程序调用 Qoder 自身能力；它们不会给 Claude Code 或 OpenCode 提供一份可直接填写的通用模型端点。</p>
+<p>BYOK 则允许把自己的模型 API Key 接入 Qoder。此时使用的是模型服务商账户及其计费规则，不能据此认定该模型已经包含在 Qoder 订阅内。</p>
+</section>
+<section id="tips" class="guide-section"><h2>使用建议</h2><h3>先确认 Lite 能否覆盖主力模型</h3>
+<p>Lite 与 Pro 的基础 Credits 单价相同。Lite 是否值得买，关键是主力型号在不在限定名单里；若经常需要名单外模型，直接从 Pro 开始比为低月费反复切换更合适。</p>
+<h3>高档月费靠实际任务量消化</h3>
+<p>Pro+ 和 Ultra 增加总额度，没有基础 Credits 单价折扣。先看完整编程任务的月消耗，再决定是否升级；不要只拿首购赠额比较长期续费价值。</p>
+<h3>活动按客户端核对</h3>
+<p>HungerG 免费不覆盖 CLI 和 JetBrains 插件；Efficient 免费也不保证子 Agent 的其他型号免费。看用量明细中的实际模型，比只看任务入口的“免费”标签更可靠。</p>
+</section>
+<section id="related" class="guide-section"><h2>继续比较</h2><p>国内付款与 Qwen 赠额更重要时，可比较 Qoder 国内版；想比较其他编辑器套餐可看 TRAE 国际版和 Cursor；偏好独立终端 Agent 可看 Codex。</p>
+<div class="guide-related"><a class="guide-related-card" href="/platforms/qoder-cn/"><strong>Qoder 国内版</strong><span>Qoder 国内版 Pro 每月59元，比较 Pro、Pro+、Ultra 的 Credits、Qwen 专属赠额与 IDE、CLI 接入边界。19.9元首购已结束，具体 Token 用量未知。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/trae-intl/"><strong>TRAE 国际版</strong><span>TRAE 国际版新 Lite、Pro、Pro+、Ultra 月费为8、20、60、200美元，月 Usage 与月费同额。了解旧订阅保价与迁移、Lite地区限制、模型计费及自定义API费用。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/cursor/"><strong>Cursor</strong><span>比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/codex/"><strong>Codex</strong><span>比较 Codex Free、Go、Plus 与 Pro $100/$200/$500 价格、GPT-6.2/Terra 权限、Fast/Ultrafast 消耗倍率与个人选档建议。</span><span>阅读平台介绍 →</span></a></div></section>
+<section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://docs.qoder.com/account/pricing">Qoder 国际版个人定价</a><span>Lite至Ultra的月费、基础Credits与到期规则。</span></li><li><a href="https://docs.qoder.com/qoder/model-selector">Qoder 模型选择器</a><span>模型范围、参考消耗系数、自定义模型和使用规则。</span></li><li><a href="https://docs.qoder.com/release-notes/lite-launch-announcement">Lite 模型与功能说明</a><span>Lite限选模型；当前可用范围以账号选择器为准。</span></li><li><a href="https://docs.qoder.com/events/newbogo">个人月付首购、续费与升级赠额</a><span>通用赠额、30天有效期及年付和团队排除项。</span></li><li><a href="https://docs.qoder.com/events/opensource">Qoder Developer Pass</a><span>开源贡献者申请条件与个人账号权益。</span></li><li><a href="https://docs.qoder.com/events/100credits">每日领取 Credits</a><span>Pro试用与付费个人账号手动领取及有效期。</span></li><li><a href="https://docs.qoder.com/cli/acp">Qoder CLI ACP</a><span>通过ACP在兼容客户端中使用Qoder Agent。</span></li><li><a href="https://docs.qoder.com/cli/sdk/overview">Qoder Agent SDK</a><span>官方Agent的程序集成方式。</span></li><li><a href="https://docs.qoder.com/events/hungerg-free">HungerG 限时体验</a><span>仅指定国际版客户端适用，活动至11月30日24:00（UTC+8）。</span></li></ul><p>月费未含适用税费。活动规则、客户端模型和可用范围以官方当前页面与账号界面为准。</p>
+</section></main>
+    </div>
+    <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
+<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

@@ -11,6 +11,7 @@
   const Numbers = root.NumberDisplay || require('./number-display.js');
   const EntityData = root.EntityData || require('./entity-data.js');
   const Notices = root.ChangeNotices || require('./change-notices.js');
+  const Platforms = root.PlatformCatalog || require('./platform-catalog.js');
   const money = (plan, field) => {
     const value = Directory.priceValue(plan, field);
     return Numbers.monthlyFee(value, plan.currency || '¥', '未知');
@@ -53,19 +54,21 @@
         );
         const title =
           status !== 'delisted' && url
-            ? `<a class="plan-title" data-plan-link="${status}" data-collect-outbound data-collect-platform="${esc(plan.platformSlug)}" data-collect-plan="${esc(plan.slug)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${status === 'open' ? '开通' : '去官网查看'} ${esc(label)}">${esc(label)} ${UI.externalLinkIcon}</a>`
-            : `<strong class="plan-title">${esc(label)}</strong>`;
+            ? `<a class="plan-title" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${status === 'open' ? '开通' : '去官网查看'} ${esc(label)}">${esc(plan.name)} ${UI.externalLinkIcon}</a>`
+            : `<strong class="plan-title">${esc(plan.name)}</strong>`;
         const quotaValue = esc(Filters.formatMonthlyTokens(plan, selection.effectiveState));
         const quotaControl = hasQuotaDetail
           ? `<button type="button" class="plan-quota-toggle" data-plan-quota="${esc(plan.slug)}" aria-expanded="${expandedQuotas.has(plan.slug)}" aria-controls="${quotaId(plan)}" aria-label="${esc(label)} 额度明细"><span>${quotaValue}</span></button>`
           : `<span class="plan-quota-unknown">${quotaValue}</span>`;
         const quotaRow = hasQuotaDetail
-          ? `<tr class="plan-quota-row" data-plan-quota-row="${esc(plan.slug)}"${expandedQuotas.has(plan.slug) ? '' : ' hidden'}><td colspan="${options.showAllColumns ? 13 : 6}"><section class="plan-quota-panel" id="${quotaId(plan)}" aria-label="${esc(label)} 额度明细">${expandedQuotas.has(plan.slug) ? quotaContent(plan) : ''}</section></td></tr>`
+          ? `<tr class="plan-quota-row" data-plan-quota-row="${esc(plan.slug)}"${expandedQuotas.has(plan.slug) ? '' : ' hidden'}><td colspan="${options.showAllColumns ? 14 : 7}"><section class="plan-quota-panel" id="${quotaId(plan)}" aria-label="${esc(label)} 额度明细">${expandedQuotas.has(plan.slug) ? quotaContent(plan) : ''}</section></td></tr>`
           : '';
         return `<tr data-plan-row="${esc(plan.slug)}" class="${[selection.featured.has(plan.slug) ? 'is-featured' : '', selection.pinned.has(plan.slug) ? 'is-pinned' : ''].filter(Boolean).join(' ')}">
-            <td data-plan-col="identity"><div class="plan-identity">${UI.pinButton({ pinned: selection.pinned.has(plan.slug), label: `${selection.pinned.has(plan.slug) ? '取消置顶' : '置顶'} ${label}`, attributes: { 'data-plan-pin': plan.slug } })}<div class="plan-identity-copy"><div class="plan-identity-line">${title}${selection.featured.has(plan.slug) ? '<span class="platform-featured-badge" data-plan-featured-badge>精选</span>' : ''}${notice('general')}</div><div class="plan-meta">${status === 'open' ? '' : `<span class="tool-tag plan-status" data-plan-status="${status}">${esc(UI.statusLabels[status])}</span>`}${EntityData.harnessApiBadge(plan.supportsHarnessApi)}</div></div></div></td>
+            <td data-plan-col="platform"><div class="plan-platform">${UI.pinButton({ pinned: selection.pinned.has(plan.slug), label: `${selection.pinned.has(plan.slug) ? '取消置顶' : '置顶'} ${label}`, attributes: { 'data-plan-pin': plan.slug } })}${Platforms.buildPlatformDetailLinkHtml(plan.platformSlug, { label: plan.platformName, className: 'plan-platform-link', ariaLabel: `查看 ${plan.platformName} 平台详情` })}</div></td>
+            <td data-plan-col="identity"><div class="plan-identity"><div class="plan-identity-copy"><div class="plan-identity-line">${title}${selection.featured.has(plan.slug) ? '<span class="platform-featured-badge" data-plan-featured-badge>精选</span>' : ''}${notice('general')}</div><div class="plan-meta">${status === 'open' ? '' : `<span class="tool-tag plan-status" data-plan-status="${status}">${esc(UI.statusLabels[status])}</span>`}${EntityData.harnessApiBadge(plan.supportsHarnessApi)}</div></div></div></td>
             <td data-plan-col="rating"><span class="plan-rating" aria-label="${plan.rating > 0 ? esc(plan.rating) + ' 星' : '待评定'}">${plan.rating > 0 ? '★ ' + Number(plan.rating).toFixed(1) : '待评定'}</span></td>
-            ${['firstMonthPrice', 'monthlyPrice', 'quarterlyPrice', 'yearlyPrice'].map((key) => `<td data-plan-col="${key}"${key === 'firstMonthPrice' ? '' : ' data-plan-extra'}>${esc(money(plan, key))}${key === 'firstMonthPrice' ? notice('price') : ''}</td>`).join('')}
+            <td data-plan-col="firstMonthPrice">${esc(money(plan, 'firstMonthPrice'))}${notice('price')}</td>
+            ${['monthlyPrice', 'quarterlyPrice', 'yearlyPrice'].map((key) => `<td data-plan-col="${key}" data-plan-extra>${esc(money(plan, key))}</td>`).join('')}
             <td data-plan-col="models">${modelNotice ? `<div class="plan-models-with-notice">${modelList}${modelNotice}</div>` : modelList}</td>
             <td data-plan-col="monthlyToken" class="monthly-token-cell">${quotaControl}${notice('quota')}</td>
             ${['fiveHours', 'weekly', 'monthly'].map((key) => `<td data-plan-col="requestQuota.${key}" data-plan-extra>${esc(requests(plan, key))}</td>`).join('')}

@@ -586,7 +586,15 @@ test('comparison table rows format subscription and API semantics', () => {
     relationLabel: 'Model B',
     unitPriceCnyPerM: 1,
   });
-  assert.match(usdSubscription, /<td class="numeric">\$10（约 ¥68）<\/td>/);
+  assert.match(usdSubscription, /<td class="numeric">\$10<\/td>/);
+  for (const [fees, expected] of [
+    [{ originalMonthlyFee: 0, originalCurrency: '$', monthlyFeeCny: 0 }, '$0'],
+    [{ monthlyFeeCny: 68 }, '¥68'],
+    [{}, '未知'],
+  ]) {
+    const row = comparisonTableRowHtml({ billingMode: 'subscription', ...fees });
+    assert.ok(row.includes(`<td class="numeric">${expected}</td>`));
+  }
 
   const api = comparisonTableRowHtml({
     slug: 'api',
@@ -638,6 +646,64 @@ test('platform table cell links to safe plan actions', () => {
   assert.match(unlinked, /平台B/);
 });
 
+test('pricing detail separates platform details from plan purchase while preserving column order', () => {
+  const Core = require('./model-comparison-core.js');
+  const point = {
+    slug: 'sample-relation',
+    platformSlug: 'example-platform',
+    platformName: 'Example & Platform',
+    planName: 'Pro & Team',
+    modelSlug: 'example-model',
+    relationLabel: 'Long Model Preview [Fast / 1M context]',
+    actionUrl: 'https://example.com/purchase?a=1&b=2',
+    billingMode: 'subscription',
+    monthlyFeeCny: 49.5,
+    planStatus: 'restricted',
+    supportsHarnessApi: true,
+  };
+  assert.deepEqual(
+    Core.comparisonTableColumns(true)
+      .slice(0, 4)
+      .map((column) => column.key),
+    ['vendor', 'plan', 'price', 'model']
+  );
+  const row = Core.comparisonTableRowHtml(point, 'M', {
+    compactIdentity: true,
+    featured: true,
+    pinned: true,
+  });
+  const cells = [...row.matchAll(/<td\b[^>]*>[\s\S]*?<\/td>/g)].map((match) => match[0]);
+  assert.match(
+    cells[0],
+    /data-price-pin="sample-relation"[\s\S]*data-platform-detail="example-platform"/
+  );
+  assert.match(cells[0], /href="\/platforms\/\?platform=example-platform"/);
+  assert.match(cells[0], /Example &amp; Platform/);
+  assert.doesNotMatch(cells[0], /example\.com\/purchase|>Pro &amp; Team</);
+  assert.match(cells[2], /data-comparison-col="price">¥49\.50/);
+  assert.match(
+    cells[3],
+    /data-comparison-col="model"[\s\S]*Long Model Preview \[Fast \/ 1M context\]/
+  );
+  assert.match(
+    cells[1],
+    /data-comparison-col="plan"[\s\S]*href="https:\/\/example\.com\/purchase\?a=1&amp;b=2"[\s\S]*Pro &amp; Team/
+  );
+  assert.match(cells[1], /购买受限/);
+  assert.match(cells[1], /platform-featured-badge/);
+  assert.doesNotMatch(row, /data-harness-api|其他智能体框架/);
+  const retired = Core.comparisonTableRowHtml({ ...point, planStatus: 'delisted' }, 'M', {
+    compactIdentity: true,
+  });
+  assert.match(retired, /data-platform-detail="example-platform"/);
+  assert.doesNotMatch(retired, /example\.com\/purchase/);
+  assert.match(retired, /已下架/);
+  const unsafe = Core.comparisonTableRowHtml({ ...point, actionUrl: 'javascript:alert(1)' }, 'M', {
+    compactIdentity: true,
+  });
+  assert.doesNotMatch(unsafe, /javascript:|usage-plan-link/);
+});
+
 test('token unit conversion keeps amount and unit price mathematically aligned', () => {
   assert.equal(tokenAmountInUnit(250, 'M'), 250);
   assert.equal(tokenAmountInUnit(250, 'yi'), 2.5);
@@ -674,8 +740,9 @@ test('unit price precedes all three usage columns and API pricing follows monthl
   const unitPriceIndex = keys.indexOf('unitPriceCnyPerM');
   const unitPriceVisualIndex = keys.indexOf('unitPriceVisual');
   const apiPricingIndex = keys.indexOf('apiPricing');
-  assert.equal(unitPriceVisualIndex, unitPriceIndex + 1);
-  assert.equal(keys.indexOf('tokenConsumptionRate'), unitPriceVisualIndex + 1);
+  assert.equal(unitPriceIndex, unitPriceVisualIndex + 1);
+  assert.equal(keys.indexOf('valueMultiple'), keys.indexOf('model') + 1);
+  assert.equal(keys.indexOf('tokenConsumptionRate'), unitPriceIndex + 1);
   assert.equal(keys.indexOf('priceIndexCnyPerM'), keys.indexOf('tokenConsumptionRate') + 1);
   assert.equal(keys.indexOf('fiveHourTokenInM'), keys.indexOf('priceIndexCnyPerM') + 1);
   assert.equal(apiPricingIndex, keys.indexOf('monthlyTokenInM') + 1);
@@ -683,6 +750,41 @@ test('unit price precedes all three usage columns and API pricing follows monthl
   assert.ok(unitPriceIndex < keys.indexOf('fiveHourTokenInM'));
   assert.ok(unitPriceIndex < keys.indexOf('weeklyTokenInM'));
   assert.ok(unitPriceIndex < keys.indexOf('monthlyTokenInM'));
+});
+
+test('value multiples sort numerically with unknown and zero-price rows last and only appear in full details', () => {
+  const Core = require('./model-comparison-core.js');
+  const rows = [
+    { slug: 'low', officialUnitPriceCnyPerM: 8, unitPriceCnyPerM: 4 },
+    { slug: 'high', officialUnitPriceCnyPerM: 8, unitPriceCnyPerM: 2 },
+    { slug: 'unknown', unitPriceCnyPerM: 1 },
+    { slug: 'zero', officialUnitPriceCnyPerM: 8, unitPriceCnyPerM: 0 },
+  ];
+  assert.deepEqual(
+    sortComparisonRows(rows, 'valueMultiple', 'asc').map((p) => p.slug),
+    ['low', 'high', 'unknown', 'zero']
+  );
+  assert.deepEqual(
+    sortComparisonRows(rows, 'valueMultiple', 'desc').map((p) => p.slug),
+    ['high', 'low', 'unknown', 'zero']
+  );
+  const options = { compactIdentity: true };
+  assert.match(
+    Core.comparisonTableRowHtml(rows[0], 'M', options),
+    /value-multiple-button[^>]*><span>2×<\/span>/
+  );
+  assert.match(
+    Core.comparisonTableRowHtml(rows[3], 'M', options),
+    /data-comparison-col="valueMultiple">—<\/td>/
+  );
+  assert.doesNotMatch(
+    Core.comparisonTableRowHtml(rows[0], 'M'),
+    /data-comparison-col="valueMultiple"/
+  );
+  assert.equal(
+    Core.comparisonTableColumns(false).some((c) => c.key === 'valueMultiple'),
+    false
+  );
 });
 
 test('comparison tables sort both benchmark scores by exact value', () => {

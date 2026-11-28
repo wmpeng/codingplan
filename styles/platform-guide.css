@@ -1,4 +1,7 @@
 /* 平台介绍与共享入口；正文独立于首页脚本，窄屏表格局部滚动。 */
+html:has(body.platform-guide) {
+  --site-scroll-padding-top: var(--guide-toc-top, 108px);
+}
 .platform-guide {
   padding: 0 40px 48px;
 }
@@ -32,25 +35,25 @@ body .guide-model-controls .tool-button[aria-pressed='true'] {
   font-weight: 600;
 }
 body :is(.guide-model-controls, .guide-quota-toolbar) .guide-featured-toggle {
-  border-color: #e4d1b2;
-  background: #fffaf2;
-  color: #946c35;
+  border-color: var(--featured-border);
+  background: var(--featured-background);
+  color: var(--featured-color);
   font-weight: 500;
 }
 body :is(.guide-model-controls, .guide-quota-toolbar) .guide-featured-toggle:hover:not(:disabled) {
-  border-color: #d3bd98;
-  background: #fff5e5;
-  color: #805c2e;
+  border-color: var(--featured-edge);
+  background: var(--featured-hover);
+  color: var(--featured-color);
 }
 body :is(.guide-model-controls, .guide-quota-toolbar) .guide-featured-toggle[aria-pressed='true'],
 body
   :is(.guide-model-controls, .guide-quota-toolbar)
   .guide-featured-toggle[aria-pressed='true']:hover {
-  border-color: #c7a06a;
-  background: #ffefd5;
-  color: #765022;
+  border-color: var(--featured-selected-border);
+  background: var(--featured-selected);
+  color: var(--featured-selected-color);
   font-weight: 600;
-  box-shadow: inset 0 0 0 1px #e9cfa7;
+  box-shadow: inset 0 0 0 1px var(--featured-border);
 }
 .guide-model-matrix table {
   border-collapse: separate;
@@ -79,7 +82,7 @@ body
 }
 .guide-model-matrix tbody tr.is-featured:not(.is-pinned) > th:first-child {
   box-shadow:
-    inset 3px 0 #d3bd98,
+    inset 3px 0 var(--featured-edge),
     4px 0 8px -5px rgba(27, 41, 59, 0.18);
 }
 .guide-model-matrix tbody tr.is-pinned > :is(th, td) {
@@ -110,10 +113,10 @@ body
   display: inline-flex;
   align-items: center;
   padding: 1px 5px;
-  border: 1px solid #e4d1b2;
+  border: 1px solid var(--featured-border);
   border-radius: 4px;
-  background: #fff8ec;
-  color: #946c35;
+  background: var(--featured-background);
+  color: var(--featured-color);
   font-size: 11px;
   font-weight: 500;
   line-height: 1.45;
@@ -262,9 +265,6 @@ body
   display: inline-flex;
   flex: 0 0 auto;
   line-height: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
 }
 .guide-logo img {
   display: block;
@@ -307,9 +307,9 @@ body
   overflow-wrap: anywhere;
 }
 .guide-fact--featured {
-  background: #fff8ec;
-  border-color: #e4d1b2;
-  color: #946c35;
+  background: var(--featured-background);
+  border-color: var(--featured-border);
+  color: var(--featured-color);
   font-weight: 600;
 }
 .guide-fact--rating {
@@ -477,7 +477,6 @@ body
   padding: 10px 34px 24px;
 }
 .guide-section {
-  scroll-margin-top: var(--guide-toc-top, 108px);
   padding: 26px 0;
   border-bottom: 1px solid var(--border-light);
   font-size: 15px;
@@ -547,7 +546,7 @@ body
   padding: 18px;
 }
 .guide-plan.is-featured {
-  border-color: #d3bd98;
+  border-color: var(--featured-edge);
 }
 .guide-plan-head {
   display: flex;
@@ -564,10 +563,10 @@ body
   align-items: center;
   flex: 0 0 auto;
   padding: 2px 7px;
-  border: 1px solid #e4d1b2;
+  border: 1px solid var(--featured-border);
   border-radius: 5px;
-  background: #fff8ec;
-  color: #946c35;
+  background: var(--featured-background);
+  color: var(--featured-color);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
@@ -1176,7 +1175,7 @@ body
 }
 .guide-quota-table tbody tr.is-featured:not(.is-pinned) > th:first-child {
   box-shadow:
-    inset 3px 0 #d3bd98,
+    inset 3px 0 var(--featured-edge),
     4px 0 8px -5px rgba(27, 41, 59, 0.18);
 }
 .guide-quota-table tbody tr.is-pinned > :is(th, td) {

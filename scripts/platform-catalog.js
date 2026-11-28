@@ -16,6 +16,16 @@
     return PlatformGuideRegistry.getUrl(slug);
   }
 
+  function buildPlatformDetailLinkHtml(
+    slug,
+    { label = '平台介绍 →', className = 'platform-guide-link', ariaLabel = '' } = {}
+  ) {
+    if (typeof slug !== 'string' || !slug.trim()) return '';
+    const id = slug.trim();
+    const href = getPlatformGuideUrl(id) || CatalogUI.route('platforms', { platform: id });
+    return `<a class="${CatalogUI.escapeHtml(className)}" href="${CatalogUI.escapeHtml(href)}" data-platform-detail="${CatalogUI.escapeHtml(id)}" aria-haspopup="dialog"${ariaLabel ? ` aria-label="${CatalogUI.escapeHtml(ariaLabel)}"` : ''}>${CatalogUI.escapeHtml(label)}</a>`;
+  }
+
   const DIMENSION_KEYS = ['value', 'models', 'stability'];
 
   const PLATFORM_DIMENSION_META = [
@@ -29,41 +39,8 @@
   const DEFAULT_PLATFORM_STATUS_MAX = 'restricted';
 
   const escapeHtml = CatalogUI.escapeHtml;
-
-  const sanitizeInlineHttpUrl = CatalogUI.sanitizeUrl;
-
-  function formatInlineMarkdown(text) {
-    if (text === null || text === undefined) return '';
-
-    const linkPlaceholders = [];
-    const withLinkPlaceholders = String(text).replace(
-      /\[([^\]]+)\]\(([^\s)]+)\)/g,
-      (match, label, url) => {
-        const safeUrl = sanitizeInlineHttpUrl(url);
-        if (!safeUrl) return match;
-
-        const placeholder = `__INLINE_MD_LINK_${linkPlaceholders.length}__`;
-        linkPlaceholders.push(
-          `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
-        );
-        return placeholder;
-      }
-    );
-
-    let formatted = escapeHtml(withLinkPlaceholders);
-    formatted = formatted.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    formatted = formatted.replace(/__INLINE_MD_LINK_(\d+)__/g, (_, index) => {
-      return linkPlaceholders[Number(index)] || '';
-    });
-    return formatted;
-  }
-
-  function formatInlineMarkdownPreserveBreaks(text) {
-    return formatInlineMarkdown(text)
-      .replace(/\r\n/g, '\n')
-      .replace(/\r/g, '\n')
-      .replace(/\n/g, '<br>');
-  }
+  const formatInlineMarkdown = CatalogUI.formatInlineMarkdown;
+  const formatInlineMarkdownPreserveBreaks = CatalogUI.formatInlineMarkdownPreserveBreaks;
 
   function normalizePlatformStatus(value) {
     if (value === 'limited' || value === 'paused') return 'restricted';
@@ -332,20 +309,24 @@
       toggleAttribute: 'data-platform-toggle-models',
     });
 
-    const capabilitiesHtml = `<div class="platform-capabilities">${PlatformEntityData.platformHarnessApiBadge(platform, plans)}</div>`;
+    const capabilitiesHtml =
+      options.showHarnessApi === false
+        ? ''
+        : `<div class="platform-capabilities">${PlatformEntityData.platformHarnessApiBadge(platform, plans)}</div>`;
     const dimensionsHtml = `<ul class="platform-dimensions">${dimsHtml}</ul>`;
-    const detailSections = options.capabilitiesBeforeScores
-      ? [capabilitiesHtml, dimensionsHtml]
-      : [dimensionsHtml, capabilitiesHtml];
+    const detailSections = [dimensionsHtml, capabilitiesHtml].filter(Boolean);
     const discontinuedClass = status === 'delisted' ? ' is-discontinued' : '';
     const platformId = platform && typeof platform.slug === 'string' ? platform.slug.trim() : '';
-    const pinned = isPlatformPinned(platformId, options.pinnedIds);
+    const showPin = options.showPin !== false;
+    const pinned = showPin ? isPlatformPinned(platformId, options.pinnedIds) : false;
     const pinnedClass = pinned ? ' is-pinned' : '';
-    const pinHtml = buildPlatformPinButtonHtml({
-      platformId,
-      pinned,
-      variant: 'card',
-    });
+    const pinHtml = showPin
+      ? buildPlatformPinButtonHtml({
+          platformId,
+          pinned,
+          variant: 'card',
+        })
+      : '';
 
     return `
                 <article class="platform-card${discontinuedClass}${pinnedClass}${options.featured ? ' is-featured' : ''}" data-platform-id="${escapeHtml(platformId)}" tabindex="0" role="button" aria-label="${name} 详情">
@@ -418,6 +399,7 @@
     EXTERNAL_LINK_ICON,
     buildPlanModelListHtml,
     getPlatformGuideUrl,
+    buildPlatformDetailLinkHtml,
     DIMENSION_KEYS,
     PLATFORM_DIMENSION_META,
     PLATFORM_STATUSES,
@@ -453,6 +435,6 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = PlatformCatalog;
   } else {
-    window.PlatformCatalog = PlatformCatalog;
+    globalThis.PlatformCatalog = PlatformCatalog;
   }
 })();
