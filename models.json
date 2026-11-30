@@ -81,9 +81,42 @@
           "confidenceUpperExact": 7.308148955897999
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 12.5,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 12.356450000000002
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 14.893700000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-fable-5-1",
@@ -126,9 +159,42 @@
           "confidenceUpperExact": 15.229943655913274
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 12.5,
+              "cachePerM": 0.25,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.535675000000004
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.25,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 10.072925000000005
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.138225974757134,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-haiku-4-5",
@@ -155,9 +221,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 1.0,
+              "cacheWritePerM": 1.25,
+              "cachePerM": 0.1,
+              "outputPerM": 5.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.235645
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 1.0,
+              "cacheWritePerM": 2.0,
+              "cachePerM": 0.1,
+              "outputPerM": 5.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.4893700000000005
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.24376263422431715,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-opus-4-5",
@@ -178,9 +277,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 6.25,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.178225000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.446850000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-opus-4-6",
@@ -201,9 +333,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 6.25,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.178225000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.446850000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-opus-4-7",
@@ -224,9 +389,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 6.25,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.178225000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.446850000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-opus-4-8",
@@ -255,9 +453,70 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 6.25,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.178225000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.446850000000002
+          },
+          {
+            "id": "fast-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 12.5,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 12.356450000000002
+          },
+          {
+            "id": "fast-1h",
+            "name": "缓存1小时",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 14.893700000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-opus-5",
@@ -301,9 +560,70 @@
           "confidenceUpperExact": 7.478220139202706
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 6.25,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.178225000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.5,
+              "outputPerM": 25.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.446850000000002
+          },
+          {
+            "id": "fast-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 12.5,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 12.356450000000002
+          },
+          {
+            "id": "fast-1h",
+            "name": "缓存1小时",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 1.0,
+              "outputPerM": 50.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 14.893700000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.1394540157609203,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-sonnet-4-5",
@@ -324,9 +644,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 3.0,
+              "cacheWritePerM": 3.75,
+              "cachePerM": 0.3,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.706935000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 3.0,
+              "cacheWritePerM": 6.0,
+              "cachePerM": 0.3,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.468110000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-sonnet-4-6",
@@ -355,9 +708,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 3.0,
+              "cacheWritePerM": 3.75,
+              "cachePerM": 0.3,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.706935000000001
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 3.0,
+              "cacheWritePerM": 6.0,
+              "cachePerM": 0.3,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.468110000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "claude-sonnet-5",
@@ -395,9 +781,42 @@
           "confidenceUpperExact": 1.8890904931635926
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.2,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.47129
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 4.0,
+              "cachePerM": 0.2,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.978740000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "deepseek-v3-2",
@@ -897,9 +1316,40 @@
           "confidenceUpperExact": -3.8591373273134013
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "标准",
+            "contextTier": "≤200K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.2,
+              "outputPerM": 12.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.3701400000000006
+          },
+          {
+            "id": "standard-long",
+            "name": "标准",
+            "contextTier": ">200K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 4.0,
+              "cachePerM": 0.4,
+              "outputPerM": 18.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.5362800000000005
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-3-flash-preview",
@@ -922,9 +1372,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.5,
+              "cachePerM": 0.05,
+              "outputPerM": 3.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.5925350000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-3-1-flash-lite",
@@ -953,9 +1420,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.25,
+              "cachePerM": 0.025,
+              "outputPerM": 1.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.2962675000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.15355126132141805,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-3-5-flash",
@@ -1017,9 +1501,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.3,
+              "cachePerM": 0.03,
+              "outputPerM": 2.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.3793210000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.2924263048669109,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-3-6-flash",
@@ -1050,9 +1551,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "活动价至2026年12月31日",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.75,
+              "cachePerM": 0.075,
+              "outputPerM": 3.75,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.8633025000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-3-7-flash",
@@ -1147,9 +1665,26 @@
           "confidenceUpperExact": 2.4750368283525006
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "活动价至2026年12月31日",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.75,
+              "cachePerM": 0.075,
+              "outputPerM": 3.75,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.8633025000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.954846779827042,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "glm-4-7",
@@ -1191,9 +1726,38 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "input-below-32k",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "input-below-32k",
+            "name": "输入少于32K（缓存存储当前限时免费）",
+            "contextTier": "≤31.999K",
+            "pricing": {
+              "inputPerM": 4.0,
+              "cachePerM": 1.0,
+              "outputPerM": 18.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.23425
+          },
+          {
+            "id": "input-from-32k",
+            "name": "输入32K及以上（缓存存储当前限时免费）",
+            "contextTier": ">31.999K",
+            "pricing": {
+              "inputPerM": 6.0,
+              "cachePerM": 1.5,
+              "outputPerM": 22.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.826375
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "glm-5-turbo",
@@ -1213,9 +1777,38 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "input-below-32k",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "input-below-32k",
+            "name": "输入少于32K（缓存存储当前限时免费）",
+            "contextTier": "≤31.999K",
+            "pricing": {
+              "inputPerM": 5.0,
+              "cachePerM": 1.2,
+              "outputPerM": 22.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.4930500000000002
+          },
+          {
+            "id": "input-from-32k",
+            "name": "输入32K及以上（缓存存储当前限时免费）",
+            "contextTier": ">31.999K",
+            "pricing": {
+              "inputPerM": 7.0,
+              "cachePerM": 1.8,
+              "outputPerM": 26.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.1797
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "glm-5-1",
@@ -1235,9 +1828,38 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "input-below-32k",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "input-below-32k",
+            "name": "输入少于32K（缓存存储当前限时免费）",
+            "contextTier": "≤31.999K",
+            "pricing": {
+              "inputPerM": 6.0,
+              "cachePerM": 1.3,
+              "outputPerM": 24.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.6473250000000004
+          },
+          {
+            "id": "input-from-32k",
+            "name": "输入32K及以上（缓存存储当前限时免费）",
+            "contextTier": ">31.999K",
+            "pricing": {
+              "inputPerM": 8.0,
+              "cachePerM": 2.0,
+              "outputPerM": 28.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.4285
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "glm-5-2",
@@ -1274,9 +1896,25 @@
           "confidenceUpperExact": 0.485989896454793
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准（缓存存储当前限时免费）",
+            "pricing": {
+              "inputPerM": 8.0,
+              "cachePerM": 2.0,
+              "outputPerM": 28.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.4285
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "glm-5-2-fast",
@@ -1443,9 +2081,38 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "input-below-32k",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "input-below-32k",
+            "name": "输入少于32K（缓存存储当前限时免费）",
+            "contextTier": "≤31.999K",
+            "pricing": {
+              "inputPerM": 5.0,
+              "cachePerM": 1.2,
+              "outputPerM": 22.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.4930500000000002
+          },
+          {
+            "id": "input-from-32k",
+            "name": "输入32K及以上（缓存存储当前限时免费）",
+            "contextTier": ">31.999K",
+            "pricing": {
+              "inputPerM": 7.0,
+              "cachePerM": 1.8,
+              "outputPerM": 26.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.1797
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "gpt-4-1",
@@ -1466,9 +2133,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-4.1",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.5,
+              "outputPerM": 8.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.16245
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-4o",
@@ -1489,9 +2173,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-4o",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.5,
+              "cachePerM": 1.25,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 9.220375
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-6-astra",
@@ -1645,9 +2346,74 @@
           "confidenceUpperExact": 8.01696912403721
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.2,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.47129
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.2,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.3170400000000013
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.4,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.7725800000000005
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.4,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.464080000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.520079287055332,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-6-luna",
@@ -1690,9 +2456,74 @@
           "confidenceUpperExact": 0.796616617119293
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.1,
+              "cacheWritePerM": 0.125,
+              "cachePerM": 0.01,
+              "outputPerM": 0.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.12356450000000002
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.1,
+              "cacheWritePerM": 0.25,
+              "cachePerM": 0.01,
+              "outputPerM": 0.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.16585200000000008
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.2,
+              "cacheWritePerM": 0.25,
+              "cachePerM": 0.02,
+              "outputPerM": 0.75,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.2386290000000001
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.2,
+              "cacheWritePerM": 0.5,
+              "cachePerM": 0.02,
+              "outputPerM": 0.75,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.3232040000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.7266681448628912,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-mini",
@@ -1713,9 +2544,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5-mini",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.25,
+              "cachePerM": 0.025,
+              "outputPerM": 2.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.3132675000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-2",
@@ -1736,9 +2584,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.2",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 1.75,
+              "cachePerM": 0.175,
+              "outputPerM": 14.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.192872500000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-2-codex",
@@ -1759,9 +2624,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.2-codex",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 1.75,
+              "cachePerM": 0.175,
+              "outputPerM": 14.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.192872500000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-3-codex",
@@ -1782,9 +2664,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.3-codex",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 1.75,
+              "cachePerM": 0.175,
+              "outputPerM": 14.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.192872500000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-4",
@@ -1813,9 +2712,40 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.4",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "标准",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.5,
+              "cachePerM": 0.25,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.9626750000000004
+          },
+          {
+            "id": "standard-long",
+            "name": "标准",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 5.0,
+              "cachePerM": null,
+              "outputPerM": 22.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": null
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-4-mini",
@@ -1836,9 +2766,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.75,
+              "cachePerM": 0.075,
+              "outputPerM": 4.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.8888025000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-5",
@@ -1867,9 +2814,40 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.5",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "标准",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 5.0,
+              "cachePerM": 0.5,
+              "outputPerM": 30.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 5.925350000000001
+          },
+          {
+            "id": "standard-long",
+            "name": "标准",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 10.0,
+              "cachePerM": null,
+              "outputPerM": 45.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": null
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-6",
@@ -1919,9 +2897,74 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.2,
+              "cacheWritePerM": 0.25,
+              "cachePerM": 0.02,
+              "outputPerM": 1.2,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.25392900000000007
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.2,
+              "cacheWritePerM": 0.5,
+              "cachePerM": 0.02,
+              "outputPerM": 1.2,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.33850400000000014
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.4,
+              "cacheWritePerM": 0.5,
+              "cachePerM": 0.04,
+              "outputPerM": 1.8,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.48745800000000017
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.4,
+              "cacheWritePerM": 1.0,
+              "cachePerM": 0.04,
+              "outputPerM": 1.8,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.6566080000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.5694306687979563,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-6-sol",
@@ -1959,9 +3002,74 @@
           "confidenceUpperExact": 4.551631743233491
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟（活动价至2026-11-30，时区未公布）",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.4,
+              "outputPerM": 20.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.94258
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时（活动价至2026-11-30，时区未公布）",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.4,
+              "outputPerM": 20.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.634080000000003
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟（活动价至2026-11-30，时区未公布）",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.8,
+              "outputPerM": 30.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 9.545160000000001
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时（活动价至2026-11-30，时区未公布）",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.8,
+              "outputPerM": 30.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 12.928160000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-5-6-terra",
@@ -2012,9 +3120,74 @@
           "confidenceUpperExact": -1.7383511105862461
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.2,
+              "outputPerM": 12.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.5392900000000003
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.2,
+              "outputPerM": 12.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.3850400000000014
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.4,
+              "outputPerM": 18.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.874580000000001
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.4,
+              "outputPerM": 18.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.566080000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.639359335404247,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-image-2-0",
@@ -2088,9 +3261,40 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://docs.x.ai/developers/pricing",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "输入少于200K",
+            "contextTier": "≤199.999K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.3,
+              "outputPerM": 6.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.8089100000000005
+          },
+          {
+            "id": "standard-long",
+            "name": "输入从200K起",
+            "contextTier": ">199.999K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 4.0,
+              "cachePerM": 0.6,
+              "outputPerM": 12.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 5.617820000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "grok-4-6",
@@ -2141,9 +3345,40 @@
           "confidenceUpperExact": 0.8314434135229724
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://docs.x.ai/developers/pricing",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "输入少于200K",
+            "contextTier": "≤199.999K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.5,
+              "outputPerM": 6.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.09445
+          },
+          {
+            "id": "standard-long",
+            "name": "输入从200K起",
+            "contextTier": ">199.999K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 4.0,
+              "cachePerM": 1.0,
+              "outputPerM": 12.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 8.1889
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.5642295916175843,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "hy-2-0",
@@ -2187,9 +3422,25 @@
           "confidenceUpperExact": -7.141564537663961
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 1.0,
+              "cachePerM": 0.25,
+              "outputPerM": 4.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.3060625
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "hy4-preview",
@@ -2218,9 +3469,25 @@
           "confidenceUpperExact": 0.2725649709998108
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 6.0,
+              "cachePerM": 0.3,
+              "outputPerM": 18.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.6720750000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "inkling",
@@ -2420,9 +3687,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://platform.kimi.com/docs/pricing/chat",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准（仅原厂存量用户）",
+            "pricing": {
+              "inputPerM": 6.5,
+              "cacheWritePerM": null,
+              "cachePerM": 1.3,
+              "outputPerM": 27.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.6872000000000005
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "kimi-k2-7-code-highspeed",
@@ -2444,9 +3728,27 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "highspeed",
+        "sourceUrl": "https://platform.kimi.com/docs/pricing/chat",
+        "tiers": [
+          {
+            "id": "highspeed",
+            "name": "高速（仅原厂存量用户）",
+            "serviceTier": "高速",
+            "pricing": {
+              "inputPerM": 13.0,
+              "cacheWritePerM": null,
+              "cachePerM": 2.6,
+              "outputPerM": 54.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 3.374400000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "kimi-k3",
@@ -2497,9 +3799,28 @@
           "confidenceUpperExact": 0.5107158532397741
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.kimi.com/",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "标准：缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 20.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 2.0,
+              "outputPerM": 100.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 3.3855000000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.38281177835452596,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "kimi-k3-1-pro",
@@ -2692,9 +4013,38 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "discount",
+        "sourceUrl": "https://longcat.chat/platform/docs/zh/pricing/long-cat-2.0",
+        "tiers": [
+          {
+            "id": "discount",
+            "name": "限时优惠",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": null,
+              "cachePerM": 0.04,
+              "outputPerM": 8.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.1773100000000001
+          },
+          {
+            "id": "standard",
+            "name": "原价",
+            "pricing": {
+              "inputPerM": 5.0,
+              "cacheWritePerM": null,
+              "cachePerM": 0.1,
+              "outputPerM": 20.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.4432750000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "mimo-v2-omni",
@@ -2775,9 +4125,25 @@
           "confidenceUpperExact": -0.8354054282149107
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn",
+        "sourceUrl": "https://mimo.mi.com/docs/en-US/pricing",
+        "tiers": [
+          {
+            "id": "standard-cn",
+            "name": "中国内地·实时API",
+            "pricing": {
+              "inputPerM": 1.0,
+              "cachePerM": 0.02,
+              "outputPerM": 2.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.07865500000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.2720372764743075,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "mimo-v2-6-pro",
@@ -2822,9 +4188,25 @@
           "confidenceUpperExact": 1.9376338437260288
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn",
+        "sourceUrl": "https://mimo.mi.com/docs/en-US/pricing",
+        "tiers": [
+          {
+            "id": "standard-cn",
+            "name": "中国内地·实时API",
+            "pricing": {
+              "inputPerM": 3.0,
+              "cachePerM": 0.025,
+              "outputPerM": 6.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.20288125000000012
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.1684541736656917,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "mimo-v2-5",
@@ -2972,9 +4354,66 @@
           "confidenceUpperExact": -9.254434070243487
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "标准：输入≤512K，永久五折",
+            "contextTier": "≤512K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.1,
+              "cachePerM": 0.42,
+              "outputPerM": 8.4,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.5434800000000002
+          },
+          {
+            "id": "standard-long",
+            "name": "标准：输入>512K，永久五折",
+            "contextTier": ">512K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 4.2,
+              "cachePerM": 0.84,
+              "outputPerM": 16.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.0869600000000004
+          },
+          {
+            "id": "priority-short",
+            "name": "优先：输入≤512K，永久五折",
+            "contextTier": "≤512K",
+            "serviceTier": "优先",
+            "pricing": {
+              "inputPerM": 3.15,
+              "cachePerM": 0.63,
+              "outputPerM": 12.6,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.8152200000000001
+          },
+          {
+            "id": "priority-long",
+            "name": "优先：输入>512K，永久五折",
+            "contextTier": ">512K",
+            "serviceTier": "优先",
+            "pricing": {
+              "inputPerM": 6.3,
+              "cachePerM": 1.26,
+              "outputPerM": 25.2,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.6304400000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.8872884187551222,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "muse-spark-1-1",
@@ -3014,9 +4453,27 @@
           "confidenceUpperExact": -8.401430677545548
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 1.25,
+              "cacheWritePerM": null,
+              "cachePerM": 0.15,
+              "outputPerM": 4.25,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.53153
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "muse-spark-1-2",
@@ -3056,9 +4513,40 @@
           "confidenceUpperExact": -7.811101863915263
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 1.25,
+              "cacheWritePerM": null,
+              "cachePerM": 0.15,
+              "outputPerM": 4.25,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.53153
+          },
+          {
+            "id": "contributor",
+            "name": "Contributor（内容可用于训练）",
+            "serviceTier": "Contributor",
+            "pricing": {
+              "inputPerM": 0.1,
+              "cacheWritePerM": null,
+              "cachePerM": 0.002,
+              "outputPerM": 0.2,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.05348540000000003
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "muse-spark-1-3",
@@ -3102,9 +4590,40 @@
           "confidenceUpperExact": 2.182705985169754
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 1.25,
+              "cacheWritePerM": null,
+              "cachePerM": 0.15,
+              "outputPerM": 4.25,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.53153
+          },
+          {
+            "id": "contributor",
+            "name": "Contributor（内容可用于训练）",
+            "serviceTier": "Contributor",
+            "pricing": {
+              "inputPerM": 0.1,
+              "cacheWritePerM": null,
+              "cachePerM": 0.002,
+              "outputPerM": 0.2,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.05348540000000003
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.87932259404153,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "nemotron-3-ultra",
@@ -3267,9 +4786,50 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·实时推理",
+            "contextTier": "≤128K",
+            "pricing": {
+              "inputPerM": 0.8,
+              "cachePerM": null,
+              "outputPerM": 4.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          },
+          {
+            "id": "standard-cn-2",
+            "name": "中国内地·实时推理",
+            "contextTier": "128K<输入≤256K",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": null,
+              "outputPerM": 12.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          },
+          {
+            "id": "standard-cn-3",
+            "name": "中国内地·实时推理",
+            "contextTier": ">256K",
+            "pricing": {
+              "inputPerM": 4.0,
+              "cachePerM": null,
+              "outputPerM": 24.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-6-flash",
@@ -3291,9 +4851,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·显式缓存5分钟",
+            "contextTier": "≤256K",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 1.2,
+              "cacheWritePerM": 1.5,
+              "cachePerM": 0.12,
+              "outputPerM": 7.2,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.22405500000000006
+          },
+          {
+            "id": "standard-cn-2",
+            "name": "中国内地·显式缓存5分钟（模型上限1M）",
+            "contextTier": ">256K",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.8,
+              "cacheWritePerM": 6.0,
+              "cachePerM": 0.48,
+              "outputPerM": 28.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.8962200000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-6-max-preview",
@@ -3337,9 +4930,42 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·显式缓存5分钟",
+            "contextTier": "≤256K",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.2,
+              "outputPerM": 12.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.37342500000000006
+          },
+          {
+            "id": "standard-cn-2",
+            "name": "中国内地·显式缓存5分钟（模型上限1M）",
+            "contextTier": ">256K",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.8,
+              "outputPerM": 48.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.4937000000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-7-flash",
@@ -3361,9 +4987,50 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "≤32K",
+            "pricing": {
+              "inputPerM": 0.2,
+              "cachePerM": 0.04,
+              "outputPerM": 0.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.051760000000000014
+          },
+          {
+            "id": "standard-cn-2",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "32K<输入≤256K",
+            "pricing": {
+              "inputPerM": 0.6,
+              "cachePerM": 0.12,
+              "outputPerM": 2.4,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.15528000000000003
+          },
+          {
+            "id": "standard-cn-3",
+            "name": "中国内地·隐式缓存（模型上限1M）",
+            "contextTier": ">256K",
+            "pricing": {
+              "inputPerM": 1.2,
+              "cachePerM": 0.24,
+              "outputPerM": 4.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.31056000000000006
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-7-max",
@@ -3392,9 +5059,26 @@
           "confidenceUpperExact": -7.142787748760977
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "≤1M",
+            "pricing": {
+              "inputPerM": 12.0,
+              "cachePerM": 2.4,
+              "outputPerM": 36.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 3.0456000000000003
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-7-plus",
@@ -3425,9 +5109,38 @@
           "confidenceUpperExact": -7.528654575299957
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·隐式缓存（当前限时8折）",
+            "contextTier": "≤256K",
+            "pricing": {
+              "inputPerM": 1.6,
+              "cachePerM": 0.32,
+              "outputPerM": 6.4,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.4140800000000001
+          },
+          {
+            "id": "standard-cn-2",
+            "name": "中国内地·隐式缓存（当前限时8折）（模型上限1M）",
+            "contextTier": ">256K",
+            "pricing": {
+              "inputPerM": 4.8,
+              "cachePerM": 0.96,
+              "outputPerM": 19.2,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.2422400000000002
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-8-27b",
@@ -3471,9 +5184,26 @@
           "confidenceUpperExact": -4.524658236226415
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "≤1M",
+            "pricing": {
+              "inputPerM": 3.0,
+              "cachePerM": 0.6,
+              "outputPerM": 12.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.7764
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.0617460439558832,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-8-flash-next",
@@ -3558,9 +5288,26 @@
           "confidenceUpperExact": -0.27798440633047444
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "≤1M",
+            "pricing": {
+              "inputPerM": 12.0,
+              "cachePerM": 1.5,
+              "outputPerM": 36.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.1948750000000006
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-8-max-0902",
@@ -3587,9 +5334,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·实时推理",
+            "contextTier": "≤1M",
+            "pricing": {
+              "inputPerM": 12.0,
+              "cachePerM": null,
+              "outputPerM": 36.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.6489997628442847,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen3-6-35b-a3b",
@@ -3611,9 +5375,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·实时推理",
+            "contextTier": "≤256K",
+            "pricing": {
+              "inputPerM": 1.8,
+              "cachePerM": null,
+              "outputPerM": 10.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "sensenova-6-7-flash-lite",
@@ -3663,9 +5444,25 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 0.7,
+              "cachePerM": 0.14,
+              "outputPerM": 2.1,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.17766000000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "step-3-5-flash-2603",
@@ -3685,9 +5482,25 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 0.7,
+              "cachePerM": 0.14,
+              "outputPerM": 2.1,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.17766000000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "step-3-7-flash",
@@ -3708,9 +5521,25 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 1.35,
+              "cachePerM": 0.27,
+              "outputPerM": 8.1,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.36288000000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "step-router-v1",
@@ -4150,9 +5979,74 @@
           "confidenceUpperExact": 0.628906281411366
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-short-5m",
+            "name": "缓存5分钟",
+            "contextTier": "≤100K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.1,
+              "cacheWritePerM": 0.125,
+              "cachePerM": 0.01,
+              "outputPerM": 0.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.12356450000000002
+          },
+          {
+            "id": "standard-short-1h",
+            "name": "缓存1小时",
+            "contextTier": "≤100K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.1,
+              "cacheWritePerM": 0.2,
+              "cachePerM": 0.01,
+              "outputPerM": 0.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.14893700000000007
+          },
+          {
+            "id": "standard-long-5m",
+            "name": "缓存5分钟",
+            "contextTier": ">100K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.5,
+              "cacheWritePerM": 0.625,
+              "cachePerM": 0.05,
+              "outputPerM": 2.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.6178225
+          },
+          {
+            "id": "standard-long-1h",
+            "name": "缓存1小时",
+            "contextTier": ">100K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 0.5,
+              "cacheWritePerM": 1.0,
+              "cachePerM": 0.05,
+              "outputPerM": 2.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.7446850000000003
+          }
+        ]
+      },
       "tokenConsumptionRate": 2.1807552931407037,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "kimi-k2-8-preview",
@@ -4219,9 +6113,25 @@
           "confidenceUpperExact": -3.7397251537073988
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 7.0,
+              "cachePerM": 0.7,
+              "outputPerM": 20.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.1099250000000005
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.095105559398057,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "longcat-2-5-preview",
@@ -4287,9 +6197,40 @@
           "confidenceUpperExact": 2.818868652532654
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://docs.x.ai/developers/pricing",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "输入少于200K",
+            "contextTier": "≤199.999K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.5,
+              "outputPerM": 6.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 4.09445
+          },
+          {
+            "id": "standard-long",
+            "name": "输入从200K起",
+            "contextTier": ">199.999K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 4.0,
+              "cachePerM": 1.0,
+              "outputPerM": 12.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 8.1889
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.0088085947111936,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "mistral-large-4",
@@ -4555,9 +6496,26 @@
           "confidenceUpperExact": 11.205088397475311
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "活动价至2026年11月30日",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.6593700000000007
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.1230461245623418,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "doubao-seed-2-1-pro-0915",
@@ -4603,9 +6561,25 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准（缓存存储当前限时免费）",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.57,
+              "outputPerM": 7.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.6732925
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "doubao-seed-2-1-lite",
@@ -4690,9 +6664,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "≤1M",
+            "pricing": {
+              "inputPerM": 0.8,
+              "cachePerM": 0.1,
+              "outputPerM": 2.7,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.14782500000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "gpt-5-4-nano",
@@ -4713,9 +6704,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-5.4-nano",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.2,
+              "cachePerM": 0.02,
+              "outputPerM": 1.25,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.23871400000000007
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "mai-code-1-1-flash",
@@ -4836,9 +6844,38 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·实时推理",
+            "contextTier": "≤128K",
+            "pricing": {
+              "inputPerM": 1.2,
+              "cachePerM": null,
+              "outputPerM": 7.2,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          },
+          {
+            "id": "standard-cn-2",
+            "name": "中国内地·实时推理",
+            "contextTier": ">128K",
+            "pricing": {
+              "inputPerM": 3.0,
+              "cachePerM": null,
+              "outputPerM": 18.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "qwen-3-5-35b-a3b",
@@ -4859,9 +6896,38 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·实时推理",
+            "contextTier": "≤128K",
+            "pricing": {
+              "inputPerM": 0.4,
+              "cachePerM": null,
+              "outputPerM": 3.2,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          },
+          {
+            "id": "standard-cn-2",
+            "name": "中国内地·实时推理",
+            "contextTier": ">128K",
+            "pricing": {
+              "inputPerM": 1.6,
+              "cachePerM": null,
+              "outputPerM": 12.8,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": null
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "glm-4-7-flash",
@@ -4881,9 +6947,25 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准（缓存存储当前限时免费）",
+            "pricing": {
+              "inputPerM": 0.0,
+              "cachePerM": 0.0,
+              "outputPerM": 0.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.0
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "composer-2-5",
@@ -5151,9 +7233,27 @@
           "confidenceUpperExact": 1.6007274768595732
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": null,
+              "cachePerM": 0.2,
+              "outputPerM": 20.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.3187400000000014
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.9270870359553861,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "minimax-m3-1-flash",
@@ -5302,9 +7402,25 @@
           "confidenceUpperExact": 7.290574112153095
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准（5折至2026-12-31 23:59:59北京时间）",
+            "pricing": {
+              "inputPerM": 3.0,
+              "cachePerM": 0.15,
+              "outputPerM": 9.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.3360375000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.7533236485238197,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "mimo-v2-6-flash-rl",
@@ -5422,9 +7538,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn",
+        "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "tiers": [
+          {
+            "id": "standard-cn",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "≤1M",
+            "pricing": {
+              "inputPerM": 0.8,
+              "cachePerM": 0.1,
+              "outputPerM": 2.7,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.14782500000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "claude-fable-5-2",
@@ -5467,9 +7600,70 @@
           "confidenceUpperExact": 30.44373822056684
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-5m",
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "tiers": [
+          {
+            "id": "standard-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.2,
+              "outputPerM": 40.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 6.028540000000002
+          },
+          {
+            "id": "standard-1h",
+            "name": "缓存1小时",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 16.0,
+              "cachePerM": 0.2,
+              "outputPerM": 40.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 8.058340000000005
+          },
+          {
+            "id": "fast-5m",
+            "name": "缓存5分钟",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 16.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.4,
+              "outputPerM": 80.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 12.057080000000004
+          },
+          {
+            "id": "fast-1h",
+            "name": "缓存1小时",
+            "serviceTier": "高速",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 16.0,
+              "cacheWritePerM": 32.0,
+              "cachePerM": 0.4,
+              "outputPerM": 80.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 16.11668000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 2.642160683835856,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-4-carbon",
@@ -5662,9 +7856,74 @@
           "confidenceUpperExact": 16.8155834694289
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.4,
+              "outputPerM": 40.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.314080000000002
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.4,
+              "outputPerM": 40.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 10.697080000000005
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 16.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.8,
+              "outputPerM": 60.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 13.948160000000003
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 16.0,
+              "cacheWritePerM": 40.0,
+              "cachePerM": 0.8,
+              "outputPerM": 60.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 20.71416000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.3959678572791808,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-6-2-sol",
@@ -5707,9 +7966,74 @@
           "confidenceUpperExact": 13.841471851779765
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 2.5,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.8285200000000006
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 2.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.1,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.6742700000000013
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 5.0,
+              "cachePerM": 0.2,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 3.487040000000001
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 4.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.2,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 5.178540000000003
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.3895109503944283,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "qwen-4-max",
@@ -5753,9 +8077,54 @@
           "confidenceUpperExact": 8.653381765617281
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-cn-1",
+        "sourceUrl": "https://www.aliyun.com/product/qwen",
+        "tiers": [
+          {
+            "id": "standard-cn-1",
+            "name": "中国内地·隐式缓存",
+            "contextTier": "≤1M",
+            "pricing": {
+              "inputPerM": 10.0,
+              "cachePerM": 0.5,
+              "outputPerM": 30.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.1201250000000003
+          },
+          {
+            "id": "explicit-5m",
+            "name": "中国内地·显式缓存5分钟",
+            "contextTier": "≤1M",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 12.5,
+              "cachePerM": 0.5,
+              "outputPerM": 30.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.2445000000000004
+          },
+          {
+            "id": "explicit-1h",
+            "name": "中国内地·显式缓存1小时",
+            "contextTier": "≤1M",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 10.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.5,
+              "outputPerM": 30.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 1.6176250000000008
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.0127541952657013,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "hy4-flash",
@@ -5776,9 +8145,25 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准（5折至2026-11-30 12:00:00北京时间）",
+            "pricing": {
+              "inputPerM": 0.25,
+              "cachePerM": 0.01,
+              "outputPerM": 1.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.026890000000000015
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "inkling-2-small",
@@ -5859,9 +8244,42 @@
           "confidenceUpperExact": 0.7108551814036046
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "输入不超过200K",
+            "contextTier": "≤200K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.1,
+              "cacheWritePerM": null,
+              "cachePerM": 0.004,
+              "outputPerM": 0.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.07654080000000002
+          },
+          {
+            "id": "standard-long",
+            "name": "输入超过200K",
+            "contextTier": ">200K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.3,
+              "cacheWritePerM": null,
+              "cachePerM": 0.012,
+              "outputPerM": 1.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.2296224000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.8153167808534211,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-4-neon",
@@ -6084,9 +8502,25 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准（缓存存储当前限时免费）",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.57,
+              "outputPerM": 7.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.6732925
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "ripple-65b-preview",
@@ -6251,9 +8685,40 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard-short",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard-short",
+            "name": "原厂存量用户标准价",
+            "contextTier": "≤200K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 1.25,
+              "cachePerM": 0.125,
+              "outputPerM": 10.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.5663375000000002
+          },
+          {
+            "id": "standard-long",
+            "name": "原厂存量用户标准价",
+            "contextTier": ">200K",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 2.5,
+              "cachePerM": 0.25,
+              "outputPerM": 15.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 2.9626750000000004
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "gemini-2-5-flash",
@@ -6276,9 +8741,26 @@
         "liveBench": null,
         "arena": null
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "原厂存量用户标准价",
+            "serviceTier": "标准",
+            "pricing": {
+              "inputPerM": 0.3,
+              "cachePerM": 0.03,
+              "outputPerM": 2.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 0.3793210000000001
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": false,
-      "officialPricing": null
+      "supportsDomestic": false
     },
     {
       "slug": "kimi-k2-0905",

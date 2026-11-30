@@ -400,7 +400,7 @@ test('月 Token 按同一模型关系匹配，不相加；未知订阅在范围�
   assert.deepEqual(Filters.filterPlans([plan], state), []);
   assert.equal(
     Filters.formatMonthlyTokens(plan, unrestricted({ tokenUnit: 'yi' })),
-    '1–3 亿（部分未知）'
+    '1–3 亿（部分）'
   );
   assert.equal(
     Filters.formatMonthlyTokens(plan, unrestricted({ tokenUnit: 'M', modelSlugs: ['a'] })),
@@ -427,7 +427,7 @@ test('套餐月 Token 摘要仅统计有限额度，保留模型选择、零值�
   assert.equal(summary(['a', 'b']), '0.13–2 亿');
   assert.equal(summary(['a', 'b'], 'M'), '13–200 M');
   assert.equal(summary(['a', 'b'], 'B'), '0.01–0.20 B');
-  assert.equal(summary(['a', 'b', 'c']), '0.13–2 亿（部分未知）');
+  assert.equal(summary(['a', 'b', 'c']), '0.13–2 亿（部分）');
   assert.equal(summary(['zero', 'b']), '0 亿');
   for (const slugs of [['b'], ['b', 'c'], ['c'], ['missing']]) assert.equal(summary(slugs), '未知');
   assert.equal(

@@ -77,6 +77,10 @@
     "title": "TRAE 国际版",
     "url": "/platforms/trae-intl/"
   },
+  "workbuddy": {
+    "title": "WorkBuddy CodeBuddy",
+    "url": "/platforms/workbuddy/"
+  },
   "xiaomi-mimo": {
     "title": "小米 MiMo Token Plan",
     "url": "/platforms/xiaomi-mimo/"

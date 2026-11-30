@@ -271,6 +271,14 @@
     return lower < upper ? [lower, upper, middle[3]] : null;
   }
 
+  function sameContextBoundary(left, right) {
+    // Treat <N versus ≤N as the same tier when only the endpoint Token differs.
+    return (
+      left === right ||
+      (Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) <= 1)
+    );
+  }
+
   function includesContext(reference, requested) {
     if (!reference) return true;
     const outer = contextRange(reference),
@@ -279,8 +287,8 @@
       outer &&
       inner &&
       !(outer[2] && inner[2] && outer[2] !== inner[2]) &&
-      inner[0] >= outer[0] &&
-      inner[1] <= outer[1]
+      (inner[0] >= outer[0] || sameContextBoundary(inner[0], outer[0])) &&
+      (inner[1] <= outer[1] || sameContextBoundary(inner[1], outer[1]))
     );
   }
 
@@ -288,7 +296,11 @@
     if (key === 'contextTier' && (left || right)) {
       const a = contextRange(left),
         b = contextRange(right);
-      return !!(a && b && a.every((value, index) => value === b[index]));
+      return !!(
+        a && b &&
+        sameContextBoundary(a[0], b[0]) && sameContextBoundary(a[1], b[1]) &&
+        a[2] === b[2]
+      );
     }
     const missing = key === 'serviceTier' ? '标准' : null;
     return (left ?? missing) === (right ?? missing);
@@ -400,6 +412,18 @@
       const regularFee = displayNumber(plan.monthlyPrice);
       const displayCurrency = plan.currency || '¥';
       const rate = currencyRate(displayCurrency, usdToCnyRate);
+      const referencePrice = referenceUnitPrice(referenceTier);
+      const referenceValue =
+        billingMode === 'subscription' && windows.monthly !== null && referencePrice !== null
+          ? windows.monthly * referencePrice
+          : null;
+      const officialMonthlyValueCny =
+        Number.isFinite(referenceValue) &&
+        Number.isFinite(rate) &&
+        rate > 0 &&
+        Number.isFinite(referenceValue / rate)
+          ? referenceValue
+          : null;
       const monthlyFeeCny = fee !== null && rate ? Math.round(fee * rate * 1e6) / 1e6 : null;
       const regularMonthlyFeeCny =
         regularFee !== null && rate ? Math.round(regularFee * rate * 1e6) / 1e6 : null;
@@ -422,7 +446,10 @@
         multimodal: model.multimodal,
         scores: comparisonScores(model.scores),
         tokenConsumptionRate: displayNumber(model.tokenConsumptionRate),
-        officialUnitPriceCnyPerM: referenceUnitPrice(referenceTier),
+        officialUnitPriceCnyPerM: referencePrice,
+        officialMonthlyValueCny,
+        officialMonthlyValue:
+          officialMonthlyValueCny === null ? null : officialMonthlyValueCny / rate,
         officialCacheWriteRatio: referenceTier?.cacheWriteRatio ?? null,
         officialPricingTierLabel: referenceTier
           ? [

@@ -25,7 +25,7 @@
           "type": "plan",
           "platformSlug": "workbuddy",
           "planSlug": "workbuddy-standard-renew-2026",
-          "label": "WorkBuddy · 标准版老用户保价"
+          "label": "WorkBuddy CodeBuddy · 标准版老用户保价"
         }
       ],
       "sources": [
@@ -5569,6 +5569,391 @@
       "relatedChanges": [
         "github-gemini-4-carbon-promo-end-20261201"
       ]
+    },
+    {
+      "slug": "gemini-api-argon-promo-end-20261201",
+      "title": "Gemini API Argon 优惠价结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "官方未公布具体切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "标准服务 Token 价格",
+          "before": "截至2026年11月30日，输入／缓存读取／输出为 $2／$0.10／$10 每百万 Token。",
+          "after": "2026年12月1日起，输入／缓存读取／输出为 $4／$0.20／$20 每百万 Token。"
+        }
+      ],
+      "audience": "适用于 Gemini Developer API 付费标准服务的 Gemini 4 Argon 模型 Token 计费；其他平台计费规则独立。官方未公布切换时刻和时区。",
+      "summary": "Gemini Developer API 的 Argon 标准服务价格将于12月1日调整，输入／缓存读取／输出从 $2／$0.10／$10 变为 $4／$0.20／$20 每百万 Token。切换时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "gemini-4-argon",
+          "label": "Gemini 4 Argon"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "gemini-api-flash-36-38-promo-end-20270101",
+      "title": "Gemini API 3.6 和 3.8 Flash 优惠价结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-01",
+        "description": "官方未公布具体切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "标准服务 Token 价格",
+          "before": "截至2026年12月31日，两款模型输入／缓存读取／输出均为 $0.75／$0.075／$3.75 每百万 Token；显式缓存存储 $0.50 每百万 Token 每小时。",
+          "after": "2027年1月1日起，均为 $1.50／$0.15／$7.50 每百万 Token；显式缓存存储 $1 每百万 Token 每小时。"
+        }
+      ],
+      "audience": "适用于 Gemini Developer API 付费标准服务的 Gemini 3.6 Flash 和 3.8 Flash；其他平台计费规则独立。官方未公布切换时刻和时区。",
+      "summary": "Gemini Developer API 的 3.6 和 3.8 Flash 标准服务优惠价计划于2027年1月1日结束，Token 和显式缓存存储价格均将调整。切换时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "gemini-3-6-flash",
+          "label": "Gemini-3.6-Flash"
+        },
+        {
+          "type": "model",
+          "modelSlug": "gemini-3-8-flash",
+          "label": "Gemini-3.8-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "gemini-api-2-5-pro-reroute-20261201",
+      "title": "Gemini API 2.5 Pro 请求将转路由",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "官方未公布具体切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "other",
+          "label": "原模型 API 请求",
+          "before": "Gemini Developer API 的 2.5 Pro 已标记弃用，目前仍按该模型的价格表计费。",
+          "after": "2026年12月1日起，该 API 型号请求将自动转至 3.8 Flash，按目标模型价格计费。"
+        }
+      ],
+      "audience": "适用于 Gemini Developer API；其他平台的模型支持和价格由各平台自行决定。官方未公布切换时刻和时区。",
+      "summary": "Gemini Developer API 计划从12月1日起将 2.5 Pro 请求自动转到 3.8 Flash 并按新模型价格计费。切换时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "gemini-2-5-pro",
+          "label": "Gemini 2.5 Pro"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "gemini-api-2-5-flash-reroute-20261201",
+      "title": "Gemini API 2.5 Flash 请求将转路由",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "官方未公布具体切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "other",
+          "label": "原模型 API 请求",
+          "before": "Gemini Developer API 的 2.5 Flash 已标记弃用，目前仍按该模型的价格表计费。",
+          "after": "2026年12月1日起，该 API 型号请求将自动转至 3.5 Flash-Lite，按目标模型价格计费。"
+        }
+      ],
+      "audience": "适用于 Gemini Developer API；其他平台的模型支持和价格由各平台自行决定。官方未公布切换时刻和时区。",
+      "summary": "Gemini Developer API 计划从12月1日起将 2.5 Flash 请求自动转到 3.5 Flash-Lite 并按新模型价格计费。切换时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "gemini-2-5-flash",
+          "label": "Gemini 2.5 Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "claude-sonnet-4-5-retirement-20261130",
+      "title": "Claude Sonnet 4.5 计划退役",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-30",
+        "description": "官方未公布具体切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "other",
+          "label": "原厂模型服务",
+          "before": "Claude Sonnet 4.5 已标记弃用，目前仍可使用。",
+          "after": "计划于2026-11-30退役，退役后原厂服务的模型请求将失败；官方建议迁移至 Sonnet 5.5。"
+        }
+      ],
+      "audience": "适用于 Claude API 和 Anthropic 运营的相关服务；合作伙伴运营平台自行制定时间，不代表第三方平台同步变更。官方未公布具体时刻和时区。",
+      "announcedOn": "2026-09-30",
+      "summary": "Claude Sonnet 4.5 计划于2026-11-30在 Anthropic 运营的服务中退役；其他平台时间可能不同。具体时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "claude-sonnet-4-5",
+          "label": "Claude Sonnet 4.5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "claude-opus-4-5-retirement-20270122",
+      "title": "Claude Opus 4.5 计划退役",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-22",
+        "description": "官方未公布具体切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "other",
+          "label": "原厂模型服务",
+          "before": "Claude Opus 4.5 已标记弃用，目前仍可使用。",
+          "after": "计划于2027-01-22退役，退役后原厂服务的模型请求将失败；官方建议迁移至 Opus 5.5。"
+        }
+      ],
+      "audience": "适用于 Claude API 和 Anthropic 运营的相关服务；合作伙伴运营平台自行制定时间，不代表第三方平台同步变更。官方未公布具体时刻和时区。",
+      "announcedOn": "2026-11-23",
+      "summary": "Claude Opus 4.5 计划于2027-01-22在 Anthropic 运营的服务中退役；其他平台时间可能不同。具体时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "claude-opus-4-5",
+          "label": "Claude Opus 4.5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "claude-opus-4-8-fast-removal-20261130",
+      "title": "Claude Opus 4.8 Fast 模式计划移除",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-30",
+        "description": "官方未公布具体切换时刻和时区。"
+      },
+      "changes": [
+        {
+          "type": "other",
+          "label": "Fast 模式",
+          "before": "Claude Opus 4.8 Fast 模式已弃用，目前仍可按快速费率调用。",
+          "after": "计划2026年11月30日移除；移除后 Opus 4.8 带 speed: fast 的请求将报错。"
+        }
+      ],
+      "audience": "适用于 Claude API 的 Opus 4.8 Fast 模式；此公告不代表模型标准模式或其他平台同步下线。官方未公布移除时刻和时区。",
+      "summary": "Claude API 计划于11月30日移除 Opus 4.8 的 Fast 模式，移除后带 fast 参数的请求会报错；标准模式不属于此项公告。具体时刻和时区未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "claude-opus-4-8",
+          "label": "Claude Opus 4.8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "openai-api-gpt56-sol-promo-end-20261201",
+      "title": "OpenAI API GPT-5.6 Sol 优惠价结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "官方仅说明活动截至11月30日，具体时刻、时区及后续费率未公布。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "原厂API促销费率",
+          "before": "当前标准短上下文输入／缓存读取／输出为 $4／$0.40／$20 每百万 Token；写入和长上下文按对应档位收费。",
+          "after": "优惠标明截至2026年11月30日，之后的费率未公布，须以原厂届时报价为准。"
+        }
+      ],
+      "audience": "仅适用于 OpenAI 原厂 API 的 GPT-5.6 Sol 模型费率；其他平台及订阅套餐独立定价。",
+      "summary": "OpenAI API 的 GPT-5.6 Sol 优惠价标明截至11月30日；后续费率、切换时刻和时区尚未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "gpt-5-6-sol",
+          "label": "GPT-5.6-Sol"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "kimi-api-k2-retirement-dec2026",
+      "title": "Kimi 原厂 API 计划12月底下线 K2 系列",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方计划2026年12月底下线，具体日期和时刻未公布。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "原厂 API 模型服务",
+          "before": "K2 系列仅原厂存量用户可用，2026年10月31日起不向新注册用户开放。",
+          "after": "计划2026年12月底下线；具体日期和时刻尚未公布。"
+        }
+      ],
+      "audience": "适用于月之暗面原厂 API 的 K2 系列，包括 Kimi K2.7 Code 和 Highspeed。自2026年10月31日起不向新注册用户开放；其他平台及订阅套餐的支持情况独立。",
+      "summary": "月之暗面原厂 API 计划于2026年12月底下线 K2 系列，包括 Kimi K2.7 Code 和 Highspeed，具体日期与时刻未公布。K2 系列自10月31日起不向新注册用户开放；其他平台和订阅套餐独立安排。",
+      "archiveOn": "2027-02-28",
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "kimi-k2-7-code",
+          "label": "Kimi-K2.7-Code"
+        },
+        {
+          "type": "model",
+          "modelSlug": "kimi-k2-7-code-highspeed",
+          "label": "Kimi-K2.7-Code-HighSpeed"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.kimi.com/docs/pricing/chat"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tokenhub-api-hy4-flash-promo-end-20261130",
+      "title": "Hy4 Flash 原厂 API 五折优惠结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-30",
+        "description": "北京时间12:00:00结束。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "在线推理按量 Token 价格",
+          "before": "输入／缓存读取／输出为 ¥0.25／¥0.01／¥1 每百万 Token。",
+          "after": "2026年11月30日12:00:00（北京时间）起，恢复为 ¥0.50／¥0.02／¥2 每百万 Token。"
+        }
+      ],
+      "audience": "适用于腾讯云 TokenHub 在线推理按量 API 的 Hy4 Flash，优惠于2026年11月30日12:00:00（北京时间）结束；订阅套餐与其他平台独立计费。",
+      "summary": "腾讯云 TokenHub 的 Hy4 Flash 按量 API 五折优惠于2026年11月30日12:00:00（北京时间）结束，输入／缓存读取／输出由 ¥0.25／¥0.01／¥1 恢复为 ¥0.50／¥0.02／¥2 每百万 Token；其他平台与订阅套餐独立计费。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "hy4-flash",
+          "label": "Hy4-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/130055"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tokenhub-api-hy4-promo-end-20261231",
+      "title": "Hy4 原厂 API 五折优惠结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "北京时间23:59:59结束，随后恢复刊例价。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "在线推理按量 Token 价格",
+          "before": "截至2026年12月31日23:59:59（北京时间），输入／缓存读取／输出为 ¥3／¥0.15／¥9 每百万 Token。",
+          "after": "优惠结束后恢复为 ¥6／¥0.30／¥18 每百万 Token。"
+        }
+      ],
+      "audience": "适用于腾讯云 TokenHub 在线推理按量 API 的 Hy4 正式版，优惠截至2026年12月31日23:59:59（北京时间）；Hy4 Preview、订阅套餐与其他平台独立计费。",
+      "summary": "腾讯云 TokenHub 的 Hy4 正式版按量 API 五折优惠截至2026年12月31日23:59:59（北京时间），结束后输入／缓存读取／输出由 ¥3／¥0.15／¥9 恢复为 ¥6／¥0.30／¥18 每百万 Token；Hy4 Preview、订阅套餐与其他平台独立计费。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "hy4",
+          "label": "Hy4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/130055"
+        }
+      ],
+      "relatedChanges": []
     }
   ]
 }

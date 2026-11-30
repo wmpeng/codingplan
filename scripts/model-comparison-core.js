@@ -46,6 +46,7 @@
     { key: 'plan', label: '套餐', sortable: false },
     { key: 'price', label: '首月价格' },
     { key: 'model', label: '模型' },
+    { key: 'officialMonthlyValue', label: '官方等值' },
     { key: 'valueMultiple', label: '价值倍数' },
     { key: 'unitPriceVisual', label: '单价对比', sortable: false },
     { key: 'unitPriceCnyPerM', label: '综合单价' },
@@ -476,6 +477,7 @@
 
   function comparisonSortValue(point, key, options) {
     if (key === 'price') return subscriptionPriceForBasis(point, options?.priceBasis).cny;
+    if (key === 'officialMonthlyValue') return finiteNonnegative(point.officialMonthlyValueCny);
     if (key === 'priceIndexCnyPerM') return priceIndexCnyPerM(point);
     if (key === 'valueMultiple') return EntityData.comparisonValueMultiple(point);
     if (Scores.keys.includes(key)) return getPointScore(point, key);
@@ -518,7 +520,12 @@
     return COMPARISON_TABLE_COLUMNS.filter(
       (column) =>
         compact ||
-        !['valueMultiple', 'tokenConsumptionRate', 'priceIndexCnyPerM'].includes(column.key)
+        ![
+          'officialMonthlyValue',
+          'valueMultiple',
+          'tokenConsumptionRate',
+          'priceIndexCnyPerM',
+        ].includes(column.key)
     );
   }
 
@@ -553,17 +560,19 @@
               ? `<span class="usage-table-heading"><span>${column.label}</span><small>${column.hint}</small></span>`
               : column.label;
         const helpText =
-          column.key === 'valueMultiple'
-            ? '价值倍数 = 对应官方档位综合参考价 ÷ 当前口径综合单价。例如5×表示按官方参考价折算的用量价值为实际花费的5倍。按时段、上下文和服务档匹配，未指定条件沿用默认档；无法对应时显示“—”。两者按统一的输入、输出和缓存比例估算；同一套餐各模型的共享额度不能相加。参考价或单价未知、单价为零时显示“—”。'
-            : column.key === 'tokenConsumptionRate'
-              ? '该模型比平均多或少消耗多少输出 Token：正数为多，负数为少，0% 为平均。基于本站模型的 AA 评测（含思考与答案），不代表完成质量。'
-              : column.key === 'priceIndexCnyPerM'
-                ? '价格指数 = 当前口径综合单价 × token消耗倍率。例如 +50% 对应 1.5 倍，-20% 对应 0.8 倍。数值越低，考虑 Token 消耗后的参考成本越低；不代表实际账单或完成质量。单价或消耗倍率未知时显示“—”。'
-                : column.key === 'unitPriceVisual'
-                  ? '横条按当前结果比较，并跟随上方坐标轴的对数或线性尺度；条越短，综合单价越低。线性尺度下，条长与单价成正比。'
-                  : ['fiveHourTokenInM', 'weeklyTokenInM', 'monthlyTokenInM'].includes(column.key)
-                    ? '按量 API 没有周期额度时显示“—”；订阅的未知额度不表示零。'
-                    : '';
+          column.key === 'officialMonthlyValue'
+            ? '官方等值 = 月 Token 参考额度 × 对应官方档位综合参考价，按套餐币种显示。按统一输入、输出和缓存比例估算，不代表可兑现余额；同一套餐各模型的共享额度不能相加。月额度不变时，首月或每月价格切换不改变官方等值。跨币种排序统一折算人民币；按量 API 无固定月额度、参考价或额度未知时显示“—”。'
+            : column.key === 'valueMultiple'
+              ? '价值倍数 = 对应官方档位综合参考价 ÷ 当前口径综合单价。例如5×表示按官方参考价折算的用量价值为实际花费的5倍。按时段、上下文和服务档匹配，未指定条件沿用默认档；无法对应时显示“—”。两者按统一的输入、输出和缓存比例估算；同一套餐各模型的共享额度不能相加。参考价或单价未知、单价为零时显示“—”。'
+              : column.key === 'tokenConsumptionRate'
+                ? '该模型比平均多或少消耗多少输出 Token：正数为多，负数为少，0% 为平均。基于本站模型的 AA 评测（含思考与答案），不代表完成质量。'
+                : column.key === 'priceIndexCnyPerM'
+                  ? '价格指数 = 当前口径综合单价 × token消耗倍率。例如 +50% 对应 1.5 倍，-20% 对应 0.8 倍。数值越低，考虑 Token 消耗后的参考成本越低；不代表实际账单或完成质量。单价或消耗倍率未知时显示“—”。'
+                  : column.key === 'unitPriceVisual'
+                    ? '横条按当前结果比较，并跟随上方坐标轴的对数或线性尺度；条越短，综合单价越低。线性尺度下，条长与单价成正比。'
+                    : ['fiveHourTokenInM', 'weeklyTokenInM', 'monthlyTokenInM'].includes(column.key)
+                      ? '按量 API 没有周期额度时显示“—”；订阅的未知额度不表示零。'
+                      : '';
         const help = helpText
           ? Help.html(`${tableName}-${column.key}-help`, `${column.label}说明`, helpText)
           : '';
@@ -687,7 +696,8 @@
       `<td class="numeric"${compact ? ' data-comparison-col="price"' : ''}>${price}${notice('price')}</td>` +
       `<td class="usage-table-model"${compact ? ' data-comparison-col="model"' : ''}>${point.modelSlug ? `<a class="price-chart-model-link" href="/models/?q=${encodeURIComponent(point.modelSlug)}">${escapeHtml(point.relationLabel || point.modelName)}</a>` : escapeHtml(point.relationLabel || point.modelName)}${notice('models')}</td>` +
       (compact
-        ? `<td class="numeric" data-comparison-col="valueMultiple">${valueMultipleHtml}</td>`
+        ? `<td class="numeric" data-comparison-col="officialMonthlyValue">${Numbers.monthlyFee(point.officialMonthlyValue, currencySymbol(point.originalCurrency), '—')}</td>` +
+          `<td class="numeric" data-comparison-col="valueMultiple">${valueMultipleHtml}</td>`
         : '') +
       `<td class="usage-table-price-visual">${unitPriceVisualHtml(point, tokenUnit, visualOptions)}</td>` +
       `<td class="numeric usage-table-unit-price">${unitPrice}</td>` +

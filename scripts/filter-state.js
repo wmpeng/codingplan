@@ -368,7 +368,7 @@
     return (
       text +
       (values.length + rows.filter((row) => row.value === 'unlimited').length < rows.length
-        ? '（部分未知）'
+        ? '（部分）'
         : '')
     );
   }

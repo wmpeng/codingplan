@@ -4079,7 +4079,7 @@
           "slug": "opencode-go--qwen-3-7-plus",
           "modelSlug": "qwen-3-7-plus",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">256K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -4351,7 +4351,7 @@
           "slug": "opencode-go--grok-4-7",
           "modelSlug": "grok-4-7",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">200K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -4413,7 +4413,7 @@
           "slug": "opencode-go--gpt-6-luna",
           "modelSlug": "gpt-6-luna",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -4477,7 +4477,7 @@
           "slug": "opencode-go--gpt-5-6-luna",
           "modelSlug": "gpt-5-6-luna",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -4541,7 +4541,7 @@
           "slug": "opencode-go--claude-haiku-5-5",
           "modelSlug": "claude-haiku-5-5",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">100K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -5263,7 +5263,7 @@
           "slug": "opencode-go-plus--qwen-3-7-plus",
           "modelSlug": "qwen-3-7-plus",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">256K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -5535,7 +5535,7 @@
           "slug": "opencode-go-plus--grok-4-7",
           "modelSlug": "grok-4-7",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">200K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -5597,7 +5597,7 @@
           "slug": "opencode-go-plus--gpt-6-luna",
           "modelSlug": "gpt-6-luna",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -5661,7 +5661,7 @@
           "slug": "opencode-go-plus--gpt-5-6-luna",
           "modelSlug": "gpt-5-6-luna",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -5725,7 +5725,7 @@
           "slug": "opencode-go-plus--claude-haiku-5-5",
           "modelSlug": "claude-haiku-5-5",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">100K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -6449,7 +6449,7 @@
           "slug": "opencode-go-teams--qwen-3-7-plus",
           "modelSlug": "qwen-3-7-plus",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">256K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -6721,7 +6721,7 @@
           "slug": "opencode-go-teams--grok-4-7",
           "modelSlug": "grok-4-7",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">200K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -6783,7 +6783,7 @@
           "slug": "opencode-go-teams--gpt-6-luna",
           "modelSlug": "gpt-6-luna",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -6847,7 +6847,7 @@
           "slug": "opencode-go-teams--gpt-5-6-luna",
           "modelSlug": "gpt-5-6-luna",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -6911,7 +6911,7 @@
           "slug": "opencode-go-teams--claude-haiku-5-5",
           "modelSlug": "claude-haiku-5-5",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": ">100K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -37346,6 +37346,12 @@
       ],
       "note": "• 连续包月7折，单次月付99元；当前加赠积分活动起止日期未公布，常规2000积分/月，活动实得4000积分/月。",
       "featured": false,
+      "quota": {
+        "fiveHours": "unlimited",
+        "weekly": "unlimited",
+        "monthly": 4000,
+        "unit": "积分"
+      },
       "planStatus": "open",
       "planModels": [
         {
@@ -37380,12 +37386,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 69.50412074485648,
+            "unitPriceCnyPerM": 1.007134530295892
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 191.46779602515653,
+            "cachePerM": 47.262496747951104,
+            "outputPerM": 670.029337016874,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 191.47 积分/M Token、缓存读取 47.26 积分/M Token、输出 670.03 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-standard--glm-5-3-flash",
@@ -37393,12 +37408,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 641.9272265027992,
+            "unitPriceCnyPerM": 0.10904662882326703
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 17.69779817887537,
+            "cachePerM": 5.335229482672997,
+            "outputPerM": 61.5289609724832,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 17.70 积分/M Token、缓存读取 5.34 积分/M Token、输出 61.53 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-standard--glm-5-2",
@@ -37406,12 +37430,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 68.61690853416735,
+            "unitPriceCnyPerM": 1.020156714946491
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 191.1265476912112,
+            "cachePerM": 48.12732560723623,
+            "outputPerM": 658.7538295271886,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 191.13 积分/M Token、缓存读取 48.13 积分/M Token、输出 658.75 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-standard--glm-5-1",
@@ -37458,12 +37491,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 279.2745352729489,
+            "unitPriceCnyPerM": 0.25064941897257303
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 53.49783016554227,
+            "cachePerM": 11.193594204884064,
+            "outputPerM": 216.11239367749917,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 53.50 积分/M Token、缓存读取 11.19 积分/M Token、输出 216.11 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-standard--kimi-k3",
@@ -37471,12 +37513,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 40.3791400180523,
+            "unitPriceCnyPerM": 1.7335683714092254
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 578.383178242252,
+            "cachePerM": 59.19984160477634,
+            "outputPerM": 2865.567280069197,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 578.38 积分/M Token、缓存读取 59.20 积分/M Token、输出 2,865.57 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-standard--kimi-k2-7-code",
@@ -37510,12 +37561,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1315.711144750304,
+            "unitPriceCnyPerM": 0.053203167183998146
           },
-          "pricing": null,
-          "note": "平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
+          "pricing": {
+            "currency": null,
+            "inputPerM": 33.98137793277147,
+            "cachePerM": 0.7031240463248878,
+            "outputPerM": 136.99588499975366,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
         },
         {
           "slug": "workbuddy-standard--deepseek-v4-pro-0813",
@@ -37523,12 +37583,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 271.7431545393547,
+            "unitPriceCnyPerM": 0.25759618533412726
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 153.180478041352,
+            "cachePerM": 5.077025956937064,
+            "outputPerM": 459.99889014819223,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 153.18 积分/M Token、缓存读取 5.08 积分/M Token、输出 460.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-standard--kimi-k3-1-pro",
@@ -37536,12 +37605,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 62.79385811359768,
+            "unitPriceCnyPerM": 1.1147587057537698
           },
-          "pricing": null,
-          "note": "个人订阅用户优先开放，算力紧张时可能排队或限流；具体Token额度未知"
+          "pricing": {
+            "currency": null,
+            "inputPerM": 375.5969282047586,
+            "cachePerM": 37.179576789927694,
+            "outputPerM": 1974.1110665556168,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 375.60 积分/M Token、缓存读取 37.18 积分/M Token、输出 1,974.11 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；个人订阅用户优先开放，算力紧张时可能排队或限流"
         },
         {
           "slug": "workbuddy-standard--kimi-k3-1-pro--highspeed",
@@ -37555,6 +37633,195 @@
           },
           "pricing": null,
           "note": "个人订阅用户优先开放；同等智能、输出约快2–3倍，积分消耗规则与Token额度待确认"
+        },
+        {
+          "slug": "workbuddy-standard--hy4",
+          "modelSlug": "hy4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 241.00221377531204,
+            "unitPriceCnyPerM": 0.29045376348808755
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 170.20592269058696,
+            "cachePerM": 6.803682315229864,
+            "outputPerM": 339.6865102554537,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 170.21 积分/M Token、缓存读取 6.80 积分/M Token、输出 339.69 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--hy4-flash--free",
+          "modelSlug": "hy4-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "免费",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "实测零扣费；免费期和月 Token 上限未公布"
+        },
+        {
+          "slug": "workbuddy-standard--hy4-flash",
+          "modelSlug": "hy4-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 2680.473768473765,
+            "unitPriceCnyPerM": 0.026114786431899052
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 16.96862681889692,
+            "cachePerM": 0.32487072692221375,
+            "outputPerM": 68.2000543061773,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 16.97 积分/M Token、缓存读取 0.32 积分/M Token、输出 68.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 70.16529341496013,
+            "unitPriceCnyPerM": 0.9976442282656387
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 190.7591383496934,
+            "cachePerM": 46.744888846532334,
+            "outputPerM": 666.473660019482,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 190.76 积分/M Token、缓存读取 46.74 积分/M Token、输出 666.47 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--space-bunny",
+          "modelSlug": "space-bunny",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 880.8746637924954,
+            "unitPriceCnyPerM": 0.07946646995001964
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 17.906838826012955,
+            "cachePerM": 3.4867234101289455,
+            "outputPerM": 70.85012099651851,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 17.91 积分/M Token、缓存读取 3.49 积分/M Token、输出 70.85 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--minimax-m3-1-flash",
+          "modelSlug": "minimax-m3-1-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 733.7639991263643,
+            "unitPriceCnyPerM": 0.09539852061881417
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 34.080168241851176,
+            "cachePerM": 3.2687239976437725,
+            "outputPerM": 133.21886131118703,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 34.08 积分/M Token、缓存读取 3.27 积分/M Token、输出 133.22 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 68.25414168000816,
+            "unitPriceCnyPerM": 1.0255787894627237
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 188.33540305346338,
+            "cachePerM": 47.8737124542879,
+            "outputPerM": 796.4378511374675,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 188.34 积分/M Token、缓存读取 47.87 积分/M Token、输出 796.44 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--step-5-preview",
+          "modelSlug": "step-5-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 176.13346432335786,
+            "unitPriceCnyPerM": 0.39742589671369444
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 142.65166692204622,
+            "cachePerM": 14.368680221357522,
+            "outputPerM": 406.22716643450747,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 142.65 积分/M Token、缓存读取 14.37 积分/M Token、输出 406.23 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--mimo-v2-6-pro",
+          "modelSlug": "mimo-v2-6-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 581.3165172982832,
+            "unitPriceCnyPerM": 0.120416327279553
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 102.14245089049663,
+            "cachePerM": 0.8226812566681474,
+            "outputPerM": 204.34131954704998,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 102.14 积分/M Token、缓存读取 0.82 积分/M Token、输出 204.34 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         }
       ]
     },
@@ -37577,6 +37844,12 @@
       ],
       "note": "• 连续包月7折，单次月付199元；当前加赠积分活动起止日期未公布，常规4000积分/月，活动实得9000积分/月。",
       "featured": false,
+      "quota": {
+        "fiveHours": "unlimited",
+        "weekly": "unlimited",
+        "monthly": 9000,
+        "unit": "积分"
+      },
       "planStatus": "open",
       "planModels": [
         {
@@ -37611,12 +37884,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 156.38427167592707,
+            "unitPriceCnyPerM": 0.8952306935963485
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 191.46779602515653,
+            "cachePerM": 47.262496747951104,
+            "outputPerM": 670.029337016874,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 191.47 积分/M Token、缓存读取 47.26 积分/M Token、输出 670.03 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-advanced--glm-5-3-flash",
@@ -37624,12 +37906,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1444.3362596312982,
+            "unitPriceCnyPerM": 0.09693033673179291
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 17.69779817887537,
+            "cachePerM": 5.335229482672997,
+            "outputPerM": 61.5289609724832,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 17.70 积分/M Token、缓存读取 5.34 积分/M Token、输出 61.53 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-advanced--glm-5-2",
@@ -37637,12 +37928,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 154.38804420187654,
+            "unitPriceCnyPerM": 0.9068059688413252
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 191.1265476912112,
+            "cachePerM": 48.12732560723623,
+            "outputPerM": 658.7538295271886,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 191.13 积分/M Token、缓存读取 48.13 积分/M Token、输出 658.75 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-advanced--glm-5-1",
@@ -37689,12 +37989,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 628.3677043641352,
+            "unitPriceCnyPerM": 0.22279948353117598
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 53.49783016554227,
+            "cachePerM": 11.193594204884064,
+            "outputPerM": 216.11239367749917,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 53.50 积分/M Token、缓存读取 11.19 积分/M Token、输出 216.11 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-advanced--kimi-k3",
@@ -37702,12 +38011,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 90.85306504061766,
+            "unitPriceCnyPerM": 1.5409496634748672
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 578.383178242252,
+            "cachePerM": 59.19984160477634,
+            "outputPerM": 2865.567280069197,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 578.38 积分/M Token、缓存读取 59.20 积分/M Token、输出 2,865.57 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-advanced--kimi-k2-7-code",
@@ -37741,12 +38059,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 2960.350075688184,
+            "unitPriceCnyPerM": 0.0472917041635539
           },
-          "pricing": null,
-          "note": "平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
+          "pricing": {
+            "currency": null,
+            "inputPerM": 33.98137793277147,
+            "cachePerM": 0.7031240463248878,
+            "outputPerM": 136.99588499975366,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
         },
         {
           "slug": "workbuddy-advanced--deepseek-v4-pro-0813",
@@ -37754,12 +38081,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 611.4220977135479,
+            "unitPriceCnyPerM": 0.22897438696366873
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 153.180478041352,
+            "cachePerM": 5.077025956937064,
+            "outputPerM": 459.99889014819223,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 153.18 积分/M Token、缓存读取 5.08 积分/M Token、输出 460.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-advanced--kimi-k3-1-pro",
@@ -37767,12 +38103,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 141.28618075559476,
+            "unitPriceCnyPerM": 0.9908966273366844
           },
-          "pricing": null,
-          "note": "个人订阅用户优先开放，算力紧张时可能排队或限流；具体Token额度未知"
+          "pricing": {
+            "currency": null,
+            "inputPerM": 375.5969282047586,
+            "cachePerM": 37.179576789927694,
+            "outputPerM": 1974.1110665556168,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 375.60 积分/M Token、缓存读取 37.18 积分/M Token、输出 1,974.11 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；个人订阅用户优先开放，算力紧张时可能排队或限流"
         },
         {
           "slug": "workbuddy-advanced--kimi-k3-1-pro--highspeed",
@@ -37786,6 +38131,195 @@
           },
           "pricing": null,
           "note": "个人订阅用户优先开放；同等智能、输出约快2–3倍，积分消耗规则与Token额度待确认"
+        },
+        {
+          "slug": "workbuddy-advanced--hy4",
+          "modelSlug": "hy4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 542.2549809944521,
+            "unitPriceCnyPerM": 0.25818112310052227
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 170.20592269058696,
+            "cachePerM": 6.803682315229864,
+            "outputPerM": 339.6865102554537,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 170.21 积分/M Token、缓存读取 6.80 积分/M Token、输出 339.69 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--hy4-flash--free",
+          "modelSlug": "hy4-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "免费",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "实测零扣费；免费期和月 Token 上限未公布"
+        },
+        {
+          "slug": "workbuddy-advanced--hy4-flash",
+          "modelSlug": "hy4-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 6031.065979065972,
+            "unitPriceCnyPerM": 0.023213143495021377
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 16.96862681889692,
+            "cachePerM": 0.32487072692221375,
+            "outputPerM": 68.2000543061773,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 16.97 积分/M Token、缓存读取 0.32 积分/M Token、输出 68.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 157.8719101836603,
+            "unitPriceCnyPerM": 0.8867948695694565
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 190.7591383496934,
+            "cachePerM": 46.744888846532334,
+            "outputPerM": 666.473660019482,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 190.76 积分/M Token、缓存读取 46.74 积分/M Token、输出 666.47 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--space-bunny",
+          "modelSlug": "space-bunny",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1981.9679935331146,
+            "unitPriceCnyPerM": 0.07063686217779525
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 17.906838826012955,
+            "cachePerM": 3.4867234101289455,
+            "outputPerM": 70.85012099651851,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 17.91 积分/M Token、缓存读取 3.49 积分/M Token、输出 70.85 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--minimax-m3-1-flash",
+          "modelSlug": "minimax-m3-1-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1650.9689980343198,
+            "unitPriceCnyPerM": 0.08479868499450147
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 34.080168241851176,
+            "cachePerM": 3.2687239976437725,
+            "outputPerM": 133.21886131118703,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 34.08 积分/M Token、缓存读取 3.27 积分/M Token、输出 133.22 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 153.57181878001836,
+            "unitPriceCnyPerM": 0.9116255906335321
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 188.33540305346338,
+            "cachePerM": 47.8737124542879,
+            "outputPerM": 796.4378511374675,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 188.34 积分/M Token、缓存读取 47.87 积分/M Token、输出 796.44 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--step-5-preview",
+          "modelSlug": "step-5-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 396.3002947275552,
+            "unitPriceCnyPerM": 0.35326746374550616
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 142.65166692204622,
+            "cachePerM": 14.368680221357522,
+            "outputPerM": 406.22716643450747,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 142.65 积分/M Token、缓存读取 14.37 积分/M Token、输出 406.23 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--mimo-v2-6-pro",
+          "modelSlug": "mimo-v2-6-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1307.962163921137,
+            "unitPriceCnyPerM": 0.10703673535960267
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 102.14245089049663,
+            "cachePerM": 0.8226812566681474,
+            "outputPerM": 204.34131954704998,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 102.14 积分/M Token、缓存读取 0.82 积分/M Token、输出 204.34 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         }
       ]
     },
@@ -37808,6 +38342,12 @@
       ],
       "note": "• 连续包月7折，单次月付999元；当前加赠积分活动起止日期未公布，常规20000积分/月，活动实得50000积分/月。",
       "featured": false,
+      "quota": {
+        "fiveHours": "unlimited",
+        "weekly": "unlimited",
+        "monthly": 50000,
+        "unit": "积分"
+      },
       "planStatus": "open",
       "planModels": [
         {
@@ -37842,12 +38382,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 868.801509310706,
+            "unitPriceCnyPerM": 0.8057076242367136
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 191.46779602515653,
+            "cachePerM": 47.262496747951104,
+            "outputPerM": 670.029337016874,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 191.47 积分/M Token、缓存读取 47.26 积分/M Token、输出 670.03 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-flagship--glm-5-3-flash",
@@ -37855,12 +38404,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 8024.09033128499,
+            "unitPriceCnyPerM": 0.08723730305861362
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 17.69779817887537,
+            "cachePerM": 5.335229482672997,
+            "outputPerM": 61.5289609724832,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 17.70 积分/M Token、缓存读取 5.34 积分/M Token、输出 61.53 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-flagship--glm-5-2",
@@ -37868,12 +38426,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 857.711356677092,
+            "unitPriceCnyPerM": 0.8161253719571926
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 191.1265476912112,
+            "cachePerM": 48.12732560723623,
+            "outputPerM": 658.7538295271886,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 191.13 积分/M Token、缓存读取 48.13 积分/M Token、输出 658.75 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-flagship--glm-5-1",
@@ -37920,12 +38487,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 3490.931690911862,
+            "unitPriceCnyPerM": 0.2005195351780584
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 53.49783016554227,
+            "cachePerM": 11.193594204884064,
+            "outputPerM": 216.11239367749917,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 53.50 积分/M Token、缓存读取 11.19 积分/M Token、输出 216.11 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-flagship--kimi-k3",
@@ -37933,12 +38509,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 504.7392502256536,
+            "unitPriceCnyPerM": 1.3868546971273805
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 578.383178242252,
+            "cachePerM": 59.19984160477634,
+            "outputPerM": 2865.567280069197,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 578.38 积分/M Token、缓存读取 59.20 积分/M Token、输出 2,865.57 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-flagship--kimi-k2-7-code",
@@ -37972,12 +38557,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 16446.3893093788,
+            "unitPriceCnyPerM": 0.04256253374719851
           },
-          "pricing": null,
-          "note": "平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
+          "pricing": {
+            "currency": null,
+            "inputPerM": 33.98137793277147,
+            "cachePerM": 0.7031240463248878,
+            "outputPerM": 136.99588499975366,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
         },
         {
           "slug": "workbuddy-flagship--deepseek-v4-pro-0813",
@@ -37985,12 +38579,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 3396.789431741933,
+            "unitPriceCnyPerM": 0.20607694826730186
           },
-          "pricing": null,
-          "note": null
+          "pricing": {
+            "currency": null,
+            "inputPerM": 153.180478041352,
+            "cachePerM": 5.077025956937064,
+            "outputPerM": 459.99889014819223,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 153.18 积分/M Token、缓存读取 5.08 积分/M Token、输出 460.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         },
         {
           "slug": "workbuddy-flagship--kimi-k3-1-pro",
@@ -37998,12 +38601,21 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 784.923226419971,
+            "unitPriceCnyPerM": 0.8918069646030158
           },
-          "pricing": null,
-          "note": "个人订阅用户优先开放，算力紧张时可能排队或限流；具体Token额度未知"
+          "pricing": {
+            "currency": null,
+            "inputPerM": 375.5969282047586,
+            "cachePerM": 37.179576789927694,
+            "outputPerM": 1974.1110665556168,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 375.60 积分/M Token、缓存读取 37.18 积分/M Token、输出 1,974.11 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；个人订阅用户优先开放，算力紧张时可能排队或限流"
         },
         {
           "slug": "workbuddy-flagship--kimi-k3-1-pro--highspeed",
@@ -38017,6 +38629,195 @@
           },
           "pricing": null,
           "note": "个人订阅用户优先开放；同等智能、输出约快2–3倍，积分消耗规则与Token额度待确认"
+        },
+        {
+          "slug": "workbuddy-flagship--hy4",
+          "modelSlug": "hy4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 3012.5276721914006,
+            "unitPriceCnyPerM": 0.23236301079047003
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 170.20592269058696,
+            "cachePerM": 6.803682315229864,
+            "outputPerM": 339.6865102554537,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 170.21 积分/M Token、缓存读取 6.80 积分/M Token、输出 339.69 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--hy4-flash--free",
+          "modelSlug": "hy4-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "免费",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "实测零扣费；免费期和月 Token 上限未公布"
+        },
+        {
+          "slug": "workbuddy-flagship--hy4-flash",
+          "modelSlug": "hy4-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 33505.92210592207,
+            "unitPriceCnyPerM": 0.020891829145519236
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 16.96862681889692,
+            "cachePerM": 0.32487072692221375,
+            "outputPerM": 68.2000543061773,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 16.97 积分/M Token、缓存读取 0.32 积分/M Token、输出 68.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 877.0661676870017,
+            "unitPriceCnyPerM": 0.7981153826125109
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 190.7591383496934,
+            "cachePerM": 46.744888846532334,
+            "outputPerM": 666.473660019482,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 190.76 积分/M Token、缓存读取 46.74 积分/M Token、输出 666.47 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--space-bunny",
+          "modelSlug": "space-bunny",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 11010.933297406193,
+            "unitPriceCnyPerM": 0.06357317596001572
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 17.906838826012955,
+            "cachePerM": 3.4867234101289455,
+            "outputPerM": 70.85012099651851,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 17.91 积分/M Token、缓存读取 3.49 积分/M Token、输出 70.85 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--minimax-m3-1-flash",
+          "modelSlug": "minimax-m3-1-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 9172.049989079556,
+            "unitPriceCnyPerM": 0.0763188164950513
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 34.080168241851176,
+            "cachePerM": 3.2687239976437725,
+            "outputPerM": 133.21886131118703,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 34.08 积分/M Token、缓存读取 3.27 积分/M Token、输出 133.22 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 853.1767710001019,
+            "unitPriceCnyPerM": 0.820463031570179
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 188.33540305346338,
+            "cachePerM": 47.8737124542879,
+            "outputPerM": 796.4378511374675,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 188.34 积分/M Token、缓存读取 47.87 积分/M Token、输出 796.44 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--step-5-preview",
+          "modelSlug": "step-5-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 2201.668304041973,
+            "unitPriceCnyPerM": 0.3179407173709556
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 142.65166692204622,
+            "cachePerM": 14.368680221357522,
+            "outputPerM": 406.22716643450747,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 142.65 积分/M Token、缓存读取 14.37 积分/M Token、输出 406.23 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--mimo-v2-6-pro",
+          "modelSlug": "mimo-v2-6-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 7266.456466228539,
+            "unitPriceCnyPerM": 0.0963330618236424
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 102.14245089049663,
+            "cachePerM": 0.8226812566681474,
+            "outputPerM": 204.34131954704998,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 102.14 积分/M Token、缓存读取 0.82 积分/M Token、输出 204.34 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
         }
       ]
     },

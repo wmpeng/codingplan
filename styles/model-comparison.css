@@ -948,6 +948,7 @@
   --pricing-plan-width: 150px;
   --pricing-model-width: 210px;
   --pricing-visual-width: 180px;
+  --pricing-value-width: 128px;
   --pricing-score-width: 108px;
   table-layout: fixed;
   min-width: 100%;
@@ -1041,6 +1042,9 @@
 }
 .pricing-directory th[data-comparison-col='valueMultiple'] {
   width: 112px;
+}
+.pricing-directory th[data-comparison-col='officialMonthlyValue'] {
+  width: var(--pricing-value-width);
 }
 .pricing-directory .value-multiple-button {
   width: auto;
@@ -1533,7 +1537,7 @@
   width: calc(
     var(--pricing-platform-width) + var(--pricing-price-width) + var(--pricing-model-width) +
       var(--pricing-visual-width) + var(--pricing-plan-width) + 1002px + var(--extra-width) +
-      var(--pricing-score-width)
+      var(--pricing-score-width) + var(--pricing-value-width)
   );
 }
 #pricingPage.show-all-columns .usage-data-table {

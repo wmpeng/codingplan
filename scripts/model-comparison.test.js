@@ -741,7 +741,8 @@ test('unit price precedes all three usage columns and API pricing follows monthl
   const unitPriceVisualIndex = keys.indexOf('unitPriceVisual');
   const apiPricingIndex = keys.indexOf('apiPricing');
   assert.equal(unitPriceIndex, unitPriceVisualIndex + 1);
-  assert.equal(keys.indexOf('valueMultiple'), keys.indexOf('model') + 1);
+  assert.equal(keys.indexOf('officialMonthlyValue'), keys.indexOf('model') + 1);
+  assert.equal(keys.indexOf('valueMultiple'), keys.indexOf('officialMonthlyValue') + 1);
   assert.equal(keys.indexOf('tokenConsumptionRate'), unitPriceIndex + 1);
   assert.equal(keys.indexOf('priceIndexCnyPerM'), keys.indexOf('tokenConsumptionRate') + 1);
   assert.equal(keys.indexOf('fiveHourTokenInM'), keys.indexOf('priceIndexCnyPerM') + 1);
@@ -750,6 +751,46 @@ test('unit price precedes all three usage columns and API pricing follows monthl
   assert.ok(unitPriceIndex < keys.indexOf('fiveHourTokenInM'));
   assert.ok(unitPriceIndex < keys.indexOf('weeklyTokenInM'));
   assert.ok(unitPriceIndex < keys.indexOf('monthlyTokenInM'));
+});
+
+test('official monthly values display the plan currency and sort across currencies by CNY with unknown last', () => {
+  const Core = require('./model-comparison-core.js');
+  const rows = [
+    { slug: 'usd', originalCurrency: '$', officialMonthlyValue: 100, officialMonthlyValueCny: 680 },
+    { slug: 'cny', originalCurrency: '¥', officialMonthlyValue: 200, officialMonthlyValueCny: 200 },
+    {
+      slug: 'unknown',
+      originalCurrency: '$',
+      officialMonthlyValue: null,
+      officialMonthlyValueCny: null,
+    },
+    { slug: 'zero', originalCurrency: '$', officialMonthlyValue: 0, officialMonthlyValueCny: 0 },
+  ];
+  for (const [direction, expected] of [
+    ['asc', ['zero', 'cny', 'usd', 'unknown']],
+    ['desc', ['usd', 'cny', 'zero', 'unknown']],
+  ]) {
+    assert.deepEqual(
+      sortComparisonRows(rows, 'officialMonthlyValue', direction).map((p) => p.slug),
+      expected
+    );
+  }
+  for (const [row, expected] of rows.map((row, i) => [row, ['$100', '¥200', '—', '$0'][i]])) {
+    assert.ok(
+      Core.comparisonTableRowHtml(row, 'M', { compactIdentity: true }).includes(
+        `data-comparison-col="officialMonthlyValue">${expected}</td>`
+      )
+    );
+    assert.doesNotMatch(
+      Core.comparisonTableRowHtml(row, 'M'),
+      /data-comparison-col="officialMonthlyValue"/
+    );
+  }
+  assert.equal(
+    Core.comparisonTableColumns(false).some((c) => c.key === 'officialMonthlyValue'),
+    false
+  );
+  assert.match(Core.comparisonTableHeadHtml('prices', true), /官方等值 = 月 Token 参考额度/);
 });
 
 test('value multiples sort numerically with unknown and zero-price rows last and only appear in full details', () => {

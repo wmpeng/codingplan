@@ -100,6 +100,70 @@ test('value multiple uses the model default reference tier and current compariso
   assert.equal(EntityData.comparisonValueMultiple({ ...monthly, officialUnitPriceCnyPerM: 0 }), 0);
 });
 
+test('official monthly value uses the matched quote and plan currency independently of fees and price basis', () => {
+  const context = fixture();
+  context.modelBySlug.get('model-a').officialPricing = officialModel([
+    { id: 'peak', timeTier: '峰', unitPriceCnyPerM: 13.6 },
+    { id: 'valley', timeTier: '谷', unitPriceCnyPerM: 6.8 },
+  ]).officialPricing;
+  const plan = context.planBySlug.get('plan-a');
+  plan.firstMonthPrice = 5;
+  const read = (rate = 6.8, priceBasis = 'monthly') =>
+    EntityData.buildComparisonPoints(context, rate, { includeUnknown: true, priceBasis })[0];
+  const before = JSON.stringify(context.planModels);
+  const monthly = read();
+  const firstMonth = read(6.8, 'firstMonth');
+  assert.equal(monthly.officialMonthlyValueCny, 680);
+  assert.equal(monthly.officialMonthlyValue, 100);
+  assert.equal(firstMonth.officialMonthlyValue, 100);
+  assert.equal(
+    EntityData.comparisonValueMultiple(firstMonth),
+    EntityData.comparisonValueMultiple(monthly) * 2
+  );
+  assert.equal(JSON.stringify(context.planModels), before);
+  plan.currency = '¥';
+  assert.equal(read().officialMonthlyValue, 680);
+  plan.firstMonthPrice = plan.monthlyPrice = '不适用';
+  context.planModels[0].usage.unitPriceCnyPerM = null;
+  assert.equal(
+    read().officialMonthlyValue,
+    680,
+    'known quota and reference do not require a known fee'
+  );
+  assert.equal(EntityData.comparisonValueMultiple(read()), null);
+});
+
+test('official monthly value preserves zero and leaves missing quota, quote, exchange rate and API unknown', () => {
+  const context = fixture();
+  const model = context.modelBySlug.get('model-a');
+  model.officialPricing = officialModel([
+    { id: 'standard', unitPriceCnyPerM: 6.8 },
+  ]).officialPricing;
+  const relation = context.planModels[0],
+    plan = context.planBySlug.get('plan-a');
+  const read = (rate = 6.8) =>
+    EntityData.buildComparisonPoints(context, rate, { includeUnknown: true })[0];
+  relation.usage.monthlyTokenInM = 0;
+  assert.equal(read().officialMonthlyValue, 0);
+  for (const quota of ['unknown', 'unlimited', null, -1, Infinity]) {
+    relation.usage.monthlyTokenInM = quota;
+    assert.equal(read().officialMonthlyValue, null);
+  }
+  relation.usage.monthlyTokenInM = 100;
+  model.officialPricing.tiers[0].unitPriceCnyPerM = 0;
+  assert.equal(read().officialMonthlyValue, 0);
+  model.officialPricing.tiers[0].unitPriceCnyPerM = null;
+  assert.equal(read().officialMonthlyValue, null);
+  model.officialPricing.tiers[0].unitPriceCnyPerM = 6.8;
+  for (const rate of [0, -1, NaN, Infinity]) assert.equal(read(rate).officialMonthlyValue, null);
+  plan.currency = '₹';
+  assert.equal(read().officialMonthlyValue, null);
+  plan.currency = '$';
+  plan.billingMode = 'payg';
+  assert.equal(read().officialMonthlyValueCny, null);
+  assert.equal(read().officialMonthlyValue, null);
+});
+
 function officialModel(tiers, defaultTierId = tiers[0]?.id) {
   return { officialPricing: { defaultTierId, tiers } };
 }
@@ -163,6 +227,32 @@ test('official context matching requires full containment on the same axis and p
     null,
     'different applicable context tiers remain ambiguous'
   );
+});
+
+test('official context boundaries tolerate one Token without accepting wider gaps or changing axes', () => {
+  const short = { id: 'short', contextTier: '≤199.999K', unitPriceCnyPerM: 1 };
+  const long = { id: 'long', contextTier: '>199.999K', unitPriceCnyPerM: 2 };
+  const broad = { id: 'broad', contextTier: '≤1M', unitPriceCnyPerM: 3 };
+  const model = officialModel([broad, short, long]);
+  assert.equal(EntityData.officialReferenceTier(model, { contextTier: '≤200K' }), short);
+  assert.equal(EntityData.officialReferenceTier(model, { contextTier: '>200K' }), long);
+  assert.equal(
+    EntityData.officialReferenceTier(officialModel([short]), { contextTier: '≤200.001K' }),
+    null,
+    'a two-Token overrun is outside the endpoint tolerance'
+  );
+  assert.equal(
+    EntityData.officialReferenceTier(officialModel([long]), { contextTier: '>199.997K' }),
+    null,
+    'the lower endpoint uses the same one-Token limit'
+  );
+  const middle = { id: 'middle', contextTier: '32K<输入≤256K', unitPriceCnyPerM: 4 };
+  for (const contextTier of ['31.999K<输入≤256.001K', '0.032M<输入≤0.256M']) {
+    assert.equal(EntityData.officialReferenceTier(officialModel([middle]), { contextTier }), middle);
+  }
+  for (const contextTier of ['31.999K<上下文≤256K', '31.998K<输入≤256K', 'invalid']) {
+    assert.equal(EntityData.officialReferenceTier(officialModel([middle]), { contextTier }), null);
+  }
 });
 
 test('official cache options use the default when eligible and otherwise preserve array order', () => {
@@ -250,6 +340,27 @@ test('real official references distinguish DeepSeek valley, GPT long context and
     serviceTier: '高速',
   });
   assert.equal(kimi.serviceTier, '高速');
+  for (const [modelSlug, contextTier] of [
+    ['claude-haiku-5-5', '>100K'],
+    ['gpt-6-luna', '>272K'],
+    ['gpt-5-6-luna', '>272K'],
+    ['grok-4-7', '>200K'],
+    ['qwen-3-7-plus', '>256K'],
+  ]) {
+    const point = points.find((row) => row.slug === `opencode-go--${modelSlug}`);
+    assert.equal(point.contextTier, contextTier);
+    const tier = EntityData.officialReferenceTier(context.modelBySlug.get(modelSlug), {
+      contextTier,
+    });
+    assert.ok(tier, modelSlug);
+    assert.equal(point.officialUnitPriceCnyPerM, tier.unitPriceCnyPerM);
+  }
+  const grokShort = points.find((row) => row.slug === 'opencode-go--grok-4-7--ctx-200k');
+  assert.ok(grokShort);
+  const grokTier = EntityData.officialReferenceTier(context.modelBySlug.get('grok-4-7'), grokShort);
+  assert.equal(grokTier.contextTier, '≤199.999K');
+  assert.equal(grokShort.officialUnitPriceCnyPerM, grokTier.unitPriceCnyPerM);
+  assert.ok(grokShort.officialMonthlyValue > 0);
 });
 
 test('nested public plans unfold parent identities without changing the document', () => {
