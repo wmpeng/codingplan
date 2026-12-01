@@ -197,9 +197,6 @@ body
   box-shadow: 0 -4px 12px rgba(27, 41, 59, 0.06);
 }
 @media (max-width: 800px), (pointer: coarse) {
-  .guide-model-controls input[type='search'] {
-    min-height: var(--control-height);
-  }
   .guide-model-matrix table {
     min-width: calc(156px + var(--guide-matrix-plan-count) * 84px);
   }
@@ -1399,12 +1396,6 @@ body
   margin-top: 10px;
 }
 @media (max-width: 800px), (pointer: coarse) {
-  .guide-quota-board .table-sort-button,
-  .guide-quota-toolbar input[type='search'],
-  .guide-quota-plan-toggle,
-  .guide-quota-board .usage-segments button {
-    min-height: 44px;
-  }
   .guide-quota-table {
     min-width: 680px;
   }

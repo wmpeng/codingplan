@@ -315,8 +315,11 @@
           selected = state[key];
         if (!picker) continue;
         if (!picker.open) sortPickerOptions(key);
-        picker.querySelector('[data-picker-count]').textContent =
-          selected === null ? '全部' : selected.length ? `${selected.length} 项` : '不限';
+        picker.querySelector('[data-picker-count]').textContent = Controls.pickerSummary(
+          key,
+          state,
+          context
+        );
         picker.querySelectorAll('[data-filter-option] input').forEach((el) => {
           el.checked = selected === null || selected.includes(el.value);
         });
@@ -506,6 +509,7 @@
       positionSelectionPanels();
     }
     function publish(source = 'manual', persist = false) {
+      host.querySelector('[data-budget-help]').textContent = Controls.budgetHelp(plansPage);
       policy.constrain(state);
       if (!['init', 'catalog', 'display'].includes(source)) initialPresetPending = false;
       imageInputNotice = '';
@@ -640,6 +644,7 @@
               usdToCnyRate: config.usdToCnyRate,
               platformCatalog: config.platformCatalog,
               mainlandModels: !platformHub,
+              priceBasis: root.EntityData.displayPriceBasis(),
             }
           );
           if (full)
@@ -833,6 +838,7 @@
     root.addEventListener('scroll', positionSelectionPanels, { passive: true });
     root.visualViewport?.addEventListener('resize', positionSelectionPanels);
     root.addEventListener('codingplan:token-unit-changed', () => publish('display'));
+    root.addEventListener('codingplan:price-basis-changed', () => publish('display'));
     host.dataset.mounted = '1';
     document.body.classList.add(full ? 'tool-unified-active' : 'homepage-unified-active');
     resetModelList();

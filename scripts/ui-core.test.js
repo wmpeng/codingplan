@@ -83,6 +83,10 @@ test('公共提示提供评分按钮变体，所有可见文字与可访问标�
   assert.match(html, /<span>&lt;0 &amp; 1<\/span>/);
   assert.match(html, /aria-label="关闭&quot;评分"/);
   assert.doesNotMatch(html, /关闭变更预告/);
+  assert.match(
+    Help.html('value', '价值', '', { buttonText: '2×', buttonSuffix: '（<$10）' }),
+    /2×<span class="ui-help-button-suffix">（&lt;\$10）<\/span>/
+  );
 });
 
 test('精选名单统一先头部级再甜品级，单组保序、排除禁用与失效项并去重', () => {

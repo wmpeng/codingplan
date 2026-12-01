@@ -46,8 +46,7 @@
     { key: 'plan', label: '套餐', sortable: false },
     { key: 'price', label: '首月价格' },
     { key: 'model', label: '模型' },
-    { key: 'officialMonthlyValue', label: '官方等值' },
-    { key: 'valueMultiple', label: '价值倍数' },
+    { key: 'valueMultiple', label: '价值' },
     { key: 'unitPriceVisual', label: '单价对比', sortable: false },
     { key: 'unitPriceCnyPerM', label: '综合单价' },
     { key: 'tokenConsumptionRate', label: 'token消耗率' },
@@ -445,10 +444,7 @@
   }
 
   function subscriptionPriceForBasis(point, priceBasis) {
-    if (
-      priceBasis === 'monthly' &&
-      (point?.regularMonthlyFee != null || point?.regularMonthlyFeeCny != null)
-    ) {
+    if (priceBasis === 'monthly') {
       return {
         original: finiteNonnegative(point.regularMonthlyFee),
         cny: finiteNonnegative(point.regularMonthlyFeeCny),
@@ -462,7 +458,11 @@
 
   function formatSubscriptionMonthlyPrice(
     point,
-    { includePeriod = true, priceBasis = 'firstMonth' } = {}
+    {
+      includePeriod = true,
+      includeConversion = true,
+      priceBasis = point?.priceBasis || 'firstMonth',
+    } = {}
   ) {
     const { original, cny } = subscriptionPriceForBasis(point, priceBasis);
     if (original === null && cny === null) return '未知';
@@ -470,14 +470,14 @@
     const originalText =
       original === null ? Numbers.monthlyFee(cny) : Numbers.monthlyFee(original, originalCurrency);
     const isCny = originalCurrency === '¥';
-    const converted = !isCny && cny !== null ? `（约 ${Numbers.monthlyFee(cny)}）` : '';
+    const converted =
+      includeConversion && !isCny && cny !== null ? `（约 ${Numbers.monthlyFee(cny)}）` : '';
     const period = priceBasis === 'monthly' ? ' / 月' : ' / 首月';
     return `${originalText}${converted}${includePeriod ? period : ''}`;
   }
 
   function comparisonSortValue(point, key, options) {
     if (key === 'price') return subscriptionPriceForBasis(point, options?.priceBasis).cny;
-    if (key === 'officialMonthlyValue') return finiteNonnegative(point.officialMonthlyValueCny);
     if (key === 'priceIndexCnyPerM') return priceIndexCnyPerM(point);
     if (key === 'valueMultiple') return EntityData.comparisonValueMultiple(point);
     if (Scores.keys.includes(key)) return getPointScore(point, key);
@@ -520,12 +520,7 @@
     return COMPARISON_TABLE_COLUMNS.filter(
       (column) =>
         compact ||
-        ![
-          'officialMonthlyValue',
-          'valueMultiple',
-          'tokenConsumptionRate',
-          'priceIndexCnyPerM',
-        ].includes(column.key)
+        !['valueMultiple', 'tokenConsumptionRate', 'priceIndexCnyPerM'].includes(column.key)
     );
   }
 
@@ -560,19 +555,17 @@
               ? `<span class="usage-table-heading"><span>${column.label}</span><small>${column.hint}</small></span>`
               : column.label;
         const helpText =
-          column.key === 'officialMonthlyValue'
-            ? '官方等值 = 月 Token 参考额度 × 对应官方档位综合参考价，按套餐币种显示。按统一输入、输出和缓存比例估算，不代表可兑现余额；同一套餐各模型的共享额度不能相加。月额度不变时，首月或每月价格切换不改变官方等值。跨币种排序统一折算人民币；按量 API 无固定月额度、参考价或额度未知时显示“—”。'
-            : column.key === 'valueMultiple'
-              ? '价值倍数 = 对应官方档位综合参考价 ÷ 当前口径综合单价。例如5×表示按官方参考价折算的用量价值为实际花费的5倍。按时段、上下文和服务档匹配，未指定条件沿用默认档；无法对应时显示“—”。两者按统一的输入、输出和缓存比例估算；同一套餐各模型的共享额度不能相加。参考价或单价未知、单价为零时显示“—”。'
-              : column.key === 'tokenConsumptionRate'
-                ? '该模型比平均多或少消耗多少输出 Token：正数为多，负数为少，0% 为平均。基于本站模型的 AA 评测（含思考与答案），不代表完成质量。'
-                : column.key === 'priceIndexCnyPerM'
-                  ? '价格指数 = 当前口径综合单价 × token消耗倍率。例如 +50% 对应 1.5 倍，-20% 对应 0.8 倍。数值越低，考虑 Token 消耗后的参考成本越低；不代表实际账单或完成质量。单价或消耗倍率未知时显示“—”。'
-                  : column.key === 'unitPriceVisual'
-                    ? '横条按当前结果比较，并跟随上方坐标轴的对数或线性尺度；条越短，综合单价越低。线性尺度下，条长与单价成正比。'
-                    : ['fiveHourTokenInM', 'weeklyTokenInM', 'monthlyTokenInM'].includes(column.key)
-                      ? '按量 API 没有周期额度时显示“—”；订阅的未知额度不表示零。'
-                      : '';
+          column.key === 'valueMultiple'
+            ? '倍数 = 对应官方档位综合参考价 ÷ 当前口径综合单价。例如5×表示按官方参考价折算的额度价值为实际花费的5倍。括号内金额 = 月 Token 参考额度 × 同一官方档位综合参考价，按套餐币种显示，不代表可兑现余额；按量 API 无固定月额度或月价值未知时不显示金额。倍数跟随首月或每月价格口径，月价值不变；本列按倍数排序，未知始终排后。按时段、上下文和服务档匹配，未指定条件沿用默认档；无法对应时显示“—”。按统一输入、输出和缓存比例估算，同一套餐各模型的共享额度不能相加。参考价或单价未知、单价为零时倍数显示“—”。'
+            : column.key === 'tokenConsumptionRate'
+              ? '该模型比平均多或少消耗多少输出 Token：正数为多，负数为少，0% 为平均。基于本站模型的 AA 评测（含思考与答案），不代表完成质量。'
+              : column.key === 'priceIndexCnyPerM'
+                ? '价格指数 = 当前口径综合单价 × token消耗倍率。例如 +50% 对应 1.5 倍，-20% 对应 0.8 倍。数值越低，考虑 Token 消耗后的参考成本越低；不代表实际账单或完成质量。单价或消耗倍率未知时显示“—”。'
+                : column.key === 'unitPriceVisual'
+                  ? '横条按当前结果比较，并跟随上方坐标轴的对数或线性尺度；条越短，综合单价越低。线性尺度下，条长与单价成正比。'
+                  : ['fiveHourTokenInM', 'weeklyTokenInM', 'monthlyTokenInM'].includes(column.key)
+                    ? '按量 API 没有周期额度时显示“—”；订阅的未知额度不表示零。'
+                    : '';
         const help = helpText
           ? Help.html(`${tableName}-${column.key}-help`, `${column.label}说明`, helpText)
           : '';
@@ -625,6 +618,18 @@
     return Number.isFinite(index) ? index : null;
   }
 
+  function valueReferenceText(point) {
+    const tier = point.officialPricingTier;
+    const time = tier?.timeTier === '峰' ? '高峰' : tier?.timeTier === '谷' ? '低谷' : null;
+    const label = [
+      ...new Set([time || tier?.name, tier?.contextTier, tier?.serviceTier].filter(Boolean)),
+    ].join(' · ');
+    const pricing = tier?.pricing;
+    const price = (value) => Numbers.referencePrice(value, pricing?.currency);
+    const cache = pricing?.cacheWritePerM === undefined ? '缓存' : '缓存读取';
+    return `${point.modelName || '模型'} · ${label || '官方参考档'}\n输入 ${price(pricing?.inputPerM)} · 输出 ${price(pricing?.outputPerM)} · ${cache} ${price(pricing?.cachePerM)} / 百万 Token${pricing?.cacheWritePerM === undefined ? '' : `\n缓存写入 ${price(pricing.cacheWritePerM)} / 百万 Token`}`;
+  }
+
   function comparisonTableRowHtml(point, tokenUnit, visualOptions) {
     const notice = (key) =>
       Notices.forField(visualOptions?.changes, { ...point, type: 'point' }, key, {
@@ -642,15 +647,20 @@
       : '按量';
     const unitPrice = formatUnitPrice(point.unitPriceCnyPerM, tokenUnit);
     const valueMultiple = EntityData.comparisonValueMultiple(point);
+    const officialMonthlyValue = finiteNonnegative(point.officialMonthlyValue);
     const valueMultipleHtml =
-      valueMultiple === null
+      valueMultiple === null && officialMonthlyValue === null
         ? '—'
         : Help.html(
             `value-multiple-${point.slug}`,
-            `${point.modelName || '模型'}价值倍数参考档`,
-            `${point.modelName || '模型'}：${point.officialPricingTierLabel || '官方参考档'}。综合参考价 ${formatUnitPrice(point.officialUnitPriceCnyPerM, tokenUnit)} Token；与当前口径综合单价比较。${point.officialCacheWriteRatio > 0 ? `参考假设：未命中输入的${Numbers.amount(point.officialCacheWriteRatio * 100)}%按缓存写入计费。` : ''}`,
+            `${point.modelName || '模型'}价值参考档`,
+            valueReferenceText(point),
             {
-              buttonText: `${Numbers.amount(valueMultiple)}×`,
+              buttonText: valueMultiple === null ? '—' : `${Numbers.amount(valueMultiple)}×`,
+              buttonSuffix:
+                officialMonthlyValue === null
+                  ? null
+                  : `（${Numbers.monthlyFee(officialMonthlyValue, currencySymbol(point.originalCurrency))}）`,
               buttonClass: 'value-multiple-button',
             }
           );
@@ -696,8 +706,7 @@
       `<td class="numeric"${compact ? ' data-comparison-col="price"' : ''}>${price}${notice('price')}</td>` +
       `<td class="usage-table-model"${compact ? ' data-comparison-col="model"' : ''}>${point.modelSlug ? `<a class="price-chart-model-link" href="/models/?q=${encodeURIComponent(point.modelSlug)}">${escapeHtml(point.relationLabel || point.modelName)}</a>` : escapeHtml(point.relationLabel || point.modelName)}${notice('models')}</td>` +
       (compact
-        ? `<td class="numeric" data-comparison-col="officialMonthlyValue">${Numbers.monthlyFee(point.officialMonthlyValue, currencySymbol(point.originalCurrency), '—')}</td>` +
-          `<td class="numeric" data-comparison-col="valueMultiple">${valueMultipleHtml}</td>`
+        ? `<td class="numeric" data-comparison-col="valueMultiple">${valueMultipleHtml}</td>`
         : '') +
       `<td class="usage-table-price-visual">${unitPriceVisualHtml(point, tokenUnit, visualOptions)}</td>` +
       `<td class="numeric usage-table-unit-price">${unitPrice}</td>` +
@@ -801,6 +810,50 @@
     return String((point && point.tierLabel) || '').trim();
   }
 
+  function groupPresetSubscriptionRows(points) {
+    const groups = [];
+    const candidates = new Map();
+    for (const point of points) {
+      const price = finiteNonnegative(point.unitPriceCnyPerM);
+      if (
+        point.billingMode !== 'subscription' ||
+        price === null ||
+        !point.platformSlug ||
+        !point.modelSlug ||
+        !point.planSlug
+      ) {
+        groups.push([point]);
+        continue;
+      }
+      const key = JSON.stringify([
+        point.platformSlug,
+        point.modelSlug,
+        point.timeTier ?? null,
+        point.contextTier ?? null,
+        point.serviceTier ?? null,
+        point.tierLabel ?? null,
+      ]);
+      const matches = candidates.get(key) || [];
+      const group = matches.find((members) => {
+        const previous = finiteNonnegative(members[0].unitPriceCnyPerM);
+        // Only absorb floating-point arithmetic noise, never display rounding.
+        const samePrice =
+          Math.abs(previous - price) <=
+          Number.EPSILON * 8 * Math.max(Math.abs(previous), Math.abs(price));
+        return samePrice && members.every((member) => member.planSlug !== point.planSlug);
+      });
+      if (group) {
+        group.push(point);
+      } else {
+        const members = [point];
+        groups.push(members);
+        matches.push(members);
+        candidates.set(key, matches);
+      }
+    }
+    return groups;
+  }
+
   function presetComparisonTableHtml(group, points, tokenUnit, platformScope, options = {}) {
     const kind = group && group.kind === 'multi' ? 'multi' : 'single';
     const columns = PRESET_TABLE_COLUMNS[kind];
@@ -816,6 +869,7 @@
       options.platformSlugs
     ).filter((point) => !selectedModels.size || selectedModels.has(point.modelSlug));
     if (options.cheapestServiceTiers) rows = cheapestServiceRows(rows);
+    const groupedRows = groupPresetSubscriptionRows(rows);
     const modelNamesBySlug = new Map(
       (points || []).map((point) => [point.modelSlug, point.modelName])
     );
@@ -839,32 +893,71 @@
         return `<th scope="col">${label}</th>`;
       })
       .join('')}</tr>`;
-    const limit = options.limit || rows.length;
-    const body = rows.length
-      ? rows
-          .map((point, index) => {
+    const limit = options.limit || groupedRows.length;
+    const body = groupedRows.length
+      ? groupedRows
+          .map((members, index) => {
+            const point = members[0];
+            const combined = members.length > 1;
             const qualifier = kind === 'single' ? getPresetModelQualifier(point) : '';
             const planName = point.planName || (point.billingMode === 'payg' ? '按量 API' : '订阅');
             const plan = `<span class="usage-preset-plan">${escapeHtml(planName)}</span>${qualifier ? `<small class="usage-preset-qualifier">${escapeHtml(qualifier)}</small>` : ''}`;
             const price =
-              point.billingMode === 'payg' ? '按量' : formatSubscriptionMonthlyPrice(point);
+              point.billingMode === 'payg'
+                ? '按量'
+                : formatSubscriptionMonthlyPrice(point, { includeConversion: false });
             const model = `<span class="usage-table-model">${escapeHtml(point.relationLabel || point.modelName || '—')}</span>`;
             const separator = '<span class="usage-preset-separator">·</span>';
             const primaryDetail =
-              kind === 'multi' ? model : `<span class="usage-preset-price">${price}</span>`;
+              kind === 'multi'
+                ? model
+                : combined
+                  ? ''
+                  : `<span class="usage-preset-price">${price}</span>`;
             const secondaryDetail =
               kind === 'multi'
                 ? `${separator}<span class="usage-preset-price">${price}</span>`
                 : '';
+            const packages = combined
+              ? members
+                  .map((member) => {
+                    const name = escapeHtml(member.planName || '订阅');
+                    const fee = formatSubscriptionMonthlyPrice(member, {
+                      includeConversion: false,
+                    });
+                    const action = String(member.actionUrl || '').trim();
+                    const linked = /^https?:\/\//i.test(action);
+                    const tag = linked ? 'a' : 'span';
+                    const link = linked
+                      ? ` href="${escapeHtml(UI.sanitizeUrl(action))}" target="_blank" rel="noopener noreferrer"`
+                      : '';
+                    return `<${tag} class="usage-preset-plan-option" data-preset-member="${escapeHtml(member.slug)}"${link}><span class="usage-preset-plan">${name}</span>${qualifier ? `<small class="usage-preset-qualifier">${escapeHtml(qualifier)}</small>` : ''}${separator}<span class="usage-preset-price">${fee}</span></${tag}>`;
+                  })
+                  .join('')
+              : `${plan}${secondaryDetail}`;
+            const quota = (member) =>
+              member.billingMode === 'payg'
+                ? '—'
+                : member.monthlyTokenInM == null
+                  ? '未知'
+                  : formatTokenAmount(member.monthlyTokenInM, tokenUnit);
+            const quotas = combined
+              ? members
+                  .map(
+                    (member) =>
+                      `<span class="usage-preset-quota" aria-label="${escapeHtml(member.planName || '订阅')}：月额度 ${escapeHtml(quota(member))}">${quota(member)}</span>`
+                  )
+                  .join(' / ')
+              : quota(point);
             const values = {
               identity:
                 `<div class="usage-preset-primary-line">${platformCellHtml(point)}${primaryDetail}</div>` +
-                `<div class="usage-preset-secondary-line">${plan}${secondaryDetail}</div>`,
+                `<div class="usage-preset-secondary-line${combined ? ' usage-preset-plan-options' : ''}">${packages}</div>`,
               metrics:
                 `<div class="usage-preset-metric-primary${point.unitPriceCnyPerM == null ? ' is-unknown' : ''}">${formatUnitPrice(point.unitPriceCnyPerM, tokenUnit)}</div>` +
-                `<div class="usage-preset-secondary-line usage-preset-metric-secondary"><span>月额度</span><span>${point.billingMode === 'payg' ? '—' : point.monthlyTokenInM == null ? '未知' : formatTokenAmount(point.monthlyTokenInM, tokenUnit)}</span></div>`,
+                `<div class="usage-preset-secondary-line usage-preset-metric-secondary${combined ? ' usage-preset-quotas' : ''}"><span>月额度</span><span>${quotas}</span></div>`,
             };
-            return `<tr data-point-id="${escapeHtml(point.slug)}"${index >= limit ? ' hidden data-preset-extra' : ''}>${columns
+            return `<tr data-point-id="${escapeHtml(point.slug)}"${combined ? ` data-point-ids="${escapeHtml(JSON.stringify(members.map((member) => member.slug)))}"` : ''}${index >= limit ? ' hidden data-preset-extra' : ''}>${columns
               .map((column) => {
                 return `<td class="${column.key === 'metrics' ? 'usage-preset-metrics' : 'usage-preset-identity'}">${values[column.key]}</td>`;
               })
@@ -890,8 +983,8 @@
       `<article class="usage-preset-card usage-preset-card--${kind}" data-preset-id="${escapeHtml(group.id)}">` +
       `<header><div><h4>${escapeHtml(group.title)}${groupHelp ? ` ${groupHelp}` : ''}</h4>${subtitle}</div></header>` +
       `<div class="usage-preset-table-scroll" tabindex="0" role="region" aria-label="${escapeHtml(group.title)}价格与额度"><table class="usage-preset-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>` +
-      `<footer class="preset-footer"><span class="preset-total"${options.modelFilter ? ' data-preset-count aria-live="polite" aria-atomic="true"' : ''}>共 ${rows.length} 条</span>` +
-      (rows.length > limit
+      `<footer class="preset-footer"><span class="preset-total"${options.modelFilter ? ' data-preset-count aria-live="polite" aria-atomic="true"' : ''}>共 ${groupedRows.length} 条</span>` +
+      (groupedRows.length > limit
         ? `<button type="button" class="preset-expand" data-preset-expand aria-expanded="false"><span>展开全部</span></button>`
         : '') +
       '</footer></article>'
@@ -937,7 +1030,7 @@
     return `${BENCHMARKS[benchmark].short} ${Scores.format(score, benchmark)}${ci}${config}${date}`;
   }
 
-  function tooltipHtml(point, benchmark, colorMode, tokenUnit) {
+  function tooltipHtml(point, benchmark, colorMode, tokenUnit, priceBasis = 'firstMonth') {
     const modality =
       point.multimodal === true
         ? '多模态'
@@ -954,7 +1047,7 @@
         : '';
     const fee =
       point.billingMode === 'subscription'
-        ? `<div>首月价格：${formatSubscriptionMonthlyPrice(point)}</div><div>月额度：${formatTokenAmount(point.monthlyTokenInM, tokenUnit)} Token</div>`
+        ? `<div>${priceBasis === 'monthly' ? '每月' : '首月'}价格：${formatSubscriptionMonthlyPrice(point, { priceBasis })}</div><div>月额度：${formatTokenAmount(point.monthlyTokenInM, tokenUnit)} Token</div>`
         : '';
     const apiPricing =
       point.billingMode === 'payg'
@@ -1029,6 +1122,7 @@
     normalizePresetPlatformScope,
     buildPresetComparisonRows,
     cheapestServiceRows,
+    groupPresetSubscriptionRows,
     getPresetModelQualifier,
     presetComparisonTableHtml,
     renderPresetComparisons,

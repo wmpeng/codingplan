@@ -295,7 +295,7 @@
         }
       );
     } catch (error) {
-      root.CodingPlanToolPage.error(host, error.message, { preserveContent: true });
+      root.CodingPlanToolPage.error(host, error, { preserveContent: true });
       root.StaticContent?.fail();
     }
   }

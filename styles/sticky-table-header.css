@@ -43,7 +43,6 @@
   background: var(--bg-primary);
 }
 .tool-page .table-header-tools .plan-columns-control {
-  min-height: var(--control-compact-height);
   padding-inline: 10px;
   border: 1px solid var(--border-color);
   background: var(--bg-secondary);

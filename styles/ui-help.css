@@ -65,9 +65,39 @@ body :is(.ui-help-button, .model-image-input-info):focus-visible {
   overflow-wrap: anywhere;
 }
 @media (max-width: 800px), (pointer: coarse) {
-  body :is(.ui-help-button, .model-image-input-info) {
-    width: 44px;
-    height: 44px;
+  body .ui-help-button {
+    width: var(--help-touch-size, 44px);
+    height: var(--help-touch-size, 44px);
+  }
+  :is(.usage-preset-card h4, .usage-preset-metrics-heading, .model-result-bar) {
+    --help-touch-size: var(--control-compact-height);
+  }
+  :is(
+      .featured-model-group-title,
+      .model-featured-controls,
+      .plan-identity-line,
+      .plan-models-with-notice,
+      .platform-detail-heading
+    )
+    > .ui-help {
+    align-self: stretch;
+    align-items: center;
+  }
+  :is(
+      .featured-model-group-title,
+      .model-featured-controls,
+      .plan-identity-line,
+      .plan-models-with-notice,
+      .platform-detail-heading
+    )
+    > .ui-help
+    > .ui-help-button {
+    height: 100%;
+    min-height: var(--control-compact-height);
+    max-height: 44px;
+  }
+  .plan-models-with-notice > .ui-help {
+    align-items: flex-start;
   }
 }
 .ui-help-close {

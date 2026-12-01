@@ -47,6 +47,14 @@
   }
   const unitPrice = (value, currency = '¥', unknown = '—') => money(value, currency, unknown);
   const monthlyFee = (value, currency = '¥', unknown = '—') => money(value, currency, unknown);
+  // Raw reference quotes can be smaller than 0.01; keep their published precision.
+  const referenceDecimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 });
+  function referencePrice(value, currency = '¥', unknown = '未知') {
+    const number = finite(value);
+    return number === null || number < 0
+      ? unknown
+      : `${currency}${referenceDecimal.format(number)}`;
+  }
   const tokenFactor = (unit) => (unit === 'B' ? 1000 : unit === 'yi' ? 100 : 1);
   const tokenUnit = (unit) => (unit === 'B' ? 'B' : unit === 'yi' ? '亿' : 'M');
   function tokenAmount(value, unit, unknown) {
@@ -73,6 +81,7 @@
     price,
     unitPrice,
     monthlyFee,
+    referencePrice,
     tokenFactor,
     tokenUnit,
     tokenAmount,

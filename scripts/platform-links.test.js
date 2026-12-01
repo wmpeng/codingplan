@@ -45,6 +45,7 @@ test('推荐卡与比较表提供平台详情，套餐购买入口保持独立',
   const row = Plans.rowsHtml(
     {
       visible: [plan],
+      rows: [plan],
       featured: new Set(),
       pinned: new Set(),
       effectiveState: { tokenUnit: 'yi' },

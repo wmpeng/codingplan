@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/article-toc.js?v=6437675c73" defer></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qoder 国内版额度实测：2000 Credits 能用多少 Token？</title>
+  <meta name="description" content="同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。" />
+  <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/qoder-cn/">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Coding Plan" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/qoder-cn/" />
+  <meta property="og:title" content="Qoder 国内版额度实测：2000 Credits 能用多少 Token？" />
+  <meta property="og:description" content="同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。" />
+  <meta property="article:published_time" content="2026-12-01" />
+  <meta property="article:modified_time" content="2026-12-02" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Qoder 国内版额度实测：2000 Credits 能用多少 Token？" />
+  <meta name="twitter:description" content="同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/qoder-cn/#article", "url": "https://codingplan.fyi/articles/quota_tests/qoder-cn/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/qoder-cn/"}, "headline": "Qoder 国内版额度实测：2000 Credits 能用多少 Token？", "description": "同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-02"}</script>
+  <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/reading.css?v=1cd9fc5269">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="article-page">
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/" aria-current="page">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="doc-wrap">
+    <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
+      <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
+      <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
+      <span aria-current="page" title="Qoder 国内版额度实测：2000 Credits 能用多少 Token？">Qoder 国内版额度实测：2000 Credits 能用多少 Token？</span>
+    </nav>
+    <div class="doc-layout">
+      <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#2000-credits-token">2000 Credits，各模型能处理多少 Token</a></li>
+<li><a href="#_1">分项费率与换算公式</a></li>
+<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
+<li><a href="#_3">最终采用的原始数据</a></li>
+</ul>
+</li>
+<li><a href="#_4">实验中的发现</a><ul>
+<li><a href="#sdk-15">SDK 返回值和后台账单，出现了约1.5倍的差别</a></li>
+<li><a href="#token">官方倍率不能直接当作 Token 单价</a></li>
+<li><a href="#_5">继续原会话，更容易复用缓存</a></li>
+<li><a href="#_6">适用范围和未知项</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></aside>
+      <article class="doc">
+
+        <p class="doc-kicker">额度实测</p>
+        <h1>Qoder 国内版额度实测：2000 Credits 能用多少 Token？</h1>
+        <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#2000-credits-token">2000 Credits，各模型能处理多少 Token</a></li>
+<li><a href="#_1">分项费率与换算公式</a></li>
+<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
+<li><a href="#_3">最终采用的原始数据</a></li>
+</ul>
+</li>
+<li><a href="#_4">实验中的发现</a><ul>
+<li><a href="#sdk-15">SDK 返回值和后台账单，出现了约1.5倍的差别</a></li>
+<li><a href="#token">官方倍率不能直接当作 Token 单价</a></li>
+<li><a href="#_5">继续原会话，更容易复用缓存</a></li>
+<li><a href="#_6">适用范围和未知项</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></details>
+        <div class="article-body"><p>2026年11月29–30日，我们通过 Qoder 国内版的命令行工具（CLI）和程序调用工具包（SDK），测了12个模型的输入、缓存读取和输出分别消耗多少 Credits。Credits 是平台的用量额度；同样2000 Credits，模型、缓存和输出量不同，能处理的 Token 总量可以相差几十倍。先看统一条件下的结果。</p>
+<h2 id="2000-credits-token">2000 Credits，各模型能处理多少 Token</h2>
+<p>以下按<strong>每次请求报告的 Credits 消耗</strong>估算，所有型号都采用同一组条件：输入占总 Token 的99.5%，其中95%命中缓存，输出占总 Token 的0.5%。不计赠额，不把2000 Credits 同时分配给多个模型。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型／时段</th>
+<th style="text-align: right;">2000 Credits 估算总量（百万 Token）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.8-Max（常规）</td>
+<td style="text-align: right;">43.7</td>
+</tr>
+<tr>
+<td>Qwen3.8-Max（夜间）</td>
+<td style="text-align: right;">109.2</td>
+</tr>
+<tr>
+<td>Qwen3.8-Flash（常规）</td>
+<td style="text-align: right;">528.8</td>
+</tr>
+<tr>
+<td>Qwen3.8-Flash（夜间）</td>
+<td style="text-align: right;">1322.0</td>
+</tr>
+<tr>
+<td>Qwen4-Max</td>
+<td style="text-align: right;">72.3</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Pro-0813</td>
+<td style="text-align: right;">166.2</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash-1017</td>
+<td style="text-align: right;">812.1</td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td style="text-align: right;">29.6</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td style="text-align: right;">265.5</td>
+</tr>
+<tr>
+<td>GLM-5.4</td>
+<td style="text-align: right;">18.5</td>
+</tr>
+<tr>
+<td>Kimi-K3.1-Pro</td>
+<td style="text-align: right;">20.3</td>
+</tr>
+<tr>
+<td>Kimi-K2.8-Preview</td>
+<td style="text-align: right;">21.8</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash</td>
+<td style="text-align: right;">438.3</td>
+</tr>
+<tr>
+<td>Step-5-Preview</td>
+<td style="text-align: right;">40.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里的大头是重复读取的输入，不能理解成能生成这么多代码。部分模型尚未完成后台账单核对，下文也发现了请求返回用量与账单显示不一致的情况，因此表中是参考额度，不保证账户实际能用到完全相同的数量。</p>
+<p>表内每行都是「整份2000 Credits 全用这个型号」的情形，不能相加。Qwen 的日夜用量也共用额度；全部放在夜间时，理论总量才是常规时段的2.5倍。</p>
+<p><strong>95%缓存是统一比较条件，不是这批实验测出的平均命中率。</strong> 改成缓存更少或输出更多，2000 Credits 的结果会变成这样：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">缓存95%、输出0.5%</th>
+<th style="text-align: right;">缓存50%、输出0.5%</th>
+<th style="text-align: right;">缓存95%、输出10%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-V4.1-Flash-1017</td>
+<td style="text-align: right;">812.1</td>
+<td style="text-align: right;">136.5</td>
+<td style="text-align: right;">155.8</td>
+</tr>
+<tr>
+<td>Qwen3.8-Flash（常规）</td>
+<td style="text-align: right;">528.8</td>
+<td style="text-align: right;">131.4</td>
+<td style="text-align: right;">218.6</td>
+</tr>
+<tr>
+<td>Kimi-K3.1-Pro</td>
+<td style="text-align: right;">20.3</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">5.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>单位仍是百万总 Token；缓存比例以输入为分母，输出比例以总 Token 为分母。长代码生成、频繁新开会话，通常不该直接拿第一列做预算。反过来，高缓存的多轮修改会反复读取已有上下文，总 Token 很大，也不代表完成了更多独立任务。</p>
+<p>套餐和接入方式可以结合<a href="/platforms/qoder-cn/" rel="noopener noreferrer">Qoder 国内版介绍</a>一起看。</p>
+<h2 id="_1">分项费率与换算公式</h2>
+<p>单位都是 <strong>Credits／百万 Token</strong>。普通输入指未命中缓存的输入，缓存读取只算实际命中的部分；输出采用服务返回的输出 Token，包含计入该字段的思考用量。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型／时段</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.8-Max（常规）</td>
+<td style="text-align: right;">333.3</td>
+<td style="text-align: right;">26.664</td>
+<td style="text-align: right;">799.92</td>
+</tr>
+<tr>
+<td>Qwen3.8-Max（夜间）</td>
+<td style="text-align: right;">133.32</td>
+<td style="text-align: right;">10.6656</td>
+<td style="text-align: right;">319.968</td>
+</tr>
+<tr>
+<td>Qwen3.8-Flash（常规）</td>
+<td style="text-align: right;">27.775</td>
+<td style="text-align: right;">2.222</td>
+<td style="text-align: right;">59.994</td>
+</tr>
+<tr>
+<td>Qwen3.8-Flash（夜间）</td>
+<td style="text-align: right;">11.11</td>
+<td style="text-align: right;">0.8888</td>
+<td style="text-align: right;">23.9976</td>
+</tr>
+<tr>
+<td>Qwen4-Max</td>
+<td style="text-align: right;">277.75</td>
+<td style="text-align: right;">11.11</td>
+<td style="text-align: right;">666.6</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Pro-0813</td>
+<td style="text-align: right;">125.01</td>
+<td style="text-align: right;">4.167</td>
+<td style="text-align: right;">375.03</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash-1017</td>
+<td style="text-align: right;">27.78</td>
+<td style="text-align: right;">0.5556</td>
+<td style="text-align: right;">111.12</td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td style="text-align: right;">222.24</td>
+<td style="text-align: right;">55.56</td>
+<td style="text-align: right;">777.84</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td style="text-align: right;">22.224</td>
+<td style="text-align: right;">6.3894</td>
+<td style="text-align: right;">77.784</td>
+</tr>
+<tr>
+<td>GLM-5.4</td>
+<td style="text-align: right;">355.52</td>
+<td style="text-align: right;">88.88</td>
+<td style="text-align: right;">1244.32</td>
+</tr>
+<tr>
+<td>Kimi-K3.1-Pro</td>
+<td style="text-align: right;">577.72</td>
+<td style="text-align: right;">57.772</td>
+<td style="text-align: right;">3021.92</td>
+</tr>
+<tr>
+<td>Kimi-K2.8-Preview</td>
+<td style="text-align: right;">288.86</td>
+<td style="text-align: right;">75.548</td>
+<td style="text-align: right;">1199.88</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash</td>
+<td style="text-align: right;">27.78</td>
+<td style="text-align: right;">2.778</td>
+<td style="text-align: right;">111.12</td>
+</tr>
+<tr>
+<td>Step-5-Preview</td>
+<td style="text-align: right;">311.08</td>
+<td style="text-align: right;">31.108</td>
+<td style="text-align: right;">888.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是根据测试记录推算的费率，<strong>不是官方固定报价</strong>。请求返回的用量、会话累计和后台账单的核对情况见下文。</p>
+<p>按实验时的<a href="https://docs.qoder.cn/product-overview/qwen-3-7-series-model-staggering-discount" rel="noopener noreferrer">官方分时规则</a>，两款 Qwen3.8 在北京时间22:00至次日08:00为常规费率的四折，所以各列两行。其他型号没有自动套用这个折扣。Qwen3.8-Flash 的底层版本尚未独立确认；Step-5-Preview 的结果也不能直接套到 Step-5 正式版。</p>
+<p>设普通输入、缓存读取、输出单价分别为 A、B、C：</p>
+<pre><code class="language-text">每百万总 Token 成本 = 0.995 ×（0.05 × A + 0.95 × B）+ 0.005 × C
+可用总量（百万 Token）= 2000 ÷ 每百万总 Token 成本
+</code></pre>
+<h2 id="_2">测试方法与最终采用的原始数据</h2>
+<p>测试使用官方 Qoder CN CLI 1.1.101，部分早期样本通过官方 Agent SDK 1.0.61采集。提示只含专门构造的测试文本，在空目录中运行，关闭工具、MCP和项目设置，固定型号及各自支持的思考配置，再分别改变输入长度、重复前缀和输出量。</p>
+<p>我们先用一部分请求反推出三项费率，再用没有参与计算的请求检验：按这些费率算出的消耗，能否与实际返回值一致。12个型号都做了这一步验证。三款 Qwen 还需要一个很小的单次请求修正值，才能逐笔算回原始记录，具体见表后的说明；前面的额度估算没有计入这些修正，结果略保守。</p>
+<h3 id="_3">最终采用的原始数据</h3>
+<p>以下是用于12个型号费率结论的82笔请求：61笔用于推算费率、19笔预先留出检验结果，另有2笔额外复核。</p>
+<p>普通输入 = 返回的总输入 − 缓存读取，表内普通输入、缓存读取、输出三列相加，才是总 Token。所有这些样本的缓存写入 Token 均为0，因此仍不能识别缓存写入单价。输出取服务返回字段，包含其中计入的思考用量。</p>
+<p>“返回 Credits”是单次请求报告的用量；“折扣前 Credits”是同一次请求报告的未打折用量，两列不能相加。表中的 CLI 指直接运行命令行工具，SDK 指通过程序调用；SDK也使用本机同版本CLI，但后台将两种入口分别标记。</p>
+<p>每组表下另列已匹配的后台两位小数显示值，缺少对应账单不等于0。后台显示不代表账户扣减的完整精度。请求用量最多保留12位小数；除Qwen3.8-Flash夜间样本外，折扣前后用量相同。</p>
+<p><strong>Qwen3.8-Max</strong></p>
+<p>以下5笔均为常规时段CLI请求；夜间费率按官方四折规则换算，本组没有另测夜间请求。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QM-01／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">3883</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.29447054</td>
+</tr>
+<tr>
+<td>QM-02／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3875</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.10625604</td>
+</tr>
+<tr>
+<td>QM-03／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">1245</td>
+<td style="text-align: right;">3225</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.50121654</td>
+</tr>
+<tr>
+<td>QM-04／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">3225</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">0.3319668</td>
+</tr>
+<tr>
+<td>QM-05／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">668</td>
+<td style="text-align: right;">3225</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0.3352998</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：QM-01：1.29；QM-02：0.10；QM-03：0.50；QM-04：0.33；QM-05：0.33。其余样本暂无对应账单。</p>
+<p><strong>Qwen3.8-Flash</strong></p>
+<p>QF-01是11月29日常规时段的CLI请求，用于额外复核，不参与费率计算；其余12笔是当晚的SDK请求，其中8笔用于推算费率、4笔用于验证。这12笔夜间请求同时返回了折扣前后的用量，返回值均为折扣前的四折。我们用折扣前的用量推算常规费率，再乘0.4得到夜间费率。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+<th style="text-align: right;">折扣前 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QF-01／额外复核</td>
+<td>CLI</td>
+<td style="text-align: right;">1223</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.034068815</td>
+<td style="text-align: right;">0.034068815</td>
+</tr>
+<tr>
+<td>QF-02／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1716</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0190567608</td>
+<td style="text-align: right;">0.047641902</td>
+</tr>
+<tr>
+<td>QF-03／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1708</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0015989512</td>
+<td style="text-align: right;">0.003997378</td>
+</tr>
+<tr>
+<td>QF-04／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">3992</td>
+<td style="text-align: right;">949</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.045186592</td>
+<td style="text-align: right;">0.11296648</td>
+</tr>
+<tr>
+<td>QF-05／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4933</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0044653312</td>
+<td style="text-align: right;">0.011163328</td>
+</tr>
+<tr>
+<td>QF-06／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">9520</td>
+<td style="text-align: right;">949</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.106602672</td>
+<td style="text-align: right;">0.26650668</td>
+</tr>
+<tr>
+<td>QF-07／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10461</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0093786176</td>
+<td style="text-align: right;">0.023446544</td>
+</tr>
+<tr>
+<td>QF-08／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">796</td>
+<td style="text-align: right;">949</td>
+<td style="text-align: right;">758</td>
+<td style="text-align: right;">0.0278452152</td>
+<td style="text-align: right;">0.069613038</td>
+</tr>
+<tr>
+<td>QF-09／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">799</td>
+<td style="text-align: right;">949</td>
+<td style="text-align: right;">2804</td>
+<td style="text-align: right;">0.0769776348</td>
+<td style="text-align: right;">0.192444087</td>
+</tr>
+<tr>
+<td>QF-10／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">2457</td>
+<td style="text-align: right;">949</td>
+<td style="text-align: right;">950</td>
+<td style="text-align: right;">0.0509064644</td>
+<td style="text-align: right;">0.127266161</td>
+</tr>
+<tr>
+<td>QF-11／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3398</td>
+<td style="text-align: right;">950</td>
+<td style="text-align: right;">0.0258747456</td>
+<td style="text-align: right;">0.064686864</td>
+</tr>
+<tr>
+<td>QF-12／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">6703</td>
+<td style="text-align: right;">949</td>
+<td style="text-align: right;">1979</td>
+<td style="text-align: right;">0.1227730548</td>
+<td style="text-align: right;">0.306932637</td>
+</tr>
+<tr>
+<td>QF-13／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7644</td>
+<td style="text-align: right;">1979</td>
+<td style="text-align: right;">0.0543421208</td>
+<td style="text-align: right;">0.135855302</td>
+</tr>
+</tbody>
+</table></div>
+<p>本组暂无可对应的后台账单。</p>
+<p><strong>Qwen4-Max</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q4-01／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">2979</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.8283616</td>
+</tr>
+<tr>
+<td>Q4-02／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2972</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.03590752</td>
+</tr>
+<tr>
+<td>Q4-03／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1373</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.3822951</td>
+</tr>
+<tr>
+<td>Q4-04／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1417</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">0.4911731</td>
+</tr>
+<tr>
+<td>Q4-05／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">2115</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">0.767701</td>
+</tr>
+<tr>
+<td>Q4-06／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2108</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">0.20562388</td>
+</tr>
+</tbody>
+</table></div>
+<p>本组暂无可对应的后台账单。</p>
+<p><strong>DeepSeek-V4-Pro</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DP-01／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2881</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.36052884</td>
+</tr>
+<tr>
+<td>DP-02／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">2816</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.020234952</td>
+</tr>
+<tr>
+<td>DP-03／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">3260</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.40790763</td>
+</tr>
+<tr>
+<td>DP-04／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">2688</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">0.058079646</td>
+</tr>
+<tr>
+<td>DP-05／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">2816</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0.033861042</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：DP-01：0.36；DP-02：0.02；DP-03：0.40；DP-04：0.05；DP-05：0.03。其余样本暂无对应账单。</p>
+<p><strong>DeepSeek-Flash</strong></p>
+<p>DF-04、DF-05来自同一个任务内的两笔模型请求，分别参与费率计算。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DF-01／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">2428</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.06767208</td>
+</tr>
+<tr>
+<td>DF-02／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">380</td>
+<td style="text-align: right;">2048</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0119165088</td>
+</tr>
+<tr>
+<td>DF-03／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1352</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0377808</td>
+</tr>
+<tr>
+<td>DF-04／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.0135699744</td>
+</tr>
+<tr>
+<td>DF-05／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">418</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">0.0255153744</td>
+</tr>
+<tr>
+<td>DF-06／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">1862</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.07395036</td>
+</tr>
+<tr>
+<td>DF-07／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">838</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">0.0446280144</td>
+</tr>
+</tbody>
+</table></div>
+<p>本组暂无可对应的后台账单。</p>
+<p><strong>GLM-5.3</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G3-01／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2272</td>
+<td style="text-align: right;">704</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.54637704</td>
+</tr>
+<tr>
+<td>G3-02／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">2880</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.18368136</td>
+</tr>
+<tr>
+<td>G3-03／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">721</td>
+<td style="text-align: right;">2688</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.31191384</td>
+</tr>
+<tr>
+<td>G3-04／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2902</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0.70716768</td>
+</tr>
+<tr>
+<td>G3-05／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">490</td>
+<td style="text-align: right;">2496</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0.2872452</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：G3-01：0.54；G3-02：0.18；G3-03：0.31；G3-04：0.70；G3-05：0.28。其余样本暂无对应账单。</p>
+<p><strong>GLM-5.3-Flash</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GF-01／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2976</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.066371976</td>
+</tr>
+<tr>
+<td>GF-02／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2976</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.066371976</td>
+</tr>
+<tr>
+<td>GF-03／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">3409</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.075994968</td>
+</tr>
+<tr>
+<td>GF-04／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">5790</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">0.133032864</td>
+</tr>
+<tr>
+<td>GF-05／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">5790</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.129221448</td>
+</tr>
+<tr>
+<td>GF-06／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">5741</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.127821336</td>
+</tr>
+<tr>
+<td>GF-07／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">5696</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">0.0435057024</td>
+</tr>
+<tr>
+<td>GF-08／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">5760</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0.04422576</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：GF-01：0.06；GF-02：0.06；GF-03：0.07；GF-04：0.13；GF-05：0.12。其余样本暂无对应账单。</p>
+<p><strong>GLM-5.4</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G4-01／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2976</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">1.1127776</td>
+</tr>
+<tr>
+<td>G4-02／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2976</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.06176048</td>
+</tr>
+<tr>
+<td>G4-03／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">3409</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.21570064</td>
+</tr>
+<tr>
+<td>G4-04／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2902</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">1.16361696</td>
+</tr>
+<tr>
+<td>G4-05／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">3955</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.40981456</td>
+</tr>
+<tr>
+<td>G4-06／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">3955</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.40981456</td>
+</tr>
+<tr>
+<td>G4-07／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">4602</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.639836</td>
+</tr>
+<tr>
+<td>G4-08／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">4544</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0.53914608</td>
+</tr>
+<tr>
+<td>G4-09／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">4608</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">0.54518992</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：G4-01：1.11；G4-02：1.06；G4-03：1.21；G4-04：1.15；G4-05：1.40；G4-06：1.40。其余样本暂无对应账单。</p>
+<p><strong>Kimi-K3.1-Pro</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KP-01／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1373</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.846964184</td>
+</tr>
+<tr>
+<td>KP-02／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">388</td>
+<td style="text-align: right;">1792</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.351858144</td>
+</tr>
+<tr>
+<td>KP-03／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">2048</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.218751456</td>
+</tr>
+<tr>
+<td>KP-04／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">1792</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.262667064</td>
+</tr>
+<tr>
+<td>KP-05／验证</td>
+<td>SDK</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">1792</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0.392209664</td>
+</tr>
+</tbody>
+</table></div>
+<p>本组暂无可对应的后台账单。</p>
+<p><strong>Kimi-K2.8-Preview</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K2-01／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2645</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0.8120299</td>
+</tr>
+<tr>
+<td>K2-02／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2643</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.79585374</td>
+</tr>
+<tr>
+<td>K2-03／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">4020</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">1.22961036</td>
+</tr>
+<tr>
+<td>K2-04／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">3840</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">0.51232654</td>
+</tr>
+<tr>
+<td>K2-05／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">0.572662728</td>
+</tr>
+<tr>
+<td>K2-06／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">388</td>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">0.561908248</td>
+</tr>
+<tr>
+<td>K2-07／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">4352</td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">0.708058076</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：K2-01：0.81；K2-02：0.79。其余样本暂无对应账单。</p>
+<p><strong>MiniMax-M3.1-Flash</strong></p>
+<p>前4笔SDK请求用于推算费率；最后一笔CLI请求用于检验结果，不参与费率计算。两种入口的账单差异见后面的实验发现。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MM-01／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">2369</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.066660888</td>
+</tr>
+<tr>
+<td>MM-02／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2554</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0.012789912</td>
+</tr>
+<tr>
+<td>MM-03／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1358</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.038414184</td>
+</tr>
+<tr>
+<td>MM-04／推算费率</td>
+<td>SDK</td>
+<td style="text-align: right;">1403</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">205</td>
+<td style="text-align: right;">0.062110524</td>
+</tr>
+<tr>
+<td>MM-05／额外复核</td>
+<td>CLI</td>
+<td style="text-align: right;">2848</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.080495328</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：MM-01：0.10；MM-02：0.02；MM-03：0.06；MM-04：0.09；MM-05：0.08。其余样本暂无对应账单。</p>
+<p><strong>Step-5-Preview</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／用途</th>
+<th>入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">返回 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ST-01／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2872</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.89519936</td>
+</tr>
+<tr>
+<td>ST-02／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">2869</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.89426612</td>
+</tr>
+<tr>
+<td>ST-03／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">1736</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0.59336288</td>
+</tr>
+<tr>
+<td>ST-04／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">4283</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.33413324</td>
+</tr>
+<tr>
+<td>ST-05／推算费率</td>
+<td>CLI</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">4224</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.165663432</td>
+</tr>
+<tr>
+<td>ST-06／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">4288</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.158677464</td>
+</tr>
+<tr>
+<td>ST-07／验证</td>
+<td>CLI</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">4352</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0.217995976</td>
+</tr>
+</tbody>
+</table></div>
+<p>已匹配后台显示（Credits）：ST-01：0.89；ST-02：0.89；ST-03：0.59。其余样本暂无对应账单。</p>
+<p><strong>逐笔核算时的微小修正</strong></p>
+<p>三款 Qwen 的记录中，按 Token 数量乘费率算出的消耗，会比请求返回值多出一个很小的固定数。要逐笔核对原始数据，需要加上以下修正值：Qwen3.8-Max 为−0.00053328，Qwen3.8-Flash 为−0.000079992，Qwen4-Max 为−0.00038885 Credits；其余九款按0处理。</p>
+<p>折扣前请求 Credits =（普通输入×输入费率 + 缓存读取×缓存费率 + 输出×输出费率）÷1,000,000 + 单次请求修正值。</p>
+<p>Qwen3.8-Flash 夜间需将整个折扣前结果乘0.4，修正值也相应变为−0.0000319968；Qwen3.8-Max 按四折规则换算的夜间修正值为−0.000213312，本组没有另测夜间请求。这些修正只用于解释本次样本，不代表官方承诺每次请求都有优惠，也不适用于零 Token 请求。前面的额度估算没有计入它们。</p>
+<p><strong>这些数据能确认到哪一层</strong></p>
+<p>82笔请求中，36笔找到了可对应的后台记录，另外46笔尚未完成账单核对。后台只显示两位小数，仍不足以确认账户扣减的完整精度。Qwen4-Max、DeepSeek-Flash、Kimi-K3.1-Pro的费率来自SDK请求，尚缺独立CLI后台账单验证；Qwen3.8-Flash有白天CLI请求复核，但仍无逐笔后台对照。GLM-5.3-Flash、GLM-5.4、Kimi-K2.8-Preview、Step-5-Preview的15笔同会话补测也尚未逐笔核对后台。</p>
+<p>其余后台匹配依赖时间、型号、客户端与记录顺序，没有逐条账单ID。GLM-5.4的G4-04请求返回1.16361696，后台显示1.15，原因仍未知；不能把两位小数界面相加当作高精度扣减。</p>
+<p>测试返回的名称只有 DeepSeek-V4-Pro 和 DeepSeek-Flash，没有具体版本日期，因此本次实验不能单独确认它们对应的底层版本。原始数据表保留测试时的名称。</p>
+<h2 id="_4">实验中的发现</h2>
+<h3 id="sdk-15">SDK 返回值和后台账单，出现了约1.5倍的差别</h3>
+<p>对照实验期间的后台记录，我们发现7条 SDK 样本的显示金额，都能用「请求返回 Credits × 1.5，再保留两位小数」解释。涉及 GLM-5.3-Flash 和 MiniMax-M3.1-Flash 两个型号。四条 MiniMax 已包含在上面的82笔中；三条 GLM-5.3-Flash 是早期 SDK 样本，只用于说明账单差异，未参与最终费率计算：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型与样本</th>
+<th style="text-align: right;">SDK 返回 Credits</th>
+<th style="text-align: right;">返回值×1.5后保留两位</th>
+<th style="text-align: right;">后台显示 Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.3-Flash 记录1</td>
+<td style="text-align: right;">0.048581664</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash 记录2</td>
+<td style="text-align: right;">0.070883448</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash 记录3</td>
+<td style="text-align: right;">0.065827488</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash MM-01</td>
+<td style="text-align: right;">0.066660888</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash MM-02</td>
+<td style="text-align: right;">0.012789912</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash MM-03</td>
+<td style="text-align: right;">0.038414184</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.06</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash MM-04</td>
+<td style="text-align: right;">0.062110524</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+</tbody>
+</table></div>
+<p>匹配依据是时间、型号和出现顺序，没有逐条账单 ID；后台还注明按对话合并，金额只显示两位小数。<strong>这7条记录近似支持1.5倍关系，但小数舍入让精确系数无法唯一确定。</strong></p>
+<p>11月30日21:45的 MiniMax 独立 CLI 样本（MM-05），返回0.080495328、后台显示0.08，吻合请求原值保留两位小数，而非乘1.5后的0.12。它和7条 SDK 记录提示：请求返回与后台显示之间的关系，可能随入口而变。但两批并非同一时间、同一负载的严格对照，还不能宣称「所有 SDK 请求固定比 CLI 贵50%」。也不能把1.5统一乘到整张费率表上，或认为本文的2000 Credits 估算都已通过后台实扣验证。</p>
+<p>后台显示精度也会干扰判断。11月30日另一批33条 CLI 成功请求返回合计18.952169 Credits，按型号、分钟和顺序对应的后台记录，两位小数相加为18.78；其中32条符合原值截断到两位小数，另有一条 GLM-5.4 显示1.15、请求返回1.16361696，原因未明。不能据此把差额全当优惠，也不能把界面小数相加当成精确余额对账。</p>
+<h3 id="token">官方倍率不能直接当作 Token 单价</h3>
+<p>实验时读取的<a href="https://docs.qoder.cn/qoder/model-selector#指定模型" rel="noopener noreferrer">官方模型选择说明</a>和<a href="https://docs.qoder.cn/product-overview/credits" rel="noopener noreferrer">Credits 规则</a>把倍率作为类似任务的相对参考。它没有承诺普通输入、缓存读取和输出都按同一个比例缩放。当时 GLM-5.3 与 GLM-5.4 的参考倍率同为0.8×，实测 GLM-5.4 的三项费率却均约为 GLM-5.3 的1.6倍。估算 Token 用量时，应看分项价格和自己的负载。</p>
+<h3 id="_5">继续原会话，更容易复用缓存</h3>
+<p>例如 GLM-5.3-Flash 的两笔 CLI 请求（GF-06、GF-07）：首条没有命中缓存，返回约0.128 Credits；续问时5764个输入 Token 中有5696个命中缓存，虽然输出从3个增加到72个 Token，返回消耗仍降至约0.044 Credits。这两笔尚未逐笔核对后台，负载也不同，费用比不能直接当作缓存折扣率。</p>
+<p>同批 GLM-5.3-Flash、Step-5-Preview、Kimi-K2.8-Preview、GLM-5.4 的11轮同会话续问都有非零缓存读取。此前部分新会话即使重复长前缀，仍没命中。实际使用时，继续原会话有利于复用上下文，但不能保证每次续聊都有缓存。</p>
+<h3 id="_6">适用范围和未知项</h3>
+<p>本文的费率主要依据请求返回的用量，后台账单提供补充对照，账户实际扣减尚未全部验证。用量记录的含义可参阅<a href="https://docs.qoder.cn/cli/sdk/cost-usage" rel="noopener noreferrer">官方成本和用量文档</a>。</p>
+<p>所有有效样本的缓存写入字段都为零，所以缓存写入单价未知，不能推断为免费。排队、超时且没有最终用量记录的尝试没有用于费率计算，也没有按零扣费处理。</p>
+<p>这些结果只覆盖11月29–30日单账号、上述版本和专门构造的测试文本，不保证其他账号、客户端、上下文档位、工具或图片输入、未来路由和费率都相同。它适合回答「这份 Credits 在什么负载下大约能处理多少 Token」；选模型还要看完成质量、重试次数和完整任务成本，不能仅凭这张表决定谁更值得用。</p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/qoder-cn/"><span>Qoder 国内版</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>比较价格与额度</strong><p>Qoder 国内版 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=qoder-cn">查看价格与额度 →</a></div></div></section></div>
+      </article>
+    </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

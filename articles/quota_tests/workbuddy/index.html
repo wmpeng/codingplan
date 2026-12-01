@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/article-toc.js?v=6437675c73" defer></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？</title>
+  <meta name="description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。" />
+  <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/workbuddy/">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Coding Plan" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/workbuddy/" />
+  <meta property="og:title" content="WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？" />
+  <meta property="og:description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。" />
+  <meta property="article:published_time" content="2026-12-02" />
+  <meta property="article:modified_time" content="2026-12-02" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？" />
+  <meta name="twitter:description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/workbuddy/#article", "url": "https://codingplan.fyi/articles/quota_tests/workbuddy/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/workbuddy/"}, "headline": "WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？", "description": "实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-02"}</script>
+  <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/reading.css?v=1cd9fc5269">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="article-page">
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/" aria-current="page">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="doc-wrap">
+    <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
+      <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
+      <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
+      <span aria-current="page" title="WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？">WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？</span>
+    </nav>
+    <div class="doc-layout">
+      <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#token">各模型能用多少 Token</a></li>
+<li><a href="#_1">普通输入、缓存读取和输出分别怎么收费</a></li>
+<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
+<li><a href="#_3">怎样从扣费反推费率</a></li>
+<li><a href="#_4">最终采用的原始数据</a></li>
+</ul>
+</li>
+<li><a href="#_5">实验中的发现</a><ul>
+<li><a href="#_6">官方倍率相同，分项费率仍可能差很多</a></li>
+<li><a href="#_7">重复输入不一定命中缓存，命中也不等于免费</a></li>
+<li><a href="#_8">想测清很低的缓存价，单纯多测几次不够</a></li>
+<li><a href="#_9">一次操作可能自动续写，报错也可能已经扣费</a></li>
+<li><a href="#_10">免费路由与付费档要分开看</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></aside>
+      <article class="doc">
+
+        <p class="doc-kicker">额度实测</p>
+        <h1>WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？</h1>
+        <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#token">各模型能用多少 Token</a></li>
+<li><a href="#_1">普通输入、缓存读取和输出分别怎么收费</a></li>
+<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
+<li><a href="#_3">怎样从扣费反推费率</a></li>
+<li><a href="#_4">最终采用的原始数据</a></li>
+</ul>
+</li>
+<li><a href="#_5">实验中的发现</a><ul>
+<li><a href="#_6">官方倍率相同，分项费率仍可能差很多</a></li>
+<li><a href="#_7">重复输入不一定命中缓存，命中也不等于免费</a></li>
+<li><a href="#_8">想测清很低的缓存价，单纯多测几次不够</a></li>
+<li><a href="#_9">一次操作可能自动续写，报错也可能已经扣费</a></li>
+<li><a href="#_10">免费路由与付费档要分开看</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></details>
+        <div class="article-body"><p>2026年11月29–30日，我们通过 CodeBuddy 的命令行工具（CLI），测试了16个付费模型档位和1条免费路由。重点不是回答了多少次，而是把普通输入、缓存读取和输出拆开，看看各自扣多少积分。同样4000积分，高缓存、少输出时，Hy4 Flash付费档约能处理2681百万 Token，Kimi K3约40百万 Token；负载一变，这些数字也会明显变化。</p>
+<h2 id="token">各模型能用多少 Token</h2>
+<p>先统一比较条件：<strong>输入占总 Token 的99.5%，其中95%命中缓存；输出占总 Token 的0.5%。</strong> 下表单位为<strong>百万总 Token</strong>，包含普通输入、缓存读取和输出，不是能生成的代码量。</p>
+<p>套餐采用2026年11月30日已核对的<a href="https://www.workbuddy.cn/docs/workbuddy/Pricing" rel="noopener noreferrer">官方定价</a>：标准、高级、旗舰每月含限时加赠分别为4000、9000、50000积分；基础积分分别为2000、4000、20000。加赠活动的起止日期未公布，表中不能当作长期保证。仅按基础积分计算时，标准版约为表内一半，高级版为4/9，旗舰版为2/5。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型／档位</th>
+<th style="text-align: right;">标准版4000积分</th>
+<th style="text-align: right;">高级版9000积分</th>
+<th style="text-align: right;">旗舰版50000积分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hy4</td>
+<td style="text-align: right;">241.0</td>
+<td style="text-align: right;">542.3</td>
+<td style="text-align: right;">3012.5</td>
+</tr>
+<tr>
+<td>Hy4 Flash（免费路由）</td>
+<td style="text-align: right;">本次零扣费，额度未知</td>
+<td style="text-align: right;">同左</td>
+<td style="text-align: right;">同左</td>
+</tr>
+<tr>
+<td>Hy4 Flash（付费档）</td>
+<td style="text-align: right;">2680.5</td>
+<td style="text-align: right;">6031.1</td>
+<td style="text-align: right;">33505.9</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td style="text-align: right;">1315.7</td>
+<td style="text-align: right;">2960.4</td>
+<td style="text-align: right;">16446.4</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Pro</td>
+<td style="text-align: right;">271.7</td>
+<td style="text-align: right;">611.4</td>
+<td style="text-align: right;">3396.8</td>
+</tr>
+<tr>
+<td>GLM-5.4</td>
+<td style="text-align: right;">70.2</td>
+<td style="text-align: right;">157.9</td>
+<td style="text-align: right;">877.1</td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td style="text-align: right;">69.5</td>
+<td style="text-align: right;">156.4</td>
+<td style="text-align: right;">868.8</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td style="text-align: right;">641.9</td>
+<td style="text-align: right;">1444.3</td>
+<td style="text-align: right;">8024.1</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td style="text-align: right;">68.6</td>
+<td style="text-align: right;">154.4</td>
+<td style="text-align: right;">857.7</td>
+</tr>
+<tr>
+<td>Space-Bunny</td>
+<td style="text-align: right;">880.9</td>
+<td style="text-align: right;">1982.0</td>
+<td style="text-align: right;">11010.9</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash</td>
+<td style="text-align: right;">733.8</td>
+<td style="text-align: right;">1651.0</td>
+<td style="text-align: right;">9172.0</td>
+</tr>
+<tr>
+<td>MiniMax-M2.7</td>
+<td style="text-align: right;">279.3</td>
+<td style="text-align: right;">628.4</td>
+<td style="text-align: right;">3490.9</td>
+</tr>
+<tr>
+<td>Kimi-K3.1-Pro</td>
+<td style="text-align: right;">62.8</td>
+<td style="text-align: right;">141.3</td>
+<td style="text-align: right;">784.9</td>
+</tr>
+<tr>
+<td>Kimi-K3</td>
+<td style="text-align: right;">40.4</td>
+<td style="text-align: right;">90.9</td>
+<td style="text-align: right;">504.7</td>
+</tr>
+<tr>
+<td>Kimi-K2.8-Preview</td>
+<td style="text-align: right;">68.3</td>
+<td style="text-align: right;">153.6</td>
+<td style="text-align: right;">853.2</td>
+</tr>
+<tr>
+<td>Step-5-Preview</td>
+<td style="text-align: right;">176.1</td>
+<td style="text-align: right;">396.3</td>
+<td style="text-align: right;">2201.7</td>
+</tr>
+<tr>
+<td>Xiaomi MiMo-V2.6-Pro</td>
+<td style="text-align: right;">581.3</td>
+<td style="text-align: right;">1308.0</td>
+<td style="text-align: right;">7266.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>每格都假设<strong>整个月的共享积分全部用在该行模型</strong>，各行不能相加，WorkBuddy 与 CodeBuddy 也不是各领一份额度。三档采用同一组实测费率进行情景估算；实验没有分别购买三档套餐重新测量。按<a href="https://www.codebuddy.cn/docs/ide/Account/credits" rel="noopener noreferrer">官方积分说明</a>，月积分当月有效、不累积结转。</p>
+<p><strong>95%缓存是比较条件，不是本次测出的平均命中率。</strong> 频繁新开任务、输入变化很大或长篇生成时，实际可用总量通常更少。多轮修改会反复读取同一段上下文，累计 Token 很大，也不等于完成了更多独立任务。</p>
+<p>免费路由沿用前序8个模型计费阶段均返回0积分的记录，11月30日精度补测未重测这条路由。免费期、月 Token 上限仍未知，不能用“4000÷0”写成无限额度。更多套餐、接入和型号说明见<a href="/platforms/workbuddy/" rel="noopener noreferrer">WorkBuddy / CodeBuddy介绍</a>。</p>
+<h2 id="_1">普通输入、缓存读取和输出分别怎么收费</h2>
+<p>单位为 <strong>Credits／百万 Token</strong>，Credits在本文与积分同义。普通输入是未命中缓存的部分；输出采用客户端报告的全部输出 Token，包含计入该字段的思考用量。</p>
+<p>每格写作“估计值（可行范围）”。<strong>这些是从本账户测试记录反推的费率，不是官方精确报价。</strong> 保留三位小数便于比较，不代表已经测准到小数点后三位。额度表用未舍入的估计值计算。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型／档位</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">CLI目录倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hy4</td>
+<td style="text-align: right;">170.206（169.926–170.427）</td>
+<td style="text-align: right;">6.804（6.563–7.067）</td>
+<td style="text-align: right;">339.687（338.763–340.825）</td>
+<td style="text-align: right;">×0.29</td>
+</tr>
+<tr>
+<td>Hy4 Flash（免费路由）</td>
+<td style="text-align: right;">本次零扣费</td>
+<td style="text-align: right;">本次零扣费</td>
+<td style="text-align: right;">本次零扣费</td>
+<td style="text-align: right;">×0.00</td>
+</tr>
+<tr>
+<td>Hy4 Flash（付费档）</td>
+<td style="text-align: right;">16.969（16.927–17.008）</td>
+<td style="text-align: right;">0.325（0.313–0.344）</td>
+<td style="text-align: right;">68.200（66.803–69.122）</td>
+<td style="text-align: right;">×0.03</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td style="text-align: right;">33.981（33.965–34.042）</td>
+<td style="text-align: right;">0.703（0.677–0.741）</td>
+<td style="text-align: right;">136.996（133.016–139.478）</td>
+<td style="text-align: right;">×0.11</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Pro</td>
+<td style="text-align: right;">153.180（152.889–153.346）</td>
+<td style="text-align: right;">5.077（4.849–5.264）</td>
+<td style="text-align: right;">459.999（444.654–469.171）</td>
+<td style="text-align: right;">×0.51</td>
+</tr>
+<tr>
+<td>GLM-5.4</td>
+<td style="text-align: right;">190.759（190.397–190.760）</td>
+<td style="text-align: right;">46.745（45.999–47.763）</td>
+<td style="text-align: right;">666.474（665.225–668.798）</td>
+<td style="text-align: right;">×0.69</td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td style="text-align: right;">191.468（189.484–193.332）</td>
+<td style="text-align: right;">47.262（45.425–48.040）</td>
+<td style="text-align: right;">670.029（650.050–687.254）</td>
+<td style="text-align: right;">×0.69</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td style="text-align: right;">17.698（17.442–17.921）</td>
+<td style="text-align: right;">5.335（5.088–5.583）</td>
+<td style="text-align: right;">61.529（61.202–62.082）</td>
+<td style="text-align: right;">×0.08</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td style="text-align: right;">191.127（187.218–195.057）</td>
+<td style="text-align: right;">48.127（46.717–48.930）</td>
+<td style="text-align: right;">658.754（638.152–679.156）</td>
+<td style="text-align: right;">×0.79</td>
+</tr>
+<tr>
+<td>Space-Bunny</td>
+<td style="text-align: right;">17.907（17.793–18.031）</td>
+<td style="text-align: right;">3.487（3.336–3.678）</td>
+<td style="text-align: right;">70.850（68.493–73.395）</td>
+<td style="text-align: right;">×0.08</td>
+</tr>
+<tr>
+<td>MiniMax-M3.1-Flash</td>
+<td style="text-align: right;">34.080（33.980–34.086）</td>
+<td style="text-align: right;">3.269（3.121–3.418）</td>
+<td style="text-align: right;">133.219（130.001–136.975）</td>
+<td style="text-align: right;">×0.08</td>
+</tr>
+<tr>
+<td>MiniMax-M2.7</td>
+<td style="text-align: right;">53.498（53.153–53.949）</td>
+<td style="text-align: right;">11.194（10.805–11.587）</td>
+<td style="text-align: right;">216.112（209.793–220.699）</td>
+<td style="text-align: right;">×0.19</td>
+</tr>
+<tr>
+<td>Kimi-K3.1-Pro</td>
+<td style="text-align: right;">375.597（375.515–375.785）</td>
+<td style="text-align: right;">37.180（36.411–37.939）</td>
+<td style="text-align: right;">1974.111（1962.286–1987.401）</td>
+<td style="text-align: right;">×0.97</td>
+</tr>
+<tr>
+<td>Kimi-K3</td>
+<td style="text-align: right;">578.383（576.002–580.995）</td>
+<td style="text-align: right;">59.200（56.470–61.964）</td>
+<td style="text-align: right;">2865.567（2790.907–2937.713）</td>
+<td style="text-align: right;">×1.62</td>
+</tr>
+<tr>
+<td>Kimi-K2.8-Preview</td>
+<td style="text-align: right;">188.335（185.401–191.138）</td>
+<td style="text-align: right;">47.874（45.567–49.519）</td>
+<td style="text-align: right;">796.438（767.944–830.299）</td>
+<td style="text-align: right;">×0.77</td>
+</tr>
+<tr>
+<td>Step-5-Preview</td>
+<td style="text-align: right;">142.652（142.003–143.055）</td>
+<td style="text-align: right;">14.369（13.980–14.598）</td>
+<td style="text-align: right;">406.227（399.742–418.196）</td>
+<td style="text-align: right;">×0.33</td>
+</tr>
+<tr>
+<td>Xiaomi MiMo-V2.6-Pro</td>
+<td style="text-align: right;">102.142（101.968–102.265）</td>
+<td style="text-align: right;">0.823（0.817–0.852）</td>
+<td style="text-align: right;">204.341（202.034–206.043）</td>
+<td style="text-align: right;">×0.13</td>
+</tr>
+</tbody>
+</table></div>
+<p>可行范围的前提是：同一模型按稳定的三项线性费率计费，没有额外固定请求费，费率非负，每个模型计费阶段允许±0.005积分的显示舍入误差。这种范围表示“还有哪些费率能解释所有采用的记录”，不是统计置信区间，也不是实测误差保证；真实舍入规则尚未获官方确认。三项费率彼此牵连，不能随意各取一个区间端点组合。</p>
+<p>目录倍率来自2026年11月30日00:58读取的官方CLI模型目录，仅供参考；倍率没有参与三项费率拟合。Hy4的选择ID为<code>hy4std</code>，回执返回<code>hy4</code>；两个Hy4 Flash路由也分别保留。名称映射按本次客户端观察记录，不等于独立确认了底层模型身份。DeepSeek V4 Pro按已有确认对应0813，但本次回执本身没有日期版本；DeepSeek V4.1 Flash的具体日期版本仍未知。Kimi K3.1 Pro仅测普通档，不能把费率套到高速档或其他未测型号。</p>
+<p>设普通输入、缓存读取和输出费率分别为A、B、C，前面额度表的换算方式是：</p>
+<pre><code class="language-text">每百万总 Token 消耗积分 = 0.995 ×（0.05 × A + 0.95 × B）+ 0.005 × C
+每月可用总量（百万 Token）= 月积分 ÷ 每百万总 Token 消耗积分
+</code></pre>
+<p>其中95%以输入为分母，0.5%以总 Token 为分母。</p>
+<h2 id="_2">测试方法与最终采用的原始数据</h2>
+<p>测试使用官方 CodeBuddy CLI 2.187.0。CLI就是在终端里指定模型、输入问题的官方客户端；本文记录全部通过它取得。我们在空目录中运行，关闭工具、MCP和项目设置，使用固定系统提示与合成测试文本，分别改变输入长度、输出长度和同会话追问，让三类 Token 对扣费的影响尽量分开。思考配置设为<code>minimal</code>，但这不保证模型完全不思考。</p>
+<p>单次扣费来自客户端回执的模型计费阶段。一次启动可能自动调用模型多次，所以不能把“启动一次”当作“只请求一次”。同会话的最终输入、输出有时是累计值，我们按每回合的阶段计量与小计核对，没有把累计用量再次相加。缓存命中看实际返回的缓存读取数量，并在后期样本中核对发送前的完整消息前缀是否保留，不能只看用户输入是否相同。</p>
+<h3 id="_3">怎样从扣费反推费率</h3>
+<p>把普通输入、缓存读取、输出各乘一个待求单价，三部分相加，与回执积分比较，再找出能同时解释采用样本的非负单价。这就是本文的“拟合”。短输入、长输入、长输出和缓存命中请求，分别给不同分项提供约束。</p>
+<p>最终采用范围分三组：9个模型使用11月30日精度补测与旧样本合并后的94个阶段；GLM-5.3-Flash与Kimi K3.1 Pro使用原训练样本及同会话缓存补测，共20个阶段；其余5个付费型号使用各自全部样本，共25个阶段。再加免费路由8个阶段，下面一共列出<strong>147个模型计费阶段，其中139个用于付费费率，8个用于零扣费观察</strong>。</p>
+<p>早期曾在部分请求发出前冻结费率，再用没有参与拟合的请求检验。后来，9个补测模型和另外5个付费型号把旧验证请求也纳入最终约束；后期新增样本还用于判断何时停止补测。因此，<strong>本文最终合并费率属于样本内结果，没有另做一套独立留出验证</strong>，不能用早期“验证通过”证明最终费率已经再次验证。</p>
+<p>两个例外也需要保留：Kimi K3原冻结点预测1.924665积分，实际返回1.93，误差0.005335，略超预定0.005容差；MiMo早期验证第一次出现缓存读取，原模型缺少缓存价，无法预测完整费用。后来全样本都能找到可行费率，不会改变这两次早期检验的原结论。GLM-5.3-Flash与Kimi K3.1 Pro各只有一笔用于估计缓存价的正命中记录，没有独立缓存验证。</p>
+<h3 id="_4">最终采用的原始数据</h3>
+<p>以下只列真正用于上面最终结论的计量，不展开测试方案的尝试过程。编号仅便于本文对照，不是服务端请求标识。普通输入已用“总输入−缓存读取”计算，三列 Token 相加才是总量。所有采用样本的缓存写入字段均为0，<strong>本次没有单独测得缓存写入费率</strong>。</p>
+<p>带†的行表示所在回合最终返回执行错误，但阶段 Token 与扣费均有完整回执，仍是有效计费样本；不把它们当作成功完成任务。表内147个阶段的回执扣费合计89.45积分。全部实验回执累计报告消耗91.45积分；两款模型的4个早期留出阶段没有参与最终费率，故未列入下表，差额共2.00积分。</p>
+<p><strong>Hy4</strong>（CLI ID：<code>hy4std</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01-01</td>
+<td style="text-align: right;">2634</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+<tr>
+<td>01-02†</td>
+<td style="text-align: right;">2684</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">1.85</td>
+</tr>
+<tr>
+<td>01-03†</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">1.44</td>
+</tr>
+<tr>
+<td>01-04†</td>
+<td style="text-align: right;">246</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">1.45</td>
+</tr>
+<tr>
+<td>01-05†</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">1.46</td>
+</tr>
+<tr>
+<td>01-06</td>
+<td style="text-align: right;">3232</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">351</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td>01-07</td>
+<td style="text-align: right;">20410</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">3.51</td>
+</tr>
+<tr>
+<td>01-08</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">20288</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hy4 Flash（免费路由）</strong>（CLI ID：<code>hy4flash-free</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02-01</td>
+<td style="text-align: right;">2637</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>02-02</td>
+<td style="text-align: right;">2659</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1532</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>02-03</td>
+<td style="text-align: right;">7219</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>02-04</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">7168</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>02-05</td>
+<td style="text-align: right;">3260</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2324</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>02-06</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">2324</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>02-07</td>
+<td style="text-align: right;">383</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">2324</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>02-08</td>
+<td style="text-align: right;">551</td>
+<td style="text-align: right;">3328</td>
+<td style="text-align: right;">976</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hy4 Flash（付费档）</strong>（CLI ID：<code>hy4flash</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03-01</td>
+<td style="text-align: right;">2628</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>03-02</td>
+<td style="text-align: right;">2651</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4342</td>
+<td style="text-align: right;">0.34</td>
+</tr>
+<tr>
+<td>03-03</td>
+<td style="text-align: right;">20973</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr>
+<td>03-04</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">20864</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr>
+<td>03-05</td>
+<td style="text-align: right;">2651</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1795</td>
+<td style="text-align: right;">0.17</td>
+</tr>
+<tr>
+<td>03-06</td>
+<td style="text-align: right;">125812</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">2.14</td>
+</tr>
+<tr>
+<td>03-07</td>
+<td style="text-align: right;">421</td>
+<td style="text-align: right;">125696</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>03-08</td>
+<td style="text-align: right;">553</td>
+<td style="text-align: right;">125952</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>03-09</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">126464</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DeepSeek-V4.1-Flash</strong>（CLI ID：<code>deepseek-v4.1-flash</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04-01</td>
+<td style="text-align: right;">2633</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr>
+<td>04-02</td>
+<td style="text-align: right;">3211</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr>
+<td>04-03</td>
+<td style="text-align: right;">7084</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.24</td>
+</tr>
+<tr>
+<td>04-04</td>
+<td style="text-align: right;">15931</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr>
+<td>04-05</td>
+<td style="text-align: right;">15931</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.54</td>
+</tr>
+<tr>
+<td>04-06</td>
+<td style="text-align: right;">15931</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.54</td>
+</tr>
+<tr>
+<td>04-07</td>
+<td style="text-align: right;">2660</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr>
+<td>04-08</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr>
+<td>04-09</td>
+<td style="text-align: right;">349</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr>
+<td>04-10</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;">2816</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr>
+<td>04-11</td>
+<td style="text-align: right;">2664</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1536</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+<tr>
+<td>04-12</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">511</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr>
+<td>04-13</td>
+<td style="text-align: right;">5972</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.21</td>
+</tr>
+<tr>
+<td>04-14</td>
+<td style="text-align: right;">88849</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3.02</td>
+</tr>
+<tr>
+<td>04-15</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">88832</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr>
+<td>04-16</td>
+<td style="text-align: right;">357</td>
+<td style="text-align: right;">88832</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr>
+<td>04-17</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">89088</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr>
+<td>04-18</td>
+<td style="text-align: right;">362</td>
+<td style="text-align: right;">89088</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DeepSeek-V4-Pro</strong>（CLI ID：<code>deepseek-v4-pro</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05-01</td>
+<td style="text-align: right;">2610</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">0.43</td>
+</tr>
+<tr>
+<td>05-02</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr>
+<td>05-03</td>
+<td style="text-align: right;">2014</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr>
+<td>05-04</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">4480</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0.06</td>
+</tr>
+<tr>
+<td>05-05</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">0.14</td>
+</tr>
+<tr>
+<td>05-06†</td>
+<td style="text-align: right;">21941</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.36</td>
+</tr>
+<tr>
+<td>05-07†</td>
+<td style="text-align: right;">8186</td>
+<td style="text-align: right;">10496</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.31</td>
+</tr>
+<tr>
+<td>05-08†</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">18560</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td>05-09</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18688</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr>
+<td>05-10†</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">18688</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GLM-5.4</strong>（CLI ID：<code>glm-5.4</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06-01</td>
+<td style="text-align: right;">2655</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.51</td>
+</tr>
+<tr>
+<td>06-02</td>
+<td style="text-align: right;">4884</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr>
+<td>06-03</td>
+<td style="text-align: right;">11514</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">2.25</td>
+</tr>
+<tr>
+<td>06-04</td>
+<td style="text-align: right;">11511</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2.20</td>
+</tr>
+<tr>
+<td>06-05</td>
+<td style="text-align: right;">2681</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">0.62</td>
+</tr>
+<tr>
+<td>06-06</td>
+<td style="text-align: right;">2681</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">2.56</td>
+</tr>
+<tr>
+<td>06-07</td>
+<td style="text-align: right;">3181</td>
+<td style="text-align: right;">2624</td>
+<td style="text-align: right;">2509</td>
+<td style="text-align: right;">2.40</td>
+</tr>
+<tr>
+<td>06-08</td>
+<td style="text-align: right;">3796</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.74</td>
+</tr>
+<tr>
+<td>06-09</td>
+<td style="text-align: right;">5745</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr>
+<td>06-10</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">5696</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GLM-5.3</strong>（CLI ID：<code>glm-5.3</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07-01</td>
+<td style="text-align: right;">2647</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.51</td>
+</tr>
+<tr>
+<td>07-02</td>
+<td style="text-align: right;">2681</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">534</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr>
+<td>07-03</td>
+<td style="text-align: right;">1484</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.41</td>
+</tr>
+<tr>
+<td>07-04</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">3968</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.21</td>
+</tr>
+<tr>
+<td>07-05</td>
+<td style="text-align: right;">634</td>
+<td style="text-align: right;">2048</td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GLM-5.3-Flash</strong>（CLI ID：<code>glm-5.3-flash</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-01</td>
+<td style="text-align: right;">2643</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>08-02</td>
+<td style="text-align: right;">4890</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr>
+<td>08-03</td>
+<td style="text-align: right;">20338</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr>
+<td>08-04</td>
+<td style="text-align: right;">20350</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr>
+<td>08-05</td>
+<td style="text-align: right;">2687</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">0.06</td>
+</tr>
+<tr>
+<td>08-06</td>
+<td style="text-align: right;">2675</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">406</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr>
+<td>08-07</td>
+<td style="text-align: right;">2679</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">839</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr>
+<td>08-08</td>
+<td style="text-align: right;">3112</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3549</td>
+<td style="text-align: right;">0.27</td>
+</tr>
+<tr>
+<td>08-09</td>
+<td style="text-align: right;">3451</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7487</td>
+<td style="text-align: right;">0.52</td>
+</tr>
+<tr>
+<td>08-10</td>
+<td style="text-align: right;">3889</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11034</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+<tr>
+<td>08-11</td>
+<td style="text-align: right;">20335</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr>
+<td>08-12</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">20288</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GLM-5.2</strong>（CLI ID：<code>glm-5.2</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09-01</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">2406</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr>
+<td>09-02</td>
+<td style="text-align: right;">2679</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">756</td>
+<td style="text-align: right;">1.01</td>
+</tr>
+<tr>
+<td>09-03</td>
+<td style="text-align: right;">294</td>
+<td style="text-align: right;">2646</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+<tr>
+<td>09-04</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;">2677</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.19</td>
+</tr>
+<tr>
+<td>09-05</td>
+<td style="text-align: right;">2683</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">269</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Space-Bunny</strong>（CLI ID：<code>space-bunny</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10-01</td>
+<td style="text-align: right;">2706</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>10-02</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">2224</td>
+<td style="text-align: right;">0.17</td>
+</tr>
+<tr>
+<td>10-03</td>
+<td style="text-align: right;">19645</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
+<td>10-04</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">19712</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr>
+<td>10-05</td>
+<td style="text-align: right;">2598</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">898</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr>
+<td>10-06</td>
+<td style="text-align: right;">29468</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.53</td>
+</tr>
+<tr>
+<td>10-07</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">29568</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MiniMax-M3.1-Flash</strong>（CLI ID：<code>minimax-m3.1-flash</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11-01</td>
+<td style="text-align: right;">2768</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr>
+<td>11-02</td>
+<td style="text-align: right;">4796</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr>
+<td>11-03</td>
+<td style="text-align: right;">15442</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.53</td>
+</tr>
+<tr>
+<td>11-04</td>
+<td style="text-align: right;">15575</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.53</td>
+</tr>
+<tr>
+<td>11-05</td>
+<td style="text-align: right;">2788</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr>
+<td>11-06</td>
+<td style="text-align: right;">3869</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">0.27</td>
+</tr>
+<tr>
+<td>11-07</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">4864</td>
+<td style="text-align: right;">761</td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td>11-08</td>
+<td style="text-align: right;">2658</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr>
+<td>11-09</td>
+<td style="text-align: right;">3654</td>
+<td style="text-align: right;">189</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.13</td>
+</tr>
+<tr>
+<td>11-10</td>
+<td style="text-align: right;">33671</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.15</td>
+</tr>
+<tr>
+<td>11-11</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">33799</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MiniMax-M2.7</strong>（CLI ID：<code>minimax-m2.7</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-01</td>
+<td style="text-align: right;">2624</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.14</td>
+</tr>
+<tr>
+<td>12-02</td>
+<td style="text-align: right;">2781</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1120</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+<tr>
+<td>12-03</td>
+<td style="text-align: right;">12818</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+<tr>
+<td>12-04</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">12928</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+<tr>
+<td>12-05</td>
+<td style="text-align: right;">2771</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">742</td>
+<td style="text-align: right;">0.31</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kimi-K3.1-Pro</strong>（CLI ID：<code>kimi-k3.1-pro</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13-01</td>
+<td style="text-align: right;">2660</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.06</td>
+</tr>
+<tr>
+<td>13-02</td>
+<td style="text-align: right;">4861</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.89</td>
+</tr>
+<tr>
+<td>13-03</td>
+<td style="text-align: right;">7072</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">2.71</td>
+</tr>
+<tr>
+<td>13-04</td>
+<td style="text-align: right;">7069</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">2.71</td>
+</tr>
+<tr>
+<td>13-05</td>
+<td style="text-align: right;">2680</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">1.36</td>
+</tr>
+<tr>
+<td>13-06</td>
+<td style="text-align: right;">2680</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">427</td>
+<td style="text-align: right;">1.85</td>
+</tr>
+<tr>
+<td>13-07</td>
+<td style="text-align: right;">7063</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">2.71</td>
+</tr>
+<tr>
+<td>13-08</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">6912</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kimi-K3</strong>（CLI ID：<code>kimi-k3-1</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14-01</td>
+<td style="text-align: right;">2640</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">1.66</td>
+</tr>
+<tr>
+<td>14-02</td>
+<td style="text-align: right;">2683</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">1.89</td>
+</tr>
+<tr>
+<td>14-03</td>
+<td style="text-align: right;">3753</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">2.39</td>
+</tr>
+<tr>
+<td>14-04</td>
+<td style="text-align: right;">294</td>
+<td style="text-align: right;">3584</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">0.60</td>
+</tr>
+<tr>
+<td>14-05</td>
+<td style="text-align: right;">2684</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">1.93</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kimi-K2.8-Preview</strong>（CLI ID：<code>kimi-k2.8-preview</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15-01</td>
+<td style="text-align: right;">2646</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">0.58</td>
+</tr>
+<tr>
+<td>15-02</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+<tr>
+<td>15-03</td>
+<td style="text-align: right;">968</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
+<td>15-04</td>
+<td style="text-align: right;">301</td>
+<td style="text-align: right;">3328</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td>15-05</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step-5-Preview</strong>（CLI ID：<code>step-5-preview</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16-01</td>
+<td style="text-align: right;">2627</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.38</td>
+</tr>
+<tr>
+<td>16-02</td>
+<td style="text-align: right;">1061</td>
+<td style="text-align: right;">1600</td>
+<td style="text-align: right;">576</td>
+<td style="text-align: right;">0.41</td>
+</tr>
+<tr>
+<td>16-03</td>
+<td style="text-align: right;">4144</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.61</td>
+</tr>
+<tr>
+<td>16-04</td>
+<td style="text-align: right;">1052</td>
+<td style="text-align: right;">4160</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr>
+<td>16-05</td>
+<td style="text-align: right;">1638</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr>
+<td>16-06</td>
+<td style="text-align: right;">10020</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">1.44</td>
+</tr>
+<tr>
+<td>16-07</td>
+<td style="text-align: right;">1038</td>
+<td style="text-align: right;">9088</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Xiaomi MiMo-V2.6-Pro</strong>（CLI ID：<code>mimo-v2.6-pro</code>）</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17-01</td>
+<td style="text-align: right;">2714</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.28</td>
+</tr>
+<tr>
+<td>17-02</td>
+<td style="text-align: right;">2750</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">517</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+<tr>
+<td>17-03</td>
+<td style="text-align: right;">7374</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr>
+<td>17-04</td>
+<td style="text-align: right;">7424</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">0.77</td>
+</tr>
+<tr>
+<td>17-05</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">2688</td>
+<td style="text-align: right;">724</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr>
+<td>17-06</td>
+<td style="text-align: right;">2578</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1709</td>
+<td style="text-align: right;">0.61</td>
+</tr>
+<tr>
+<td>17-07</td>
+<td style="text-align: right;">25491</td>
+<td style="text-align: right;">2560</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2.61</td>
+</tr>
+<tr>
+<td>17-08</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">28032</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr>
+<td>17-09</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">28160</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr>
+<td>17-10</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">28288</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr>
+<td>17-11</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">28416</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+<tr>
+<td>17-12</td>
+<td style="text-align: right;">224</td>
+<td style="text-align: right;">28416</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>17-13</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">28544</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr>
+<td>17-14</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">28672</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些记录已经逐阶段核对用量、小计与重复计数，但尚未用账户余额差或后台逐笔账单交叉确认。它们支持本次账户、入口、时间和负载范围下的估算，不能保证未来路由、活动或计费规则变化后仍完全相同。</p>
+<h2 id="_5">实验中的发现</h2>
+<h3 id="_6">官方倍率相同，分项费率仍可能差很多</h3>
+<p>GLM-5.3-Flash、Space-Bunny和MiniMax-M3.1-Flash在目录里都标×0.08，但普通输入估计约为17.7、17.9和34.1积分／百万 Token，输出约为61.5、70.9和133.2；缓存读取也不同。一个倍率不能同时表达这三项价格，拿倍率直接反推统一 Token 单价容易失真。</p>
+<h3 id="_7">重复输入不一定命中缓存，命中也不等于免费</h3>
+<p>早期把同一段用户文本放进新启动的CLI，GLM-5.3-Flash与Kimi K3.1 Pro都没有报告命中。后来保留同一进程的历史，使用原长度的长输入再短追问，两款分别读取20288和6912个缓存 Token，扣费从0.36降至0.11、从2.71降至0.39积分。</p>
+<p>这说明原有文本长度可以命中，并且命中有明显减免；按普通输入全价或把缓存完全免费，都解释不了这两组记录。但两次实验同时改变了会话组织、输入传输和输出上限，不能断言“新开会话必然不命中”，也不能把原因唯一归到会话本身。</p>
+<h3 id="_8">想测清很低的缓存价，单纯多测几次不够</h3>
+<p>回执只显示到0.01积分。假如缓存读取每百万 Token 只值0.3积分，命中2万 Token也仅约0.006积分，很容易被舍入盖住。多次重复完全相同的计量，只是在重复同一条约束，不能自动恢复显示之外的精度。</p>
+<p>补测因此扩大实际命中量，并改变未缓存尾部长度，让不同请求提供不同约束。例如Hy4 Flash付费档的缓存命中达到约12.6万 Token，DeepSeek V4.1 Flash约8.9万 Token；MiMo另加长输出，分开约束输出价。9项缓存价和MiMo输出价这10个补测目标，最后的可行区间全宽均小于估计值的10%。这是上述计费假设和采用样本下的精度，仍不是“真实价格误差小于10%”的承诺。</p>
+<h3 id="_9">一次操作可能自动续写，报错也可能已经扣费</h3>
+<p>Hy4有一回合连续产生4段各4096 Token的思考输出，客户端自动恢复3次后仍失败，共扣6.20积分，对应01-02至01-05。这里的输出计量不是读者能看到的四段完整答案。</p>
+<p>DeepSeek V4 Pro补测的5个阶段中，有4个回合返回执行错误，分别扣3.36、1.31、0.12和0.12积分，对应05-06、05-07、05-08、05-10。因为计量完整，这些费用也计入了最终费率。测试中关闭错误重试、限制每回合轮数，仍未禁止客户端的截断恢复；估计用量时，不能只按一次提示和一个输出上限算。</p>
+<h3 id="_10">免费路由与付费档要分开看</h3>
+<p>Hy4 Flash的<code>hy4flash-free</code>与<code>hy4flash</code>是两个分别测试的选择。前者8个阶段全为零扣费，后者有稳定的正扣费记录。名字相近不足以把两者合并，更不能把本次免费观察扩展成所有客户端、所有账户或长期无限使用的保证。</p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/workbuddy/"><span>WorkBuddy / CodeBuddy</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>比较价格与额度</strong><p>WorkBuddy / CodeBuddy 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=workbuddy">查看价格与额度 →</a></div></div></section></div>
+      </article>
+    </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

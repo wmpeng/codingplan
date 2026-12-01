@@ -83,28 +83,56 @@ body .updates-main > .content-list-header {
   white-space: nowrap;
 }
 .change-record {
-  padding: 23px 0;
-  border-bottom: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 24px;
   scroll-margin-top: 112px;
   overflow-wrap: anywhere;
 }
+.change-main {
+  min-width: 0;
+  padding: 20px 0 24px;
+  border-bottom: 1px solid var(--border-light);
+}
 .change-record h3 {
-  margin: 12px 0 8px;
-  font-size: 17px;
+  margin: 0 0 6px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.85;
 }
 .change-record h3 a {
   color: var(--text-primary);
   text-decoration: none;
 }
 .change-meta {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  font-size: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 16px 24px 0;
+  border-right: 1px solid var(--border-light);
+  font-size: 14px;
+  line-height: 1.85;
   color: var(--text-secondary);
+}
+.change-meta::after {
+  content: '';
+  position: absolute;
+  top: 29px;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+}
+.change-timing time {
+  display: inline-block;
+  white-space: nowrap;
+}
+.change-record:last-child .change-meta {
+  border-color: transparent;
 }
 .change-status {
   display: inline-flex;
@@ -119,14 +147,14 @@ body .updates-main > .content-list-header {
 .change-summary {
   margin: 0;
   color: var(--text-primary);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.85;
 }
 .change-audience {
-  margin: 10px 0 0;
+  margin: 0 0 12px;
   color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.85;
 }
 .change-audience > span {
   margin-right: 10px;
@@ -135,7 +163,7 @@ body .updates-main > .content-list-header {
   display: flex;
   flex-wrap: wrap;
   gap: 0 24px;
-  margin: 10px 0 0;
+  margin: 0;
 }
 .change-primary a {
   display: inline-flex;
@@ -144,15 +172,9 @@ body .updates-main > .content-list-header {
   max-width: 100%;
   min-height: var(--control-compact-height);
   color: var(--accent-primary);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.85;
   text-decoration: none;
-}
-.change-primary a::after {
-  content: '→';
-  flex: none;
-  font-size: 16px;
 }
 .change-primary a:hover {
   text-decoration: underline;
@@ -196,9 +218,21 @@ body .updates-main > .content-list-header {
 .change-values strong {
   font-weight: 600;
 }
+.change-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 24px;
+  margin-top: 6px;
+}
 .change-details {
-  margin-top: 12px;
-  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.change-details[open] {
+  flex-basis: 100%;
 }
 .change-details > summary {
   width: fit-content;
@@ -209,7 +243,7 @@ body .updates-main > .content-list-header {
 .change-details-body {
   padding: 8px 0 2px;
   color: var(--text-secondary);
-  line-height: 1.8;
+  line-height: 1.85;
 }
 .change-details-body ul {
   padding-left: 20px;
@@ -265,7 +299,26 @@ body .updates-main > .content-list-header {
     padding-inline: 10px;
   }
   .change-record {
-    padding: 20px 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-left: 18px;
+    margin-left: 4px;
+    border-left: 1px solid var(--border-light);
+  }
+  .change-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border: 0;
+    padding: 18px 0 6px;
+  }
+  .change-meta::after {
+    left: -23px;
+    right: auto;
+    top: 27px;
+  }
+  .change-main {
+    padding: 0 0 20px;
   }
   .change-record h3 {
     font-size: 16px;
@@ -275,12 +328,6 @@ body .updates-main > .content-list-header {
   }
   .change-values dd {
     align-items: flex-start;
-  }
-  .change-details > summary,
-  .updates-jumps a {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
   }
 }
 @media (pointer: coarse) {

@@ -4,6 +4,15 @@ const N = require('./number-display.js');
 const M = require('./model-comparison-core.js');
 const F = require('./filter-state.js');
 
+test('官方分项参考价保留小数精度、零价和未知，不影响套餐价格格式', () => {
+  assert.equal(N.referencePrice(0.125, '$'), '$0.125');
+  assert.equal(N.referencePrice(0.001, '¥'), '¥0.001');
+  assert.equal(N.referencePrice(0, '$'), '$0');
+  assert.equal(N.referencePrice(null, '$'), '未知');
+  assert.equal(N.referencePrice(-1, '$'), '未知');
+  assert.equal(N.monthlyFee(0.125, '$'), '$0.13');
+});
+
 test('非价格的额度、次数和金额按数值分段，不再保留特殊尾数', () => {
   const samples = [
     [1234.56, '1,235'],

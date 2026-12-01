@@ -224,9 +224,6 @@ body .community-join:hover {
   .community-invite {
     gap: 12px;
   }
-  .community-invite-link {
-    min-height: 44px;
-  }
   .community-float {
     right: 12px;
     bottom: max(16px, env(safe-area-inset-bottom));

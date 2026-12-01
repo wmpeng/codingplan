@@ -669,7 +669,6 @@ body
   }
   #plansPage .plan-identity-line > a.plan-title {
     gap: 4px;
-    min-height: 44px;
   }
   #plansPage a.plan-title .link-icon {
     flex-shrink: 0;

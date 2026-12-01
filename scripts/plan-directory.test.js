@@ -60,6 +60,77 @@ const plans = [
 const options = { context: { platforms }, config: { usdToCnyRate: 7 } };
 const ids = (selection) => selection.visible.map((plan) => plan.slug);
 
+test('无订阅平台按名单、搜索与精选补提示行，不计入套餐数或误判被过滤的套餐', () => {
+  const api = { slug: 'api', name: '按量平台', platformStatus: 'open' };
+  const otherApi = { slug: 'other-api', name: '另一个按量平台', platformStatus: 'open' };
+  const context = {
+    platforms: [platforms[0], api, platforms[1], otherApi],
+    featuredPlatformSlugs: ['z', 'api'],
+  };
+  const select = (patch = {}, extra = {}) =>
+    Directory.select(plans, { ...state, ...patch }, { ...options, context, ...extra });
+  const missing = (result) => result.rows.filter((row) => row.noSubscription);
+  const all = select();
+  assert.deepEqual(
+    missing(all).map((row) => row.platformSlug),
+    ['api', 'other-api']
+  );
+  assert.equal(Directory.countLabel(all), '4 / 5 个套餐');
+  assert.deepEqual(
+    all.rows.map((row) => row.platformSlug),
+    ['z', 'z', 'api', 'a', 'a', 'other-api']
+  );
+  const onlyApi = select({ platformSlugs: ['api'] });
+  assert.equal(onlyApi.visible.length, 0);
+  assert.equal(onlyApi.rows.length, 1);
+  assert.equal(Directory.countLabel(onlyApi), '0 / 5 个套餐');
+  const mixed = select({ platformSlugs: ['api', 'z'] });
+  assert.equal(mixed.visible.length, 2);
+  assert.equal(mixed.rows.length, 3);
+  assert.equal(
+    select({ platformSlugs: ['z'], budgetCny: { max: 0 } }, { query: '标准' }).rows.length,
+    0
+  );
+  assert.deepEqual(
+    missing(select({}, { query: '按量平台' })).map((row) => row.platformSlug),
+    ['api', 'other-api']
+  );
+  assert.equal(missing(select({}, { query: '不存在' })).length, 0);
+  const featured = select(
+    { platformSlugs: ['other-api'] },
+    { featuredOnly: true, query: '不存在' }
+  );
+  assert.deepEqual(
+    missing(featured).map((row) => row.platformSlug),
+    ['api']
+  );
+  assert.equal(Directory.countLabel(featured), '精选 0 个套餐');
+  const pinned = select({ platformSlugs: ['api'] }, { pins: ['usd'] });
+  assert.equal(pinned.rows[0].slug, 'usd');
+  assert.equal(Directory.countLabel(pinned), '0 / 5 个套餐 · 置顶 1 个');
+  assert.deepEqual(
+    missing(select({}, { sort: { key: 'monthlyPrice', direction: 'desc' } })).map(
+      (row) => row.platformSlug
+    ),
+    ['api', 'other-api']
+  );
+});
+
+test('已下架订阅不视作无订阅平台，平台提示遵守包含已下架设置', () => {
+  const context = {
+    platforms: [
+      { slug: 'retired-api', name: '已下架平台', platformStatus: 'delisted' },
+      ...platforms,
+    ],
+  };
+  const onlyRetiredPlans = plans.map((plan) => ({ ...plan, planStatus: 'delisted' }));
+  const select = (includeDiscontinued) =>
+    Directory.select(onlyRetiredPlans, { ...state, includeDiscontinued }, { ...options, context });
+  assert.equal(select(false).rows.length, 0);
+  assert.equal(select(true).rows.filter((row) => row.noSubscription).length, 1);
+  assert.equal(select(true).visible.length, plans.length);
+});
+
 test('套餐精选只读明确标记，独立于模型名单和搜索，保留状态及置顶规则', () => {
   const rows = [
     { ...plans[0], slug: 'selected', featured: true, supportedModels: [{ slug: 'm1' }] },

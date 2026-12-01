@@ -84,17 +84,20 @@
       root.StaticContent?.ready(host);
       root.CodingPlanToolPage.mountDirectoryFilters('pricing', search, count);
       host.append(method);
-      const openMethod = () => {
+      const details = host.querySelector('.usage-data-card');
+      details.id = 'pricingDetails';
+      const openAnchor = () => {
         if (location.hash === '#pricingMethod') {
           method.open = true;
           method.scrollIntoView({ block: 'start' });
-        }
+        } else if (location.hash === '#pricingDetails') details.scrollIntoView({ block: 'start' });
       };
-      root.addEventListener('hashchange', openMethod);
+      root.addEventListener('hashchange', openAnchor);
       document.getElementById('pricingPresets').addEventListener('click', (event) => {
         if (event.target.closest('a[href="/pricing/#pricingMethod"]')) method.open = true;
       });
-      openMethod();
+      if (location.hash === '#pricingDetails') await new Promise(root.requestAnimationFrame);
+      openAnchor();
       const rows = [...host.querySelectorAll('.price-focus-row')];
       if (rows[0]) {
         rows[0].tabIndex = -1;
@@ -103,7 +106,7 @@
       }
     } catch (error) {
       root.StaticContent?.fail();
-      root.CodingPlanToolPage.error(host, error.message, { preserveContent: true });
+      root.CodingPlanToolPage.error(host, error, { preserveContent: true });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

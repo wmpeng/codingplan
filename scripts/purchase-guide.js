@@ -21,7 +21,7 @@
     {
       value: 'cost',
       label: '价格更实惠',
-      help: '比较订阅首月费用或按量 API 的最低已知估算月支出，未知费用排后。',
+      help: '按所选价格口径比较订阅费用，或按量 API 的最低已知估算月支出，未知费用排后。',
     },
     {
       value: 'quality',
@@ -55,14 +55,15 @@
     return {
       apiEstimates,
       costRange,
-      cost: apiEstimates ? (costRange?.min ?? null) : offer.firstMonthCost,
+      cost: apiEstimates ? (costRange?.min ?? null) : offer.subscriptionCost,
     };
   }
   function unconfirmedFacts(item, state) {
     const api = item.plan.billingMode === 'payg',
       unknown = [];
     if (item.toolSupport === null) unknown.push('工具兼容性');
-    if (state.budgetCny && item.cost === null) unknown.push(api ? '月支出' : '首月费用');
+    if (state.budgetCny && item.cost === null)
+      unknown.push(api ? '月支出' : item.priceBasis === 'monthly' ? '每月费用' : '首月费用');
     if (
       !api &&
       state.monthlyTokenRange &&
@@ -85,6 +86,7 @@
       opts = {
         usdToCnyRate: config.usdToCnyRate,
         platformCatalog: config.platformCatalog,
+        priceBasis: options.priceBasis,
       };
     // Restricted or delisted products may be browsed, but aren't purchase recommendations.
     const offersFor = (extra = {}) =>
@@ -117,13 +119,11 @@
         .filter((x) => x.score !== null)
         .sort((a, b) => b.score - a.score);
       const reasons = [];
-      if (s.sort === 'balanced' && finite(offer.platform.rating) > 0)
-        reasons.push(`平台评分 ${offer.platform.rating}；同平台内按套餐评分、费用排序`);
       if (s.budgetCny?.max != null && cost !== null)
         reasons.push(
           api
             ? `各匹配档位的月支出估算在 ${s.budgetCny.max} 元预算内`
-            : `首月费用 ${Numbers.monthlyFee(cost, '')} 元，在 ${s.budgetCny.max} 元预算内`
+            : `${offer.priceBasis === 'monthly' ? '每月' : '首月'}费用 ${Numbers.monthlyFee(cost, '')} 元，在 ${s.budgetCny.max} 元预算内`
         );
       if (s.monthlyTokenRange)
         reasons.push(
@@ -133,40 +133,32 @@
         );
       if (scored.length)
         reasons.push(`最高 AA 分 ${scored[0].score.toFixed(1)}：${scored[0].model.name}`);
-      reasons.push(`${models.length} 个符合条件的模型`);
+      reasons.push(
+        s.modelSlugs?.length
+          ? `支持 ${models.length} 个所选型号`
+          : `${models.length} 个符合条件的模型`
+      );
       if (s.mainlandRequired) reasons.push('支持境内使用');
       if (s.imageInput) reasons.push('符合条件的模型支持图片输入');
       const cautions = [];
       const unconfirmed = unconfirmedFacts({ ...offer, cost, apiEstimates }, s);
       if (offer.toolSupport === null) cautions.push('尚未确认能否在所选工具中使用');
-      if (s.usageEntry === 'third-party')
-        cautions.push('支持通过 API Key 接入智能体框架，配置方法及用途限制见平台说明');
       if (offer.platform.platformStatus === 'restricted' || offer.plan.planStatus === 'restricted')
         cautions.push('购买受限，请在平台页面核实当前开放情况');
-      if (offer.plan.billingMode === 'payg' && context.workload) {
-        const w = context.workload;
-        if (finite(w.outputRatio) !== null && finite(w.cacheHitRate) !== null)
-          cautions.push(
-            `费用假设：输出占比 ${w.outputRatio * 100}%，输入缓存命中 ${w.cacheHitRate * 100}%；沿用价格页折算汇率`
-          );
-      }
       if (!scored.length) cautions.push('暂无 AA 评分');
       if (offer.platform.supportsDomestic === false) cautions.push('网络或支付需要境外条件');
       else if (offer.platform.supportsDomestic == null) cautions.push('境内使用支持情况待确认');
-      if (offer.plan.billingMode === 'payg')
+      if (api) {
+        const w = context.workload;
         cautions.push(
           F.targetTokens(s) == null
             ? '填写月用量后才能估算月支出'
-            : '费用按本站输入、输出与缓存假设估算，实际账单随用法变化'
+            : finite(w?.outputRatio) !== null && finite(w?.cacheHitRate) !== null
+              ? `费用估算：输出占比 ${w.outputRatio * 100}%，输入缓存命中 ${w.cacheHitRate * 100}%；沿用价格页折算汇率，实际账单随用法变化`
+              : '费用按本站输入、输出与缓存假设估算，实际账单随用法变化'
         );
-      else cautions.push('额度按单个模型参考量展示，不代表多模型额度可相加或连续任务一定够用');
-      if (offer.supportsHarnessApi === true)
-        cautions.push('具体智能体框架的配置及用途限制请查看平台说明');
-      if (api && F.targetTokens(s) !== null) {
-        cautions.push(
-          '每个模型/档位按全部月用量独立估算，费用不相加；省钱排序按最低已知估算月支出'
-        );
-        if (costRange?.hasUnknown) cautions.push('部分档位费用未知，估算范围仅包含已知费用');
+        if (F.targetTokens(s) !== null && costRange?.hasUnknown)
+          cautions.push('部分档位费用未知，估算范围仅包含已知费用');
       }
       return {
         ...offer,

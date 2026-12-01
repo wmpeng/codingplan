@@ -70,7 +70,7 @@
     } catch (e) {
       window.StaticContent?.fail();
       const host = document.getElementById('purchaseGuideResults');
-      CodingPlanToolPage.error(host, e.message);
+      CodingPlanToolPage.error(host, e);
       document.getElementById('homeLoading').textContent =
         '动态内容暂时无法加载，精选摘要仍可浏览。请刷新重试。';
     }

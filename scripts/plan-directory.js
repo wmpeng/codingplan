@@ -50,6 +50,7 @@
       context,
       usdToCnyRate: config.usdToCnyRate,
       platformCatalog: config.platformCatalog,
+      priceBasis: options.priceBasis,
     };
     const featured = new Set(
       plans
@@ -66,9 +67,33 @@
         );
     const matchedIds = new Set(matched.map((plan) => plan.slug));
     const visible = plans.filter((plan) => matchedIds.has(plan.slug) || pinned.has(plan.slug));
-    const platformOrder = new Map(
-      [...new Set(plans.map((plan) => plan.platformSlug))].map((slug, index) => [slug, index])
+    // Platform-only rows describe the catalog, not a purchasable or matching plan.
+    const subscribedPlatforms = new Set(plans.map((plan) => plan.platformSlug));
+    const emptyPlatforms = (context.platforms || []).filter(
+      (platform) =>
+        !subscribedPlatforms.has(platform.slug) &&
+        (options.featuredOnly
+          ? context.featuredPlatformSlugs?.includes(platform.slug)
+          : (!state.platformSlugs?.length || state.platformSlugs.includes(platform.slug)) &&
+            `${platform.name} ${platform.slug}`.toLocaleLowerCase('zh-CN').includes(text)) &&
+        (platform.platformStatus !== 'delisted' || effectiveState.includeDiscontinued)
     );
+    const rows = visible.concat(
+      emptyPlatforms.map((platform) => ({
+        platformSlug: platform.slug,
+        platformName: platform.name,
+        noSubscription: true,
+      }))
+    );
+    const platformSlugs = [...new Set(plans.map((plan) => plan.platformSlug))];
+    // Keep plan-source order; insert missing platforms beside their catalog neighbors.
+    for (const platform of emptyPlatforms) {
+      const index = context.platforms.indexOf(platform);
+      const next = context.platforms.slice(index + 1).find((p) => platformSlugs.includes(p.slug));
+      const position = next ? platformSlugs.indexOf(next.slug) : platformSlugs.length;
+      platformSlugs.splice(position, 0, platform.slug);
+    }
+    const platformOrder = new Map(platformSlugs.map((slug, index) => [slug, index]));
     const value = (plan) => {
       if (sort.key === 'monthlyToken') {
         const values = (plan.monthlyTokenOptions || [])
@@ -81,7 +106,9 @@
           .filter((value) => typeof value === 'number' && !Number.isNaN(value));
         return values.length ? Math.max(...values) : null;
       }
-      const key = sort.key === 'platformOrder' ? 'firstMonthPrice' : sort.key;
+      if (sort.key === 'platformOrder')
+        return Filters.subscriptionCost(plan, config.usdToCnyRate, options.priceBasis);
+      const key = sort.key;
       if (key.startsWith('requestQuota.')) {
         const requests = plan.requestQuota?.[key.slice('requestQuota.'.length)];
         return requests === 'unlimited' ? Infinity : typeof requests === 'number' ? requests : null;
@@ -91,7 +118,7 @@
       if (key === 'rating') return result > 0 ? result : null;
       return Array.isArray(result) ? result.join('、') : result;
     };
-    visible.sort((a, b) => {
+    rows.sort((a, b) => {
       if (pinned.has(a.slug) !== pinned.has(b.slug)) return pinned.has(a.slug) ? -1 : 1;
       if (sort.key === 'platformOrder') {
         const delta =
@@ -125,7 +152,8 @@
       return sort.direction === 'desc' ? -delta : delta;
     });
     return {
-      visible,
+      visible: rows.filter((row) => !row.noSubscription),
+      rows,
       pinned,
       featured,
       effectiveState,

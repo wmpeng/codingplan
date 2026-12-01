@@ -46,6 +46,60 @@
       "archiveOn": null
     },
     {
+      "slug": "qoder-intl-december-first-purchase-20261201",
+      "title": "Qoder 国际版：Lite／Pro 首月限量 $4.9／$9.9",
+      "body": "自 **2026年12月1日10:00（UTC+8）** 起，从未成功付费的个人账号首次月付 Lite / Pro，首月限量 **$4.9 / $9.9**，各含 **1,000 / 2,000 Credits**，无额外赠额；是否享受优惠以付款页面为准。\n\n首次月付 Pro+ 为 **$60**，含基础6,000与加赠6,000 Credits，合计首月12,000；后续月份不翻倍。赠额到账后30天有效，不结转。Ultra、团队、企业和会员卡不适用；每个符合条件的账号仅一次，结束日期未公布。",
+      "visible": true,
+      "startsOn": "2026-12-01",
+      "url": "https://docs.qoder.com/events/december-first-purchase",
+      "archiveOn": "2027-01-01"
+    },
+    {
+      "slug": "qoder-intl-december-renewal-20261201",
+      "title": "Qoder 国际版：续费或升级赠最高3,000 Credits",
+      "body": "自 **2026年12月1日10:00（UTC+8）** 起，个人月付 Lite / Pro / Pro+ / Ultra 续费分别赠 **500 / 1,000 / 2,000 / 3,000 Credits**；升级到 Pro / Pro+ / Ultra 分别赠1,000 / 2,000 / 3,000。到期后重新订阅按续费处理。\n\n每人每个自然月限一次，赠额自发放起30天有效，不结转；须在活动期付款成功。首次订阅、团队及企业不适用，结束日期尚未公布。",
+      "visible": true,
+      "startsOn": "2026-12-01",
+      "url": "https://docs.qoder.com/events/december-renewal",
+      "archiveOn": "2027-01-01"
+    },
+    {
+      "slug": "qoder-intl-step5-discount-20261201",
+      "title": "Qoder 国际版：Step 5 限时六折",
+      "body": "自 **2026年12月1日00:00（新加坡时间，UTC+8）** 起，Step 5 的 Credits 参考消耗系数从 **0.3×降至0.18×**，个人、团队及企业用户自动适用；结束日期未公布，结束后恢复0.3×。\n\n支持Qoder、IDE、JetBrains、CLI、QoderWake、Cloud Agents、手机及网页。调用需要可用 Credits 余额，免费账号本身不含基础 Credits；其他模型不适用。HungerG 是 Step 5 的早期版本，现已下线。",
+      "visible": true,
+      "startsOn": "2026-12-01",
+      "url": "https://docs.qoder.com/events/step-5-discount",
+      "archiveOn": "2027-01-01"
+    },
+    {
+      "slug": "baidu-ernie55-preview-discount-20261207",
+      "title": "百度积分制：ERNIE 5.5 Flash Preview 日夜优惠至12月7日",
+      "body": "百度千帆 Token Plan 个人版积分制调用 **ERNIE-5.5-Flash-Preview**，日间 **08:00—22:00五折**，夜间 **22:00—次日08:00两五折**，优惠截至 **2026年12月7日23:59**。\n\n仅调整指定模型的积分消耗，不是订阅售价折扣；完整常规系数及活动时区尚未明确。",
+      "visible": true,
+      "endsOn": "2026-12-07",
+      "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "archiveOn": null
+    },
+    {
+      "slug": "qoder-cn-december-first-purchase-20261201",
+      "title": "Qoder CN：Pro 首月限量29.9元，Pro+ 首购赠额度",
+      "body": "自 **2026年12月1日10:00（北京时间，UTC+8）** 起，从未成功付费的个人账号首次月付 Pro，首月限量 **29.9元**，含 **2,000 Credits**、无额外赠额；是否享受优惠以付款页面为准。\n\nPro+ 首次月付169元，基础6,000 Credits另赠6,000 **Qwen专属** Credits；Pro / Pro+ 首次年付分别赠2,000 / 6,000 Qwen专属 Credits。赠额30天有效、不结转；团队、企业和会员卡不适用，官网首购优惠与学生权益不能同时享受。结束日期尚未公布。",
+      "visible": true,
+      "startsOn": "2026-12-01",
+      "url": "https://docs.qoder.cn/events/december-first-purchase",
+      "archiveOn": "2027-01-01"
+    },
+    {
+      "slug": "qoder-cn-step5-discount-20261201",
+      "title": "Qoder CN：Step 5 限时六折",
+      "body": "自 **2026年12月1日00:00（北京时间，UTC+8）** 起，Qoder 国内版调用 **Step 5** 的 Credits 参考系数从 **0.3×降至0.18×**。结束日期未公布，结束后恢复0.3×。\n\n各个人档位均可使用，实际调用需要可用Credits余额；正式版与Step 5 Preview分别计费，Preview的实测Token用量不适用于正式版。",
+      "visible": true,
+      "startsOn": "2026-12-01",
+      "url": "https://docs.qoder.cn/events/step-5-discount",
+      "archiveOn": "2027-01-01"
+    },
+    {
       "slug": "kimi-code-k28-preview-half-quota",
       "title": "Kimi Code 订阅用户：K2.8 Preview 额度消耗限时五折",
       "body": "**Kimi Code 订阅用户**使用 **K2.8 Preview** 模型，额度消耗限时 **5 折**，即相同用量消耗的额度减少 50%。\n\n- 优惠针对该模型的额度消耗，不是订阅售价五折，也不代表其他模型享受同样优惠。\n- 需要所订套餐具有该模型的使用权限；套餐额度和使用限制仍适用。\n\n活动开始日期和截止日期尚未公布，具体适用情况以 Kimi Code 活动页面和账号用量面板为准。\n\n本站 Plus／Pro／Max／Ultra 的 K2.8 Preview 参考用量与综合单价已包含此次五折优惠，仍为估算；旧套餐未量化的 Token 额度继续保持未知。",
@@ -108,13 +162,14 @@
     },
     {
       "slug": "qoder-global-first-subscription-double-oct-2026",
-      "title": "Qoder 国际版：首次月订阅 Credits 翻倍",
-      "body": "自 **2026 年 10 月 21 日 00:00（UTC+8）** 起，国际站 **qoder.com 个人月付套餐**限时加赠，结束日期尚未公布。\n\n- 从未成功付费的账号首购 Lite / Pro / Pro+，首月合计 **2,000 / 4,000 / 12,000 Credits**；Ultra 首购不加赠。\n- 续费或到期重订 Lite / Pro / Pro+ / Ultra，分别赠 500 / 1,000 / 2,000 / 3,000 Credits；升级至 Pro / Pro+ / Ultra 分别赠 1,000 / 2,000 / 3,000。\n- 赠送额度到账后 **30 天有效**，不是现金折扣；退款订单仍算付费历史。团队、企业套餐不参加，国内站规则另行适用。",
+      "title": "Qoder 国际版：旧首购翻倍活动已结束",
+      "body": "自 **2026 年 10 月 21 日 00:00（UTC+8）** 起，国际站 **qoder.com 个人月付套餐**限时加赠，结束日期尚未公布。\n\n- 从未成功付费的账号首购 Lite / Pro / Pro+，首月合计 **2,000 / 4,000 / 12,000 Credits**；Ultra 首购不加赠。\n- 续费或到期重订 Lite / Pro / Pro+ / Ultra，分别赠 500 / 1,000 / 2,000 / 3,000 Credits；升级至 Pro / Pro+ / Ultra 分别赠 1,000 / 2,000 / 3,000。\n- 赠送额度到账后 **30 天有效**，不是现金折扣；退款订单仍算付费历史。团队、企业套餐不参加，国内站规则另行适用。\n\n本期活动已于 **2026年12月1日09:59（UTC+8）结束**；10:00起的首次月付优惠按新活动规则执行。",
       "visible": true,
-      "ended": false,
+      "ended": true,
       "url": "https://docs.qoder.com/events/newbogo",
       "startsOn": "2026-10-21",
-      "archiveOn": "2026-11-21"
+      "endsOn": "2026-12-01",
+      "archiveOn": null
     },
     {
       "slug": "qoder-global-community-boost-oct-2026",
@@ -187,11 +242,12 @@
     },
     {
       "slug": "qoder-cn-double-eleven-first-subscription-20261031",
-      "title": "Qoder CN：Pro 首月限量 19.9 元，Pro+ 首购赠额度",
-      "body": "自 **2026 年 10 月 31 日 10:00（北京时间）** 起，从未付费的个人账号首次订阅可参加：\n\n- **Pro 首次月付 19.9 元**，包含 2,000 Credits，无额外加赠；名额有限，以结算页为准。\n- **Pro+ 首次月付**加赠 6,000 Qwen 专属 Credits；首次年付 Pro / Pro+ 分别加赠 2,000 / 6,000 Qwen 专属 Credits。\n- 赠额仅用于 Qwen 系列模型，到账后 30 天有效；结束日期未公布。团队和企业不适用。",
+      "title": "Qoder CN：Pro 首月19.9元旧活动已结束",
+      "body": "自 **2026 年 10 月 31 日 10:00（北京时间）** 起，从未付费的个人账号首次订阅可参加：\n\n- **Pro 首次月付 19.9 元**，包含 2,000 Credits，无额外加赠；名额有限，以结算页为准。\n- **Pro+ 首次月付**加赠 6,000 Qwen 专属 Credits；首次年付 Pro / Pro+ 分别加赠 2,000 / 6,000 Qwen 专属 Credits。\n- 赠额仅用于 Qwen 系列模型，到账后 30 天有效；结束日期未公布。团队和企业不适用。\n\n本期首购活动已结束；2026年12月1日10:00起的活动另按新的首购价格和资格执行。",
       "visible": true,
       "startsOn": "2026-10-31",
-      "url": "https://docs.qoder.cn/events/purchase-offer",
+      "url": "https://docs.qoder.cn/events/first-month-double-credits",
+      "ended": true,
       "archiveOn": "2026-11-30"
     },
     {
@@ -202,6 +258,7 @@
       "startsOn": "2026-10-31",
       "endsOn": "2026-11-30",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -211,6 +268,7 @@
       "visible": true,
       "endsOn": "2026-11-30",
       "url": "https://dev.opencode.ai/v2/docs/console/go/",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -263,6 +321,7 @@
       "startsOn": "2026-10-01",
       "endsOn": "2026-11-30",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -273,6 +332,7 @@
       "startsOn": "2026-11-04",
       "endsOn": "2026-11-30",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -283,17 +343,17 @@
       "startsOn": "2026-11-04",
       "endsOn": "2026-11-30",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
+      "ended": true,
       "archiveOn": null
     },
     {
       "slug": "qoder-global-qwen-ultimate-offpeak-20261107",
-      "title": "Qoder 国际版：Qwen 夜间四折，Ultimate 夜间二折重启",
-      "body": "国际站 **qoder.com** 的 Pro Trial 与付费个人用户每日 **14:00—次日 00:00 UTC**（北京时间 22:00—次日 08:00）享参考消耗系数优惠：\n\n- **Qwen3.8-Max：0.5× → 0.2×**；Qwen3.8-Flash：**0.1× → 0.04×**，结束日期未公布。\n- **Ultimate 档：2× → 0.4×**，第二阶段截至 **2026 年 11 月 30 日 00:00 UTC**（北京时间 08:00）。\n\n适用范围以所购套餐的可选型号与档位为准。其他时段按常规系数；这些是 Credits 参考系数，固定 Token 用量未知。Service Account 也适用相同的每日 14:00—次日 00:00 UTC 时段。",
+      "title": "Qoder 国际版：Qwen 夜间四折",
+      "body": "国际站 **qoder.com** 的 Pro Trial 与付费个人用户，每日 **14:00—次日00:00 UTC**（北京时间22:00—次日08:00）调用 **Qwen3.8-Max / Qwen3.8-Flash**，参考消耗系数分别由 **0.5× / 0.1×** 降至 **0.2× / 0.04×**。结束日期尚未公布。\n\n周末、节假日和 Service Account 采用相同的时段与倍率；其他时段按常规系数。Ultimate 第二阶段夜间优惠已于2026年11月26日00:00 UTC结束，现全天按2×参考系数；固定 Token 用量未知。",
       "visible": true,
       "startsOn": "2026-11-07",
-      "endsOn": "2026-11-30",
       "url": "https://docs.qoder.com/events/offpeakrate",
-      "archiveOn": null
+      "archiveOn": "2026-12-07"
     },
     {
       "slug": "qoder-global-sonus-first-subscription-20261104",
@@ -337,10 +397,10 @@
     },
     {
       "slug": "baidu-token-night-discount-20261130",
-      "title": "百度积分制：指定模型夜间两折至 11 月底",
-      "body": "百度千帆 **Token Plan 个人版积分制**每日 **22:00—次日 08:00**调用指定 **DeepSeek-V4.1-Flash、DeepSeek-V4-Pro-0813、GLM-5.3**，积分抵扣享 **2 折**，活动截至 **2026 年 11 月 30 日 23:59**。\n\n其他时段按正常积分消耗；仅限所列型号，不是订阅售价两折，完整常规积分系数仍待确认。官方文档未明确时区。",
+      "title": "百度积分制：指定模型夜间两折延至12月底",
+      "body": "百度千帆 **Token Plan 个人版积分制**每日 **22:00—次日 08:00**调用指定 **DeepSeek-V4.1-Flash、DeepSeek-V4-Pro-0813、GLM-5.3**，积分抵扣享 **2 折**，活动截至 **2026 年 12 月 31 日 23:59**。\n\n其他时段按正常积分消耗；仅限所列型号，不是订阅售价两折，完整常规积分系数仍待确认。官方文档未明确时区。",
       "visible": true,
-      "endsOn": "2026-11-30",
+      "endsOn": "2026-12-31",
       "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
       "archiveOn": null
     },
@@ -381,6 +441,7 @@
       "startsOn": "2026-11-16",
       "endsOn": "2026-11-30",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -406,10 +467,10 @@
     },
     {
       "slug": "qoder-intl-hungerg-free-nov2026",
-      "title": "Qoder国际版：HungerG限时免Credits至11月30日",
-      "body": "HungerG为身份尚未公开的匿名模型。Qoder国际版个人用户可在 **2026年11月23日24:00至11月30日24:00（新加坡时间，UTC+8）** 免费使用，不消耗Credits。\n\n- 适用于Free、Pro Trial、Lite、Pro、Pro+和Ultra个人用户，余额为零也可使用；团队和企业不适用。\n- 仅支持Qoder与Qoder IDE，CLI、JetBrains、QoderWake、Cloud Agents、手机和网页版不支持本活动。\n- 每日有公平使用上限，具体数值未公布；付费用户上限和高峰排队优先级较高，触顶后当天不能通过付费继续使用HungerG。\n- Low至Max思考档均免Credits；活动后按届时公布的系数计费。",
+      "title": "Qoder 国际版：HungerG 免费活动已结束",
+      "body": "HungerG为身份尚未公开的匿名模型。Qoder国际版个人用户可在 **2026年11月23日24:00至11月30日24:00（新加坡时间，UTC+8）** 免费使用，不消耗Credits。\n\n- 适用于Free、Pro Trial、Lite、Pro、Pro+和Ultra个人用户，余额为零也可使用；团队和企业不适用。\n- 仅支持Qoder与Qoder IDE，CLI、JetBrains、QoderWake、Cloud Agents、手机和网页版不支持本活动。\n- 每日有公平使用上限，具体数值未公布；付费用户上限和高峰排队优先级较高，触顶后当天不能通过付费继续使用HungerG。\n- Low至Max思考档均免Credits；活动后按届时公布的系数计费。\n\nHungerG 已于 **2026年12月1日00:00（UTC+8）下线**。它是 Step 5 的早期版本；现在可选择 Step 5，按对应 Credits 系数收费，需要可用余额。",
       "visible": true,
-      "ended": false,
+      "ended": true,
       "startsOn": "2026-11-24",
       "endsOn": "2026-11-30",
       "url": "https://docs.qoder.com/events/hungerg-free",

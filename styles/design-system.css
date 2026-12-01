@@ -788,7 +788,7 @@ body.tool-page
   > thead
   > tr
   > th {
-  padding: 12px 14px;
+  padding: 8px 14px;
   color: #53667e;
   background: var(--bg-tertiary);
   font:
@@ -804,7 +804,7 @@ body.tool-page
     > thead
     > tr
     > th {
-    padding: 10px 12px;
+    padding-inline: 12px;
   }
 }
 body :is(.usage-preset-table, .usage-data-table, .tool-table) td {
@@ -876,7 +876,7 @@ body .usage-preset-table .usage-platform-link strong {
 body .usage-preset-primary-line {
   color: var(--text-primary);
   font-weight: 600;
-  gap: 10px;
+  gap: 2px 10px;
 }
 body .usage-preset-primary-line .usage-table-model {
   font-weight: 400;
@@ -1073,12 +1073,6 @@ body.article-page .articles-item-main a:hover {
   body .filter-picker-menu {
     border-radius: 12px;
   }
-  body :is(.tool-button, .filter-state-btn, .back-home-btn) {
-    min-height: 44px;
-  }
-  body .offer-result-actions > .tool-button {
-    min-height: 40px;
-  }
   body :is(.section-heading, .home-section-heading) {
     align-items: start;
   }
@@ -1119,20 +1113,12 @@ body.article-page .articles-item-main a:hover {
     gap: 12px;
   }
   body .usage-preset-table th {
-    white-space: normal;
     padding: 10px;
     font-size: 12px;
   }
   body .usage-preset-table td {
     padding: 10px;
     font-size: 12px;
-  }
-  body .usage-preset-primary-line {
-    flex-direction: column;
-    gap: 2px;
-  }
-  body .usage-preset-primary-line .usage-table-model {
-    text-align: left;
   }
   body .usage-preset-secondary-line {
     font-size: 12px;
@@ -1738,11 +1724,6 @@ body .model-score-value .benchmark-score-button > span {
 body .model-score-value .benchmark-score-button:hover {
   color: var(--accent-primary);
   background: var(--accent-soft);
-}
-@media (max-width: 650px), (pointer: coarse) {
-  body .model-score-value .benchmark-score-button {
-    min-height: 44px;
-  }
 }
 body .model-score-value > .ui-help {
   font: inherit;

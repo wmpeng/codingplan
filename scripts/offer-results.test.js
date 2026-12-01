@@ -148,14 +148,35 @@ test('订阅价格与额度摘要收敛，套餐链接不限定第一个模型',
   assert.doesNotMatch(html, /&model=|&relation=/);
   assert.match(html, /class="offer-models"><summary/);
 });
-test('模型标签为纯展示，额外模型默认隐藏并提供真实按钮', () => {
+test('价格锚点卡片使用真实匹配理由，常规月价保留原币且不推断优惠期限', () => {
+  const item = offer({
+    plan: { slug: 'sale', name: 'Plus', billingMode: 'subscription', currency: '$',
+      firstMonthPrice: 10, monthlyPrice: 20, action: 'https://example.com/plan' },
+    reasons: ['最高 AA 分 50：模型一', '支持 2 个所选型号'],
+    cautions: ['网络或支付需要境外条件'],
+  });
+  const before = JSON.stringify(item);
+  const html = Offers.card(item, { tokenUnit: 'yi' });
+  assert.match(html, /offer-brand">平台<\/span><span class="offer-plan-name">Plus/);
+  assert.match(html, /offer-match-reason">支持 2 个所选型号/);
+  assert.match(html, /offer-price-note">常规月价 \$20/);
+  assert.match(html, /offer-reasons[\s\S]*网络或支付需要境外条件/);
+  assert.match(html, /offer-models"><summary[^>]*>额度与价格明细/);
+  assert.match(html, /offer-buy-link tool-button primary[^>]*href="https:\/\/example.com\/plan"/);
+  assert.doesNotMatch(html, /第.*月|前两月/);
+  const restricted = Offers.card({ ...item, plan: { ...item.plan, planStatus: 'restricted' } },
+    { tokenUnit: 'yi' });
+  assert.doesNotMatch(restricted, /offer-buy-link/);
+  assert.equal(JSON.stringify(item), before);
+});
+test('完整模型标签在额度明细中展示，不再嵌套第二层名单折叠', () => {
   const item = offer({
     models: Array.from({ length: 5 }, (_, i) => ({ slug: 'm' + i, name: '模型' + i })),
   });
   const html = Offers.card(item, { tokenUnit: 'yi' });
-  assert.match(html, /data-model-max-rows="1" data-model-limit="5"/);
-  assert.equal((html.match(/data-extra-model hidden/g) || []).length, 5);
-  assert.match(html, /<button[^>]+data-toggle-models[^>]+aria-expanded="false"[^>]*>\+5<\/button>/);
+  assert.match(html, /offer-model-details"><div[^>]+aria-label="匹配模型"/);
+  assert.equal((html.match(/class="model-tag"/g) || []).length, 5);
+  assert.doesNotMatch(html, /data-toggle-models|data-extra-model hidden/);
   assert.doesNotMatch(html, /<a[^>]*class="model-tag/);
 });
 test('按量卡片汇总模型档位，价格链接打开整个 API，零与未知保持语义', () => {
@@ -200,7 +221,7 @@ test('API 单价摘要保留零价、范围和未知，亿/M/B 仅转换展示',
     { ...api, rows: api.rows.map((row) => ({ ...row, usage: { unitPriceCnyPerM: null } })) },
     { tokenUnit: 'yi' }
   );
-  assert.match(unknown, /offer-api-summary is-unknown/);
+  assert.match(unknown, /offer-api-summary">额度与价格明细/);
   assert.match(unknown, /offer-summary-value">未知/);
 });
 

@@ -4,7 +4,7 @@
 <head>
 <!-- ASSETS_HEAD_START -->
 <script src="/scripts/ui-core.js?v=a761f4a868"></script>
-<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
 <script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
@@ -28,14 +28,14 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/deepseek-official/","url":"https://codingplan.fyi/platforms/deepseek-official/","name":"DeepSeek 官方 API：峰谷单价、工具计费与接入指南 - Coding Plan","description":"查看 DeepSeek 官方 API 的 V4.1 Flash 与 V4 Pro 峰谷价格、空闲五折时段、独立搜索 API 收费与模型内搜索免费规则，以及智能体框架接入方式。","inLanguage":"zh-CN","datePublished":"2026-10-24","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"DeepSeek 官方 API","item":"https://codingplan.fyi/platforms/deepseek-official/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
-<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
-<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
-<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/tool-page.css?v=11cb1b329b">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=b879702062">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -70,8 +70,8 @@
           </div>
         </div>
         <div class="settings-unit-section">
-          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -94,7 +94,7 @@
       <div class="guide-hero-copy">
 
         <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/deepseek-official/assets/official-logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>DeepSeek 官方 API</h1></div>
-        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">按量计费</span><span class="guide-fact" data-guide-fact="models">2 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">按量计费</span><span class="guide-fact" data-guide-fact="models">2 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">DeepSeek 官方开放平台按量 API，直接按实际输入、缓存与输出 Token 计费，无需固定月费；空闲时段全价五折，原生支持 OpenAI 与 Anthropic 两种协议接入各类编程工具。</p>
         <div class="guide-actions"><a class="guide-button" href="/pricing/?platform=deepseek-official">查看 API 价格 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqdeepseek">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
         <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-28">2026-11-28</time></p>
@@ -156,8 +156,8 @@
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
-<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
+<script src="/scripts/sticky-table-header.js?v=4abe021696"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

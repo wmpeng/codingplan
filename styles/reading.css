@@ -651,8 +651,3 @@ body.article-page article.doc :is(h2[id], h3[id]) {
   color: var(--accent-primary);
   text-decoration: underline;
 }
-@media (max-width: 650px), (pointer: coarse) {
-  .articles-chip {
-    min-height: 40px;
-  }
-}

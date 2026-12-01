@@ -48,7 +48,7 @@
       if (!isArchived) count++;
     }
     section.querySelector('[data-announcement-empty]').hidden = count > 0;
-    section.querySelector('details').hidden = rows.length === count;
+    section.querySelector('.announcement-archive').hidden = rows.length === count;
     section.querySelector('[data-announcement-archive-count]').textContent = rows.length - count;
   }
   function reveal(document, hash) {
@@ -62,6 +62,8 @@
     if (!row?.matches('.announcement-record')) return;
     const details = row.closest('details');
     if (details) details.open = true;
+    const finePrint = row.querySelector('.announcement-fine-print');
+    if (finePrint) finePrint.open = true;
     row.scrollIntoView({ block: 'start' });
     row.focus({ preventScroll: true });
   }

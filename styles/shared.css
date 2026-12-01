@@ -86,11 +86,9 @@ html {
   --radius-xl: 16px;
 }
 
-/* 尺寸按输入方式统一切换；页面断点只负责布局。 */
+/* 普通控件跨设备共用高度；小图标与滑块保留较大的触摸区域。 */
 @media (max-width: 800px), (pointer: coarse) {
   :root {
-    --control-height: 44px;
-    --control-compact-height: 44px;
     --control-icon-size: 44px;
     --control-range-height: 44px;
   }

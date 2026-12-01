@@ -170,13 +170,15 @@
     if (!previous) return [];
     const notes = [];
     if ((a.pains || []).includes('cost')) {
-      const cost = F.firstMonthCost(previous, rate);
-      const label = item.plan.billingMode === 'payg' ? '按量 API 月支出估算' : '首月费用';
+      const basis = item.priceBasis || 'firstMonth';
+      const period = basis === 'monthly' ? '每月' : '首月';
+      const cost = F.subscriptionCost(previous, rate, basis);
+      const label = item.plan.billingMode === 'payg' ? '按量 API 月支出估算' : `${period}费用`;
       if (cost !== null && item.cost !== null)
         notes.push(
           item.cost === cost
-            ? `${label}与原套餐首月费用相同`
-            : `${label}比原套餐首月${item.cost < cost ? '少' : '多'} ${Numbers.monthlyFee(Math.abs(item.cost - cost), '')} 元`
+            ? `${label}与原套餐${period}费用相同`
+            : `${label}比原套餐${period}${item.cost < cost ? '少' : '多'} ${Numbers.monthlyFee(Math.abs(item.cost - cost), '')} 元`
         );
     }
     if ((a.pains || []).includes('quality')) {

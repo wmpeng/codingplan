@@ -248,7 +248,10 @@ test('official context boundaries tolerate one Token without accepting wider gap
   );
   const middle = { id: 'middle', contextTier: '32K<输入≤256K', unitPriceCnyPerM: 4 };
   for (const contextTier of ['31.999K<输入≤256.001K', '0.032M<输入≤0.256M']) {
-    assert.equal(EntityData.officialReferenceTier(officialModel([middle]), { contextTier }), middle);
+    assert.equal(
+      EntityData.officialReferenceTier(officialModel([middle]), { contextTier }),
+      middle
+    );
   }
   for (const contextTier of ['31.999K<上下文≤256K', '31.998K<输入≤256K', 'invalid']) {
     assert.equal(EntityData.officialReferenceTier(officialModel([middle]), { contextTier }), null);
@@ -301,8 +304,7 @@ test('official cache options use the default when eligible and otherwise preserv
   relation.contextTier = '>272K';
   const point = EntityData.buildComparisonPoints(context, 6.8, { includeUnknown: true })[0];
   assert.equal(point.officialUnitPriceCnyPerM, long12h.unitPriceCnyPerM);
-  assert.equal(point.officialCacheWriteRatio, long12h.cacheWriteRatio);
-  assert.match(point.officialPricingTierLabel, /缓存12小时.*>272K/);
+  assert.equal(point.officialPricingTier, long12h);
 });
 
 test('real official references distinguish DeepSeek valley, GPT long context and Kimi highspeed', () => {

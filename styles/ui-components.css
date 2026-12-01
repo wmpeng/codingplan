@@ -276,15 +276,6 @@ body :is(.platform-guide-link, .platform-card-hint) {
 @media (max-width: 800px), (pointer: coarse) {
   body :is(.community-dialog-close, .community-float-dismiss) {
     min-width: 44px;
-  }
-  body :is(.model-offers-link, .model-price-link) {
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    min-height: 32px;
-    padding-block: 4px;
-  }
-  body :is(.model-browser-controls, .tool-result-bar) label {
     min-height: 44px;
   }
 
@@ -358,11 +349,6 @@ body
   padding: 2px 5px;
   font-size: 11px;
   line-height: 1.5;
-}
-@media (max-width: 600px) {
-  .tool-filter-loading {
-    min-height: 220px;
-  }
 }
 
 /* The column switch controls the table's visible fields. */
@@ -708,7 +694,7 @@ body :is(.filter-picker-tools, .model-preset-error, .model-match-confirm) button
 body .model-image-input-select {
   white-space: nowrap;
 }
-body .filter-picker-menu .model-preset-segments {
+body [data-picker] .model-preset-segments {
   --segment-height: var(--control-compact-height);
 }
 /* 同级布尔条件共用外框，内部继续保留开关/复选框的原语义。 */
@@ -742,7 +728,7 @@ body
   ):hover {
   border-color: var(--border-strong);
 }
-/* 文字折叠与链接可有不同外观，但触摸尺寸采用同一基准。 */
+/* 文字折叠入口跨设备共用紧凑尺寸。 */
 body
   :is(
     .offer-reasons > summary,
@@ -753,20 +739,6 @@ body
   min-height: var(--control-compact-height);
   display: flex;
   align-items: center;
-}
-@media (max-width: 800px), (pointer: coarse) {
-  body
-    :is(
-      .community-dialog-close,
-      .community-float-dismiss,
-      .platform-guide-link,
-      .platform-card-hint,
-      .plan-open-link,
-      .price-chart-model-link,
-      .price-chart-offer-note summary
-    ) {
-    min-height: var(--control-compact-height);
-  }
 }
 
 @media (max-width: 650px) {

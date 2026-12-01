@@ -78,7 +78,7 @@
     "url": "/platforms/trae-intl/"
   },
   "workbuddy": {
-    "title": "WorkBuddy CodeBuddy",
+    "title": "WorkBuddy / CodeBuddy",
     "url": "/platforms/workbuddy/"
   },
   "xiaomi-mimo": {

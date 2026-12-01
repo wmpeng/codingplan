@@ -103,15 +103,15 @@ test('未知能力隐藏，混合套餐平台显示可接入，具体套餐保�
   const c = context(),
     platform = c.platforms[0];
   for (const unknown of [null, undefined]) assert.equal(E.harnessApiBadge(unknown), '');
-  assert.match(E.harnessApiBadge(true), />可用于其他智能体框架<\/span>/);
-  assert.match(E.harnessApiBadge(false), />不可用于其他智能体框架<\/span>/);
+  assert.match(E.harnessApiBadge(true), />可接入到其他工具<\/span>/);
+  assert.match(E.harnessApiBadge(false), />不可接入到其他工具<\/span>/);
   assert.match(
     Cards.buildPlatformCardHtml(platform, c.plans),
-    /data-harness-api="true"[^>]*>可用于其他智能体框架/
+    /data-harness-api="true"[^>]*>可接入到其他工具/
   );
   const html = Detail.buildDetailBodyHtml(platform, { plans: c.plans });
-  assert.match(html, /可用于其他智能体框架/);
-  assert.match(html, /不可用于其他智能体框架/);
+  assert.match(html, /可接入到其他工具/);
+  assert.match(html, /不可接入到其他工具/);
   assert.doesNotMatch(html, /Harness API|部分套餐|data-harness-api="(?:partial|unknown)"/);
   assert.doesNotMatch(Cards.buildPlatformCardHtml(c.platforms[2], c.plans), /data-harness-api/);
   assert.doesNotMatch(
@@ -129,7 +129,7 @@ test('未知能力隐藏，混合套餐平台显示可接入，具体套餐保�
     E.platformHarnessApiBadge({ slug: 'closed', supportsHarnessApi: false }, [
       { platformSlug: 'closed', supportsHarnessApi: true, planStatus: 'delisted' },
     ]),
-    />不可用于其他智能体框架/
+    />不可接入到其他工具/
   );
   const offer = G.recommend(
     c,

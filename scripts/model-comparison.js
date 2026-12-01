@@ -102,7 +102,7 @@
                     <p class="price-chart-method">综合单价按全站显示设置的首月／每月价格口径计算，订阅按参考额度折算，不代表固定任务成本。<a href="/pricing/#pricingMethod">查看价格与额度口径</a></p>
                 </article>
                 <article class="usage-chart-card" data-usage-card>
-                    <div class="usage-chart-head"><div><h3>首月价格 vs 月 Token</h3><p>一个点代表一个平台 × 套餐 × 模型；越靠左上越有吸引力。</p></div></div>
+                    <div class="usage-chart-head"><div><h3 data-usage-title>首月价格 vs 月 Token</h3><p>一个点代表一个平台 × 套餐 × 模型；越靠左上越有吸引力。</p></div></div>
                     <div class="usage-chart-stage"><div class="usage-chart" data-chart="usage" role="img" aria-label="首月价格和月 Token 散点图"></div><div class="usage-empty" data-empty="usage" hidden>当前条件下没有可绘制的首月价格与月额度。<button type="button" class="price-chart-clear" data-chart-reset>重置筛选</button></div></div>
                 </article>
                 </section>
@@ -705,6 +705,13 @@
       }
 
       function render() {
+        const priceLabel = priceBasis === 'monthly' ? '每月价格' : '首月价格';
+        container.querySelector('[data-usage-title]').textContent = `${priceLabel} vs 月 Token`;
+        container
+          .querySelector('[data-chart="usage"]')
+          .setAttribute('aria-label', `${priceLabel}和月 Token 散点图`);
+        container.querySelector('[data-empty="usage"]').firstChild.textContent =
+          `当前条件下没有可绘制的${priceLabel}与月额度。`;
         scaleControl.querySelectorAll('[data-scale-value]').forEach((button) => {
           const active = button.dataset.scaleValue === state.axisScale;
           button.classList.toggle('is-active', active);
@@ -719,7 +726,7 @@
           button.classList.toggle('is-active', button.dataset.benchmark === state.benchmark);
           button.setAttribute('aria-pressed', String(button.dataset.benchmark === state.benchmark));
         });
-        const presetRenderKey = `${state.tokenUnit}:${state.presetPlatformScope}`;
+        const presetRenderKey = `${state.tokenUnit}:${state.presetPlatformScope}:${priceBasis}`;
         if (renderedPresetKey !== presetRenderKey) {
           if (!mountOptions.hidePresets)
             renderPresetComparisons(
@@ -741,6 +748,7 @@
               : root.CodingPlanFilters.filterPoints)(points, state.filters, {
               context,
               usdToCnyRate: rate,
+              priceBasis,
             });
         if (Directory) {
           search.disabled = state.featuredOnly;
@@ -797,12 +805,18 @@
           usageChart,
           Object.assign(
             chartBase((params) =>
-              tooltipHtml(params.data.meta, state.benchmark, state.colorMode, state.tokenUnit)
+              tooltipHtml(
+                params.data.meta,
+                state.benchmark,
+                state.colorMode,
+                state.tokenUnit,
+                priceBasis
+              )
             ),
             {
               xAxis: {
                 type: state.axisScale,
-                name: '首月价格（人民币）',
+                name: `${priceLabel}（人民币）`,
                 nameLocation: 'middle',
                 nameGap: 38,
                 min: usageZone.xBounds.min,
@@ -858,7 +872,13 @@
             chartBase((params) => {
               if (!params.data?.meta) return '';
               return (
-                tooltipHtml(params.data.meta, state.benchmark, state.colorMode, state.tokenUnit) +
+                tooltipHtml(
+                  params.data.meta,
+                  state.benchmark,
+                  state.colorMode,
+                  state.tokenUnit,
+                  priceBasis
+                ) +
                 (params.data.members.length > 1
                   ? `<div class="price-chart-overlap">此位置共 ${params.data.members.length} 个方案，点击后可逐条查看。</div>`
                   : '')
@@ -919,7 +939,7 @@
           benchmark: state.benchmark,
           tokenUnit: state.tokenUnit,
           tooltipHtml: (point) =>
-            tooltipHtml(point, state.benchmark, state.colorMode, state.tokenUnit),
+            tooltipHtml(point, state.benchmark, state.colorMode, state.tokenUnit, priceBasis),
         });
         if (wasOpen && host.querySelector('.price-chart-offer-note'))
           host.querySelector('.price-chart-offer-note').open = true;
@@ -950,6 +970,11 @@
         }
       });
       function onSharedFilterChange(event) {
+        const nextBasis = root.EntityData.displayPriceBasis();
+        if (priceBasis !== nextBasis) {
+          priceBasis = nextBasis;
+          points = root.EntityData.withComparisonPriceBasis(originalPoints, context, priceBasis);
+        }
         // Business filters supersede the temporary legend restriction; display units do not.
         if (!event || !event.detail || event.detail.source !== 'display') {
           state.selectedColorKeys.clear();
@@ -968,6 +993,7 @@
       };
       root.addEventListener('codingplan:token-unit-changed', onTokenUnitChange);
       const onPriceBasisChange = () => {
+        if (priceBasis === root.EntityData.displayPriceBasis()) return;
         priceBasis = root.EntityData.displayPriceBasis();
         points = root.EntityData.withComparisonPriceBasis(originalPoints, context, priceBasis);
         render();
@@ -1208,8 +1234,7 @@
       if (snapshotHtml !== null) {
         container.innerHTML = snapshotHtml;
         container.setAttribute('data-static-content', snapshotKind);
-      } else
-        container.innerHTML = `<div class="usage-load-error">价格与额度加载失败，请稍后刷新重试。<br><small>${escapeHtml(error.message)}</small></div>`;
+      } else container.innerHTML = '<div class="usage-load-error">数据加载失败，请重试。</div>';
       container.__usageMountPromise = null;
       throw error;
     });

@@ -94,12 +94,13 @@
             sort,
             pins,
             featuredOnly,
+            priceBasis: root.EntityData.displayPriceBasis(),
           });
           search.disabled = featuredOnly;
           search.closest('.tool-result-bar').classList.toggle('is-search-paused', featuredOnly);
           count.textContent = Directory.countLabel(selection);
           syncSort();
-          tableBody.innerHTML = selection.visible.length
+          tableBody.innerHTML = selection.rows.length
             ? root.PlanTable.rowsHtml(selection, context, {
                 expandedQuotas,
                 expandedPlanNotes,
@@ -190,6 +191,9 @@
           host
             .querySelectorAll('[data-plan-quota-row] > td, [data-plan-empty]')
             .forEach((cell) => (cell.colSpan = event.target.checked ? 14 : 7));
+          host
+            .querySelectorAll('.plan-no-subscription')
+            .forEach((cell) => (cell.colSpan = event.target.checked ? 13 : 6));
         });
         root.CodingPlanToolPage.filters({ context, config }, 'plans', (next, meta) => {
           const key = JSON.stringify([
@@ -212,9 +216,7 @@
         syncSort();
         root.CodingPlanToolPage.mountDirectoryFilters('plans', search, count);
       })
-      .catch((error) =>
-        root.CodingPlanToolPage.error(host, error.message, { preserveContent: true })
-      );
+      .catch((error) => root.CodingPlanToolPage.error(host, error, { preserveContent: true }));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

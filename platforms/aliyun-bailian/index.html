@@ -4,7 +4,7 @@
 <head>
 <!-- ASSETS_HEAD_START -->
 <script src="/scripts/ui-core.js?v=a761f4a868"></script>
-<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
 <script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
@@ -28,14 +28,14 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/aliyun-bailian/","url":"https://codingplan.fyi/platforms/aliyun-bailian/","name":"阿里·百炼 Token Plan：套餐价格、Credits 估算额度与接入指南 - Coding Plan","description":"比较阿里云百炼 Token Plan Lite、Essential、Standard 与 Pro 的价格、Credits 月额度和参考用量，说明新客优惠、夜间折扣、独立 Harness 费用与接入方式。","inLanguage":"zh-CN","datePublished":"2026-11-28","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"阿里·百炼 Token Plan","item":"https://codingplan.fyi/platforms/aliyun-bailian/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
-<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
-<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
-<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/tool-page.css?v=11cb1b329b">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=b879702062">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -70,8 +70,8 @@
           </div>
         </div>
         <div class="settings-unit-section">
-          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -94,7 +94,7 @@
       <div class="guide-hero-copy">
 
         <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/aliyun-bailian/assets/official-logo.png" alt="" width="44" height="44" decoding="async"></span><h1>阿里·百炼 Token Plan</h1></div>
-        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 4.0 星">★ 4.0</span><span class="guide-fact" data-guide-fact="price">¥39/月起</span><span class="guide-fact" data-guide-fact="models">12 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 4.0 星">★ 4.0</span><span class="guide-fact" data-guide-fact="price">¥39/月起</span><span class="guide-fact" data-guide-fact="models">12 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">阿里云百炼面向个人的多模型 Credits 订阅，当前月费从 ¥39 到 ¥312，可在 Qwen Code、Claude Code 等工具中使用。Lite 与 Essential 有截至 2026 年 11 月 30 日的新用户限时价；Standard 与 Pro 另附独立计费的 Harness 工具权益。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=aliyun-bailian">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=aliyun-bailian">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqbailiant">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
         <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-26">2026-11-26</time></p>
@@ -104,7 +104,7 @@
     <div class="guide-layout">
       <div class="guide-toc-wrap">
         <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
-        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#credits"><span>05</span>额度规则与参考用量</a><a href="#tools"><span>06</span>接入方式</a><a href="#tips"><span>07</span>使用建议</a><a href="#related"><span>08</span>继续比较</a><a href="#sources"><span>09</span>官方资料</a></nav>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#credits"><span>05</span>计费规则和参考额度</a><a href="#tools"><span>06</span>接入方式</a><a href="#tips"><span>07</span>使用建议</a><a href="#related"><span>08</span>继续比较</a><a href="#sources"><span>09</span>官方资料</a></nav>
       </div>
       <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>阿里·百炼 Token Plan 是按 Credits 抵扣的多模型订阅，适合希望国内直连、人民币付费，并在现有编程工具中切换千问、DeepSeek、GLM 的个人开发者。个人版目前使用北京地域；它与同厂的 <a href="/platforms/aliyun-bailian-coding/">百炼 Coding Plan</a> 分开订阅和计量。</p>
 <ul>
@@ -115,22 +115,22 @@
 </section>
 <section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="aliyun-token-first-subscription-discount-end-20261130" data-change-date="2026-12-01"><h3><a href="/updates/#change-aliyun-token-first-subscription-discount-end-20261130">阿里Token Plan新用户售价优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-01</p><p>阿里Token Plan新用户售价优惠结束：从未购买个人版账号的Lite / Essential限时新用户价19.5 / 39.5元每月。 → 新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期后以官方届时公布的规则为准。</p></article></div></section>
 <section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥39<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥39<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥19.50</dd></div><div><dt>按季支付</dt><dd>¥117</dd></div><div><dt>按年支付</dt><dd>¥468</dd></div></dl>
     <ul><li>并发 Agent 1–2 个</li></ul>
     <p class="guide-plan-advice">低门槛试用档：¥39/月含 20,000 Credits；符合资格的新客限时 ¥19.5。适合先验证常用模型的实际消耗，频繁用满再升级。</p>
   </article><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Essential</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥79<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Essential</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥79<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥39.50</dd></div><div><dt>按季支付</dt><dd>¥237</dd></div><div><dt>按年支付</dt><dd>¥948</dd></div></dl>
     <ul><li>并发 Agent 2–3 个</li></ul>
     <p class="guide-plan-advice">中等用量可优先考虑：¥79/月含 45,000 Credits，相对 Lite 约 2.03 倍月费换 2.25 倍额度；新客限时 ¥39.5。无需 Harness 时先看这一档是否够用。</p>
   </article><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Standard</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥139<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Standard</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥139<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥139</dd></div><div><dt>按季支付</dt><dd>¥417</dd></div><div><dt>按年支付</dt><dd>¥1,668</dd></div></dl>
     <ul><li>AgentStudio Harness 权益独立于 Credits</li><li>独立Harness月赠搜索100次、网页解析1000次、代码解释器100次</li><li>Harness免费额用尽后88折后付费</li><li>并发 Agent 3–4 个</li></ul>
     <p class="guide-plan-advice">需要 Harness 或更多并发时选：¥139/月含 80,000 Credits，并附工具免费额；纯模型用量的每万 Credits 成本约 ¥17.38，与 Essential 的约 ¥17.56 接近。</p>
   </article><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Pro</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥312<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Pro</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥312<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥312</dd></div><div><dt>按季支付</dt><dd>¥936</dd></div><div><dt>按年支付</dt><dd>¥3,744</dd></div></dl>
     <ul><li>AgentStudio Harness 权益独立于 Credits</li><li>独立Harness月赠搜索500次、网页解析5000次、代码解释器500次</li><li>Harness免费额用尽后88折后付费</li><li>并发 Agent 6–8 个</li></ul>
     <p class="guide-plan-advice">高用量档：¥312/月含 200,000 Credits，按当前月价折合每万 Credits ¥15.6，为四档最低；适合能持续用满且需要更高并发的人，轻度使用不必为单位成本升档。</p>
@@ -144,7 +144,7 @@
     <div class="guide-model-footer"><button type="button" class="tool-button" data-guide-model-expand aria-expanded="false" aria-controls="guideModelMatrix" hidden>展开全部模型</button></div>
   </div><p class="guide-muted">模型记录日期：2026-11-26。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><p>套餐型号与百炼模型广场、Coding Plan 各有自己的支持范围，接入时应使用 Token Plan 对应的模型 ID。<code>qwen4-max-preview</code> 已路由至正式 <code>qwen4-max</code>，按正式版抵扣；旧预览折扣已结束。需要稳定比较指定模型时，直接选定模型 ID；<code>auto</code> 会自动选择底层模型。</p>
 </section>
-<section id="credits" class="guide-section"><h2>额度规则与参考用量</h2><p>四档按订阅月发放 Credits，无独立周限额。不同模型、时段和上下文档位共享同一月额度，Credits 与 Token 的换算随输入、缓存读取和输出消耗变化。</p>
+<section id="credits" class="guide-section"><h2>计费规则和参考额度</h2><p>四档按订阅月发放 Credits，无独立周限额。不同模型、时段和上下文档位共享同一月额度，Credits 与 Token 的换算随输入、缓存读取和输出消耗变化。</p>
 <div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐参考额度"><table aria-label="套餐参考额度"><caption>套餐参考额度</caption><thead><tr><th scope="col">套餐</th><th scope="col">每 5 小时</th><th scope="col">每周</th></tr></thead><tbody><tr><th scope="row">Lite</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Essential</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Standard</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Pro</th><td>无独立限制</td><td>无独立限制</td></tr></tbody></table></div><ul>
 <li><strong>参考量为条件估算</strong>：表中按北京地域 API 人民币单价 ×100 估算 Credits 抵扣，并非官方公布的统一套餐系数。负载采用输出占比 0.5%、输入缓存命中率 95%，未计缓存写入及额外工具费用；实际使用与控制台消耗可能不同，各行不能相加。</li>
 <li><strong>按订阅月重置</strong>：重置日取决于订阅日期，剩余额度不结转。额度用尽后先抵扣已购用量包，再阻断需要 Credits 的调用，不自动转按量收费。</li>
@@ -187,8 +187,8 @@
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
-<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
+<script src="/scripts/sticky-table-header.js?v=4abe021696"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

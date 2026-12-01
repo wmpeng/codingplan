@@ -15,7 +15,7 @@
     const buttonContent =
       options.buttonText == null
         ? `<span aria-hidden="true">${options.icon === 'info' ? 'i' : '?'}</span>`
-        : `<span>${esc(options.buttonText)}</span>`;
+        : `<span>${esc(options.buttonText)}${options.buttonSuffix == null ? '' : `<span class="ui-help-button-suffix">${esc(options.buttonSuffix)}</span>`}</span>`;
     return `<span class="ui-help${options.icon === 'info' ? ' ui-help--info' : ''}"><button type="button" class="ui-help-button${buttonClass}" popovertarget="${esc(id)}" aria-label="${esc(label)}" aria-expanded="false" aria-controls="${esc(id)}"${rich ? '' : ` aria-describedby="${esc(id)}"`}>${buttonContent}</button><span class="ui-help-content" id="${esc(id)}" popover="auto" role="${rich ? 'dialog' : 'tooltip'}"${rich ? ` aria-label="${esc(label)}"` : ''}>${rich ? `<button type="button" class="ui-help-close" data-ui-help-close aria-label="${esc(options.closeLabel || '关闭变更预告')}">×</button>${options.contentHtml}` : esc(text)}</span></span>`;
   }
   function bind(doc) {

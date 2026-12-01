@@ -37,8 +37,16 @@
     const expandedQuotas = options.expandedQuotas || new Set();
     const expandedPlanNotes = options.expandedPlanNotes || new Set();
     const quotaContent = options.quotaContent || (() => '');
-    return selection.visible
+    return selection.rows
       .map((plan) => {
+        if (plan.noSubscription) {
+          const platform = Platforms.buildPlatformDetailLinkHtml(plan.platformSlug, {
+            label: plan.platformName,
+            className: 'plan-platform-link',
+            ariaLabel: `查看 ${plan.platformName} 平台详情`,
+          });
+          return `<tr data-plan-platform-only="${esc(plan.platformSlug)}"><td data-plan-col="platform"><div class="plan-platform">${platform}</div></td><td class="plan-no-subscription" colspan="${options.showAllColumns ? 13 : 6}"><div class="plan-no-subscription-content"><span>暂无订阅套餐，点击查看按量付费</span><a href="${esc(UI.route('pricing', { platform: plan.platformSlug }))}#pricingDetails">查看价格与额度 →</a></div></td></tr>`;
+        }
         const status = plan.planStatus || 'open';
         const url = UI.sanitizeUrl(plan.action, '');
         const models = UI.prioritizeFeaturedModels(plan.supportedModels || [], context.modelGroups);

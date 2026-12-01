@@ -158,8 +158,10 @@ test('只有显式启用的精选表合并服务档，静态价格页与浏览�
   const featured = require('./featured-catalog.js').points(context, config);
   const expected = preset.groups.map(
     (g) =>
-      M.cheapestServiceRows(
-        M.buildPresetComparisonRows(featured, g, 'featured', preset.platformSlugs)
+      M.groupPresetSubscriptionRows(
+        M.cheapestServiceRows(
+          M.buildPresetComparisonRows(featured, g, 'featured', preset.platformSlugs)
+        )
       ).length
   );
   assert.deepEqual(
@@ -188,7 +190,10 @@ test('首月综合单价按售价比例换算，原始精度、常规月费与�
   assert.equal(first[0].monthlyFeeCny, 680);
   assert.equal(first[0].monthlyTokenInM, 2900);
   assert.deepEqual(points, before);
-  assert.equal(E.withComparisonPriceBasis(points, context, 'monthly'), points);
+  const monthly = E.withComparisonPriceBasis(points, context, 'monthly');
+  assert.equal(monthly[0].unitPriceCnyPerM, points[0].unitPriceCnyPerM);
+  assert.equal(monthly[0].monthlyFeeCny, null);
+  assert.deepEqual(points, before);
 });
 
 test('首月缺省回退、真实零、未知月价及 API 不相互混淆', () => {

@@ -25,7 +25,7 @@
           "type": "plan",
           "platformSlug": "workbuddy",
           "planSlug": "workbuddy-standard-renew-2026",
-          "label": "WorkBuddy CodeBuddy · 标准版老用户保价"
+          "label": "WorkBuddy / CodeBuddy · 标准版老用户保价"
         }
       ],
       "sources": [
@@ -372,8 +372,8 @@
     },
     {
       "slug": "tencent-october-model-discounts-end-20261030",
-      "title": "腾讯指定 GLM / Kimi 优惠延长至11月底",
-      "officialStatus": "announced",
+      "title": "腾讯 GLM／Kimi 11月积分优惠已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -384,11 +384,11 @@
           "type": "quota",
           "label": "指定型号积分折扣",
           "before": "当前活动积分价",
-          "after": "活动到期，恢复常规积分价"
+          "after": "通用Token Plan个人版的Kimi K3、K2.7 Code、GLM-5.3、GLM-5.3-Flash优惠已于2026年11月30日12:00（北京时间）结束，现按各型号常规积分价抵扣；套餐价格、积分池及刷新规则不变。"
         }
       ],
       "audience": "通用 Token Plan 个人版的 GLM-5.3/Flash、Kimi K3/K2.7 Code（不含 Hy3 同期活动）。",
-      "summary": "通用 Token Plan 的 Kimi K3七五折、K2.7 Code八折、GLM-5.3五五折、GLM-5.3-Flash七折延长至2026年11月30日12:00（北京时间）；不改变订阅售价。",
+      "summary": "通用Token Plan个人版的Kimi K3、K2.7 Code、GLM-5.3、GLM-5.3-Flash优惠已于2026年11月30日12:00（北京时间）结束，现按各型号常规积分价抵扣；套餐价格、积分池及刷新规则不变。",
       "archiveOn": null,
       "targets": [
         {
@@ -516,22 +516,22 @@
     },
     {
       "slug": "baidu-credit-plan-night-discount-end-20261130",
-      "title": "百度积分制夜间优惠结束",
+      "title": "百度积分制夜间两折延至12月底",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-11-30",
-        "description": "23:59结束；官网未明确时区；恢复常规动态积分消耗，完整系数仍未知。"
+        "date": "2027-01-01",
+        "description": "活动截至2026年12月31日23:59，官方未明确时区。"
       },
       "changes": [
         {
           "type": "quota",
           "label": "三型号夜间折扣",
-          "before": "22:00至次日08:00两折",
-          "after": "活动结束，恢复常规动态积分消耗"
+          "before": "每日22:00至次日08:00，指定三型号积分两折，活动延至2026年12月31日23:59。",
+          "after": "优惠结束后按届时常规动态积分消耗，完整系数尚未公布。"
         }
       ],
-      "summary": "百度积分制个人套餐的DeepSeek-V4.1-Flash、DeepSeek-V4-Pro-0813、GLM-5.3夜间22:00至次日08:00积分两折，活动截至2026年11月30日23:59；文档未明确时区，完整常规系数待确认。",
+      "summary": "百度积分制个人套餐的DeepSeek-V4.1-Flash、DeepSeek-V4-Pro-0813、GLM-5.3，每日22:00至次日08:00积分两折延至2026年12月31日23:59；时区及完整常规系数尚未明确。",
       "archiveOn": null,
       "targets": [
         {
@@ -1102,7 +1102,7 @@
           "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。 Coding Plan 参考量仍为条件推算。",
+      "summary": "长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。Coding Plan 用量为估算。",
       "archiveOn": "2027-01-19",
       "targets": [
         {
@@ -1608,7 +1608,7 @@
           "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 Coding Plan 参考量仍为条件推算。",
+      "summary": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。Coding Plan 用量为估算。",
       "archiveOn": "2027-01-23",
       "targets": [
         {
@@ -2300,8 +2300,8 @@
     },
     {
       "slug": "tencent-deepseek-discounts-end-20261116",
-      "title": "腾讯 Token Plan DeepSeek 两款模型优惠延长",
-      "officialStatus": "announced",
+      "title": "腾讯 DeepSeek 11月积分优惠已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -2312,11 +2312,11 @@
           "type": "price",
           "label": "DeepSeek标准路由（积分／百万Token）",
           "before": "Flash谷／峰：8/0.16/32、16/0.32/64；Pro谷／峰：63/2.1/189、126/4.2/378（输入／缓存／输出）",
-          "after": "Flash谷／峰恢复20/0.4/80、40/0.8/160；Pro谷／峰恢复90/3/270、180/6/540；到期以实际规则为准。"
+          "after": "通用Token Plan个人版标准路由的DeepSeek V4 Pro 0813七折、V4.1 Flash 1017四折已于2026年11月30日12:00（北京时间）结束，现恢复对应峰谷积分价；原厂直供路由不属于该优惠。"
         }
       ],
       "audience": "腾讯通用Token Plan个人四档的DeepSeek标准路由；原厂直供不适用此优惠。",
-      "summary": "标准路由DeepSeek Flash 1017四折、Pro 0813七折至11月30日12:00（北京时间），不适用于原厂直供，不改变套餐额度。",
+      "summary": "通用Token Plan个人版标准路由的DeepSeek V4 Pro 0813七折、V4.1 Flash 1017四折已于2026年11月30日12:00（北京时间）结束，现恢复对应峰谷积分价；原厂直供路由不属于该优惠。",
       "archiveOn": null,
       "targets": [
         {
@@ -2435,6 +2435,9 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []
@@ -2442,7 +2445,7 @@
     {
       "slug": "opencode-go-argon-discount-end-20261130",
       "title": "OpenCode Go Gemini 4 Argon 五折结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -2457,7 +2460,7 @@
         }
       ],
       "audience": "OpenCode Go 与 Go Plus 的 Gemini 4 Argon 调用",
-      "summary": "OpenCode Go 与 Go Plus 的 Gemini 4 Argon 五折优惠截至2026年11月30日；具体时刻及所用时区未公布。",
+      "summary": "OpenCode Go 的 Gemini 4 Argon 五折已结束，当前输入／缓存读取／输出为 $4／$0.20／$20 每百万Token；各档模型额度按套餐规则共享。",
       "archiveOn": null,
       "targets": [
         {
@@ -2478,6 +2481,9 @@
       "sources": [
         {
           "url": "https://dev.opencode.ai/v2/docs/console/go/"
+        },
+        {
+          "url": "https://opencode.ai/inference/go/v1/models"
         }
       ],
       "relatedChanges": []
@@ -2655,8 +2661,8 @@
     },
     {
       "slug": "tencent-hy-preview-discount-end-20261130",
-      "title": "腾讯 Hy4 Preview / 固定 Hy3 新优惠结束",
-      "officialStatus": "announced",
+      "title": "腾讯 Hy4 Preview／固定 Hy3 11月优惠已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30"
@@ -2666,11 +2672,11 @@
           "type": "price",
           "label": "腾讯 Hy4 Preview / 固定 Hy3 新优惠结束",
           "before": "Hy4 Preview输入/缓存/输出96/3.9/198；Hy Token Plan固定hy3-202608为12/4/72积分每百万Token。",
-          "after": "上述11月4日新活动于2026年11月30日12:00（北京时间）结束；届时按实际规则核对恢复，不改变套餐售价和月额度。"
+          "after": "Hy4 Preview与固定hy3-202608的11月积分优惠已于2026年11月30日12:00（北京时间）结束，现按对应常规积分价抵扣；Hy4 Preview的12月7日下线计划独立安排。"
         }
       ],
       "audience": "Hy4 Preview适用通用与Hy个人版；固定hy3-202608仅Hy Token Plan。",
-      "summary": "上述11月4日新活动于2026年11月30日12:00（北京时间）结束；届时按实际规则核对恢复，不改变套餐售价和月额度。",
+      "summary": "Hy4 Preview与固定hy3-202608的11月积分优惠已于2026年11月30日12:00（北京时间）结束，现按对应常规积分价抵扣；Hy4 Preview的12月7日下线计划独立安排。",
       "archiveOn": null,
       "targets": [
         {
@@ -2761,6 +2767,9 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": [
@@ -2769,8 +2778,8 @@
     },
     {
       "slug": "tencent-hy4-launch-discount-end-20261117",
-      "title": "腾讯 Hy4 正式版二五折延期至11月30日",
-      "officialStatus": "announced",
+      "title": "腾讯 Hy4 正式版二五折已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -2781,10 +2790,10 @@
           "type": "price",
           "label": "腾讯 Hy4 正式版二五折结束",
           "before": "Hy4正式版输入/缓存/输出30/1.5/90积分每百万Token，限通用与Hy Token Plan个人版。",
-          "after": "Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后以官方届时公布的价格和规则为准。"
+          "after": "通用与Hy Token Plan个人版的Hy4正式版积分二五折已于2026年11月30日12:00（北京时间）结束；当前每百万Token输入／缓存读取／输出为120／6／360积分，套餐积分池不变。"
         }
       ],
-      "summary": "Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后以官方届时公布的价格和规则为准。",
+      "summary": "通用与Hy Token Plan个人版的Hy4正式版积分二五折已于2026年11月30日12:00（北京时间）结束；当前每百万Token输入／缓存读取／输出为120／6／360积分，套餐积分池不变。",
       "archiveOn": null,
       "targets": [
         {
@@ -2847,6 +2856,9 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []
@@ -2909,20 +2921,21 @@
     {
       "slug": "qoder-intl-ultimate-phase2-end-20261130",
       "title": "Qoder国际版Ultimate第二阶段夜间优惠结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-11-30"
+        "date": "2026-11-26",
+        "description": "00:00 UTC，即北京时间08:00。"
       },
       "changes": [
         {
           "type": "price",
           "label": "Qoder国际版Ultimate第二阶段夜间优惠结束",
           "before": "第二阶段于11月6日16:00 UTC起重启；符合资格的Pro Trial与付费用户每日14:00–00:00 UTC，Ultimate系数0.4×，常规2×。",
-          "after": "Ultimate第二阶段夜间二折于11月30日00:00 UTC（北京时间08:00）结束（第一阶段已结束）；Lite套餐不能选择Ultimate。"
+          "after": "Ultimate第二阶段夜间二折已于2026年11月26日00:00 UTC（北京时间08:00）结束，现全天采用2×参考系数；Lite套餐不能选择Ultimate。"
         }
       ],
-      "summary": "Ultimate第二阶段夜间二折于11月30日00:00 UTC（北京时间08:00）结束（第一阶段已结束）；Lite套餐不能选择Ultimate。",
+      "summary": "Ultimate第二阶段夜间二折已于2026年11月26日00:00 UTC（北京时间08:00）结束，现全天采用2×参考系数；Lite套餐不能选择Ultimate。",
       "archiveOn": null,
       "targets": [
         {
@@ -3606,7 +3619,7 @@
     {
       "slug": "github-gemini-4-carbon-promo-end-20261201",
       "title": "GitHub Copilot Gemini 4 Carbon 优惠价结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-01",
@@ -3620,7 +3633,7 @@
           "after": "12月1日起，输入／缓存读取／输出恢复为 $4／$0.20／$20 每百万 Token。"
         }
       ],
-      "summary": "12月1日起，输入／缓存读取／输出恢复为 $4／$0.20／$20 每百万 Token。",
+      "summary": "GitHub Copilot 的 Gemini 4 Carbon 自2026年12月1日起，输入／缓存读取／输出按 $4／$0.20／$20 每百万Token计费；其他模型与平台独立定价。",
       "archiveOn": null,
       "targets": [
         {
@@ -3786,8 +3799,8 @@
     },
     {
       "slug": "tencent-hy4-flash-discount-end-20261130",
-      "title": "腾讯Hy4 Flash五折限时折扣到期",
-      "officialStatus": "announced",
+      "title": "腾讯 Hy4 Flash 积分五折已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -3798,10 +3811,10 @@
           "type": "price",
           "label": "腾讯Hy4 Flash五折折扣规则",
           "before": "活动输入/缓存/输出5/0.2/20积分每百万Token。",
-          "after": "Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，活动到期后是否延期以官方届时公告为准。"
+          "after": "通用与Hy Token Plan个人版的Hy4 Flash积分五折已于2026年11月30日12:00（北京时间）结束；当前每百万Token输入／缓存读取／输出为10／0.4／40积分，原厂按量API独立定价。"
         }
       ],
-      "summary": "Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，活动到期后是否延期以官方届时公告为准。",
+      "summary": "通用与Hy Token Plan个人版的Hy4 Flash积分五折已于2026年11月30日12:00（北京时间）结束；当前每百万Token输入／缓存读取／输出为10／0.4／40积分，原厂按量API独立定价。",
       "archiveOn": null,
       "targets": [
         {
@@ -3864,6 +3877,9 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []
@@ -5123,22 +5139,22 @@
     },
     {
       "slug": "baidu-ernie55-preview-discount-end-20261130",
-      "title": "千帆 ERNIE 5.5 Flash Preview 时段优惠结束",
+      "title": "千帆 ERNIE 5.5 Flash Preview 时段优惠延至12月7日",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-01",
-        "description": "官方截至11月30日23:59，时区未明确。"
+        "date": "2026-12-08",
+        "description": "活动截至2026年12月7日23:59，官方未明确时区。"
       },
       "changes": [
         {
           "type": "price",
           "label": "千帆 ERNIE 5.5 Flash Preview 时段优惠结束",
-          "before": "当前仍列出支持",
-          "after": "积分制ERNIE 5.5 Flash Preview日间五折、夜间两五折优惠截至11月30日23:59；后续系数未知，官方未明确时区。"
+          "before": "当前积分制支持ERNIE5.5 Flash Preview，日间五折、夜间两五折。",
+          "after": "优惠截至2026年12月7日23:59；后续系数未知，官方未明确时区。"
         }
       ],
-      "summary": "积分制ERNIE 5.5 Flash Preview日间五折、夜间两五折优惠截至11月30日23:59；后续系数未知，官方未明确时区。",
+      "summary": "百度积分制ERNIE 5.5 Flash Preview日间08:00至22:00五折、夜间22:00至次日08:00两五折，优惠延至2026年12月7日23:59；后续系数与时区尚未明确。",
       "archiveOn": null,
       "targets": [
         {
@@ -5466,7 +5482,7 @@
     {
       "slug": "qoder-intl-hungerg-free-end-20261201",
       "title": "Qoder国际版HungerG免费期结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-01",
@@ -5477,11 +5493,11 @@
           "type": "price",
           "label": "HungerG免费期",
           "before": "11月23日24:00至11月30日24:00（UTC+8），Qoder及Qoder IDE个人用户调用HungerG不消耗Credits，有每日公平使用上限。",
-          "after": "免费期结束后按届时公布的Credits系数计费，常规系数尚未公布；不影响其他模型、平台与客户端的活动。"
+          "after": "HungerG于2026年12月1日00:00（UTC+8）下线。它是Step 5的早期版本；现在可选择Step 5，调用需要Credits余额，限时系数0.18×。"
         }
       ],
       "audience": "仅Qoder国际版Free、Pro Trial、Lite、Pro、Pro+、Ultra个人用户；Qoder与Qoder IDE适用，其他客户端及团队企业不适用。",
-      "summary": "HungerG限时免Credits至2026年11月30日24:00（UTC+8）。仅Qoder和Qoder IDE个人用户，有每日公平使用上限；活动后系数尚未公布。",
+      "summary": "HungerG于2026年12月1日00:00（UTC+8）下线。它是Step 5的早期版本；现在可选择Step 5，调用需要Credits余额，限时系数0.18×。",
       "archiveOn": null,
       "targets": [
         {
@@ -5493,6 +5509,9 @@
       "sources": [
         {
           "url": "https://docs.qoder.com/events/hungerg-free"
+        },
+        {
+          "url": "https://docs.qoder.com/events/step-5-discount"
         }
       ],
       "relatedChanges": []
@@ -5536,8 +5555,8 @@
     },
     {
       "slug": "gemini-api-carbon-promo-end-20261201",
-      "title": "Gemini API Carbon 优惠价结束",
-      "officialStatus": "announced",
+      "title": "Gemini API Carbon 优惠价已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-01",
@@ -5552,7 +5571,7 @@
         }
       ],
       "audience": "适用于Gemini Developer API付费标准服务的Gemini 4 Carbon模型Token计费；不代替GitHub Copilot等平台的独立规则。官方未公布切换时刻和时区。",
-      "summary": "Gemini Developer API的Carbon标准价将于12月1日从输入／缓存读取／输出$2／$0.10／$10，调整为$4／$0.20／$20每百万Token。切换时刻和时区未公布。",
+      "summary": "Gemini Developer API 的 Gemini 4 Carbon 标准输入／缓存读取／输出价格从2026年12月1日起为 $4／$0.20／$20 每百万Token；其他平台独立定价。",
       "archiveOn": null,
       "targets": [
         {
@@ -5572,8 +5591,8 @@
     },
     {
       "slug": "gemini-api-argon-promo-end-20261201",
-      "title": "Gemini API Argon 优惠价结束",
-      "officialStatus": "announced",
+      "title": "Gemini API Argon 优惠价已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-01",
@@ -5588,7 +5607,7 @@
         }
       ],
       "audience": "适用于 Gemini Developer API 付费标准服务的 Gemini 4 Argon 模型 Token 计费；其他平台计费规则独立。官方未公布切换时刻和时区。",
-      "summary": "Gemini Developer API 的 Argon 标准服务价格将于12月1日调整，输入／缓存读取／输出从 $2／$0.10／$10 变为 $4／$0.20／$20 每百万 Token。切换时刻和时区未公布。",
+      "summary": "Gemini Developer API 的 Gemini 4 Argon 标准输入／缓存读取／输出价格从2026年12月1日起为 $4／$0.20／$20 每百万Token；其他平台独立定价。",
       "archiveOn": null,
       "targets": [
         {
@@ -5646,7 +5665,7 @@
     {
       "slug": "gemini-api-2-5-pro-reroute-20261201",
       "title": "Gemini API 2.5 Pro 请求将转路由",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-01",
@@ -5657,11 +5676,11 @@
           "type": "other",
           "label": "原模型 API 请求",
           "before": "Gemini Developer API 的 2.5 Pro 已标记弃用，目前仍按该模型的价格表计费。",
-          "after": "2026年12月1日起，该 API 型号请求将自动转至 3.8 Flash，按目标模型价格计费。"
+          "after": "Gemini Developer API 自2026年12月1日起，将 2.5 Pro 请求转到 Gemini 3.8 Flash，按目标模型价格收费；其他平台独立安排。"
         }
       ],
       "audience": "适用于 Gemini Developer API；其他平台的模型支持和价格由各平台自行决定。官方未公布切换时刻和时区。",
-      "summary": "Gemini Developer API 计划从12月1日起将 2.5 Pro 请求自动转到 3.8 Flash 并按新模型价格计费。切换时刻和时区未公布。",
+      "summary": "Gemini Developer API 自2026年12月1日起，将 2.5 Pro 请求转到 Gemini 3.8 Flash，按目标模型价格收费；其他平台独立安排。",
       "archiveOn": null,
       "targets": [
         {
@@ -5680,7 +5699,7 @@
     {
       "slug": "gemini-api-2-5-flash-reroute-20261201",
       "title": "Gemini API 2.5 Flash 请求将转路由",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-01",
@@ -5691,11 +5710,11 @@
           "type": "other",
           "label": "原模型 API 请求",
           "before": "Gemini Developer API 的 2.5 Flash 已标记弃用，目前仍按该模型的价格表计费。",
-          "after": "2026年12月1日起，该 API 型号请求将自动转至 3.5 Flash-Lite，按目标模型价格计费。"
+          "after": "Gemini Developer API 自2026年12月1日起，将 2.5 Flash 请求转到 Gemini 3.5 Flash-Lite，按目标模型价格收费；其他平台独立安排。"
         }
       ],
       "audience": "适用于 Gemini Developer API；其他平台的模型支持和价格由各平台自行决定。官方未公布切换时刻和时区。",
-      "summary": "Gemini Developer API 计划从12月1日起将 2.5 Flash 请求自动转到 3.5 Flash-Lite 并按新模型价格计费。切换时刻和时区未公布。",
+      "summary": "Gemini Developer API 自2026年12月1日起，将 2.5 Flash 请求转到 Gemini 3.5 Flash-Lite，按目标模型价格收费；其他平台独立安排。",
       "archiveOn": null,
       "targets": [
         {
@@ -5713,8 +5732,8 @@
     },
     {
       "slug": "claude-sonnet-4-5-retirement-20261130",
-      "title": "Claude Sonnet 4.5 计划退役",
-      "officialStatus": "announced",
+      "title": "Claude Sonnet 4.5 已在原厂退役",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -5725,12 +5744,12 @@
           "type": "other",
           "label": "原厂模型服务",
           "before": "Claude Sonnet 4.5 已标记弃用，目前仍可使用。",
-          "after": "计划于2026-11-30退役，退役后原厂服务的模型请求将失败；官方建议迁移至 Sonnet 5.5。"
+          "after": "已于2026年11月30日在Anthropic运营的服务中退役，原厂请求会失败；官方建议迁移至Sonnet5.5，伙伴运营平台采用独立时间表。"
         }
       ],
       "audience": "适用于 Claude API 和 Anthropic 运营的相关服务；合作伙伴运营平台自行制定时间，不代表第三方平台同步变更。官方未公布具体时刻和时区。",
       "announcedOn": "2026-09-30",
-      "summary": "Claude Sonnet 4.5 计划于2026-11-30在 Anthropic 运营的服务中退役；其他平台时间可能不同。具体时刻和时区未公布。",
+      "summary": "已于2026年11月30日在Anthropic运营的服务中退役，原厂请求会失败；官方建议迁移至Sonnet5.5，伙伴运营平台采用独立时间表。",
       "archiveOn": null,
       "targets": [
         {
@@ -5783,8 +5802,8 @@
     },
     {
       "slug": "claude-opus-4-8-fast-removal-20261130",
-      "title": "Claude Opus 4.8 Fast 模式计划移除",
-      "officialStatus": "announced",
+      "title": "Claude Opus 4.8 Fast 模式已移除",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -5795,11 +5814,11 @@
           "type": "other",
           "label": "Fast 模式",
           "before": "Claude Opus 4.8 Fast 模式已弃用，目前仍可按快速费率调用。",
-          "after": "计划2026年11月30日移除；移除后 Opus 4.8 带 speed: fast 的请求将报错。"
+          "after": "Opus4.8已不在原厂Fast模式支持列表，标准模式仍可用；伙伴运营平台自行安排。"
         }
       ],
       "audience": "适用于 Claude API 的 Opus 4.8 Fast 模式；此公告不代表模型标准模式或其他平台同步下线。官方未公布移除时刻和时区。",
-      "summary": "Claude API 计划于11月30日移除 Opus 4.8 的 Fast 模式，移除后带 fast 参数的请求会报错；标准模式不属于此项公告。具体时刻和时区未公布。",
+      "summary": "Opus4.8已不在原厂Fast模式支持列表，标准模式仍可用；伙伴运营平台自行安排。",
       "archiveOn": null,
       "targets": [
         {
@@ -5845,6 +5864,9 @@
       "sources": [
         {
           "url": "https://developers.openai.com/api/docs/pricing"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
         }
       ],
       "relatedChanges": []
@@ -5890,7 +5912,7 @@
     {
       "slug": "tokenhub-api-hy4-flash-promo-end-20261130",
       "title": "Hy4 Flash 原厂 API 五折优惠结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-30",
@@ -5917,6 +5939,9 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/130055"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/130055/"
         }
       ],
       "relatedChanges": []
@@ -5951,6 +5976,293 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/130055"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-old-first-purchase-end-20261201",
+      "title": "Qoder 国际版旧首购翻倍活动已结束",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-01",
+        "description": "09:59 UTC+8结束，10:00起采用新活动。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Qoder 国际版旧首购翻倍活动已结束",
+          "before": "旧活动首次月付Lite/Pro/Pro+赠等额Credits。",
+          "after": "10:00起Lite/Pro首月限量$4.9/$9.9，不加赠；Pro+首购赠6000 Credits。"
+        }
+      ],
+      "summary": "Qoder国际版旧首购翻倍活动已于2026年12月1日09:59（UTC+8）结束，10:00起按新首购优惠执行；已到账赠额仍按原有效期使用。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-lite",
+          "label": "Qoder 国际版 · Lite"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "label": "Qoder 国际版 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "label": "Qoder 国际版 · Pro+"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/events/newbogo"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-december-first-purchase-end-undated",
+      "title": "Qoder 国际版12月首购优惠结束时间未公布",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方尚未公布活动结束日期。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Qoder 国际版12月首购优惠结束时间未公布",
+          "before": "当前首购优惠，名额有限，以实际付款页面为准。",
+          "after": "结束后以官方届时公布的价格和权益为准。"
+        }
+      ],
+      "audience": "仅从未成功付费的个人账号首次月付Lite/Pro/Pro+；Ultra、团队、企业、年付和会员卡不适用。",
+      "summary": "自12月1日10:00（UTC+8）起，首次月付Lite/Pro限量$4.9/$9.9，分别含1000/2000 Credits且不加赠；Pro+为$60、基础6000加赠6000。优惠结束日期未公布，赠额30天有效。",
+      "archiveOn": "2027-03-01",
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-lite",
+          "label": "Qoder 国际版 · Lite"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "label": "Qoder 国际版 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "label": "Qoder 国际版 · Pro+"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/events/december-first-purchase"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-cn-december-first-purchase-end-undated",
+      "title": "Qoder 国内版12月首购优惠结束时间未公布",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方尚未公布活动结束日期。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Qoder 国内版12月首购优惠结束时间未公布",
+          "before": "当前首次订阅特价及Qwen专属赠额。",
+          "after": "活动结束后以官方届时规则为准。"
+        }
+      ],
+      "audience": "仅从未成功付费的个人账号首次订阅Pro或Pro+；团队、企业、会员卡不适用，官网学生权益不能与首购优惠同时享受。",
+      "summary": "自12月1日10:00（北京时间）起，首次月付Pro限量29.9元、含2000 Credits无赠额，Pro+首购赠6000 Qwen专属Credits；首次年付Pro/Pro+赠2000/6000 Qwen专属Credits。活动结束未公布，赠额30天有效。",
+      "archiveOn": "2027-03-01",
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro",
+          "label": "Qoder 国内版 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro-plus",
+          "label": "Qoder 国内版 · Pro+"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.cn/events/december-first-purchase"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-december-renewal-end-undated",
+      "title": "Qoder 国际版续费加赠结束时间未公布",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方尚未公布活动结束日期。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "Qoder 国际版续费加赠结束时间未公布",
+          "before": "当前月付续费、到期重订或升级加赠。",
+          "after": "结束后以届时活动为准。"
+        }
+      ],
+      "audience": "仅个人月付，首次订阅、年付、团队与企业不适用。",
+      "summary": "自12月1日10:00（UTC+8）起，个人月付Lite/Pro/Pro+/Ultra续费赠500/1000/2000/3000 Credits，升级到Pro/Pro+/Ultra赠1000/2000/3000；每人每自然月一次，赠额30天有效，结束日期未公布。",
+      "archiveOn": "2027-03-01",
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-lite",
+          "label": "Qoder 国际版 · Lite"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "label": "Qoder 国际版 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "label": "Qoder 国际版 · Pro+"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-ultra",
+          "label": "Qoder 国际版 · Ultra"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/events/december-renewal"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-cn-step5-discount-end-undated",
+      "title": "Qoder 国内版 Step 5 六折结束时间未公布",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方尚未公布活动结束日期。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Qoder 国内版 Step 5 六折结束时间未公布",
+          "before": "当前Step5限时参考系数0.18×。",
+          "after": "优惠结束后恢复0.3×，具体结束日期尚未公布。"
+        }
+      ],
+      "summary": "Step 5 自2026年12月1日00:00（UTC+8）起Credits参考系数从0.3×降至0.18×，调用须有余额；优惠结束日期未公布，结束后恢复0.3×。",
+      "archiveOn": "2027-03-01",
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro",
+          "planModelSlug": "qoder-cn-pro--step-5",
+          "label": "Qoder 国内版 · Pro · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro-plus",
+          "planModelSlug": "qoder-cn-pro-plus--step-5",
+          "label": "Qoder 国内版 · Pro+ · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-ultra",
+          "planModelSlug": "qoder-cn-ultra--step-5",
+          "label": "Qoder 国内版 · Ultra · Step 5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.cn/events/step-5-discount"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-step5-discount-end-undated",
+      "title": "Qoder 国际版 Step 5 六折结束时间未公布",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方尚未公布活动结束日期。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Qoder 国际版 Step 5 六折结束时间未公布",
+          "before": "当前Step5限时参考系数0.18×。",
+          "after": "优惠结束后恢复0.3×，具体结束日期尚未公布。"
+        }
+      ],
+      "summary": "Step 5 自2026年12月1日00:00（UTC+8）起Credits参考系数从0.3×降至0.18×，调用须有余额；优惠结束日期未公布，结束后恢复0.3×。",
+      "archiveOn": "2027-03-01",
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-lite",
+          "planModelSlug": "qoder-intl-lite--step-5",
+          "label": "Qoder 国际版 · Lite · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "planModelSlug": "qoder-intl-pro--step-5",
+          "label": "Qoder 国际版 · Pro · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "planModelSlug": "qoder-intl-pro-plus--step-5",
+          "label": "Qoder 国际版 · Pro+ · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-ultra",
+          "planModelSlug": "qoder-intl-ultra--step-5",
+          "label": "Qoder 国际版 · Ultra · Step 5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/events/step-5-discount"
         }
       ],
       "relatedChanges": []

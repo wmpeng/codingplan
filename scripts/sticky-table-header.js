@@ -62,9 +62,22 @@
     backdrop.className = 'sticky-table-backdrop';
     backdrop.hidden = true;
     overlay.before(backdrop);
+    const syncedOffsets = new WeakMap();
     let frame = 0,
-      syncing = false,
       destroyed = false;
+    function syncScroll(source, target) {
+      const left = source.scrollLeft;
+      if (target.scrollLeft === left) return;
+      target.scrollLeft = left;
+      // scroll 事件异步触发；记住实际写入值，避免稍后把旧位置回写给来源。
+      syncedOffsets.set(target, target.scrollLeft);
+    }
+    function horizontalScroll(source, target) {
+      const expected = syncedOffsets.get(source);
+      syncedOffsets.delete(source);
+      if (overlay.hidden || source.scrollLeft === expected) return;
+      syncScroll(source, target);
+    }
     function update() {
       frame = 0;
       const nav = document.querySelector('.site-header');
@@ -130,22 +143,14 @@
         target.style.minWidth = `${width}px`;
         target.style.maxWidth = `${width}px`;
       });
-      syncing = true;
-      overlay.scrollLeft = scroll.scrollLeft;
-      syncing = false;
+      syncScroll(scroll, overlay);
     }
     const schedule = () => {
       if (!destroyed && !frame) frame = requestAnimationFrame(update);
     };
-    listen(scroll, 'scroll', schedule, { passive: true });
-    listen(
-      overlay,
-      'scroll',
-      () => {
-        if (!syncing) scroll.scrollLeft = overlay.scrollLeft;
-      },
-      { passive: true }
-    );
+    // 横向移动不改变列宽或吸顶位置，不走逐列测量与样式更新。
+    listen(scroll, 'scroll', () => horizontalScroll(scroll, overlay), { passive: true });
+    listen(overlay, 'scroll', () => horizontalScroll(overlay, scroll), { passive: true });
     listen(overlay, 'click', (event) => {
       if (event.target.closest('.ui-help')) return;
       const button = event.target.closest('.table-sort-button');

@@ -40,7 +40,7 @@
     const partial = !!options?.partial;
     if (!partial && typeof value !== 'boolean') return '';
     const supported = partial || value === true;
-    const label = supported ? '可用于其他智能体框架' : '不可用于其他智能体框架';
+    const label = supported ? '可接入到其他工具' : '不可接入到其他工具';
     const status = supported ? 'true' : 'false';
     const tipText =
       '指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准';
@@ -248,6 +248,12 @@
       : 'firstMonth';
   }
 
+  function subscriptionPrice(plan, basis = 'firstMonth') {
+    if (plan?.billingMode === 'payg') return null;
+    const value = plan?.[basis === 'monthly' ? 'monthlyPrice' : 'firstMonthPrice'];
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+  }
+
   function comparisonUnitPrice(value, plan, basis = 'monthly') {
     const known = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0;
     if (basis !== 'firstMonth' || plan?.billingMode === 'payg' || !known(plan?.firstMonthPrice))
@@ -297,8 +303,10 @@
       const a = contextRange(left),
         b = contextRange(right);
       return !!(
-        a && b &&
-        sameContextBoundary(a[0], b[0]) && sameContextBoundary(a[1], b[1]) &&
+        a &&
+        b &&
+        sameContextBoundary(a[0], b[0]) &&
+        sameContextBoundary(a[1], b[1]) &&
         a[2] === b[2]
       );
     }
@@ -367,8 +375,20 @@
   }
 
   // Start from regular-price source points on every conversion; never compound
-  // discounts or mutate quotas, budget prices, API quotes or entity records.
+  // discounts or mutate quotas, API quotes or entity records. Display-point fees
+  // also follow the selected basis so both charts use the same subscription cost.
   function withComparisonPriceBasis(points, context, basis) {
+    if (basis === 'monthly')
+      return points.map((point) =>
+        point.billingMode === 'subscription'
+          ? {
+              ...point,
+              originalMonthlyFee: point.regularMonthlyFee ?? null,
+              monthlyFeeCny: point.regularMonthlyFeeCny ?? null,
+              priceBasis: 'monthly',
+            }
+          : point
+      );
     if (basis !== 'firstMonth') return points;
     return points.map((point) => {
       const plan = context.planBySlug.get(point.planSlug);
@@ -381,6 +401,7 @@
         return point;
       return {
         ...point,
+        priceBasis: 'firstMonth',
         unitPriceCnyPerM: comparisonUnitPrice(point.unitPriceCnyPerM, plan, basis),
         unitPriceBasis: 'firstMonth',
         firstMonthPrice: plan.firstMonthPrice,
@@ -450,17 +471,7 @@
         officialMonthlyValueCny,
         officialMonthlyValue:
           officialMonthlyValueCny === null ? null : officialMonthlyValueCny / rate,
-        officialCacheWriteRatio: referenceTier?.cacheWriteRatio ?? null,
-        officialPricingTierLabel: referenceTier
-          ? [
-              referenceTier.name,
-              referenceTier.contextTier,
-              referenceTier.timeTier,
-              referenceTier.serviceTier,
-            ]
-              .filter(Boolean)
-              .join(' · ')
-          : null,
+        officialPricingTier: referenceTier || null,
         billingMode,
         featured: plan.featured,
         supportsHarnessApi: resolveHarnessApi(platform, plan),
@@ -536,6 +547,7 @@
     buildApiPricingGroups,
     buildComparisonPoints,
     displayPriceBasis,
+    subscriptionPrice,
     comparisonUnitPrice,
     officialReferenceTier,
     officialReferenceUnitPrice,

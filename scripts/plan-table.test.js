@@ -15,12 +15,30 @@ const plan = {
 };
 const selection = (row) => ({
   visible: [row],
+  rows: [row],
   featured: new Set(['standard']),
   pinned: new Set(['standard']),
   effectiveState: { tokenUnit: 'yi' },
 });
 const cell = (html, key) =>
   html.match(new RegExp(`<td data-plan-col="${key}">([\\s\\S]*?)<\\/td>`))[1];
+
+test('无订阅提示保留平台详情、携带平台跳转价格页，合并列并且不产生套餐操作', () => {
+  const row = {
+    platformSlug: 'deepseek-official',
+    platformName: 'DeepSeek <API>',
+    noSubscription: true,
+  };
+  const html = Table.rowsHtml(selection(row), {});
+  assert.match(html, /data-plan-platform-only="deepseek-official"/);
+  assert.match(html, /data-platform-detail="deepseek-official"/);
+  assert.match(html, /DeepSeek &lt;API&gt;/);
+  assert.match(html, /colspan="6"/);
+  assert.match(html, /暂无订阅套餐，点击查看按量付费/);
+  assert.match(html, /href="\/pricing\/\?platform=deepseek-official#pricingDetails"/);
+  assert.doesNotMatch(html, /data-plan-pin|data-plan-row|data-plan-quota|plan-rating/);
+  assert.match(Table.rowsHtml(selection(row), {}, { showAllColumns: true }), /colspan="13"/);
+});
 
 test('平台、首月价与套餐分列，前置按钮仍置顶套餐，平台和套餐链接各自保留语义', () => {
   const html = Table.rowsHtml(selection(plan), {});

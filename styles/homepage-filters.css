@@ -901,7 +901,7 @@ body .range-picker-slider input::-moz-range-thumb {
 }
 body .range-picker-slider .range-picker-ticks {
   position: relative;
-  height: var(--control-compact-height);
+  height: max(var(--control-compact-height), var(--control-range-height));
   margin: 0 9px;
 }
 body .range-picker-ticks button {
@@ -912,7 +912,7 @@ body .range-picker-ticks button {
   align-items: center;
   justify-content: center;
   min-width: 28px;
-  min-height: var(--control-compact-height);
+  min-height: max(var(--control-compact-height), var(--control-range-height));
   padding: 0;
   border: 0;
   background: transparent;
@@ -1715,11 +1715,6 @@ body.plans-page .filter-state-footer .filter-state-actions {
 .home-sort-control .single-select-picker {
   min-width: 0;
   max-width: 100%;
-}
-@media (max-width: 800px) {
-  .usage-entry-control select {
-    min-height: 44px;
-  }
 }
 .picker-mobile-footer {
   display: none;

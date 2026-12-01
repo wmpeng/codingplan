@@ -4,7 +4,7 @@
 <head>
 <!-- ASSETS_HEAD_START -->
 <script src="/scripts/ui-core.js?v=a761f4a868"></script>
-<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
 <script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
@@ -28,14 +28,14 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/bytedance-ark/","url":"https://codingplan.fyi/platforms/bytedance-ark/","name":"字节·方舟 Coding Plan：价格、多模型额度与接入指南 - Coding Plan","description":"比较字节·方舟 Coding Plan Lite（¥40/月）与 Pro（¥200/月）价格、多模型支持、专用端点与参考用量，提供个人选档建议。","inLanguage":"zh-CN","datePublished":"2026-10-24","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"字节·方舟 Coding Plan","item":"https://codingplan.fyi/platforms/bytedance-ark/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
-<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
-<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
-<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/tool-page.css?v=11cb1b329b">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=b879702062">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -70,8 +70,8 @@
           </div>
         </div>
         <div class="settings-unit-section">
-          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -94,7 +94,7 @@
       <div class="guide-hero-copy">
 
         <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/bytedance-ark/assets/official-logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>字节·方舟 Coding Plan</h1></div>
-        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">¥40/月起</span><span class="guide-fact" data-guide-fact="models">13 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">¥40/月起</span><span class="guide-fact" data-guide-fact="models">13 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">火山引擎面向个人编程工具的国产多模型订阅，提供 Lite（¥40/月）与 Pro（¥200/月）两档，支持豆包、DeepSeek、GLM、Kimi 等模型，使用专用编程端点接入常见智能体框架。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=bytedance-ark">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=bytedance-ark">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqfangzhou">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
         <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-28">2026-11-28</time></p>
@@ -104,7 +104,7 @@
     <div class="guide-layout">
       <div class="guide-toc-wrap">
         <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
-        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>额度规则与参考用量</a><a href="#kimi-k31"><span>06</span>Kimi K3.1 Pro 抵扣规则</a><a href="#tools"><span>07</span>接入方式</a><a href="#tips"><span>08</span>使用建议</a><a href="#related"><span>09</span>继续比较</a><a href="#sources"><span>10</span>官方资料</a></nav>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>计费规则和参考额度</a><a href="#kimi-k31"><span>06</span>Kimi K3.1 Pro 抵扣规则</a><a href="#tools"><span>07</span>接入方式</a><a href="#tips"><span>08</span>使用建议</a><a href="#related"><span>09</span>继续比较</a><a href="#sources"><span>10</span>官方资料</a></nav>
       </div>
       <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>字节·方舟 Coding Plan 是火山引擎面向个人编程工具推出的国产多模型订阅，提供 Lite（¥40/月）与 Pro（¥200/月）两档，支持在一个订阅内切换豆包、DeepSeek、GLM、Kimi 等模型，开放购买无需抢购。</p>
 <ul>
@@ -115,12 +115,12 @@
 </section>
 <section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="ark-coding-invitation-end-20261119" data-change-date="2026-11-19"><h3><a href="/updates/#change-ark-coding-invitation-end-20261119">方舟 Coding 首次受邀优惠活动结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-19</p><p>首次受邀订阅优惠：符合条件首次受邀订单9.5折 → 原活动期已过，目前是否延续未明确，实际优惠以结算为准。</p></article><article class="change-notice" data-change-notice="ark-kimi-k3-retirement-20261125" data-change-date="2026-11-25"><h3><a href="/updates/#change-ark-kimi-k3-retirement-20261125">方舟 Kimi K3 将于11月25日停止服务 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-25</p><p>Kimi K3 使用资格：此前使用过的订户暂可调用。 → 停止服务。</p></article><article class="change-notice" data-change-notice="ark-agent-glm54-discount-end-20261208" data-change-date="2026-12-08"><h3><a href="/updates/#change-ark-agent-glm54-discount-end-20261208">方舟 Agent / Coding Plan GLM-5.4 八折将结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-08</p><p>方舟 Agent Plan GLM-5.4 八折将结束：每万Token3.6 AFP。 → Agent与Coding个人版GLM-5.4八折截至2026年12月7日23:59:59；每万Token3.6 AFP，活动后4.5。Coding参考量为历史基准推算，非官方固定额度；页面未明确时区。</p></article><article class="change-notice" data-change-notice="ark-k31-discount-end-20270201" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-k31-discount-end-20270201">方舟 Kimi K3.1 Pro 五折将结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>方舟 Kimi K3.1 Pro 五折将结束：Agent Plan每万Token3.5 AFP；Coding按对应活动推算。 → 五折结束后Agent Plan每万Token恢复7 AFP；Coding Plan参考用量随实际活动调整。</p></article><article class="change-notice" data-change-notice="ark-v4-1-discount-end-20261230" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-v4-1-discount-end-20261230">方舟标准 DeepSeek V4.1 Flash 三折优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>模型抵扣优惠：标准版每万 Token 0.75 AFP，基础2.5的长期五折再叠加六折。 → 2027年1月31日23:59:59额外六折结束，其后保留长期五折，每万 Token 1.25 AFP；页面未明确时区。</p></article><article class="change-notice" data-change-notice="ark-agent-economy-discount-end-20261231" data-change-archive-on="2027-01-23"><h3><a href="/updates/#change-ark-agent-economy-discount-end-20261231">方舟 Agent / Coding Plan Economy 五折结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">生效日期未公布</p><p>DeepSeek V4.1 Flash Economy 每万Token抵扣：Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 → 长期优惠尚无明确结束时间；如有调整，以后续公告为准。</p></article><article class="change-notice" data-change-notice="ark-k2-8-discount-end-20261214" data-change-archive-on="2027-01-19"><h3><a href="/updates/#change-ark-k2-8-discount-end-20261214">方舟 Kimi K2.8 优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">生效日期未公布</p><p>模型抵扣优惠：长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。 → 长期优惠尚无明确结束时间；如有调整，以后续公告为准。</p></article></div></section>
 <section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan is-featured">
-    <div class="guide-plan-head"><h3>Lite</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥40<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Lite</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥40<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥40</dd></div><div><dt>按季支付</dt><dd>¥120</dd></div><div><dt>按年支付</dt><dd>¥480</dd></div></dl>
 
     <p class="guide-plan-advice">个人入门首选（¥40/月），门槛低且覆盖全部在售模型，适合日常多模型切换与验证工作流。</p>
   </article><article class="guide-plan is-featured">
-    <div class="guide-plan-head"><h3>Pro</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥200<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Pro</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥200<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥200</dd></div><div><dt>按季支付</dt><dd>¥600</dd></div><div><dt>按年支付</dt><dd>¥2,400</dd></div></dl>
 
     <p class="guide-plan-advice">重度个人档（¥200/月）：价格与额度均为 Lite 的 5 倍，单位单价一致，仅在 Lite 频繁触顶时按需升级即可。</p>
@@ -138,7 +138,7 @@
 <li><strong>Auto 路由</strong>：Auto 为自动路由模式；如需比较指定模型的真实效果与扣减，应直接指定具体模型 ID。</li>
 </ul>
 </section>
-<section id="usage" class="guide-section"><h2>额度规则与参考用量</h2><p>五小时、周、月三层窗口同时约束使用，套餐内所有模型共享同一份额度——使用一个模型时，其余模型的剩余可用量同步降低。</p>
+<section id="usage" class="guide-section"><h2>计费规则和参考额度</h2><p>五小时、周、月三层窗口同时约束使用，套餐内所有模型共享同一份额度——使用一个模型时，其余模型的剩余可用量同步降低。</p>
 <div class="guide-usage-comparison" data-guide-usage><div class="guide-quota-board" data-guide-quota-board data-board-slot="usage" data-has-credits="0" data-platform-slug="bytedance-ark" data-quota-single="0" style="--quota-grid-bg: linear-gradient(to right, transparent calc(4.99% - 0.5px), rgba(148, 163, 184, 0.24) calc(4.99% - 0.5px), rgba(148, 163, 184, 0.24) calc(4.99% + 0.5px), transparent calc(4.99% + 0.5px)), linear-gradient(to right, transparent calc(38.23% - 0.5px), rgba(148, 163, 184, 0.24) calc(38.23% - 0.5px), rgba(148, 163, 184, 0.24) calc(38.23% + 0.5px), transparent calc(38.23% + 0.5px)), linear-gradient(to right, transparent calc(71.47% - 0.5px), rgba(148, 163, 184, 0.24) calc(71.47% - 0.5px), rgba(148, 163, 184, 0.24) calc(71.47% + 0.5px), transparent calc(71.47% + 0.5px))">
     <div class="guide-quota-toolbar" data-guide-quota-controls hidden>
       <div class="guide-quota-toolbar-row">
@@ -190,8 +190,8 @@
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
-<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
+<script src="/scripts/sticky-table-header.js?v=4abe021696"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

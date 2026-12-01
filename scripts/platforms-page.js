@@ -51,6 +51,7 @@
               context,
               usdToCnyRate: appConfig.usdToCnyRate,
               entityData: root.EntityData,
+              priceBasis: root.EntityData.displayPriceBasis(),
             },
           });
           const cardHtml = (platform) => {
@@ -129,7 +130,7 @@
       .catch((error) => {
         const loading = document.querySelector('#toolFilters .tool-filter-loading');
         if (loading) loading.textContent = '筛选条件暂时无法加载，仍可浏览下方平台信息';
-        root.CodingPlanToolPage.error(host, error.message, { preserveContent: true });
+        root.CodingPlanToolPage.error(host, error, { preserveContent: true });
       });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

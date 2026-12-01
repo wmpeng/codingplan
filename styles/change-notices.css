@@ -69,10 +69,3 @@
 .plan-models-with-notice > .ui-help {
   flex: 0 0 auto;
 }
-@media (max-width: 800px), (pointer: coarse) {
-  .change-notice a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}

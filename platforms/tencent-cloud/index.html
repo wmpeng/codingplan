@@ -4,7 +4,7 @@
 <head>
 <!-- ASSETS_HEAD_START -->
 <script src="/scripts/ui-core.js?v=a761f4a868"></script>
-<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
 <script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
@@ -28,14 +28,14 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/tencent-cloud/","url":"https://codingplan.fyi/platforms/tencent-cloud/","name":"腾讯云 Token Plan：套餐价格、多模型额度与接入指南 - Coding Plan","description":"腾讯云通用 Token Plan 每月 ¥39 起，比较 Lite、Standard、Pro、Max 的价格、多模型参考用量与选档建议，说明 DeepSeek 路由、峰谷抵扣和第三方工具接入限制。","inLanguage":"zh-CN","datePublished":"2026-11-28","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"腾讯云 · 通用 Token Plan","item":"https://codingplan.fyi/platforms/tencent-cloud/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
-<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
-<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
-<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/tool-page.css?v=11cb1b329b">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=b879702062">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -70,8 +70,8 @@
           </div>
         </div>
         <div class="settings-unit-section">
-          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -94,7 +94,7 @@
       <div class="guide-hero-copy">
 
         <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/tencent-cloud/assets/official-logo.png" alt="" width="44" height="44" decoding="async"></span><h1>腾讯云 · 通用 Token Plan</h1></div>
-        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 3.0 星">★ 3.0</span><span class="guide-fact" data-guide-fact="price">¥39/月起</span><span class="guide-fact" data-guide-fact="models">17 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 3.0 星">★ 3.0</span><span class="guide-fact" data-guide-fact="price">¥39/月起</span><span class="guide-fact" data-guide-fact="models">17 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">腾讯云通用 Token Plan 是面向个人 AI 工具的国产多模型订阅，每月 ¥39 起，可在 DeepSeek、GLM、Kimi、MiniMax、Hy 等模型之间切换。个人先从 Lite 试用；主要使用 Hy 模型时，可另比较 ¥28 起的 Hy 专属套餐。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=tencent-cloud">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=tencent-cloud">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqtengxunt">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
         <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-26">2026-11-26</time></p>
@@ -104,7 +104,7 @@
     <div class="guide-layout">
       <div class="guide-toc-wrap">
         <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
-        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>额度规则与参考用量</a><a href="#tools"><span>06</span>接入方式</a><a href="#tips"><span>07</span>使用建议</a><a href="#related"><span>08</span>继续比较</a><a href="#sources"><span>09</span>官方资料</a></nav>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>计费规则和参考额度</a><a href="#tools"><span>06</span>接入方式</a><a href="#tips"><span>07</span>使用建议</a><a href="#related"><span>08</span>继续比较</a><a href="#sources"><span>09</span>官方资料</a></nav>
       </div>
       <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>腾讯云通用 Token Plan 提供每月 ¥39 起的国产多模型订阅，适合想在已有编程工具里切换 DeepSeek、GLM、Kimi、MiniMax 和 Hy 的个人开发者。</p>
 <ul>
@@ -114,24 +114,24 @@
 </ul>
 <p><strong>使用范围影响是否值得买</strong>：仅限官方允许的 AI 工具场景，禁止用于自建应用后端、自动化脚本或非交互式批量调用。套餐不支持退款、降配或账号共享。</p>
 </section>
-<section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="tencent-minimax-m2-7-retirement-20261117" data-change-date="2026-11-17"><h3><a href="/updates/#change-tencent-minimax-m2-7-retirement-20261117">腾讯 MiniMax M2.7 即将下线 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-17</p><p>MiniMax M2.7：当前支持 → 公告安排11月17日23:59:59（北京时间）下线，积分表仍列该模型，实际状态待确认。</p></article><article class="change-notice" data-change-notice="tencent-deepseek-discounts-end-20261116" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-deepseek-discounts-end-20261116">腾讯 Token Plan DeepSeek 两款模型优惠延长 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>DeepSeek标准路由（积分／百万Token）：Flash谷／峰：8/0.16/32、16/0.32/64；Pro谷／峰：63/2.1/189、126/4.2/378（输入／缓存／输出） → Flash谷／峰恢复20/0.4/80、40/0.8/160；Pro谷／峰恢复90/3/270、180/6/540；到期以实际规则为准。</p><p class="change-notice-audience">适用：腾讯通用Token Plan个人四档的DeepSeek标准路由；原厂直供不适用此优惠。</p></article><article class="change-notice" data-change-notice="tencent-hy-preview-discount-end-20261130" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-hy-preview-discount-end-20261130">腾讯 Hy4 Preview / 固定 Hy3 新优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>腾讯 Hy4 Preview / 固定 Hy3 新优惠结束：Hy4 Preview输入/缓存/输出96/3.9/198；Hy Token Plan固定hy3-202608为12/4/72积分每百万Token。 → 上述11月4日新活动于2026年11月30日12:00（北京时间）结束；届时按实际规则核对恢复，不改变套餐售价和月额度。</p><p class="change-notice-audience">适用：Hy4 Preview适用通用与Hy个人版；固定hy3-202608仅Hy Token Plan。</p></article><article class="change-notice" data-change-notice="tencent-hy4-flash-discount-end-20261130" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-hy4-flash-discount-end-20261130">腾讯Hy4 Flash五折限时折扣到期 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>腾讯Hy4 Flash五折折扣规则：活动输入/缓存/输出5/0.2/20积分每百万Token。 → Hy4 Flash五折至2026年11月30日12:00（北京时间）；常规输入/缓存/输出10/0.4/40积分每百万Token，活动到期后是否延期以官方届时公告为准。</p></article><article class="change-notice" data-change-notice="tencent-hy4-launch-discount-end-20261117" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-hy4-launch-discount-end-20261117">腾讯 Hy4 正式版二五折延期至11月30日 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>腾讯 Hy4 正式版二五折结束：Hy4正式版输入/缓存/输出30/1.5/90积分每百万Token，限通用与Hy Token Plan个人版。 → Hy4正式版二五折延至2026年11月30日12:00（北京时间），输入/缓存/输出30/1.5/90积分每百万Token；到期后以官方届时公布的价格和规则为准。</p></article><article class="change-notice" data-change-notice="tencent-october-model-discounts-end-20261030" data-change-date="2026-11-30"><h3><a href="/updates/#change-tencent-october-model-discounts-end-20261030">腾讯指定 GLM / Kimi 优惠延长至11月底 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-30</p><p>指定型号积分折扣：当前活动积分价 → 活动到期，恢复常规积分价</p><p class="change-notice-audience">适用：通用 Token Plan 个人版的 GLM-5.3/Flash、Kimi K3/K2.7 Code（不含 Hy3 同期活动）。</p></article><article class="change-notice" data-change-notice="tencent-hy4-preview-retirement-20261207" data-change-date="2026-12-07"><h3><a href="/updates/#change-tencent-hy4-preview-retirement-20261207">腾讯Hy4 Preview预告12月7日下线 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-07</p><p>腾讯Hy4 Preview预告12月7日下线：当前仍提供Hy4 Preview。 → 腾讯通用与Hy Token Plan预告Hy4 Preview于2026年12月7日下线，具体时刻未公布；其他模型不受此预告自动影响。</p></article><article class="change-notice" data-change-notice="tencent-k31-pro-discount-end-20261215" data-change-date="2026-12-15"><h3><a href="/updates/#change-tencent-k31-pro-discount-end-20261215">腾讯Kimi K3.1 Pro九折结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-15</p><p>腾讯Kimi K3.1 Pro九折结束：每百万Token输入/缓存/输出234/23.4/1224积分。 → 2026年12月15日12:00（北京时间）九折结束，恢复260/26/1360积分每百万Token；缓存写入5分钟/1小时恢复260/520积分每百万Token。</p></article></div></section>
+<section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="tencent-minimax-m2-7-retirement-20261117" data-change-date="2026-11-17"><h3><a href="/updates/#change-tencent-minimax-m2-7-retirement-20261117">腾讯 MiniMax M2.7 即将下线 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-17</p><p>MiniMax M2.7：当前支持 → 公告安排11月17日23:59:59（北京时间）下线，积分表仍列该模型，实际状态待确认。</p></article><article class="change-notice" data-change-notice="tencent-hy4-preview-retirement-20261207" data-change-date="2026-12-07"><h3><a href="/updates/#change-tencent-hy4-preview-retirement-20261207">腾讯Hy4 Preview预告12月7日下线 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-07</p><p>腾讯Hy4 Preview预告12月7日下线：当前仍提供Hy4 Preview。 → 腾讯通用与Hy Token Plan预告Hy4 Preview于2026年12月7日下线，具体时刻未公布；其他模型不受此预告自动影响。</p></article><article class="change-notice" data-change-notice="tencent-k31-pro-discount-end-20261215" data-change-date="2026-12-15"><h3><a href="/updates/#change-tencent-k31-pro-discount-end-20261215">腾讯Kimi K3.1 Pro九折结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-12-15</p><p>腾讯Kimi K3.1 Pro九折结束：每百万Token输入/缓存/输出234/23.4/1224积分。 → 2026年12月15日12:00（北京时间）九折结束，恢复260/26/1360积分每百万Token；缓存写入5分钟/1小时恢复260/520积分每百万Token。</p></article></div></section>
 <section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥39<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥39<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥39</dd></div><div><dt>按季支付</dt><dd>¥117</dd></div><div><dt>按年支付</dt><dd>¥468</dd></div></dl>
     <ul><li>780积分/订阅月</li></ul>
     <p class="guide-plan-advice">个人入门首选：¥39/月、780 积分，覆盖与高档相同的模型。多数新模型与高档抵扣价相同，先验证实际月消耗更划算。</p>
   </article><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Standard</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥99<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Standard</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥99<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥99</dd></div><div><dt>按季支付</dt><dd>¥297</dd></div><div><dt>按年支付</dt><dd>¥1,188</dd></div></dl>
     <ul><li>1980积分/订阅月</li></ul>
     <p class="guide-plan-advice">¥99/月、1,980 积分，适合 Lite 不够用的日常用户。GLM-5.4 等分项计价模型仍是每元 20 积分，升级主要增加月量。</p>
   </article><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Pro</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥299<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Pro</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥299<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥299</dd></div><div><dt>按季支付</dt><dd>¥897</dd></div><div><dt>按年支付</dt><dd>¥3,588</dd></div></dl>
     <ul><li>5980积分/订阅月</li></ul>
     <p class="guide-plan-advice">¥299/月、5,980 积分，适合已稳定用尽 Standard 的个人。多数新模型单位成本不随升档降低，不必为了折扣提前买大档。</p>
   </article><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Max</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可用于其他智能体框架</span></div><p class="guide-price">¥599<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Max</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥599<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥599</dd></div><div><dt>按季支付</dt><dd>¥1,797</dd></div><div><dt>按年支付</dt><dd>¥7,188</dd></div></dl>
     <ul><li>11980积分/订阅月</li></ul>
     <p class="guide-plan-advice">¥599/月、11,980 积分，适合确有持续重度消耗或更高并发需求的用户。多数新模型与 Lite 单位成本一致，轻中度个人不建议直接选。</p>
@@ -145,7 +145,7 @@
   </div><p class="guide-muted">模型记录日期：2026-11-26。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><p>同一 DeepSeek 型号的<strong>标准路由</strong>与<strong>原厂直供</strong>使用不同 Model ID，抵扣价和活动范围也不同；原厂直供服务不享有 TokenHub 的 SLA 保障。比较价格时同时看路由与峰谷档位。</p>
 <p>MiniMax-M2.7 原下线日为 2026-11-17，当前实际可用性待确认，不建议将它作为购买理由。Hy4 preview 计划于 2026-12-07 下线，旧 DeepSeek Flash / Pro 原厂直供入口计划于 2026-12-10 下线；具体入口与后续安排见官方资料。</p>
 </section>
-<section id="usage" class="guide-section"><h2>额度规则与参考用量</h2><div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐积分额度"><table aria-label="套餐积分额度"><caption>套餐积分额度</caption><thead><tr><th scope="col">套餐</th><th scope="col">每 5 小时</th><th scope="col">每周</th></tr></thead><tbody><tr><th scope="row">Lite</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Standard</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Pro</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Max</th><td>无独立限制</td><td>无独立限制</td></tr></tbody></table></div><p>月积分是套餐额度；表中的 Token 数是按积分价和高缓存代码负载计算的参考量，采用 95% 输入缓存命中率、0.5% 输出占比，部分旧模型使用综合抵扣系数。实际输入、输出、缓存和上下文长度变化都会改变可用量，参考量不是官方固定 Token 配额。各模型使用同一个通用套餐池，不能把多行参考量相加。</p>
+<section id="usage" class="guide-section"><h2>计费规则和参考额度</h2><div class="guide-table-wrap" tabindex="0" role="region" aria-label="套餐积分额度"><table aria-label="套餐积分额度"><caption>套餐积分额度</caption><thead><tr><th scope="col">套餐</th><th scope="col">每 5 小时</th><th scope="col">每周</th></tr></thead><tbody><tr><th scope="row">Lite</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Standard</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Pro</th><td>无独立限制</td><td>无独立限制</td></tr><tr><th scope="row">Max</th><td>无独立限制</td><td>无独立限制</td></tr></tbody></table></div><p>月积分是套餐额度；表中的 Token 数是按积分价和高缓存代码负载计算的参考量，采用 95% 输入缓存命中率、0.5% 输出占比，部分旧模型使用综合抵扣系数。实际输入、输出、缓存和上下文长度变化都会改变可用量，参考量不是官方固定 Token 配额。各模型使用同一个通用套餐池，不能把多行参考量相加。</p>
 <p>五小时与周额度不限量，仍受月积分及动态速率限制约束。额度按订阅月刷新，耗尽后不会自动扣其他资源包或账户余额；续费只补下个订阅月，当前月需要更多额度可升配。剩余额度不结转。</p>
 <p>若同时购买通用与 Hy 套餐，两者共享密钥和地址、各自有积分池；同一 Model ID 两边都支持时，优先扣本周期较早到期的套餐。</p>
 </section>
@@ -177,14 +177,14 @@
 <p>切换工具无法改变同模型按较早到期套餐抵扣的顺序。重置或删除共享 API Key 还会影响两个套餐，换密钥时需同步所有使用端。主要使用 Hy 且不需要其他模型时，先比较更低门槛的 Hy Lite。</p>
 </section>
 <section id="related" class="guide-section"><h2>继续比较</h2><p>主要用混元时看 Hy 专属套餐；想比较国产多模型编程订阅时看方舟与智谱，需要其他模型组合时再比较 OpenCode。</p>
-<div class="guide-related"><a class="guide-related-card" href="/platforms/tencent-cloud-hy/"><strong>腾讯云 · Hy Token Plan</strong><span>腾讯云 Hy Token Plan 每月 ¥28 起，比较混元专属四档套餐的价格和参考用量，说明 Hy3 默认与固定版本计费、Hy4 活动及第三方编程工具接入。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/bytedance-ark/"><strong>字节·方舟 Coding Plan</strong><span>比较字节·方舟 Coding Plan Lite（¥40/月）与 Pro（¥200/月）价格、多模型支持、专用端点与参考用量，提供个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/opencode/"><strong>OpenCode Go</strong><span>比较 OpenCode Go（$10/月）、Go Plus（$40/月）与 Go Teams 订阅，查看个人选档建议、各模型月额度与客户端接入方式。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/zhipu/"><strong>智谱 GLM Coding Plan</strong><span>比较智谱 GLM Coding Plan 新Lite、新Pro、新Max 套餐价格、GLM-5.4/5.3 支持与积分参考用量，获取个人选档建议与工具接入方式。</span><span>阅读平台介绍 →</span></a></div><div class="guide-related-more" aria-label="更多相关平台"><span class="guide-related-more-label">更多相关平台：</span><a class="guide-related-chip" href="/platforms/workbuddy/">WorkBuddy CodeBuddy</a></div></section>
+<div class="guide-related"><a class="guide-related-card" href="/platforms/tencent-cloud-hy/"><strong>腾讯云 · Hy Token Plan</strong><span>腾讯云 Hy Token Plan 每月 ¥28 起，比较混元专属四档套餐的价格和参考用量，说明 Hy3 默认与固定版本计费、Hy4 活动及第三方编程工具接入。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/bytedance-ark/"><strong>字节·方舟 Coding Plan</strong><span>比较字节·方舟 Coding Plan Lite（¥40/月）与 Pro（¥200/月）价格、多模型支持、专用端点与参考用量，提供个人选档建议。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/opencode/"><strong>OpenCode Go</strong><span>比较 OpenCode Go（$10/月）、Go Plus（$40/月）与 Go Teams 订阅，查看个人选档建议、各模型月额度与客户端接入方式。</span><span>阅读平台介绍 →</span></a><a class="guide-related-card" href="/platforms/zhipu/"><strong>智谱 GLM Coding Plan</strong><span>比较智谱 GLM Coding Plan 新Lite、新Pro、新Max 套餐价格、GLM-5.4/5.3 支持与积分参考用量，获取个人选档建议与工具接入方式。</span><span>阅读平台介绍 →</span></a></div><div class="guide-related-more" aria-label="更多相关平台"><span class="guide-related-more-label">更多相关平台：</span><a class="guide-related-chip" href="/platforms/workbuddy/">WorkBuddy / CodeBuddy</a></div></section>
 <section id="sources" class="guide-section"><h2>官方资料</h2><ul class="guide-sources"><li><a href="https://cloud.tencent.com/document/product/1823/130060">Token Plan 个人版套餐概览</a><span>两条产品线的价格、模型、使用范围与购买限制。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/133811">Token Plan 个人版积分抵扣规则</a><span>分项积分价格、DeepSeek 峰谷规则及两类套餐抵扣顺序。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/130119">Token Plan 个人版快速入门</a><span>专用密钥、协议端点、额度刷新、升配与续费。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/140042">Token Plan 限时优惠活动</a><span>各模型抵扣优惠的适用范围和北京时间截止时间。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/130070">Token Plan 接入 Claude Code</a><span>Anthropic 兼容配置与子代理模型设置。</span></li><li><a href="https://cloud.tencent.com/document/product/1823/130064">Token Plan 接入 WorkBuddy</a><span>在腾讯自有桌面智能体中配置 Token Plan 自定义模型。</span></li></ul></section></main>
     </div>
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
-<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
+<script src="/scripts/sticky-table-header.js?v=4abe021696"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

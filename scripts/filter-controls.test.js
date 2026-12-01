@@ -10,12 +10,61 @@ function loadControls(document = { querySelector: () => null }) {
   const sandbox = vm.createContext({
     CodingPlanUI: UI,
     NumberDisplay,
+    EntityData: require('./entity-data'),
     document,
     PurchaseGuide: require('./purchase-guide.js'),
   });
   vm.runInContext(fs.readFileSync(require.resolve('./filter-controls'), 'utf8'), sandbox);
   return sandbox.CodingPlanFilterControls;
 }
+
+test('实体摘要按精选集合识别，保留全部、空选和自定义计数且不修改条件', () => {
+  const controls = loadControls();
+  const context = {
+    platforms: ['p1', 'p2', 'p3'].map((slug) => ({ slug })),
+    models: ['m1', 'm2', 'm3'].map((slug) => ({ slug })),
+    featuredPlatformSlugs: ['p1', 'p2', 'missing'],
+    modelGroups: [
+      { id: 'sota-models', modelSlugs: ['m1', 'missing'] },
+      { id: 'high-volume-models', modelSlugs: ['m2', 'm1'] },
+      { id: 'disabled', enabled: false, modelSlugs: ['m3'] },
+    ],
+  };
+  const state = { platformSlugs: ['p2', 'p1'], modelSlugs: ['m2', 'm1'] };
+  const before = JSON.stringify({ state, context });
+  assert.equal(controls.pickerSummary('platformSlugs', state, context), '精选');
+  assert.equal(controls.pickerSummary('modelSlugs', state, context), '精选');
+  assert.equal(JSON.stringify({ state, context }), before);
+  for (const key of ['platformSlugs', 'modelSlugs']) {
+    assert.equal(controls.pickerSummary(key, { [key]: null }, context), '全部');
+    assert.equal(controls.pickerSummary(key, { [key]: [] }, context), '不限');
+    assert.equal(controls.pickerSummary(key, { [key]: ['custom'] }, context), '1 项');
+    assert.equal(controls.pickerSummary(key, { [key]: ['other', 'custom'] }, context), '2 项');
+    assert.equal(
+      controls.pickerSummary(key, state, {
+        ...context,
+        modelGroups: [],
+        featuredPlatformSlugs: [],
+      }),
+      '2 项'
+    );
+  }
+  const policy = Filters.createViewPolicy({});
+  const html = controls.render({
+    policy,
+    state: { ...policy.createDefaults({}, 'M'), ...state },
+    context,
+  });
+  assert.match(html, /<summary><span>平台<\/span><span[^>]*data-picker-count>精选<\/span>/);
+  assert.match(html, /<summary><span>模型<\/span><span[^>]*data-picker-count>精选<\/span>/);
+  const customHtml = controls.render({
+    policy,
+    state: { ...policy.createDefaults({}, 'M'), platformSlugs: ['p3'], modelSlugs: ['m3'] },
+    context,
+  });
+  assert.match(customHtml, /<summary><span>平台<\/span><span[^>]*data-picker-count>1 项<\/span>/);
+  assert.match(customHtml, /<summary><span>模型<\/span><span[^>]*data-picker-count>1 项<\/span>/);
+});
 
 test('共享筛选模板保留各页控件范围、状态对象和不可信目录名称转义', () => {
   const controls = loadControls();

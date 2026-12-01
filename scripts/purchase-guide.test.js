@@ -393,6 +393,18 @@ test('API 同产品合成一个候选，保留峰谷档位、去重模型和独�
   assert.equal(api.id, 'api');
   assert.equal(api.rows.length, 3);
   assert.equal(api.models.length, 2);
+  assert.ok(api.reasons.every((reason) => !reason.includes('所选型号')));
+  const selectedModels = { ...s, modelSlugs: ['small', 'strong'] };
+  const selected = G.recommend(c, selectedModels, options, { allMatching: true }).candidates[0];
+  assert.ok(selected.reasons.includes('支持 2 个所选型号'));
+  const selectedWithinBudget = G.recommend(
+    c,
+    { ...selectedModels, budgetCny: { max: 100 } },
+    options,
+    { allMatching: true }
+  ).candidates[0];
+  assert.deepEqual(selectedWithinBudget.models.map((model) => model.slug), ['small']);
+  assert.ok(selectedWithinBudget.reasons.includes('支持 1 个所选型号'));
   assert.equal(api.cost, 0);
   assert.deepEqual(api.costRange, { min: 0, max: 400, hasUnknown: false });
   assert.deepEqual(

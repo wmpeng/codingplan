@@ -36,14 +36,15 @@
       ? `${tokenAmount(value, unit)} ${unitLabel(unit)}${withToken ? ' Token' : ''}`
       : '额度未知';
   }
-  const setModelsExpanded = UI.setModelsExpanded;
   function card(item, state, modelGroups = []) {
     const models = UI.prioritizeFeaturedModels(item.models, modelGroups);
     const modelOrder = new Map(models.map((model, index) => [model.slug, index]));
     const api = item.plan.billingMode === 'payg',
-      unit = state.tokenUnit;
+      unit = state.tokenUnit,
+      priceBasis = item.priceBasis || E.displayPriceBasis(),
+      period = priceBasis === 'monthly' ? '月' : '首月';
     const unitPrice = (row) =>
-      E.comparisonUnitPrice(row.usage?.unitPriceCnyPerM, item.plan, E.displayPriceBasis());
+      E.comparisonUnitPrice(row.usage?.unitPriceCnyPerM, item.plan, priceBasis);
     const estimateColumn = api && state.monthlyTokenRange != null;
     const estimates = new Map(
       (item.apiEstimates || []).map((value) => [value.relationSlug, value.cost])
@@ -98,7 +99,6 @@
     const modelTags = UI.modelTags(
       models.map((m) => m.name),
       {
-        maxRows: 1,
         id: modelsId,
         className: 'offer-model-summary platform-models',
         ariaLabel: '匹配模型',
@@ -123,14 +123,14 @@
     const originalPrice =
       !api &&
       !['¥', 'CNY', 'RMB', '￥'].includes(item.plan.currency || '¥') &&
-      typeof item.plan.firstMonthPrice === 'number'
-        ? `<div class="offer-original-price" title="人民币金额按站内汇率折算，仅供参考。">${esc(Numbers.monthlyFee(item.plan.firstMonthPrice, item.plan.currency))} / 首月</div>`
+      E.subscriptionPrice(item.plan, priceBasis) !== null
+        ? `<div class="offer-original-price" title="人民币金额按站内汇率折算，仅供参考。">${esc(Numbers.monthlyFee(E.subscriptionPrice(item.plan, priceBasis), item.plan.currency))} / ${period}</div>`
         : '';
-    const quotaSummary = `<summary class="offer-quota-summary is-compact${range === '额度未知' ? ' is-unknown' : ''}"><span class="offer-summary-metrics"><span class="offer-summary-quota"><span class="offer-summary-label">月额度 </span><span class="offer-summary-value">${esc(range === '额度未知' ? '未知' : range)}</span></span>${priceRange !== null ? `<span class="offer-summary-price" aria-hidden="true"><span class="offer-summary-label">单价 </span><span class="offer-summary-value">${esc(priceRange)} /${unitLabel(unit)}</span></span>` : ''}</span></summary>`;
+    const quotaMetrics = `<div class="offer-summary-metrics"><span class="offer-summary-quota"><span class="offer-summary-label">月额度 </span><span class="offer-summary-value">${esc(range === '额度未知' ? '未知' : range)}</span></span>${priceRange !== null ? `<span class="offer-summary-price"><span class="offer-summary-label">单价 </span><span class="offer-summary-value">${esc(priceRange)} /${unitLabel(unit)}</span></span>` : ''}</div>`;
     const unknownPrices = item.rows.some(
       (row) => Numbers.finite(row.usage?.unitPriceCnyPerM) === null
     );
-    const apiSummary = `<summary class="offer-quota-summary offer-api-summary${priceRange === null ? ' is-unknown' : ''}"><span class="offer-summary-metrics"><span class="offer-summary-quota"><span class="offer-summary-label">${priceRange !== null && unknownPrices ? '已知单价' : '单价'} </span><span class="offer-summary-value">${priceRange !== null ? `${esc(priceRange)} /${unitLabel(unit)}` : '未知'}</span></span></span></summary>`;
+    const apiMetrics = `<div class="offer-summary-metrics"><span class="offer-summary-quota"><span class="offer-summary-label">${priceRange !== null && unknownPrices ? '已知单价' : '单价'} </span><span class="offer-summary-value">${priceRange !== null ? `${esc(priceRange)} /${unitLabel(unit)}` : '未知'}</span></span></div>`;
     const badges =
       (statusKey === 'open'
         ? ''
@@ -139,72 +139,57 @@
     const capabilities = badges ? `<div class="offer-capabilities">${badges}</div>` : '';
     const action = url(item.plan.action || item.platform.action);
     const name = esc(item.platform.name + ' ' + item.plan.name);
+    const identity = `<span class="offer-brand">${esc(item.platform.name)}</span><span class="offer-plan-name">${esc(item.plan.name)}</span>`;
     const title =
       canBuy && action !== '#'
-        ? `<a class="offer-open-link" href="${esc(action)}" target="_blank" rel="noopener noreferrer" aria-label="前往开通 ${name}"><span>${name}</span>${P.EXTERNAL_LINK_ICON}</a>`
-        : `<span class="offer-name">${name}</span>`;
+        ? `<a class="offer-open-link" href="${esc(action)}" target="_blank" rel="noopener noreferrer" aria-label="前往开通 ${name}">${identity}</a>`
+        : `<span class="offer-name">${identity}</span>`;
+    const buy =
+      canBuy && action !== '#'
+        ? `<a class="offer-buy-link tool-button primary" href="${esc(action)}" target="_blank" rel="noopener noreferrer" aria-label="前往开通 ${name}">查看套餐${P.EXTERNAL_LINK_ICON}</a>`
+        : '';
     const fullPrice = `<a class="offer-full-price" href="${esc(UI.route('pricing', { platform: item.platform.slug, plan: item.plan.slug }))}"><span class="offer-full-price-text">完整价格与额度<span aria-hidden="true">→</span></span></a>`;
     const detailNote = api
       ? estimateColumn
         ? '各模型/档位独立估算，费用不相加。'
         : '无固定月额度，按实际用量计费。'
-      : '各模型额度不相加，参考额度不代表连续任务保证。';
-    const details = `<details class="offer-models">${api ? apiSummary : quotaSummary}<div class="offer-model-details">${table}<p class="comparison-method${api ? ' offer-api-estimate-note' : ''}">${detailNote}</p>${fullPrice}</div></details>`;
+      : '';
+    const details = `<details class="offer-models"><summary class="offer-quota-summary${api ? ' offer-api-summary' : ''}">额度与价格明细</summary><div class="offer-model-details">${modelTags}${api ? apiMetrics : quotaMetrics}${table}${detailNote ? `<p class="comparison-method offer-api-estimate-note">${detailNote}</p>` : ''}${fullPrice}</div></details>`;
     const priceText = api ? (estimatedRange ?? '按量计费') : money(item.cost);
     const estimateLabel = item.costRange?.hasUnknown
       ? '已知费用估算'
       : item.costRange && item.costRange.min !== item.costRange.max
         ? '估算范围'
         : '估算';
-    return `<article class="offer-result offer-card-refined${api ? ' offer-api' : ''}" data-offer-id="${esc(item.id)}" data-plan-slug="${esc(item.plan.slug)}"><div class="offer-result-heading"><div><h3 class="offer-title">${title}</h3>${capabilities}</div><div class="offer-price${item.cost == null ? ' is-unknown' : ''}"><div class="offer-price-line"><span>${esc(priceText).replace('～', '<wbr>～')}</span>${item.cost != null ? `<small>/ ${api ? '月' : '首月'}</small>` : ''}</div>${api && item.cost != null ? `<div class="offer-price-note">${estimateLabel}</div>` : ''}${originalPrice}</div></div>${modelTags}${details}<div class="offer-result-actions"><details class="offer-reasons"><summary>匹配说明与限制</summary><ul>${[...item.reasons, ...item.cautions].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>${P.buildPlatformDetailLinkHtml(item.platform.slug)}</div></article>`;
+    const regularPrice =
+      !api &&
+      priceBasis === 'firstMonth' &&
+      typeof item.plan.monthlyPrice === 'number' &&
+      item.plan.monthlyPrice !== item.plan.firstMonthPrice
+        ? `<div class="offer-price-note">常规月价 ${esc(Numbers.monthlyFee(item.plan.monthlyPrice, item.plan.currency || '¥'))}</div>`
+        : '';
+    const reason = item.reasons.find((text) =>
+      /参考额度达到|按每月|支持.*所选型号|图片输入/.test(text)
+    );
+    const preview =
+      models
+        .slice(0, 2)
+        .map((m) => m.name)
+        .join(' · ') + (models.length > 2 ? ` 等 ${models.length} 款` : '');
+    return `<article class="offer-result offer-card-refined${api ? ' offer-api' : ''}" data-offer-id="${esc(item.id)}" data-plan-slug="${esc(item.plan.slug)}"><div class="offer-result-heading"><h3 class="offer-title">${title}</h3>${capabilities}</div><div class="offer-price${item.cost == null ? ' is-unknown' : ''}"><div class="offer-price-line"><span>${esc(priceText).replace('～', '<wbr>～')}</span>${item.cost != null ? `<small>/ ${api ? '月' : period}</small>` : ''}</div>${api && item.cost != null ? `<div class="offer-price-note">${estimateLabel}</div>` : ''}${originalPrice}${regularPrice}</div><div class="offer-card-body">${reason ? `<p class="offer-match-reason">${esc(reason)}</p>` : ''}<p class="offer-model-preview">${esc(preview)}</p>${details}</div><div class="offer-result-actions"><details class="offer-reasons"><summary>匹配说明与限制</summary><ul>${[...item.reasons, ...item.cautions].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details><div class="offer-card-links">${P.buildPlatformDetailLinkHtml(item.platform.slug)}${buy}</div></div></article>`;
   }
   function mount(host, context, config) {
     let lastResult,
       lastFilterKey,
       lastPreference,
       showAll = false;
-    const fitSummary = (summary) => {
-      const price = summary.querySelector('.offer-summary-price');
-      if (!price) return;
-      // Always measure from the original size so a previous shrink never traps
-      // the summary at 12px or causes it to alternate sizes on observer callbacks.
-      summary.classList.remove('is-compact', 'has-small-values');
-      const style = getComputedStyle(summary);
-      const available =
-        summary.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      const metricsStyle = getComputedStyle(summary.querySelector('.offer-summary-metrics'));
-      const arrowStyle = getComputedStyle(summary, '::after');
-      const spacing =
-        parseFloat(metricsStyle.columnGap) +
-        parseFloat(style.columnGap) +
-        parseFloat(arrowStyle.width) +
-        parseFloat(arrowStyle.marginLeft) +
-        parseFloat(arrowStyle.marginRight);
-      const required = () =>
-        [...summary.querySelectorAll('.offer-summary-label,.offer-summary-value')].reduce(
-          (width, el) => width + el.getBoundingClientRect().width,
-          spacing
-        );
-      let compact = false;
-      if (required() > available) {
-        summary.classList.add('has-small-values');
-        compact = required() > available;
-        // When even 12px does not fit, keep the visible quota at its original size.
-        if (compact) summary.classList.remove('has-small-values');
-      }
-      summary.classList.toggle('is-compact', compact);
-      price.setAttribute('aria-hidden', String(compact));
-    };
-    const modelRows = UI.observeModelTagRows(host);
-    const summaryObserver = new ResizeObserver((entries) =>
-      entries.forEach((entry) => fitSummary(entry.target))
-    );
     host.innerHTML = `<div class="section-heading offer-results-heading"><div><div class="offer-results-title"><h2>推荐的方案</h2></div></div></div><div data-offer-content></div>`;
     const render = () => {
       const controller = globalThis.CodingPlanHomeFilters;
       if (!controller) return;
       const state = controller.getState();
-      const filterKey = JSON.stringify({ ...state, sort: null });
+      const priceBasis = E.displayPriceBasis();
+      const filterKey = JSON.stringify({ ...state, sort: null, priceBasis });
       const priorityKey = JSON.stringify(state.sort);
       const sortOnly = filterKey === lastFilterKey && priorityKey !== lastPreference;
       if (filterKey !== lastFilterKey) showAll = false;
@@ -213,11 +198,9 @@
       const open = [...host.querySelectorAll('[data-offer-id]')].flatMap((el) =>
         [...el.querySelectorAll('details[open]')].map((d) => [el.dataset.offerId, d.className])
       );
-      const expandedModels = [
-        ...host.querySelectorAll('[data-toggle-models][aria-expanded="true"]'),
-      ].map((button) => button.closest('[data-offer-id]').dataset.offerId);
       const result = globalThis.PurchaseGuide.recommend(context, state, config, {
         allMatching: true,
+        priceBasis,
       });
       lastResult = result;
       const initialIds = new Set(initialOffers(result.candidates).map((item) => item.id));
@@ -247,7 +230,7 @@
       } else
         content.innerHTML = result.candidates.length
           ? `<div class="offer-results-grid" data-matching-grid>${result.candidates.map((x) => card(x, state, context.modelGroups)).join('')}</div>${foldedCount > 0 ? '<button type="button" class="tool-button offer-expand" data-expand-offers></button>' : ''}`
-          : `<div class="tool-empty"><h3>暂无同时符合条件的方案</h3><p>${result.modelConflict ? esc(result.modelConflict) : '下面是按所选排序取舍后的备选，原筛选条件保持不变。'}</p><button type="button" class="tool-button" data-reset-results>恢复默认</button></div>${result.alternatives.length ? `<div class="offer-results-grid" data-alternative-grid>${result.alternatives.map((item) => `<section class="offer-alternative"><p class="offer-sacrifice">需要放宽：${esc(item.sacrifices.join('、'))}${item.sacrifices.includes('月预算') ? `（原上限 ${money(state.budgetCny?.max)}，此方案 ${money(item.cost)}／${item.plan.billingMode === 'payg' ? '月' : '首月'}）` : ''}${item.sacrifices.includes('月用量') ? `（原目标 ${quota(globalThis.CodingPlanFilters.targetTokens(state), state.tokenUnit)}／月）` : ''}</p>${card(item, item.relaxedState, context.modelGroups)}</section>`).join('')}</div>` : '<p>保留平台范围和使用方式后，暂时也没有可推荐的备选。可以回到筛选区调整这两项。</p>'}`;
+          : `<div class="tool-empty"><h3>暂无同时符合条件的方案</h3><p>${result.modelConflict ? esc(result.modelConflict) : '下面是按所选排序取舍后的备选，原筛选条件保持不变。'}</p><button type="button" class="tool-button" data-reset-results>恢复默认</button></div>${result.alternatives.length ? `<div class="offer-results-grid" data-alternative-grid>${result.alternatives.map((item) => `<section class="offer-alternative"><p class="offer-sacrifice">需要放宽：${esc(item.sacrifices.join('、'))}${item.sacrifices.includes('月预算') ? `（原上限 ${money(state.budgetCny?.max)}，此方案 ${money(item.cost)}／${item.plan.billingMode === 'payg' || item.priceBasis === 'monthly' ? '月' : '首月'}）` : ''}${item.sacrifices.includes('月用量') ? `（原目标 ${quota(globalThis.CodingPlanFilters.targetTokens(state), state.tokenUnit)}／月）` : ''}</p>${card(item, item.relaxedState, context.modelGroups)}</section>`).join('')}</div>` : '<p>保留平台范围和使用方式后，暂时也没有可推荐的备选。可以回到筛选区调整这两项。</p>'}`;
       content
         .querySelectorAll('[data-matching-grid] > [data-offer-id]')
         .forEach((el) => (el.hidden = !showAll && !initialIds.has(el.dataset.offerId)));
@@ -256,11 +239,6 @@
         expand.textContent = showAll ? '收起其他方案' : `展开其他 ${foldedCount} 个方案`;
         expand.setAttribute('aria-expanded', String(showAll));
       }
-      summaryObserver.disconnect();
-      host.querySelectorAll('.offer-quota-summary').forEach((summary) => {
-        fitSummary(summary);
-        summaryObserver.observe(summary);
-      });
       for (const [id, cls] of open) {
         const el = [...host.querySelectorAll('[data-offer-id]')].find(
           (x) => x.dataset.offerId === id
@@ -268,14 +246,6 @@
         const d = el?.querySelector('details.' + cls);
         if (d) d.open = true;
       }
-      for (const id of expandedModels) {
-        const el = [...host.querySelectorAll('[data-offer-id]')].find(
-          (x) => x.dataset.offerId === id
-        );
-        const button = el?.querySelector('[data-toggle-models]');
-        if (button) setModelsExpanded(button, true);
-      }
-      modelRows.refresh();
       if (sortOnly) {
         if (host.contains(focused) && focused !== document.activeElement)
           focused.focus({ preventScroll: true });
@@ -297,15 +267,10 @@
         host.querySelector('[data-expand-offers]')?.focus({ preventScroll: true });
         return;
       }
-      const button = e.target.closest('[data-toggle-models]');
-      if (!button) return;
-      const expanded = button.getAttribute('aria-expanded') !== 'true';
-      setModelsExpanded(button, expanded);
     });
     globalThis.addEventListener('codingplan:filters-changed', (e) => {
       if (!e.detail.full) render();
     });
-    globalThis.addEventListener('codingplan:price-basis-changed', render);
     render();
   }
   return { card, quota, mount, initialOffers };

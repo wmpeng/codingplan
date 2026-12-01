@@ -274,10 +274,10 @@
     return null;
   }
 
-  // Public firstMonthPrice is already resolved by the generator. Never infer a
-  // subscription fee from another billing period or treat API prices as fees.
-  function firstMonthCost(plan, rate) {
-    return plan?.billingMode === 'payg' ? null : toCny(plan?.firstMonthPrice, plan?.currency, rate);
+  // Public period prices are resolved by the generator; never substitute a
+  // different period when the selected price or currency conversion is unknown.
+  function subscriptionCost(plan, rate, basis = 'firstMonth') {
+    return toCny(EntityData.subscriptionPrice(plan, basis), plan?.currency, rate);
   }
 
   function inRange(value, range) {
@@ -418,7 +418,10 @@
       if (current.harnessApiRequired && EntityData.resolveHarnessApi(platform, plan) !== true)
         return false;
       if (!monthlyPlanMatches(plan, current, opts.context)) return false;
-      if (plan.billingMode !== 'payg' && !inRange(firstMonthCost(plan, rate), current.budgetCny))
+      if (
+        plan.billingMode !== 'payg' &&
+        !inRange(subscriptionCost(plan, rate, opts.priceBasis), current.budgetCny)
+      )
         return false;
       for (const [key, range] of Object.entries(current.requestRanges)) {
         const quota = plan.requestQuota?.[key];
@@ -532,11 +535,11 @@
       if (toolSupport !== true && !(opts.allowUnconfirmedTool && toolSupport === null)) continue;
       if (s.harnessApiRequired && supportsHarnessApi !== true) continue;
       if (s.apiOnly && plan.billingMode !== 'payg') continue;
-      const subscriptionCost = firstMonthCost(plan, opts.usdToCnyRate);
+      const cost = subscriptionCost(plan, opts.usdToCnyRate, opts.priceBasis);
       if (
         plan.billingMode !== 'payg' &&
-        !inRange(subscriptionCost, s.budgetCny) &&
-        !(opts.allowUnknown && subscriptionCost === null)
+        !inRange(cost, s.budgetCny) &&
+        !(opts.allowUnknown && cost === null)
       )
         continue;
       if (
@@ -580,7 +583,8 @@
         plan,
         platform,
         rows,
-        firstMonthCost: subscriptionCost,
+        subscriptionCost: cost,
+        priceBasis: opts.priceBasis === 'monthly' ? 'monthly' : 'firstMonth',
         supportsHarnessApi,
         toolSupport,
       });
@@ -626,7 +630,7 @@
     createFeaturedState,
     catalogModelSelection,
     toCny,
-    firstMonthCost,
+    subscriptionCost,
     inRange,
     modelMatch,
     formatMonthlyTokens,

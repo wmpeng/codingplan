@@ -86,12 +86,13 @@
       pausedFields: host.querySelector('[data-featured-filter-fields]'),
     });
   }
-  function error(host, message, options = {}) {
+  function error(host, cause, options = {}) {
+    console.error('Coding Plan 数据加载失败', cause);
     const box = document.createElement('div');
     box.className = 'tool-empty';
     box.setAttribute('role', 'alert');
     const text = document.createElement('p');
-    text.textContent = message || '数据加载失败，请重试';
+    text.textContent = '数据加载失败，请重试。';
     const retry = document.createElement('button');
     retry.className = 'tool-button';
     retry.type = 'button';

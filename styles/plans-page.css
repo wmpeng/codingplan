@@ -155,17 +155,6 @@
   color: var(--text-secondary);
   font-size: 13px;
 }
-@media (max-width: 800px), (pointer: coarse) {
-  #plansPage
-    :is(
-      .plan-quota-toggle,
-      .plan-quota-notes > summary,
-      .plan-quota-footer a,
-      [data-plan-quota-sort]
-    ) {
-    min-height: 44px;
-  }
-}
 @media (max-width: 800px) {
   #plansPage .plan-quota-panel {
     padding: 12px 10px;
@@ -237,6 +226,10 @@
 #plansPage .plan-platform > .ui-pin-button {
   flex: 0 0 auto;
 }
+#plansPage [data-plan-platform-only] .plan-platform::before {
+  content: '';
+  flex: 0 0 var(--control-icon-size);
+}
 #plansPage .plan-platform-link {
   display: flex;
   align-items: center;
@@ -247,6 +240,26 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+#plansPage .tool-table .plan-no-subscription {
+  padding: 0;
+}
+#plansPage .plan-no-subscription-content {
+  position: sticky;
+  left: var(--plan-platform-width);
+  width: calc(var(--plan-quota-width, 100vw) - var(--plan-platform-width));
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 14px 16px;
+  color: var(--text-secondary);
+}
+#plansPage .plan-no-subscription-content a {
+  white-space: nowrap;
+  text-decoration: underline;
+}
 #plansPage :is(.plan-platform-link, a.plan-title):hover {
   color: var(--accent-primary);
   text-decoration: underline;
@@ -255,11 +268,6 @@
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
   border-radius: 3px;
-}
-@media (max-width: 800px), (pointer: coarse) {
-  #plansPage .plan-platform-link {
-    min-height: 44px;
-  }
 }
 @media (max-width: 650px) {
   #plansPage {

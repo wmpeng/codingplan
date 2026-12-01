@@ -202,12 +202,6 @@
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
-@media (max-width: 800px), (pointer: coarse) {
-  .usage-legend-item,
-  .usage-legend-toggle {
-    min-height: 44px;
-  }
-}
 .usage-color-legend i {
   width: 9px;
   height: 9px;
@@ -278,7 +272,7 @@
   align-items: start;
 }
 .usage-preset-grid--multi {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   align-items: start;
 }
 .usage-preset-card {
@@ -330,7 +324,7 @@
   font-size: 11px;
   font-weight: 600;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
 }
 .usage-preset-table th:first-child {
   width: 68%;
@@ -342,7 +336,9 @@
 .usage-preset-metrics-heading {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   gap: 2px;
+  white-space: normal;
   word-break: keep-all;
 }
 .usage-preset-table td {
@@ -381,12 +377,14 @@
 }
 .usage-preset-primary-line {
   justify-content: space-between;
+  flex-wrap: wrap;
   color: #1f2c40;
   font-weight: 700;
 }
 .usage-preset-primary-line .usage-table-model {
+  max-width: 100%;
   overflow-wrap: anywhere;
-  text-align: right;
+  text-align: left;
 }
 .usage-preset-price {
   flex: 0 0 auto;
@@ -435,6 +433,29 @@
 }
 .usage-preset-card .usage-preset-secondary-line {
   margin-top: 2px;
+}
+.usage-preset-card .usage-preset-plan-options {
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.usage-preset-plan-option {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+a.usage-preset-plan-option:hover .usage-preset-plan {
+  color: var(--accent-primary);
+}
+.usage-preset-card .usage-preset-quotas {
+  white-space: normal;
+}
+.usage-preset-quota {
+  display: inline-block;
+  white-space: nowrap;
 }
 .usage-preset-card .usage-preset-plan {
   color: var(--text-primary);
@@ -826,9 +847,6 @@
   .usage-preset-grid--single {
     grid-template-columns: 1fr;
   }
-  .usage-preset-grid--multi {
-    grid-template-columns: 1fr;
-  }
   .usage-preset-table th:first-child {
     width: 65%;
   }
@@ -948,7 +966,7 @@
   --pricing-plan-width: 150px;
   --pricing-model-width: 210px;
   --pricing-visual-width: 180px;
-  --pricing-value-width: 128px;
+  --pricing-value-width: 184px;
   --pricing-score-width: 108px;
   table-layout: fixed;
   min-width: 100%;
@@ -965,6 +983,7 @@
     --pricing-platform-width: 92px;
     --pricing-price-width: 60px;
     --pricing-model-width: 76px;
+    --pricing-value-width: 160px;
   }
 }
 .pricing-directory .usage-chart-card {
@@ -1041,27 +1060,51 @@
   width: 130px;
 }
 .pricing-directory th[data-comparison-col='valueMultiple'] {
-  width: 112px;
-}
-.pricing-directory th[data-comparison-col='officialMonthlyValue'] {
   width: var(--pricing-value-width);
+}
+.pricing-directory td[data-comparison-col='price'],
+.pricing-directory td[data-comparison-col='valueMultiple'] {
+  font-weight: 650;
+}
+.pricing-directory td[data-comparison-col='valueMultiple'] > .ui-help {
+  max-width: 100%;
 }
 .pricing-directory .value-multiple-button {
   width: auto;
+  max-width: 100%;
   min-width: var(--control-compact-height);
-  height: var(--control-compact-height);
+  min-height: var(--control-compact-height);
+  height: auto;
   border-radius: 3px;
   color: var(--text-primary);
   font: inherit;
+  font-weight: 650;
+  white-space: normal;
+  text-align: right;
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
 .pricing-directory .value-multiple-button > span {
+  display: inline;
   width: auto;
   height: auto;
   border: 0;
   border-radius: 0;
   font: inherit;
+}
+.pricing-directory .value-multiple-button .ui-help-button-suffix {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pricing-directory .value-multiple-button + .ui-help-content {
+  width: max-content;
+  white-space: pre-line;
+}
+.pricing-directory .value-multiple-button + .ui-help-content::first-line {
+  font-weight: 650;
 }
 .pricing-directory
   th:is([data-comparison-col='unitPriceCnyPerM'], [data-comparison-col='priceIndexCnyPerM']) {
@@ -1488,6 +1531,9 @@
     align-items: center;
   }
 }
+.usage-data-table :is(.price-focus-row, .price-chart-focus-row):focus {
+  outline: none;
+}
 .usage-data-table .price-chart-focus-row > td {
   background: #edf3fc;
   box-shadow:
@@ -1536,7 +1582,7 @@
   --extra-width: 0px;
   width: calc(
     var(--pricing-platform-width) + var(--pricing-price-width) + var(--pricing-model-width) +
-      var(--pricing-visual-width) + var(--pricing-plan-width) + 1002px + var(--extra-width) +
+      var(--pricing-visual-width) + var(--pricing-plan-width) + 890px + var(--extra-width) +
       var(--pricing-score-width) + var(--pricing-value-width)
   );
 }

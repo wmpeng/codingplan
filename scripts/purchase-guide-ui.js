@@ -161,7 +161,9 @@
       ]);
     if (step === 'budget') {
       const plan = c.planBySlug.get(answers.plan),
-        cost = root.CodingPlanFilters.firstMonthCost(plan, root.appConfig?.usdToCnyRate);
+        basis = root.EntityData.displayPriceBasis(),
+        period = basis === 'monthly' ? '每月' : '首月',
+        cost = root.CodingPlanFilters.subscriptionCost(plan, root.appConfig?.usdToCnyRate, basis);
       return (
         buttons('budgetMode', [
           ['free', '先看免费方案'],
@@ -170,7 +172,7 @@
         ]) +
         (answers.budgetMode === 'limit'
           ? number('budget', '每月不超过', answers.budget, '元') +
-            `<div class="guide-options">${[50, 100, 200, 500].map((value) => `<button type="button" data-budget="${value}">${value} 元</button>`).join('')}${cost !== null ? `<button type="button" data-budget="${cost}">按原套餐首月：${N.monthlyFee(cost, '¥')}</button>` : ''}</div><p class="guide-note">订阅按首月费用判断；按量 API 按月用量估算。</p>`
+            `<div class="guide-options">${[50, 100, 200, 500].map((value) => `<button type="button" data-budget="${value}">${value} 元</button>`).join('')}${cost !== null ? `<button type="button" data-budget="${cost}">按原套餐${period}：${N.monthlyFee(cost, '¥')}</button>` : ''}</div><p class="guide-note">订阅按${period}费用判断；按量 API 按月用量估算。</p>`
           : '')
       );
     }
@@ -210,7 +212,7 @@
         html += '<p class="guide-note">右上角的显示设置可以更改 Token 单位。</p>';
       else
         html +=
-          '<p class="guide-note">先不设置用量门槛。按量方案的月支出需要有用量后才能估算。</p>';
+          '<p class="guide-note">先看方案，用量以后再填。按量方案的月支出需要有用量后才能估算。</p>';
       if (answers.pains.includes('fiveHours') && answers.start === 'existing')
         html +=
           '<p class="guide-note">月额度更大不代表不会触及 5 小时限制，结果会另列与原套餐的对比。</p>';

@@ -44,15 +44,15 @@ const subscriptions = (offers) =>
   offers.filter((o) => o.plan.billingMode === 'subscription').map((o) => o.plan.slug);
 
 test('首月费用保留零元、未知和外币边界，不回退常规月价也不冒充 API 固定费用', () => {
-  assert.equal(F.firstMonthCost({ firstMonthPrice: 0, monthlyPrice: 100 }), 0);
+  assert.equal(F.subscriptionCost({ firstMonthPrice: 0, monthlyPrice: 100 }), 0);
   for (const firstMonthPrice of [undefined, null, '不适用'])
-    assert.equal(F.firstMonthCost({ firstMonthPrice, monthlyPrice: 1 }), null);
-  assert.equal(F.firstMonthCost(undefined), null);
-  assert.equal(F.firstMonthCost({ firstMonthPrice: 2, monthlyPrice: 100, currency: '$' }, 7), 14);
-  assert.equal(F.firstMonthCost({ firstMonthPrice: 2, currency: '$' }), null);
-  assert.equal(F.firstMonthCost({ firstMonthPrice: 2, currency: 'EUR' }, 7), null);
+    assert.equal(F.subscriptionCost({ firstMonthPrice, monthlyPrice: 1 }), null);
+  assert.equal(F.subscriptionCost(undefined), null);
+  assert.equal(F.subscriptionCost({ firstMonthPrice: 2, monthlyPrice: 100, currency: '$' }, 7), 14);
+  assert.equal(F.subscriptionCost({ firstMonthPrice: 2, currency: '$' }), null);
+  assert.equal(F.subscriptionCost({ firstMonthPrice: 2, currency: 'EUR' }, 7), null);
   assert.equal(
-    F.firstMonthCost({ billingMode: 'payg', firstMonthPrice: 0, monthlyPrice: 0 }),
+    F.subscriptionCost({ billingMode: 'payg', firstMonthPrice: 0, monthlyPrice: 0 }),
     null
   );
 });
@@ -104,7 +104,7 @@ test('首页价格优先级、卡片原币和原套餐比较使用首月费用',
   const html = Cards.card(usd, F.normalizeState({}));
   assert.match(html, /\$2 \/ 首月/);
   assert.match(html, /<small>\/ 首月<\/small>/);
-  assert.doesNotMatch(html, /\$100/);
+  assert.match(html, /offer-price-note">常规月价 \$100/);
   const regular = result.candidates.find((o) => o.plan.slug === 'regular-cheap');
   assert.deepEqual(
     Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, regular, 7),
@@ -163,4 +163,72 @@ test('按量 API 继续按月用量估算并按同一预算筛选，不以零元
     Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, api, 7),
     ['按量 API 月支出估算比原套餐首月多 11 元']
   );
+});
+
+test('每月口径统一预算、推荐排序、原币主价和原套餐差额，明确周期列仍独立', () => {
+  const c = context(),
+    before = JSON.stringify(c.plans);
+  const state = { budgetCny: { max: 15 }, sort: 'cost' };
+  const opts = { context: c, ...config, priceBasis: 'monthly' };
+  const plans = E.buildPlanCatalog(c).filter((p) => p.billingMode === 'subscription');
+  const expected = ['regular-cheap', 'unknown'];
+  assert.deepEqual(subscriptions(F.matchingOffers(c, state, opts)), expected);
+  assert.deepEqual(
+    F.filterPlans(plans, state, opts).map((p) => p.slug),
+    expected
+  );
+  assert.equal(F.filterPlatforms(c.platforms, { budgetCny: { min: 10, max: 10 } }, opts).length, 1);
+  const points = E.buildComparisonPoints(c, 7, { includeUnknown: true, priceBasis: 'monthly' });
+  assert.deepEqual(
+    F.filterPoints(points, state, opts)
+      .filter((p) => p.billingMode === 'subscription')
+      .map((p) => p.planSlug),
+    expected
+  );
+  assert.equal(points.find((p) => p.planSlug === 'usd').monthlyFeeCny, 700);
+  assert.equal(points.find((p) => p.planSlug === 'usd').originalMonthlyFee, 100);
+  const result = G.recommend(c, { sort: 'cost' }, config, {
+    allMatching: true,
+    priceBasis: 'monthly',
+  });
+  assert.deepEqual(subscriptions(result.candidates), [
+    'unknown',
+    'regular-cheap',
+    'free',
+    'discount',
+    'usd',
+  ]);
+  const usd = result.candidates.find((p) => p.plan.slug === 'usd');
+  assert.equal(usd.cost, 700);
+  const html = Cards.card(usd, F.normalizeState({}));
+  assert.match(html, /\$100 \/ 月/);
+  assert.match(html, /<small>\/ 月<\/small>/);
+  assert.doesNotMatch(html, /\/ 首月|常规月价/);
+  assert.deepEqual(
+    Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, usd, 7),
+    ['每月费用比原套餐每月多 600 元']
+  );
+  assert.deepEqual(
+    D.select(plans, state, { context: c, config, priceBasis: 'monthly' }).visible.map(
+      (p) => p.slug
+    ),
+    ['unknown', 'regular-cheap']
+  );
+  assert.deepEqual(
+    D.select(
+      plans,
+      {},
+      {
+        context: c,
+        config,
+        priceBasis: 'monthly',
+        sort: { key: 'firstMonthPrice', direction: 'asc' },
+      }
+    ).visible.map((p) => p.slug),
+    ['free', 'discount', 'usd', 'regular-cheap', 'unknown']
+  );
+  for (const monthlyPrice of [undefined, null, '不适用'])
+    assert.equal(F.subscriptionCost({ firstMonthPrice: 10, monthlyPrice }, 7, 'monthly'), null);
+  assert.equal(F.subscriptionCost({ firstMonthPrice: 10, monthlyPrice: 0 }, 7, 'monthly'), 0);
+  assert.equal(JSON.stringify(c.plans), before);
 });

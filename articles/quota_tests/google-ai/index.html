@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/article-toc.js?v=6437675c73" defer></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？</title>
+  <meta name="description" content="11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。" />
+  <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/google-ai/">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Coding Plan" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/google-ai/" />
+  <meta property="og:title" content="Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？" />
+  <meta property="og:description" content="11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。" />
+  <meta property="article:published_time" content="2026-12-02" />
+  <meta property="article:modified_time" content="2026-12-02" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？" />
+  <meta name="twitter:description" content="11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/#article", "url": "https://codingplan.fyi/articles/quota_tests/google-ai/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/"}, "headline": "Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？", "description": "11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-02"}</script>
+  <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/reading.css?v=1cd9fc5269">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="article-page">
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/" aria-current="page">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="doc-wrap">
+    <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
+      <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
+      <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
+      <span aria-current="page" title="Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？">Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？</span>
+    </nav>
+    <div class="doc-layout">
+      <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#pro-token">Pro 的五小时额度，各模型能处理多少 Token</a><ul>
+<li><a href="#ultra">周额度和 Ultra：另列推算参考</a></li>
+</ul>
+</li>
+<li><a href="#_1">分项扣减与换算公式</a></li>
+<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
+<li><a href="#_3">系数怎样得到，能验证到哪一步</a></li>
+<li><a href="#24-token">24笔请求的 Token 与即时扣减</a></li>
+<li><a href="#35">整批预测与35分钟后的净下降</a></li>
+<li><a href="#_4">拟合实际使用的同步样本与区间</a></li>
+<li><a href="#_5">全部额度回读</a></li>
+</ul>
+</li>
+<li><a href="#_6">实验中的发现与限制</a><ul>
+<li><a href="#35_1">余额反复跳变，等35分钟也没有消失</a></li>
+<li><a href="#_7">看得见的回答很短，思考仍可能占主要输出</a></li>
+<li><a href="#token">缓存可以大幅改变可用 Token 数，却不是每次续问都保证命中</a></li>
+<li><a href="#_8">结果适合估量级，不适合承诺完整窗口容量</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></aside>
+      <article class="doc">
+
+        <p class="doc-kicker">额度实测</p>
+        <h1>Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？</h1>
+        <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#pro-token">Pro 的五小时额度，各模型能处理多少 Token</a><ul>
+<li><a href="#ultra">周额度和 Ultra：另列推算参考</a></li>
+</ul>
+</li>
+<li><a href="#_1">分项扣减与换算公式</a></li>
+<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
+<li><a href="#_3">系数怎样得到，能验证到哪一步</a></li>
+<li><a href="#24-token">24笔请求的 Token 与即时扣减</a></li>
+<li><a href="#35">整批预测与35分钟后的净下降</a></li>
+<li><a href="#_4">拟合实际使用的同步样本与区间</a></li>
+<li><a href="#_5">全部额度回读</a></li>
+</ul>
+</li>
+<li><a href="#_6">实验中的发现与限制</a><ul>
+<li><a href="#35_1">余额反复跳变，等35分钟也没有消失</a></li>
+<li><a href="#_7">看得见的回答很短，思考仍可能占主要输出</a></li>
+<li><a href="#token">缓存可以大幅改变可用 Token 数，却不是每次续问都保证命中</a></li>
+<li><a href="#_8">结果适合估量级，不适合承诺完整窗口容量</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></details>
+        <div class="article-body"><p>2026年11月25日，我们用同一个 Google AI Pro 账号，通过 Antigravity 命令行工具（CLI）测了 Neon High、Carbon Medium 和 Hydrogen Low，共24笔请求。本文关心的是：输入、缓存和输出分别怎样消耗额度，以及这些扣减能换算成多少 Token。</p>
+<p><strong>能找到接近固定比例的扣减片段，但账户余额并不总按这套比例变化。</strong> 三组实验结束后都继续回读约35分钟，仍出现余额来回跳变，整批净下降也与公式不符。下面的 Token 数量因此是短区间扣减换算的参考值，不是耗尽完整窗口测出的容量。</p>
+<h2 id="pro-token">Pro 的五小时额度，各模型能处理多少 Token</h2>
+<p>统一采用：输入占总 Token 的99.5%，其中95%命中缓存；输出占总 Token 的0.5%，包含思考。以五小时满额100%全部用于单一模型估算：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>本次直接测试的模型</th>
+<th style="text-align: right;">Pro 五小时参考总量（百万 Token）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 4 Neon（High）</td>
+<td style="text-align: right;">82.0</td>
+</tr>
+<tr>
+<td>Gemini 4 Carbon（Medium）</td>
+<td style="text-align: right;">41.0</td>
+</tr>
+<tr>
+<td>Gemini 4 Hydrogen（Low）</td>
+<td style="text-align: right;">163.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>95%缓存是比较条件，不是这24笔请求的平均缓存命中率。</strong> 这里的大头是反复读取的上下文，不能理解为能生成同样多的代码。缓存更少、输出更多时，可用总量都会下降。</p>
+<p>这三个模型使用同一份 Gemini 额度，每行都假设整份额度只用该模型，不能相加。余额同时有五小时和周两道限制：五小时还有剩余，也可能先碰到周限额；周额度充足，也不能一次突破五小时限制。</p>
+<h3 id="ultra">周额度和 Ultra：另列推算参考</h3>
+<p>下表沿用同一负载。Pro 周额度按五小时容量的4倍推算；Ultra 的五小时容量分别按 Pro 的5倍、20倍推算。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">Pro 周参考量</th>
+<th style="text-align: right;">Ultra 5× 五小时参考量</th>
+<th style="text-align: right;">Ultra 20× 五小时参考量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neon</td>
+<td style="text-align: right;">327.8</td>
+<td style="text-align: right;">409.8</td>
+<td style="text-align: right;">1639.2</td>
+</tr>
+<tr>
+<td>Carbon</td>
+<td style="text-align: right;">163.9</td>
+<td style="text-align: right;">204.9</td>
+<td style="text-align: right;">819.6</td>
+</tr>
+<tr>
+<td>Hydrogen</td>
+<td style="text-align: right;">655.7</td>
+<td style="text-align: right;">819.6</td>
+<td style="text-align: right;">3278.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>单位为百万总 Token。<strong>Ultra 本轮没有直接测试；周4倍也不是稳定结算已经得到验证。</strong> 测试中确有五小时扣减约为周扣减4倍的片段，但同时存在持平、反向修正和不符合4倍的读数。因此，这张表用于比较量级，不保证实际账户能用到这些数量。Ultra 的周参考量若继续估算，也需要同时接受这两层假设。</p>
+<p>套餐与使用条件可结合<a href="/platforms/google-ai/" rel="noopener noreferrer">Google AI / Antigravity 平台介绍</a>查看。</p>
+<h2 id="_1">分项扣减与换算公式</h2>
+<p>这里直接用<strong>每百万 Token 占五小时额度多少个百分点</strong>表示。余额从80%降到79%，就是下降1个百分点；不是把剩余80%再乘1%。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">总输出（含思考）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neon</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Carbon</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>Hydrogen</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">25</td>
+</tr>
+</tbody>
+</table></div>
+<p>普通输入不包含缓存命中的输入。总输出已经包含思考，不能再把思考 Token 加一次。这是本账号短区间观测得到的近似系数，<strong>不是官方公布的固定费率，也不是可花费的美元余额</strong>。</p>
+<p>三款模型的相对权重都约为普通输入∶缓存读取∶总输出 = 1∶0.05∶5。同样数量的输出约占普通输入5倍的额度，缓存读取约为普通输入的二十分之一。</p>
+<p>设三项系数为 A、B、C，单次请求对应的 Token 数为 I、K、O：</p>
+<pre><code class="language-text">五小时扣减（百分点）=（I × A + K × B + O × C）÷ 1,000,000
+周扣减参考值（百分点）= 五小时扣减 ÷ 4
+
+在缓存95%、输出0.5%的统一条件下：
+每百万总 Token 占用 = 0.995 ×（0.05 × A + 0.95 × B）+ 0.005 × C
+五小时参考总量（百万 Token）= 100 ÷ 每百万总 Token 占用
+</code></pre>
+<p>周预测采用4倍容量假设；Ultra 同周期容量按5倍、20倍估算时，扣减百分点分别除以5、20。不能据此保证任意一次即时余额都与预测一致。</p>
+<h2 id="_2">测试方法与最终采用的原始数据</h2>
+<p>测试使用已登录的个人 Pro 订阅和官方 Antigravity CLI，提示只含专门构造的文本。分别改变输入长度、重复前缀、同会话续问、可见输出和思考量，固定本组模型及思考档位。每组生成完成后才开始下一组模型；停止生成后继续读取额度约35分钟。</p>
+<p>Neon 测 High、Carbon 测 Medium、Hydrogen 测 Low，<strong>没有在同一个模型上做跨思考强度对照</strong>。不同档位仍可能产生不同数量的思考 Token。</p>
+<p>请求的 Token 分项与本地逐次用量记录交叉核对；同会话续问返回累计用量时，先取增量。Neon 的额度读取使用强制刷新；Carbon、Hydrogen 每次新启动 CLI 读取 <code>/usage</code>，这个入口没有强制刷新的选项。读取方式不同，是比较这些读数时需要保留的条件。</p>
+<h3 id="_3">系数怎样得到，能验证到哪一步</h3>
+<p>Neon 首笔短答用于确定尺度，其余9笔沿用同一公式作预测。其中6笔的五小时预测接近即时扣减，另3笔出现额外跳变或持平。随后按「五小时扣减大于0，且与周扣减的4倍相差小于0.00005个百分点」事后选出7个同步片段拟合，三项系数接近10、0.5、50。</p>
+<p>Carbon、Hydrogen 则先保留全部读数，再寻找五小时与周扣减约4倍的区间，尝试三项正系数，比较哪些组合能解释更多不同的 Token 组成。拟合结果分别接近20／1／100和5／0.25／25。<strong>这些区间相互重叠，筛选又用到了4倍关系，不能把它们算成独立请求或独立验证，更不能用筛选后的吻合证明整批都正确结算。</strong></p>
+<p>因此，下面保留全部24笔请求、100次成功额度读取和2次读取失败，包括负扣减、零扣减及不符合公式的样本。</p>
+<h3 id="24-token">24笔请求的 Token 与即时扣减</h3>
+<p>编号是本文的短编号。Token 三列相加为总 Token；「总输出」含思考，另在文字里列出必要的思考对照。所有请求的缓存写入字段均为0，不能据此确认缓存写入免费。</p>
+<p>两列「实测」取该请求前后额度余额的差，单位为百分点；负数表示读到的余额反而上升，并不是已经确认平台给该请求返还了额度。「预测」按上表系数计算，周预测再除以4。</p>
+<p><strong>Neon High</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／负载</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">总输出</th>
+<th style="text-align: right;">五小时实测</th>
+<th style="text-align: right;">五小时预测</th>
+<th style="text-align: right;">周实测</th>
+<th style="text-align: right;">周预测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N-01／短答</td>
+<td style="text-align: right;">2,101</td>
+<td style="text-align: right;">11,949</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.028230000</td>
+<td style="text-align: right;">0.028234500</td>
+<td style="text-align: right;">0.007053000</td>
+<td style="text-align: right;">0.007058625</td>
+</tr>
+<tr>
+<td>N-02／冷输入A</td>
+<td style="text-align: right;">31,010</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.311704000</td>
+<td style="text-align: right;">0.311700000</td>
+<td style="text-align: right;">0.077927000</td>
+<td style="text-align: right;">0.077925000</td>
+</tr>
+<tr>
+<td>N-03／重复输入A</td>
+<td style="text-align: right;">19,065</td>
+<td style="text-align: right;">11,949</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">1.006666000</td>
+<td style="text-align: right;">0.198174500</td>
+<td style="text-align: right;">1.001670000</td>
+<td style="text-align: right;">0.049543625</td>
+</tr>
+<tr>
+<td>N-04／长输出</td>
+<td style="text-align: right;">14,075</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,599</td>
+<td style="text-align: right;">0.270700000</td>
+<td style="text-align: right;">0.270700000</td>
+<td style="text-align: right;">0.067670000</td>
+<td style="text-align: right;">0.067675000</td>
+</tr>
+<tr>
+<td>N-05／混合</td>
+<td style="text-align: right;">7,619</td>
+<td style="text-align: right;">11,993</td>
+<td style="text-align: right;">2,409</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.202636500</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.050659125</td>
+</tr>
+<tr>
+<td>N-06／冷输入B</td>
+<td style="text-align: right;">31,017</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.311765000</td>
+<td style="text-align: right;">0.311770000</td>
+<td style="text-align: right;">0.077950000</td>
+<td style="text-align: right;">0.077942500</td>
+</tr>
+<tr>
+<td>N-07／高缓存续问1</td>
+<td style="text-align: right;">2,304</td>
+<td style="text-align: right;">28,960</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.038922000</td>
+<td style="text-align: right;">0.038920000</td>
+<td style="text-align: right;">0.009726000</td>
+<td style="text-align: right;">0.009730000</td>
+</tr>
+<tr>
+<td>N-08／高缓存续问2</td>
+<td style="text-align: right;">2,292</td>
+<td style="text-align: right;">29,215</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.037877500</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.009469375</td>
+</tr>
+<tr>
+<td>N-09／高缓存续问3</td>
+<td style="text-align: right;">2,271</td>
+<td style="text-align: right;">29,458</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.037789000</td>
+<td style="text-align: right;">0.037789000</td>
+<td style="text-align: right;">0.009444000</td>
+<td style="text-align: right;">0.009447250</td>
+</tr>
+<tr>
+<td>N-10／短答长思考</td>
+<td style="text-align: right;">14,090</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9,556</td>
+<td style="text-align: right;">0.618694000</td>
+<td style="text-align: right;">0.618700000</td>
+<td style="text-align: right;">0.154680000</td>
+<td style="text-align: right;">0.154675000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Carbon Medium</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／负载</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">总输出</th>
+<th style="text-align: right;">五小时实测</th>
+<th style="text-align: right;">五小时预测</th>
+<th style="text-align: right;">周实测</th>
+<th style="text-align: right;">周预测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01／短答</td>
+<td style="text-align: right;">14,056</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0.283724070</td>
+<td style="text-align: right;">0.283720000</td>
+<td style="text-align: right;">0.070929527</td>
+<td style="text-align: right;">0.070930000</td>
+</tr>
+<tr>
+<td>C-02／长输入</td>
+<td style="text-align: right;">30,966</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">0.624215603</td>
+<td style="text-align: right;">0.624220000</td>
+<td style="text-align: right;">0.156056881</td>
+<td style="text-align: right;">0.156055000</td>
+</tr>
+<tr>
+<td>C-03／续问1</td>
+<td style="text-align: right;">2,310</td>
+<td style="text-align: right;">28,917</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.078217000</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.019554250</td>
+</tr>
+<tr>
+<td>C-04／续问2</td>
+<td style="text-align: right;">2,292</td>
+<td style="text-align: right;">29,178</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.999999046</td>
+<td style="text-align: right;">0.078118000</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.019529500</td>
+</tr>
+<tr>
+<td>C-05／长输出</td>
+<td style="text-align: right;">14,073</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,595</td>
+<td style="text-align: right;">-0.401437283</td>
+<td style="text-align: right;">0.540960000</td>
+<td style="text-align: right;">-0.600361824</td>
+<td style="text-align: right;">0.135240000</td>
+</tr>
+<tr>
+<td>C-06／长思考短答</td>
+<td style="text-align: right;">2,084</td>
+<td style="text-align: right;">12,007</td>
+<td style="text-align: right;">8,089</td>
+<td style="text-align: right;">1.401436329</td>
+<td style="text-align: right;">0.862587000</td>
+<td style="text-align: right;">0.600361824</td>
+<td style="text-align: right;">0.215646750</td>
+</tr>
+<tr>
+<td>C-07／混合</td>
+<td style="text-align: right;">7,598</td>
+<td style="text-align: right;">12,007</td>
+<td style="text-align: right;">1,102</td>
+<td style="text-align: right;">0.813019276</td>
+<td style="text-align: right;">0.274167000</td>
+<td style="text-align: right;">0.453257561</td>
+<td style="text-align: right;">0.068541750</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hydrogen Low</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号／负载</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">总输出</th>
+<th style="text-align: right;">五小时实测</th>
+<th style="text-align: right;">五小时预测</th>
+<th style="text-align: right;">周实测</th>
+<th style="text-align: right;">周预测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-01／短答</td>
+<td style="text-align: right;">14,763</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-0.119704008</td>
+<td style="text-align: right;">0.073940000</td>
+<td style="text-align: right;">-0.529927015</td>
+<td style="text-align: right;">0.018485000</td>
+</tr>
+<tr>
+<td>H-02／长输入</td>
+<td style="text-align: right;">31,680</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0.159275532</td>
+<td style="text-align: right;">0.159275000</td>
+<td style="text-align: right;">0.039821863</td>
+<td style="text-align: right;">0.039818750</td>
+</tr>
+<tr>
+<td>H-03／续问1</td>
+<td style="text-align: right;">2,296</td>
+<td style="text-align: right;">29,631</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.019657612</td>
+<td style="text-align: right;">0.019662750</td>
+<td style="text-align: right;">0.004911423</td>
+<td style="text-align: right;">0.004915687</td>
+</tr>
+<tr>
+<td>H-04／续问2</td>
+<td style="text-align: right;">2,292</td>
+<td style="text-align: right;">29,878</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.318336487</td>
+<td style="text-align: right;">0.019704500</td>
+<td style="text-align: right;">0.579589605</td>
+<td style="text-align: right;">0.004926125</td>
+</tr>
+<tr>
+<td>H-05／长输出</td>
+<td style="text-align: right;">14,792</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,268</td>
+<td style="text-align: right;">-0.162678957</td>
+<td style="text-align: right;">0.155660000</td>
+<td style="text-align: right;">-0.540673733</td>
+<td style="text-align: right;">0.038915000</td>
+</tr>
+<tr>
+<td>H-06／长思考短答</td>
+<td style="text-align: right;">14,788</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,897</td>
+<td style="text-align: right;">-0.016319752</td>
+<td style="text-align: right;">0.146365000</td>
+<td style="text-align: right;">-0.504082441</td>
+<td style="text-align: right;">0.036591250</td>
+</tr>
+<tr>
+<td>H-07／混合</td>
+<td style="text-align: right;">20,318</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">992</td>
+<td style="text-align: right;">0.110071898</td>
+<td style="text-align: right;">0.126390000</td>
+<td style="text-align: right;">-0.472486019</td>
+<td style="text-align: right;">0.031597500</td>
+</tr>
+</tbody>
+</table></div>
+<p>N-03的即时扣减大于预测，N-05、N-08持平；Carbon 和 Hydrogen 也有余额回升、周与五小时不同步的情况。表内都没有按「异常」删除。</p>
+<h3 id="35">整批预测与35分钟后的净下降</h3>
+<p>以下净下降以每组最早基线到最后一次回读计算，<strong>不是逐笔即时差值相加</strong>。中间多次回读本身也在跳变；选最后一次并不代表它已是最终结算。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">五小时预测</th>
+<th style="text-align: right;">五小时净下降</th>
+<th style="text-align: right;">周预测</th>
+<th style="text-align: right;">周净下降</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neon High</td>
+<td style="text-align: right;">2.056502000</td>
+<td style="text-align: right;">2.624470000</td>
+<td style="text-align: right;">0.514125500</td>
+<td style="text-align: right;">1.406120000</td>
+</tr>
+<tr>
+<td>Carbon Medium</td>
+<td style="text-align: right;">2.741989000</td>
+<td style="text-align: right;">3.474479914</td>
+<td style="text-align: right;">0.685497250</td>
+<td style="text-align: right;">1.618617773</td>
+</tr>
+<tr>
+<td>Hydrogen Low</td>
+<td style="text-align: right;">0.700997250</td>
+<td style="text-align: right;">0.392276049</td>
+<td style="text-align: right;">0.175249313</td>
+<td style="text-align: right;">0.598073006</td>
+</tr>
+</tbody>
+</table></div>
+<p>单位为百分点。Neon、Carbon 两组最后读到的净下降都大于公式合计；Hydrogen 的五小时净下降小于预测、周净下降却更大。原因尚未确定，不能把整批差额都归为本轮24笔请求的固定额外费用，也不能挑一个更吻合的读数替代其余记录。</p>
+<h3 id="_4">拟合实际使用的同步样本与区间</h3>
+<p>以下把区间两端对应到后面的回读编号，扣减单位为百分点。它们不是额外发出的请求，也不是独立留出的验证集。区间所含 Token 取两端之间已完成请求的增量，原始 Token 见前面的请求表。</p>
+<p><strong>Neon High</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>区间</th>
+<th>起点 → 终点</th>
+<th>所含请求</th>
+<th style="text-align: right;">五小时净下降</th>
+<th style="text-align: right;">周净下降</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NI-01</td>
+<td>NR-01 → NR-02</td>
+<td>N-01</td>
+<td style="text-align: right;">0.028230000</td>
+<td style="text-align: right;">0.007053000</td>
+</tr>
+<tr>
+<td>NI-02</td>
+<td>NR-03 → NR-04</td>
+<td>N-02</td>
+<td style="text-align: right;">0.311704000</td>
+<td style="text-align: right;">0.077927000</td>
+</tr>
+<tr>
+<td>NI-03</td>
+<td>NR-07 → NR-08</td>
+<td>N-04</td>
+<td style="text-align: right;">0.270700000</td>
+<td style="text-align: right;">0.067670000</td>
+</tr>
+<tr>
+<td>NI-04</td>
+<td>NR-12 → NR-13</td>
+<td>N-06</td>
+<td style="text-align: right;">0.311765000</td>
+<td style="text-align: right;">0.077950000</td>
+</tr>
+<tr>
+<td>NI-05</td>
+<td>NR-14 → NR-15</td>
+<td>N-07</td>
+<td style="text-align: right;">0.038922000</td>
+<td style="text-align: right;">0.009726000</td>
+</tr>
+<tr>
+<td>NI-06</td>
+<td>NR-18 → NR-19</td>
+<td>N-09</td>
+<td style="text-align: right;">0.037789000</td>
+<td style="text-align: right;">0.009444000</td>
+</tr>
+<tr>
+<td>NI-07</td>
+<td>NR-20 → NR-21</td>
+<td>N-10</td>
+<td style="text-align: right;">0.618694000</td>
+<td style="text-align: right;">0.154680000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Carbon Medium</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>区间</th>
+<th>起点 → 终点</th>
+<th>所含请求</th>
+<th style="text-align: right;">五小时净下降</th>
+<th style="text-align: right;">周净下降</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI-01</td>
+<td>CR-03 → CR-06</td>
+<td>C-01</td>
+<td style="text-align: right;">0.283724070</td>
+<td style="text-align: right;">0.070929527</td>
+</tr>
+<tr>
+<td>CI-02</td>
+<td>CR-03 → CR-08</td>
+<td>C-01至C-02</td>
+<td style="text-align: right;">0.907939672</td>
+<td style="text-align: right;">0.226986408</td>
+</tr>
+<tr>
+<td>CI-03</td>
+<td>CR-03 → CR-14</td>
+<td>C-01至C-04</td>
+<td style="text-align: right;">1.064270735</td>
+<td style="text-align: right;">0.266063213</td>
+</tr>
+<tr>
+<td>CI-04</td>
+<td>CR-03 → CR-18</td>
+<td>C-01至C-05</td>
+<td style="text-align: right;">1.605230570</td>
+<td style="text-align: right;">0.401306152</td>
+</tr>
+<tr>
+<td>CI-05</td>
+<td>CR-03 → CR-21</td>
+<td>C-01至C-06</td>
+<td style="text-align: right;">2.467817068</td>
+<td style="text-align: right;">0.616949797</td>
+</tr>
+<tr>
+<td>CI-06</td>
+<td>CR-06 → CR-08</td>
+<td>C-02</td>
+<td style="text-align: right;">0.624215603</td>
+<td style="text-align: right;">0.156056881</td>
+</tr>
+<tr>
+<td>CI-07</td>
+<td>CR-06 → CR-14</td>
+<td>C-02至C-04</td>
+<td style="text-align: right;">0.780546665</td>
+<td style="text-align: right;">0.195133686</td>
+</tr>
+<tr>
+<td>CI-08</td>
+<td>CR-06 → CR-18</td>
+<td>C-02至C-05</td>
+<td style="text-align: right;">1.321506500</td>
+<td style="text-align: right;">0.330376625</td>
+</tr>
+<tr>
+<td>CI-09</td>
+<td>CR-06 → CR-21</td>
+<td>C-02至C-06</td>
+<td style="text-align: right;">2.184092999</td>
+<td style="text-align: right;">0.546020269</td>
+</tr>
+<tr>
+<td>CI-10</td>
+<td>CR-08 → CR-14</td>
+<td>C-03至C-04</td>
+<td style="text-align: right;">0.156331062</td>
+<td style="text-align: right;">0.039076805</td>
+</tr>
+<tr>
+<td>CI-11</td>
+<td>CR-08 → CR-18</td>
+<td>C-03至C-05</td>
+<td style="text-align: right;">0.697290897</td>
+<td style="text-align: right;">0.174319744</td>
+</tr>
+<tr>
+<td>CI-12</td>
+<td>CR-08 → CR-21</td>
+<td>C-03至C-06</td>
+<td style="text-align: right;">1.559877396</td>
+<td style="text-align: right;">0.389963388</td>
+</tr>
+<tr>
+<td>CI-13</td>
+<td>CR-14 → CR-18</td>
+<td>C-05</td>
+<td style="text-align: right;">0.540959835</td>
+<td style="text-align: right;">0.135242939</td>
+</tr>
+<tr>
+<td>CI-14</td>
+<td>CR-14 → CR-21</td>
+<td>C-05至C-06</td>
+<td style="text-align: right;">1.403546333</td>
+<td style="text-align: right;">0.350886583</td>
+</tr>
+<tr>
+<td>CI-15</td>
+<td>CR-18 → CR-21</td>
+<td>C-06</td>
+<td style="text-align: right;">0.862586498</td>
+<td style="text-align: right;">0.215643644</td>
+</tr>
+<tr>
+<td>CI-16</td>
+<td>CR-20 → CR-30</td>
+<td>C-07</td>
+<td style="text-align: right;">0.274169445</td>
+<td style="text-align: right;">0.068539381</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hydrogen Low</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>区间</th>
+<th>起点 → 终点</th>
+<th>所含请求</th>
+<th style="text-align: right;">五小时净下降</th>
+<th style="text-align: right;">周净下降</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HI-01</td>
+<td>HR-02 → HR-04</td>
+<td>H-01</td>
+<td style="text-align: right;">0.073939562</td>
+<td style="text-align: right;">0.018483400</td>
+</tr>
+<tr>
+<td>HI-02</td>
+<td>HR-06 → HR-09</td>
+<td>H-02</td>
+<td style="text-align: right;">0.159275532</td>
+<td style="text-align: right;">0.039821863</td>
+</tr>
+<tr>
+<td>HI-03</td>
+<td>HR-06 → HR-10</td>
+<td>H-02至H-03</td>
+<td style="text-align: right;">0.178933144</td>
+<td style="text-align: right;">0.044733286</td>
+</tr>
+<tr>
+<td>HI-04</td>
+<td>HR-06 → HR-15</td>
+<td>H-02至H-04</td>
+<td style="text-align: right;">0.198632479</td>
+<td style="text-align: right;">0.049662590</td>
+</tr>
+<tr>
+<td>HI-05</td>
+<td>HR-09 → HR-10</td>
+<td>H-03</td>
+<td style="text-align: right;">0.019657612</td>
+<td style="text-align: right;">0.004911423</td>
+</tr>
+<tr>
+<td>HI-06</td>
+<td>HR-09 → HR-15</td>
+<td>H-03至H-04</td>
+<td style="text-align: right;">0.039356947</td>
+<td style="text-align: right;">0.009840727</td>
+</tr>
+<tr>
+<td>HI-07</td>
+<td>HR-10 → HR-15</td>
+<td>H-04</td>
+<td style="text-align: right;">0.019699335</td>
+<td style="text-align: right;">0.004929304</td>
+</tr>
+<tr>
+<td>HI-08</td>
+<td>HR-16 → HR-19</td>
+<td>H-06</td>
+<td style="text-align: right;">0.146359205</td>
+<td style="text-align: right;">0.036591291</td>
+</tr>
+<tr>
+<td>HI-09</td>
+<td>HR-16 → HR-27</td>
+<td>H-06至H-07</td>
+<td style="text-align: right;">0.272750854</td>
+<td style="text-align: right;">0.068187714</td>
+</tr>
+<tr>
+<td>HI-10</td>
+<td>HR-19 → HR-27</td>
+<td>H-07</td>
+<td style="text-align: right;">0.126391649</td>
+<td style="text-align: right;">0.031596422</td>
+</tr>
+</tbody>
+</table></div>
+<p>Carbon 的16个区间、Hydrogen 的10个区间有重复使用同一请求的情况，数量不能当成独立样本数；它们各自仍只有7笔控制请求。Neon 也只有上表对应的7笔同步请求参加拟合，另外3笔的异常和整批净变化仍是结论的一部分。</p>
+<h3 id="_5">全部额度回读</h3>
+<p>以下保留所有成功与失败的读取时点，时间为北京时间（UTC+8），显示到秒，余额按原始小数换算为百分数并保留9位小数。请求前的预读、正式前读和请求后读取分别列出；连续重复也保留。</p>
+<p>Neon 本组五小时重置时间始终为11月25日17:11:24；Carbon、Hydrogen 两组为当日23:38:23。三组周重置时间均为12月1日10:46:26。这些是测试时读到的重置时间，不代表所有账号都有相同日程。各组内部的跳变没有伴随重置时间变化。</p>
+<p><strong>Neon High：全部额度读取</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>回读编号</th>
+<th>11月25日时间</th>
+<th>时点／状态</th>
+<th style="text-align: right;">五小时剩余 %</th>
+<th style="text-align: right;">周剩余 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NR-01</td>
+<td>12:32:19</td>
+<td>N-01前</td>
+<td style="text-align: right;">99.858340000</td>
+<td style="text-align: right;">70.154520000</td>
+</tr>
+<tr>
+<td>NR-02</td>
+<td>12:32:29</td>
+<td>N-01后</td>
+<td style="text-align: right;">99.830110000</td>
+<td style="text-align: right;">70.147467000</td>
+</tr>
+<tr>
+<td>NR-03</td>
+<td>12:32:47</td>
+<td>N-02前</td>
+<td style="text-align: right;">99.830110000</td>
+<td style="text-align: right;">70.147467000</td>
+</tr>
+<tr>
+<td>NR-04</td>
+<td>12:32:58</td>
+<td>N-02后</td>
+<td style="text-align: right;">99.518406000</td>
+<td style="text-align: right;">70.069540000</td>
+</tr>
+<tr>
+<td>NR-05</td>
+<td>12:32:59</td>
+<td>N-03前</td>
+<td style="text-align: right;">99.518406000</td>
+<td style="text-align: right;">70.069540000</td>
+</tr>
+<tr>
+<td>NR-06</td>
+<td>12:33:10</td>
+<td>N-03后</td>
+<td style="text-align: right;">98.511740000</td>
+<td style="text-align: right;">69.067870000</td>
+</tr>
+<tr>
+<td>NR-07</td>
+<td>12:33:11</td>
+<td>N-04前</td>
+<td style="text-align: right;">98.511740000</td>
+<td style="text-align: right;">69.067870000</td>
+</tr>
+<tr>
+<td>NR-08</td>
+<td>12:34:03</td>
+<td>N-04后</td>
+<td style="text-align: right;">98.241040000</td>
+<td style="text-align: right;">69.000200000</td>
+</tr>
+<tr>
+<td>NR-09</td>
+<td>12:34:03</td>
+<td>N-05前</td>
+<td style="text-align: right;">98.241040000</td>
+<td style="text-align: right;">69.000200000</td>
+</tr>
+<tr>
+<td>NR-10</td>
+<td>12:34:38</td>
+<td>N-05后</td>
+<td style="text-align: right;">98.241040000</td>
+<td style="text-align: right;">69.000200000</td>
+</tr>
+<tr>
+<td>NR-11</td>
+<td>12:34:47</td>
+<td>N-05后补读</td>
+<td style="text-align: right;">98.241040000</td>
+<td style="text-align: right;">69.000200000</td>
+</tr>
+<tr>
+<td>NR-12</td>
+<td>12:35:16</td>
+<td>N-06前</td>
+<td style="text-align: right;">98.241040000</td>
+<td style="text-align: right;">69.000200000</td>
+</tr>
+<tr>
+<td>NR-13</td>
+<td>12:35:27</td>
+<td>N-06后</td>
+<td style="text-align: right;">97.929275000</td>
+<td style="text-align: right;">68.922250000</td>
+</tr>
+<tr>
+<td>NR-14</td>
+<td>12:35:28</td>
+<td>N-07前</td>
+<td style="text-align: right;">97.929275000</td>
+<td style="text-align: right;">68.922250000</td>
+</tr>
+<tr>
+<td>NR-15</td>
+<td>12:35:39</td>
+<td>N-07后</td>
+<td style="text-align: right;">97.890353000</td>
+<td style="text-align: right;">68.912524000</td>
+</tr>
+<tr>
+<td>NR-16</td>
+<td>12:35:39</td>
+<td>N-08前</td>
+<td style="text-align: right;">97.890353000</td>
+<td style="text-align: right;">68.912524000</td>
+</tr>
+<tr>
+<td>NR-17</td>
+<td>12:35:49</td>
+<td>N-08后</td>
+<td style="text-align: right;">97.890353000</td>
+<td style="text-align: right;">68.912524000</td>
+</tr>
+<tr>
+<td>NR-18</td>
+<td>12:35:50</td>
+<td>N-09前</td>
+<td style="text-align: right;">97.890353000</td>
+<td style="text-align: right;">68.912524000</td>
+</tr>
+<tr>
+<td>NR-19</td>
+<td>12:36:00</td>
+<td>N-09后</td>
+<td style="text-align: right;">97.852564000</td>
+<td style="text-align: right;">68.903080000</td>
+</tr>
+<tr>
+<td>NR-20</td>
+<td>12:36:01</td>
+<td>N-10前</td>
+<td style="text-align: right;">97.852564000</td>
+<td style="text-align: right;">68.903080000</td>
+</tr>
+<tr>
+<td>NR-21</td>
+<td>12:37:16</td>
+<td>N-10后</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-22</td>
+<td>12:37:48</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-23</td>
+<td>12:38:18</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-24</td>
+<td>12:39:18</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-25</td>
+<td>12:40:48</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-26</td>
+<td>12:43:48</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-27</td>
+<td>12:47:19</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.554654000</td>
+<td style="text-align: right;">69.078600000</td>
+</tr>
+<tr>
+<td>NR-28</td>
+<td>12:52:16</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-29</td>
+<td>12:52:54</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-30</td>
+<td>12:53:03</td>
+<td>回读失败</td>
+<td style="text-align: right;">缺测</td>
+<td style="text-align: right;">缺测</td>
+</tr>
+<tr>
+<td>NR-31</td>
+<td>12:55:16</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-32</td>
+<td>12:58:16</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.554654000</td>
+<td style="text-align: right;">69.078600000</td>
+</tr>
+<tr>
+<td>NR-33</td>
+<td>13:00:10</td>
+<td>回读失败</td>
+<td style="text-align: right;">缺测</td>
+<td style="text-align: right;">缺测</td>
+</tr>
+<tr>
+<td>NR-34</td>
+<td>13:01:16</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-35</td>
+<td>13:04:17</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.554654000</td>
+<td style="text-align: right;">69.078600000</td>
+</tr>
+<tr>
+<td>NR-36</td>
+<td>13:07:16</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-37</td>
+<td>13:09:16</td>
+<td>空闲回读</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+<tr>
+<td>NR-38</td>
+<td>13:12:16</td>
+<td>空闲约35分钟</td>
+<td style="text-align: right;">97.233870000</td>
+<td style="text-align: right;">68.748400000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Carbon Medium：全部额度读取</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>回读编号</th>
+<th>11月25日时间</th>
+<th>时点／状态</th>
+<th style="text-align: right;">五小时剩余 %</th>
+<th style="text-align: right;">周剩余 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CR-01</td>
+<td>19:59:24</td>
+<td>组基线</td>
+<td style="text-align: right;">99.912095070</td>
+<td style="text-align: right;">68.043398857</td>
+</tr>
+<tr>
+<td>CR-02</td>
+<td>19:59:31</td>
+<td>C-01前预读</td>
+<td style="text-align: right;">99.912095070</td>
+<td style="text-align: right;">68.043398857</td>
+</tr>
+<tr>
+<td>CR-03</td>
+<td>19:59:38</td>
+<td>C-01前</td>
+<td style="text-align: right;">99.912095070</td>
+<td style="text-align: right;">68.043398857</td>
+</tr>
+<tr>
+<td>CR-04</td>
+<td>19:59:55</td>
+<td>C-01后</td>
+<td style="text-align: right;">99.628371000</td>
+<td style="text-align: right;">67.972469330</td>
+</tr>
+<tr>
+<td>CR-05</td>
+<td>20:00:02</td>
+<td>C-02前预读</td>
+<td style="text-align: right;">98.905426264</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-06</td>
+<td>20:00:09</td>
+<td>C-02前</td>
+<td style="text-align: right;">99.628371000</td>
+<td style="text-align: right;">67.972469330</td>
+</tr>
+<tr>
+<td>CR-07</td>
+<td>20:00:29</td>
+<td>C-02后</td>
+<td style="text-align: right;">99.004155397</td>
+<td style="text-align: right;">67.816412449</td>
+</tr>
+<tr>
+<td>CR-08</td>
+<td>20:00:35</td>
+<td>C-03前预读</td>
+<td style="text-align: right;">99.004155397</td>
+<td style="text-align: right;">67.816412449</td>
+</tr>
+<tr>
+<td>CR-09</td>
+<td>20:00:41</td>
+<td>C-03前</td>
+<td style="text-align: right;">98.905426264</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-10</td>
+<td>20:00:56</td>
+<td>C-03后</td>
+<td style="text-align: right;">98.905426264</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-11</td>
+<td>20:01:03</td>
+<td>C-04前预读</td>
+<td style="text-align: right;">98.905426264</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-12</td>
+<td>20:01:09</td>
+<td>C-04前</td>
+<td style="text-align: right;">98.905426264</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-13</td>
+<td>20:01:24</td>
+<td>C-04后</td>
+<td style="text-align: right;">97.905427217</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-14</td>
+<td>20:01:29</td>
+<td>C-05前预读</td>
+<td style="text-align: right;">98.847824335</td>
+<td style="text-align: right;">67.777335644</td>
+</tr>
+<tr>
+<td>CR-15</td>
+<td>20:01:36</td>
+<td>C-05前</td>
+<td style="text-align: right;">97.905427217</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-16</td>
+<td>20:03:18</td>
+<td>C-05后</td>
+<td style="text-align: right;">98.306864500</td>
+<td style="text-align: right;">67.642092705</td>
+</tr>
+<tr>
+<td>CR-17</td>
+<td>20:03:23</td>
+<td>C-06前预读</td>
+<td style="text-align: right;">97.905427217</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-18</td>
+<td>20:03:29</td>
+<td>C-06前</td>
+<td style="text-align: right;">98.306864500</td>
+<td style="text-align: right;">67.642092705</td>
+</tr>
+<tr>
+<td>CR-19</td>
+<td>20:05:25</td>
+<td>C-06后</td>
+<td style="text-align: right;">96.905428171</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-20</td>
+<td>20:05:30</td>
+<td>C-07前预读</td>
+<td style="text-align: right;">96.905428171</td>
+<td style="text-align: right;">67.041730881</td>
+</tr>
+<tr>
+<td>CR-21</td>
+<td>20:05:36</td>
+<td>C-07前</td>
+<td style="text-align: right;">97.444278002</td>
+<td style="text-align: right;">67.426449060</td>
+</tr>
+<tr>
+<td>CR-22</td>
+<td>20:06:15</td>
+<td>C-07后</td>
+<td style="text-align: right;">96.631258726</td>
+<td style="text-align: right;">66.973191500</td>
+</tr>
+<tr>
+<td>CR-23</td>
+<td>20:06:21</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>CR-24</td>
+<td>20:07:22</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>CR-25</td>
+<td>20:09:22</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.631258726</td>
+<td style="text-align: right;">66.973191500</td>
+</tr>
+<tr>
+<td>CR-26</td>
+<td>20:12:21</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>CR-27</td>
+<td>20:16:22</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>CR-28</td>
+<td>20:21:22</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>CR-29</td>
+<td>20:26:22</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>CR-30</td>
+<td>20:31:22</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.631258726</td>
+<td style="text-align: right;">66.973191500</td>
+</tr>
+<tr>
+<td>CR-31</td>
+<td>20:36:22</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>CR-32</td>
+<td>20:41:22</td>
+<td>空闲约35分钟</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hydrogen Low：全部额度读取</strong></p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>回读编号</th>
+<th>11月25日时间</th>
+<th>时点／状态</th>
+<th style="text-align: right;">五小时剩余 %</th>
+<th style="text-align: right;">周剩余 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HR-01</td>
+<td>20:41:40</td>
+<td>组基线</td>
+<td style="text-align: right;">96.631258726</td>
+<td style="text-align: right;">66.973191500</td>
+</tr>
+<tr>
+<td>HR-02</td>
+<td>20:41:47</td>
+<td>H-01前预读</td>
+<td style="text-align: right;">96.631258726</td>
+<td style="text-align: right;">66.973191500</td>
+</tr>
+<tr>
+<td>HR-03</td>
+<td>20:41:53</td>
+<td>H-01前</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>HR-04</td>
+<td>20:42:07</td>
+<td>H-01后</td>
+<td style="text-align: right;">96.557319164</td>
+<td style="text-align: right;">66.954708099</td>
+</tr>
+<tr>
+<td>HR-05</td>
+<td>20:42:14</td>
+<td>H-02前预读</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>HR-06</td>
+<td>20:42:20</td>
+<td>H-02前</td>
+<td style="text-align: right;">96.437615156</td>
+<td style="text-align: right;">66.424781084</td>
+</tr>
+<tr>
+<td>HR-07</td>
+<td>20:42:35</td>
+<td>H-02后</td>
+<td style="text-align: right;">96.278339624</td>
+<td style="text-align: right;">66.384959221</td>
+</tr>
+<tr>
+<td>HR-08</td>
+<td>20:42:40</td>
+<td>H-03前预读</td>
+<td style="text-align: right;">96.557319164</td>
+<td style="text-align: right;">66.954708099</td>
+</tr>
+<tr>
+<td>HR-09</td>
+<td>20:42:46</td>
+<td>H-03前</td>
+<td style="text-align: right;">96.278339624</td>
+<td style="text-align: right;">66.384959221</td>
+</tr>
+<tr>
+<td>HR-10</td>
+<td>20:43:03</td>
+<td>H-03后</td>
+<td style="text-align: right;">96.258682013</td>
+<td style="text-align: right;">66.380047798</td>
+</tr>
+<tr>
+<td>HR-11</td>
+<td>20:43:10</td>
+<td>H-04前预读</td>
+<td style="text-align: right;">96.557319164</td>
+<td style="text-align: right;">66.954708099</td>
+</tr>
+<tr>
+<td>HR-12</td>
+<td>20:43:16</td>
+<td>H-04前</td>
+<td style="text-align: right;">96.557319164</td>
+<td style="text-align: right;">66.954708099</td>
+</tr>
+<tr>
+<td>HR-13</td>
+<td>20:43:30</td>
+<td>H-04后</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-14</td>
+<td>20:43:36</td>
+<td>H-05前预读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-15</td>
+<td>20:43:42</td>
+<td>H-05前</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-16</td>
+<td>20:44:21</td>
+<td>H-05后</td>
+<td style="text-align: right;">96.401661634</td>
+<td style="text-align: right;">66.915792227</td>
+</tr>
+<tr>
+<td>HR-17</td>
+<td>20:44:27</td>
+<td>H-06前预读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-18</td>
+<td>20:44:33</td>
+<td>H-06前</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-19</td>
+<td>20:44:59</td>
+<td>H-06后</td>
+<td style="text-align: right;">96.255302429</td>
+<td style="text-align: right;">66.879200935</td>
+</tr>
+<tr>
+<td>HR-20</td>
+<td>20:45:05</td>
+<td>H-07前预读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-21</td>
+<td>20:45:10</td>
+<td>H-07前</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-22</td>
+<td>20:45:32</td>
+<td>H-07后</td>
+<td style="text-align: right;">96.128910780</td>
+<td style="text-align: right;">66.847604513</td>
+</tr>
+<tr>
+<td>HR-23</td>
+<td>20:45:38</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.128910780</td>
+<td style="text-align: right;">66.847604513</td>
+</tr>
+<tr>
+<td>HR-24</td>
+<td>20:46:39</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-25</td>
+<td>20:48:38</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.128910780</td>
+<td style="text-align: right;">66.847604513</td>
+</tr>
+<tr>
+<td>HR-26</td>
+<td>20:51:38</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.128910780</td>
+<td style="text-align: right;">66.847604513</td>
+</tr>
+<tr>
+<td>HR-27</td>
+<td>20:55:39</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.128910780</td>
+<td style="text-align: right;">66.847604513</td>
+</tr>
+<tr>
+<td>HR-28</td>
+<td>21:00:39</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-29</td>
+<td>21:05:39</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-30</td>
+<td>21:10:39</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-31</td>
+<td>21:15:39</td>
+<td>空闲回读</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+<tr>
+<td>HR-32</td>
+<td>21:20:39</td>
+<td>空闲约35分钟</td>
+<td style="text-align: right;">96.238982677</td>
+<td style="text-align: right;">66.375118494</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_6">实验中的发现与限制</h2>
+<h3 id="35_1">余额反复跳变，等35分钟也没有消失</h3>
+<p>Neon 在停止生成后，五小时／周余额主要在97.233870%／68.748400%与97.554654%／69.078600%两组值之间切换；约10、21、27分钟读到较高的一组，之后又回到较低的一组。最后一次仍不等于公式预测的整批消耗。</p>
+<p>Carbon 在空闲期间主要切换于96.437615156%／66.424781084%和96.631258726%／66.973191500%；Hydrogen 则在96.128910780%／66.847604513%和96.238982677%／66.375118494%之间变化。Hydrogen 后一组的五小时余额更高、周余额却更低，也不能用一次统一返还解释。</p>
+<p>这些现象说明，仅等到读数连续几次不变，还不足以认定最终结算完成。实验没有查明跳变来自服务端结算、读取缓存还是其他机制，不据此另拟一套固定扣减规则。</p>
+<h3 id="_7">看得见的回答很短，思考仍可能占主要输出</h3>
+<p>N-10的总输出为9556 Token，其中9550是思考，只有6个可见响应 Token。按输出权重5计算，五小时预测为0.618700个百分点，与即时读到的0.618694接近；如果只数屏幕上的回答，会严重低估这笔用量。</p>
+<p>C-06也有8089个总输出，其中8080为思考；H-06有2897个总输出，其中2888为思考。不过这两笔的即时余额都受跳变干扰，不能把每笔读数都当作思考扣费的独立验证。Neon 的同步片段将思考与可见响应分开拟合时，两者系数均接近每百万50个百分点，支持本次测量中把它们计入同一输出项。</p>
+<h3 id="token">缓存可以大幅改变可用 Token 数，却不是每次续问都保证命中</h3>
+<p>N-07有28,960个缓存读取 Token、2304个普通输入和28个总输出，五小时预测约0.038920个百分点，实际读到0.038922。按本次系数，同量缓存读取只占普通输入约5%的额度。</p>
+<p>但第一张表的95%命中率仍是人为统一条件。新开会话、上下文变化、工具调用和输出长度都可能改变实际组成；高缓存下累积出更多 Token，也不能单独证明完成了更多任务。</p>
+<h3 id="_8">结果适合估量级，不适合承诺完整窗口容量</h3>
+<p>本文只覆盖11月25日、单一 Pro 账号、三个指定型号及各自一个思考档位的24笔合成文本请求。没有耗尽完整五小时或周额度，没有直接测试 Ultra，也没有验证其他账号、其他入口和后续规则是否相同。免费档和其他未测模型不从这三款推定额度。</p>
+<p>周容量4倍的参考同时保留支持片段与不稳定反例；Ultra 的5倍、20倍则是额外外推。不同模型使用同一额度池，混用时还要把各模型的加权消耗放在一起考虑。</p>
+<p>所有样本的缓存写入字段均为零，所以缓存写入系数未知。图片、多模态输入、工具带来的完整任务消耗也不在这次测量范围内。选模型仍要结合回答质量、重试和完成任务所需的总用量，不能只看一张高缓存 Token 表。</p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/google-ai/"><span>Google AI / Gemini / Antigravity</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>Google AI / Gemini / Antigravity 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=google-ai">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/news/20261127_gemini_models_subscriptions/">Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？<span aria-hidden="true"> →</span></a><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
+      </article>
+    </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

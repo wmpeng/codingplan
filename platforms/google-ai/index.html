@@ -4,7 +4,7 @@
 <head>
 <!-- ASSETS_HEAD_START -->
 <script src="/scripts/ui-core.js?v=a761f4a868"></script>
-<script src="/scripts/ui-help.js?v=ac374c93e3"></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
 <script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
@@ -25,17 +25,17 @@
   <meta name="twitter:title" content="Google AI / Gemini / Antigravity：订阅价格、双池额度与接入指南 - Coding Plan">
   <meta name="twitter:description" content="比较 Google AI / Gemini / Antigravity 免费个人版（$0）、Pro（$19.99/月）、Ultra 5×（$99.99/月）与 Ultra 20×（$199.99/月）价格、Gemini 与 Claude 双池参考用量及个人选档建议。">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/google-ai/","url":"https://codingplan.fyi/platforms/google-ai/","name":"Google AI / Gemini / Antigravity：订阅价格、双池额度与接入指南 - Coding Plan","description":"比较 Google AI / Gemini / Antigravity 免费个人版（$0）、Pro（$19.99/月）、Ultra 5×（$99.99/月）与 Ultra 20×（$199.99/月）价格、Gemini 与 Claude 双池参考用量及个人选档建议。","inLanguage":"zh-CN","datePublished":"2026-11-26","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Google AI / Gemini / Antigravity","item":"https://codingplan.fyi/platforms/google-ai/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/google-ai/","url":"https://codingplan.fyi/platforms/google-ai/","name":"Google AI / Gemini / Antigravity：订阅价格、双池额度与接入指南 - Coding Plan","description":"比较 Google AI / Gemini / Antigravity 免费个人版（$0）、Pro（$19.99/月）、Ultra 5×（$99.99/月）与 Ultra 20×（$199.99/月）价格、Gemini 与 Claude 双池参考用量及个人选档建议。","inLanguage":"zh-CN","datePublished":"2026-11-26","dateModified":"2026-12-02","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Google AI / Gemini / Antigravity","item":"https://codingplan.fyi/platforms/google-ai/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/change-notices.css?v=29def85f06">
-<link rel="stylesheet" href="/styles/shared.css?v=108c900316">
-<link rel="stylesheet" href="/styles/tool-page.css?v=d4e67a38cd">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=83e66df4a5">
-<link rel="stylesheet" href="/styles/design-system.css?v=010093e46c">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b30ce18af">
-<link rel="stylesheet" href="/styles/ui-help.css?v=cd160d88a2">
-<link rel="stylesheet" href="/styles/sticky-table-header.css?v=01ae4f6d34">
+<link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
+<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
+<link rel="stylesheet" href="/styles/tool-page.css?v=11cb1b329b">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=b879702062">
+<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
+<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
 </head>
 <body class="platform-guide">
@@ -70,8 +70,8 @@
           </div>
         </div>
         <div class="settings-unit-section">
-          <div class="settings-unit-heading" id="priceBasisLabel">综合单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="首月价缺失时使用每月价格；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -97,14 +97,14 @@
         <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">含免费档 · $19.99/月起</span><span class="guide-fact" data-guide-fact="models">10 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="需境外网络或境外支付条件，购买前请确认所在地与结算方式">需境外网络或支付</span></div>
         <p class="guide-lead">Antigravity 是 Google 官方编程智能体，支持应用、CLI、IDE 扩展与 Python SDK，提供免费个人版（$0）、Pro（$19.99/月）及 Ultra 5× / 20× 四档方案。Antigravity 与 Gemini 网页端分别限额，内部还将 Gemini 与 Claude 拆分为两套独立额度池；其中 Pro 是个人主力起点，重度 Gemini 用户直上 Ultra 20× 单位性价比最高。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=google-ai">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=google-ai">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpgoogleai">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-26">2026-11-26</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-12-02">2026-12-02</time><span>·</span>套餐与模型记录 <time datetime="2026-11-26">2026-11-26</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 5.0 星">★ 5.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">免费个人版可体验基础编程，Pro $19.99/月起提额，Ultra适合高频使用；Token参考量为估算，实际额度可能波动。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">Pro与Ultra覆盖Gemini 4 Neon、Carbon及Claude Sonnet / Opus 5.5，免费版可用Hydrogen；付费与试用权限不同。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">Google官方服务，支持应用、CLI与IDE扩展；需受支持地区，Pro/Ultra有五小时和每周用量上限，容量限制仍可能影响使用。</p></li></ul></aside>
     </header>
     <div class="guide-layout">
       <div class="guide-toc-wrap">
         <button class="guide-toc-toggle" type="button" aria-label="展开本页目录" aria-controls="guideTocNav" aria-expanded="false" title="本页目录" hidden disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></button>
-        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>额度规则与参考用量</a><a href="#approval-cache"><span>06</span>自动审批、压缩与缓存规则</a><a href="#tools"><span>07</span>接入方式</a><a href="#tips"><span>08</span>使用建议</a><a href="#related"><span>09</span>继续比较</a><a href="#sources"><span>10</span>官方资料</a></nav>
+        <nav id="guideTocNav" class="guide-toc" aria-label="本页目录"><p>本页内容</p><a href="#overview"><span>01</span>定位与适用人群</a><a href="#changes"><span>02</span>变更预告</a><a href="#plans"><span>03</span>套餐与价格</a><a href="#models"><span>04</span>支持模型</a><a href="#usage"><span>05</span>计费规则和参考额度</a><a href="#approval-cache"><span>06</span>自动审批、压缩与缓存规则</a><a href="#tools"><span>07</span>接入方式</a><a href="#tips"><span>08</span>使用建议</a><a href="#related"><span>09</span>继续比较</a><a href="#sources"><span>10</span>官方资料</a></nav>
       </div>
       <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>Antigravity 是 Google 官方编程智能体生态，提供桌面应用、CLI、IDE 扩展与 Python SDK，面向个人开发者开放 <strong>免费个人版（$0）</strong>、<strong>Pro（$19.99/月）</strong>、<strong>Ultra 5×（$99.99/月）</strong> 与 <strong>Ultra 20×（$199.99/月）</strong> 四档方案（企业、Workspace 与独立 Gemini API 不在个人订阅范围内）。</p>
 <ul>
@@ -125,17 +125,17 @@
   </article><article class="guide-plan is-featured">
     <div class="guide-plan-head"><h3>Pro</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><p class="guide-price">$19.99<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>$19.99</dd></div><div><dt>按季支付</dt><dd>$59.97</dd></div><div><dt>按年支付</dt><dd>$199.99</dd></div></dl>
-    <ul><li>Gemini 网页端用量为免费档的 4 倍</li><li>5 TB 云存储</li><li>Antigravity 五小时与每周编程额度</li></ul>
+    <ul><li>Gemini 网页端额度为免费档的 4 倍</li><li>5 TB 云存储</li><li>Antigravity 五小时与每周编程额度</li></ul>
     <p class="guide-plan-advice">个人日常主力首选（$19.99/月，年付 $199.99 折合约 $16.67/月）。解锁 Gemini 4 Neon / Carbon 与 Claude 5.5 全套主力模型，性价比稳健；注意 Claude 5.5 要求非试用付费订阅。</p>
   </article><article class="guide-plan is-featured">
     <div class="guide-plan-head"><h3>Ultra 5×</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><p class="guide-price">$99.99<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>$99.99</dd></div><div><dt>按季支付</dt><dd>$299.97</dd></div><div><dt>按年支付</dt><dd>$1,199.88</dd></div></dl>
-    <ul><li>Gemini 网页端用量为 Pro 的 5 倍</li><li>Antigravity Gemini 模型额度为 Pro 的 5 倍</li><li>20 TB 起云存储</li></ul>
+    <ul><li>Gemini 网页端额度为 Pro 的 5 倍</li><li>Antigravity Gemini 模型额度为 Pro 的 5 倍</li><li>20 TB 起云存储</li></ul>
     <p class="guide-plan-advice">中重度过渡档（$99.99/月，仅月付）。Gemini 与 Claude 两池均约放大至 Pro 的 5 倍，单位算力成本与 Pro 月付基本持平；若经常打满或预算允许，直接看 Ultra 20× 更划算。</p>
   </article><article class="guide-plan is-featured">
     <div class="guide-plan-head"><h3>Ultra 20×</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><p class="guide-price">$199.99<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>$199.99</dd></div><div><dt>按季支付</dt><dd>$599.97</dd></div><div><dt>按年支付</dt><dd>$2,399.88</dd></div></dl>
-    <ul><li>Gemini 网页端用量为 Pro 的 20 倍</li><li>Antigravity Gemini 模型额度为 Pro 的 20 倍</li><li>20 TB 起云存储</li></ul>
+    <ul><li>Gemini 网页端额度为 Pro 的 20 倍</li><li>Antigravity Gemini 模型额度为 Pro 的 20 倍</li><li>20 TB 起云存储</li></ul>
     <p class="guide-plan-advice">重度 Gemini 开发者单位性价比最高（$199.99/月，仅月付）：月费为 Pro 的 10 倍，但 Gemini 池参考用量达 Pro 的 20 倍，单位成本直接减半；注意 Claude 池相对 Ultra 5× 仅约 1.68 倍，专冲 Claude 不推荐为此升档。</p>
   </article></div><p class="guide-muted">部分周期金额按月价或季价换算，仅作比较；是否提供该周期订阅以平台实际提供为准。“不适用”表示没有可用价格，0 表示免费。</p><p>一句话选档：先用 <strong>免费个人版（$0）</strong> 体验工作流；个人日常开发首选 <strong>Pro（$19.99/月，年付 $199.99 更省）</strong>；Pro 不够用且重度依赖 Gemini 4 系列时，直接跨到 <strong>Ultra 20×（$199.99/月，10 倍价换 20 倍 Gemini 池）</strong> 单位性价比反超 Pro 与 Ultra 5×；<strong>Ultra 5×（$99.99/月）</strong> 仅作为预算卡在百美元档的过渡选项。</p>
 <ul>
@@ -151,10 +151,10 @@
   </div><p class="guide-muted">模型记录日期：2026-11-26。可选名称与实际服务版本可能不同，使用前请核对官方说明。</p><ul>
 <li><strong>付费与试用权限分化</strong>：<strong>Gemini 4 Hydrogen</strong> 已向包含免费个人版在内的全部档位开放；<strong>Gemini 4 Neon、Carbon、Argon</strong> 需要付费订阅或符合条件的高端设备试用；<strong>Claude Sonnet 5.5 / Opus 5.5</strong> 仅向<strong>非试用</strong>付费订阅开放。</li>
 <li><strong>网页端与编程权限独立</strong>：Gemini 网页端支持的模型不会自动等同于 Antigravity 编程权限；Google AI Plus 订阅在 Antigravity 编程场景下仍按基础免费档提供权限。</li>
-<li><strong>即将移除的旧型号</strong>：Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS 120B 均已公告计划于 2026-11-30 移除（具体时刻与时区未公布），新项目建议直接围绕 Gemini 4 Neon / Carbon / Hydrogen 与 Claude 5.5 规划工作流。</li>
+<li><strong>旧型号下线计划</strong>：官方曾公告 Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS 120B 计划于 2026-11-30 移除；具体可用情况请以模型选择器为准。新项目可优先考虑 Gemini 4 Neon / Carbon / Hydrogen 与 Claude 5.5。</li>
 </ul>
 </section>
-<section id="usage" class="guide-section"><h2>额度规则与参考用量</h2><p>Antigravity 内部维护 <strong>Gemini 共享池</strong> 与 <strong>Claude 独立池</strong> 两套配额：同池内使用某一模型时，该池其余模型的剩余可用量同步按比例下降；但 Gemini 池与 Claude 池彼此独立，各行参考量不能相加。Antigravity 编程额度也与 Gemini 网页端、云存储空间分开计算。</p>
+<section id="usage" class="guide-section"><h2>计费规则和参考额度</h2><p>Antigravity 内部维护 <strong>Gemini 共享池</strong> 与 <strong>Claude 独立池</strong> 两套配额：同池内使用某一模型时，该池其余模型的剩余可用量同步按比例下降；但 Gemini 池与 Claude 池彼此独立，各行参考量不能相加。Antigravity 编程额度也与 Gemini 网页端、云存储空间分开计算。</p>
 <div class="guide-usage-comparison" data-guide-usage><div class="guide-quota-board" data-guide-quota-board data-board-slot="usage" data-has-credits="0" data-platform-slug="google-ai" data-quota-single="0" style="--quota-grid-bg: linear-gradient(to right, transparent calc(3.65% - 0.5px), rgba(148, 163, 184, 0.24) calc(3.65% - 0.5px), rgba(148, 163, 184, 0.24) calc(3.65% + 0.5px), transparent calc(3.65% + 0.5px)), linear-gradient(to right, transparent calc(27.99% - 0.5px), rgba(148, 163, 184, 0.24) calc(27.99% - 0.5px), rgba(148, 163, 184, 0.24) calc(27.99% + 0.5px), transparent calc(27.99% + 0.5px)), linear-gradient(to right, transparent calc(52.33% - 0.5px), rgba(148, 163, 184, 0.24) calc(52.33% - 0.5px), rgba(148, 163, 184, 0.24) calc(52.33% + 0.5px), transparent calc(52.33% + 0.5px)), linear-gradient(to right, transparent calc(76.67% - 0.5px), rgba(148, 163, 184, 0.24) calc(76.67% - 0.5px), rgba(148, 163, 184, 0.24) calc(76.67% + 0.5px), transparent calc(76.67% + 0.5px))">
     <div class="guide-quota-toolbar" data-guide-quota-controls hidden>
       <div class="guide-quota-toolbar-row">
@@ -184,6 +184,7 @@
 <li><strong>Claude 池独立倍率</strong>：Claude Sonnet 5.5 与 Opus 5.5 共享独立池，周参考按 5 小时 × 2 换算。Pro 到 Ultra 5× 约放大 <strong>5 倍</strong>，但 Ultra 20× 相对 Ultra 5× 仅约放大 <strong>1.68 倍</strong>，并非跟随 Gemini 池再翻 4 倍。当前换算未额外计入 Claude 的 5 分钟缓存写入费用，高缓存写入场景下实际可用量可能偏低。</li>
 <li><strong>估算口径说明</strong>：官方未公布固定 Token 配额；上表数据基于受控调用样本、社区参考样本与档位倍率，在输出占总 Token 0.5%、输入缓存命中率 95% 的统一工作负载下换算得出，<strong>仅作横向比较参考，并非官方固定配额</strong>。免费个人版及旧型号缺少稳定基准，保留未知。</li>
 </ul>
+<p>Neon、Carbon、Hydrogen 的实测扣减、五小时参考额度与原始记录见<a href="/articles/quota_tests/google-ai/">Antigravity 额度实测</a>，其中周额度和 Ultra 档位单独标明推算依据。</p>
 </section>
 <section id="approval-cache" class="guide-section"><h2>自动审批、压缩与缓存规则</h2><p>以下均针对 <strong>Antigravity 个人版订阅</strong> 的实际使用表现（截至 2026-11-26）：</p>
 <ul>
@@ -216,8 +217,8 @@
     <footer class="guide-footer"><p>价格、活动与可用模型可能变化，购买和接入前请核对官方页面。本站的选择建议不代表服务承诺。</p><div><a href="/platforms/">全部平台</a><a href="/plans/">套餐对比</a><a href="/pricing/">价格与额度</a><a href="/">返回首页</a><a href="https://github.com/wmpeng/codingplan/issues">反馈资料问题</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
-<script src="/scripts/number-display.js?v=ac0d0058fb"></script>
-<script src="/scripts/sticky-table-header.js?v=a186c10cf0"></script>
+<script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
+<script src="/scripts/sticky-table-header.js?v=4abe021696"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>
