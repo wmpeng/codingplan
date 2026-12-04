@@ -55,7 +55,7 @@ const plans = [
     currency: '¥',
     planStatus: 'open',
   },
-].map((plan) => ({ firstMonthPrice: plan.monthlyPrice, ...plan }));
+].map((plan) => ({ billingMode: 'subscription', firstMonthPrice: plan.monthlyPrice, ...plan }));
 // No entity relations are needed for this catalog fixture; shared eligibility is tested separately.
 const options = { context: { platforms }, config: { usdToCnyRate: 7 } };
 const ids = (selection) => selection.visible.map((plan) => plan.slug);
@@ -230,7 +230,7 @@ test('月额度排序保留无限制与未知的区别，API 参数不使订阅�
     ['free', 'usd', 'unknown', 'cny']
   );
   assert.deepEqual(
-    ids(Directory.select(plans, { ...state, apiOnly: true }, options)),
+    ids(Directory.select(plans, { ...state, billingMode: 'payg' }, options)),
     ids(Directory.select(plans, state, options))
   );
 });
@@ -249,16 +249,6 @@ test('请求额度排序读取嵌套窗口，零值有效，未知与缺省排�
     );
   assert.deepEqual(sorted('asc'), ['zero', 'known', 'unlimited', 'unknown', 'absent']);
   assert.deepEqual(sorted('desc'), ['unlimited', 'known', 'zero', 'unknown', 'absent']);
-  assert.deepEqual(
-    ids(
-      Directory.select(
-        rows,
-        { ...state, requestRanges: { weekly: { min: 0, max: 4200 } } },
-        options
-      )
-    ),
-    ['known', 'zero']
-  );
 });
 
 test('月 Token 按当前所选模型的最大档位排序，忽略未知并保留零值与无限制', () => {
@@ -383,4 +373,76 @@ test('套餐平台顺序独立于精选目录，过滤后仍保留分组顺序',
     'cny',
     'usd',
   ]);
+});
+
+test('价值按当前模型范围的最大倍数排序，口径切换重算且未知始终排后', () => {
+  const Entity = require('./entity-data');
+  const row = (slug, modelSlug, unitPriceCnyPerM) => ({
+    slug,
+    modelSlug,
+    usage: { unitPriceCnyPerM, monthlyTokenInM: 100 },
+  });
+  const context = Entity.buildContext(
+    { schemaVersion: 1, platforms: [{ slug: 'p', name: '平台', platformStatus: 'open' }] },
+    {
+      schemaVersion: 3,
+      plans: [
+        {
+          slug: 'a',
+          platformSlug: 'p',
+          name: 'A',
+          billingMode: 'subscription',
+          planStatus: 'open',
+          currency: '¥',
+          monthlyPrice: 100,
+          firstMonthPrice: 50,
+          planModels: [row('a1', 'm1', 2), row('a2', 'm2', 0.5)],
+        },
+        {
+          slug: 'b',
+          platformSlug: 'p',
+          name: 'B',
+          billingMode: 'subscription',
+          planStatus: 'open',
+          currency: '¥',
+          monthlyPrice: 100,
+          firstMonthPrice: 100,
+          planModels: [row('b1', 'm1', 1), row('b2', 'm2', 1.25)],
+        },
+        {
+          slug: 'unknown',
+          platformSlug: 'p',
+          name: '未知',
+          billingMode: 'subscription',
+          planStatus: 'open',
+          planModels: [row('u1', 'm1', null), row('u2', 'm2', null)],
+        },
+      ],
+    },
+    {
+      schemaVersion: 1,
+      models: ['m1', 'm2'].map((slug) => ({
+        slug,
+        name: slug,
+        officialPricing: {
+          defaultTierId: 'standard',
+          tiers: [{ id: 'standard', unitPriceCnyPerM: 10 }],
+        },
+      })),
+    }
+  );
+  const catalog = Entity.buildPlanCatalog(context);
+  const sorted = (modelSlugs, priceBasis = 'firstMonth', direction = 'desc') =>
+    ids(
+      Directory.select(
+        catalog,
+        { ...state, modelSlugs },
+        { context, config: { usdToCnyRate: 7 }, priceBasis, sort: { key: 'value', direction } }
+      )
+    );
+  assert.deepEqual(sorted(null), ['a', 'b', 'unknown']);
+  assert.deepEqual(sorted(['m1'], 'firstMonth'), ['a', 'b', 'unknown']);
+  assert.deepEqual(sorted(['m1'], 'monthly'), ['b', 'a', 'unknown']);
+  assert.deepEqual(sorted(['m2'], 'monthly'), ['a', 'b', 'unknown']);
+  assert.deepEqual(sorted(['m2'], 'monthly', 'asc'), ['b', 'a', 'unknown']);
 });

@@ -37,6 +37,20 @@
     ...host.querySelectorAll('[data-static-content]'),
   ];
   const fallbackNotes = new WeakMap();
+  // Keep the published children. On failure a fresh host also drops partially attached listeners.
+  function capture(...hosts) {
+    const saved = hosts.map((host) => ({
+      host,
+      shell: host.cloneNode(false),
+      children: [...host.childNodes],
+    }));
+    return () => {
+      for (const { host, shell, children } of saved) {
+        shell.append(...children);
+        host.replaceWith(shell);
+      }
+    };
+  }
   function ready(host = doc) {
     for (const node of nodes(host)) {
       node.removeAttribute('data-static-content');
@@ -50,9 +64,18 @@
     }
   }
   function fail(host = doc) {
+    const status = doc.querySelector('[data-load-status]');
+    if (status) {
+      status.setAttribute('role', 'alert');
+      status.querySelector('span').textContent = '加载失败，当前显示默认内容。';
+      const retry = status.querySelector('[data-load-retry]');
+      retry.hidden = false;
+      retry.onclick = () => root.location.reload();
+    }
     for (const node of nodes(host)) {
       if (node.hasAttribute('data-static-fallback')) continue;
       node.setAttribute('data-static-fallback', '');
+      if (status) continue;
       const note = doc.createElement('p');
       note.className = 'tool-muted static-fallback-note';
       note.setAttribute('data-static-note', '');
@@ -61,7 +84,17 @@
       node.before(note);
     }
   }
-  root.StaticContent = { ready, fail };
+  root.StaticContent = { ready, fail, capture };
+  // 文字已在 HTML 中，先按实际宽度收起备注，不等待 JSON；隐藏的个人条件结果留待接管。
+  doc.addEventListener(
+    'DOMContentLoaded',
+    () => {
+      for (const host of doc.querySelectorAll('[data-static-content]')) {
+        if (host.getClientRects().length) root.CodingPlanUI?.syncNotePreviews(host);
+      }
+    },
+    { once: true }
+  );
   // 核心脚本下载失败时不能让自定义链接一直隐藏已有正文。
   root.addEventListener(
     'error',

@@ -39,6 +39,13 @@
         const series = section.dataset.articlesSeries;
         const seriesMatch = activeSeries === 'all' || series === activeSeries;
         const items = [...section.querySelectorAll('li[data-article-search]')];
+        const more = section.querySelector('[data-articles-more]');
+        if (more) {
+          // Filtering includes the full archive; only the unfiltered overview folds it.
+          const filtering = activeSeries !== 'all' || !!q;
+          more.open = filtering;
+          more.querySelector('summary').hidden = filtering;
+        }
         let sectionVisible = 0;
         items.forEach((item) => {
           const text = item.dataset.articleSearch || '';

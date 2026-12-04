@@ -61,13 +61,11 @@ function fixture() {
       slug: 'small',
       name: 'Small',
       scores: { artificialAnalysis: { score: 30 } },
-      modalities: { input: ['text'] },
     },
     {
       slug: 'strong',
       name: 'Strong',
       scores: { artificialAnalysis: { score: 80 } },
-      modalities: { input: ['text', 'image'] },
     },
   ];
   const rows = [
@@ -119,7 +117,7 @@ function fixture() {
   return c;
 }
 
-test('首页全量推荐保留购买状态排除，空结果可以单独解除排除', () => {
+test('首页全量推荐保留购买状态排除，明确解除排除后恢复结果', () => {
   const context = fixture();
   context.platformBySlug.get('p').platformStatus = 'restricted';
   const current = state({
@@ -129,9 +127,6 @@ test('首页全量推荐保留购买状态排除，空结果可以单独解除�
   });
   const result = G.recommend(context, current, {}, { allMatching: true });
   assert.equal(result.candidates.length, 0);
-  const conflict = result.conflicts.find((c) => c.key === 'excludedPlatformStatuses');
-  assert.ok(conflict && conflict.count > 0);
-  assert.deepEqual(conflict.value, []);
   assert.ok(
     G.recommend(context, { ...current, excludedPlatformStatuses: [] }, {}, { allMatching: true })
       .candidates.length > 0
@@ -161,8 +156,8 @@ test('购买推荐要求平台和套餐均可购买，全量浏览保留受限�
 
 test('引导只按使用方式分流；API 限制与金额独立，未知 API 费用不当作零', () => {
   const c = fixture();
-  const api = state({ apiOnly: true });
-  assert.equal(api.apiOnly, true);
+  const api = state({ billingMode: 'payg' });
+  assert.equal(api.billingMode, 'payg');
   assert.equal(api.budgetCny, null);
   assert.equal(Object.hasOwn(api, 'tool'), false);
   const offers = F.matchingOffers(c, api, options);
@@ -188,7 +183,7 @@ test('引导只按使用方式分流；API 限制与金额独立，未知 API �
     ['small']
   );
   assert.ok(
-    F.matchingOffers(c, state({ apiOnly: false }), options).some(
+    F.matchingOffers(c, state({ billingMode: 'all' }), options).some(
       (x) => x.plan.billingMode === 'subscription'
     )
   );
@@ -229,11 +224,11 @@ test('月Token保留按量、排除未知订阅；组合预算按实际目标估
   assert.equal(F.apiCost(c.planModels[3], s), 200);
   assert.equal(F.apiCost({ usage: { unitPriceCnyPerM: 'unknown' } }, s), null);
   assert.equal(
-    F.matchingOffers(c, state({ apiOnly: true, budgetCny: { max: 1 } }), options).length,
+    F.matchingOffers(c, state({ billingMode: 'payg', budgetCny: { max: 1 } }), options).length,
     1
   );
 });
-test('Harness API 不影响资格，计费类型、网络支付、图片与模型分组分别生效', () => {
+test('Harness API 不影响资格，计费类型、网络支付与模型名单分别生效', () => {
   const c = fixture();
   assert.deepEqual(
     F.matchingOffers(c, state({ harnessApiOnly: true }), options),
@@ -243,7 +238,7 @@ test('Harness API 不影响资格，计费类型、网络支付、图片与模�
     F.matchingOffers(c, state({ tool: 'other' }), options).some((x) => x.plan.slug === 'closed')
   );
   assert.deepEqual(
-    F.matchingOffers(c, state({ apiOnly: true }), options).map((x) => x.plan.slug),
+    F.matchingOffers(c, state({ billingMode: 'payg' }), options).map((x) => x.plan.slug),
     ['api']
   );
   assert.ok(
@@ -256,12 +251,11 @@ test('Harness API 不影响资格，计费类型、网络支付、图片与模�
       (x) => x.platform.slug === 'p'
     )
   );
-  for (const patch of [{ imageInput: true }, { modelSlugs: ['strong'] }])
-    assert.ok(
-      F.matchingOffers(c, state(patch), options).every((x) =>
-        x.rows.every((r) => r.modelSlug === 'strong')
-      )
-    );
+  assert.ok(
+    F.matchingOffers(c, state({ modelSlugs: ['strong'] }), options).every((x) =>
+      x.rows.every((r) => r.modelSlug === 'strong')
+    )
+  );
   assert.equal(
     F.matchingOffers(
       c,
@@ -287,10 +281,6 @@ test('推荐排序使用符合条件的模型最高分、去重数量、平台�
   const r = G.recommend(c, state({ sort: 'quality' }), options);
   assert.equal(r.candidates[0].plan.slug, 'strong');
   assert.equal(r.candidates[0].models.length, 2);
-  assert.equal(
-    new Set(r.groups.flatMap(([, items]) => items.map((x) => x.plan.slug))).size,
-    r.groups.flatMap(([, items]) => items).length
-  );
   c.plans[1].planStatus = 'delisted';
   assert.ok(
     !G.recommend(c, state({ includeDiscontinued: true }), options).candidates.some(
@@ -298,7 +288,7 @@ test('推荐排序使用符合条件的模型最高分、去重数量、平台�
     )
   );
 });
-test('无结果报告可恢复候选的具体限制，且不修改输入', () => {
+test('无结果备选写明需要放宽的限制，且不修改输入', () => {
   const c = fixture(),
     s = state({
       budgetCny: { max: 1 },
@@ -308,22 +298,27 @@ test('无结果报告可恢复候选的具体限制，且不修改输入', () =>
   const before = JSON.stringify(s),
     r = G.recommend(c, s, options);
   assert.equal(r.candidates.length, 0);
-  assert.ok(r.conflicts.some((x) => x.key === 'budgetCny'));
+  assert.ok(r.alternatives.some((x) => x.sacrifices.includes('月价格')));
   assert.equal(JSON.stringify(s), before);
 });
 test('免费与日常使用仍进入选购流程，估算只在用户选择时应用', () => {
   const Flow = require('./purchase-guide-flow');
   const c = fixture();
-  c.models.forEach((model) => (model.modalities.output = ['text']));
+  for (const model of c.models) model.modalities = { output: ['text'] };
   const free = Flow.compile(c, { task: 'everyday', budgetMode: 'free', usageMode: 'unsure' });
   assert.deepEqual(free.errors, []);
   assert.equal(free.state.budgetCny.max, 0);
   assert.equal(free.state.monthlyTokenRange, null);
   assert.equal(
-    Flow.compile(c, { entry: 'program' }).state.apiOnly,
-    false,
+    Flow.compile(c, { entry: 'program' }).state.billingMode,
+    'all',
     '使用方式自身限制按量，不在预算控件重复留下类型条件'
   );
+  const program = Flow.compile(c, { entry: 'program' }, { billingMode: 'subscription' }).state;
+  assert.equal(program.billingMode, 'all', '重新应用引导清除旧的手动计费限制');
+  assert.deepEqual(F.matchingOffers(c, program).map((offer) => offer.plan.slug), ['api']);
+  assert.ok(F.matchingOffers(c, { ...program, usageEntry: 'any' })
+    .some((offer) => offer.plan.billingMode === 'subscription'));
 });
 
 test('真实目录的推荐引用完整，AA无分数不冒充零，分组模型存在', () => {
@@ -360,7 +355,6 @@ test('严格模型无结果可单独放宽，说明缺额度或跨套餐冲突�
   const result = G.recommend(context, s, config, { allMatching: true });
   assert.equal(result.candidates.length, 0);
   assert.match(result.modelConflict, /Strong.*没有匹配方案/);
-  assert.ok(result.conflicts.some((c) => c.key === 'modelMatch' && c.value === 'any'));
   assert.equal(JSON.stringify(s), before);
   const split = G.recommend(
     { ...context, plans: context.plans.filter((p) => p.billingMode !== 'payg') },
@@ -386,7 +380,7 @@ test('API 同产品合成一个候选，保留峰谷档位、去重模型和独�
     'api',
     c.planModels.filter((row) => row.planSlug === 'api')
   );
-  const s = state({ apiOnly: true, monthlyTokenRange: { min: 100 }, sort: 'cost' });
+  const s = state({ billingMode: 'payg', monthlyTokenRange: { min: 100 }, sort: 'cost' });
   const r = G.recommend(c, s, options, { allMatching: true });
   assert.equal(r.candidates.length, 1);
   const api = r.candidates[0];
@@ -403,7 +397,10 @@ test('API 同产品合成一个候选，保留峰谷档位、去重模型和独�
     options,
     { allMatching: true }
   ).candidates[0];
-  assert.deepEqual(selectedWithinBudget.models.map((model) => model.slug), ['small']);
+  assert.deepEqual(
+    selectedWithinBudget.models.map((model) => model.slug),
+    ['small']
+  );
   assert.ok(selectedWithinBudget.reasons.includes('支持 1 个所选型号'));
   assert.equal(api.cost, 0);
   assert.deepEqual(api.costRange, { min: 0, max: 400, hasUnknown: false });
@@ -447,7 +444,7 @@ test('推荐限制只说明综合境内条件，保留未知且不推断具体�
 
 test('API 合并不把未知费用变成零，也不跨产品拼接严格模型要求', () => {
   const c = fixture(),
-    s = state({ apiOnly: true, monthlyTokenRange: { min: 100 } });
+    s = state({ billingMode: 'payg', monthlyTokenRange: { min: 100 } });
   c.planModels.find((x) => x.slug === 'api-strong').usage.unitPriceCnyPerM = null;
   let api = G.recommend(c, s, options, { allMatching: true }).candidates[0];
   assert.deepEqual(api.costRange, { min: 0, max: 0, hasUnknown: true });

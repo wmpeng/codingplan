@@ -118,13 +118,13 @@
               : counts.subscription < counts.total
                 ? `<a href="${plansHref}">订阅套餐（${counts.subscription}）→</a><a href="${pricingHref}">价格与额度 →</a>`
                 : `<a href="${plansHref}">查看套餐 →</a><a href="${pricingHref}">价格与额度 →</a>`;
-        return `<tr data-model-slug="${esc(model.slug)}" class="${featured ? 'is-featured' : ''}${pinned ? ' is-pinned' : ''}"><th scope="row"><div class="model-table-identity">${pin}<div><span class="model-table-name">${esc(model.name)}</span>${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div></div></th><td>${esc(Catalog.modalities(model))}</td>${Scores.keys.map((key) => `<td class="model-table-score">${Scores.cardHtml(model, key, context.benchmarks?.[key])}</td>`).join('')}<td class="model-table-platforms">${counts.total}</td><td class="model-table-actions">${actionsHtml}</td></tr>`;
+        return `<tr data-model-slug="${esc(model.slug)}" class="${featured ? 'is-featured' : ''}${pinned ? ' is-pinned' : ''}"><th scope="row" class="table-pin-cell"><div class="model-table-identity table-pin-identity">${pin}<div><span class="model-table-name">${esc(model.name)}</span>${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div></div></th><td>${esc(Catalog.modalities(model))}</td>${Scores.keys.map((key) => `<td class="model-table-score">${Scores.cardHtml(model, key, context.benchmarks?.[key])}</td>`).join('')}<td class="model-table-platforms">${counts.total}</td><td class="model-table-actions">${actionsHtml}</td></tr>`;
       })
       .join('');
   }
   function tableHtml(selection, context) {
     const heading = (key, label, className = '') =>
-      `<th scope="col" class="${className}" aria-sort="none"><button type="button" class="table-sort-button" data-model-sort="${key}" aria-label="${label}排序">${label}</button></th>`;
+      `<th scope="col" class="${key === 'name' ? 'table-pin-cell' : className}" aria-sort="none"><button type="button" class="table-sort-button" data-model-sort="${key}" aria-label="${label}排序">${label}</button></th>`;
     return `<div class="tool-table-wrap model-table-wrap" role="region" aria-label="模型对比表，可横向滚动" tabindex="0"><table class="tool-table model-directory-table"><colgroup><col class="model-name-col"><col class="model-modality-col">${Scores.keys.map(() => '<col class="model-score-col">').join('')}<col class="model-platforms-col"><col class="model-actions-col"></colgroup><thead><tr>${heading('name', '模型')}<th scope="col">输入模态</th>${Scores.keys.map((key) => heading(key, Scores.definitions[key].label, 'model-table-score')).join('')}${heading('platformCount', '收录平台', 'model-table-platforms')}<th scope="col">购买方案</th></tr></thead><tbody>${tableRowsHtml(selection, context)}</tbody></table></div>`;
   }
   return {

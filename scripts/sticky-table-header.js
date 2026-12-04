@@ -6,7 +6,7 @@
     table,
     {
       filters = document.getElementById('toolFilters'),
-      fields = document.querySelector('.plan-columns-control'),
+      fields = document.querySelector('[data-table-header-tools], .plan-columns-control'),
       backdropBounds = null,
     } = {}
   ) {

@@ -2,6 +2,90 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Filters = require('./filter-state.js');
 
+test('计费类型只保留一个状态，旧 API 输入只在没有明确新值时迁移', () => {
+  for (const billingMode of ['all', 'subscription', 'payg']) {
+    const state = Filters.normalizeState({ billingMode, apiOnly: true });
+    assert.equal(state.billingMode, billingMode);
+    assert.equal(Object.hasOwn(state, 'apiOnly'), false);
+    assert.equal(Filters.cloneState(state).billingMode, billingMode);
+  }
+  assert.equal(Filters.normalizeState({ apiOnly: true }).billingMode, 'payg');
+  for (const apiOnly of [false, undefined, 'true', 1])
+    assert.equal(Filters.normalizeState({ apiOnly }).billingMode, 'all');
+  assert.equal(Filters.normalizeState({ billingMode: 'unknown' }).billingMode, 'all');
+});
+
+test('计费类型和价格双边范围在方案、目录、图表和推荐中使用同一关系', () => {
+  const { fixtureContext } = require('./test-fixtures.cjs');
+  const E = require('./entity-data');
+  const Hub = require('./platform-hub');
+  const Guide = require('./purchase-guide');
+  const prices = [0, 10, 20, null];
+  const plans = prices.map((price, index) => ({
+    slug: `s${index}`, platformSlug: 'sub', billingMode: 'subscription',
+    currency: 'CNY', firstMonthPrice: price, monthlyPrice: price === null ? null : price * 3,
+  })).concat({ slug: 'api', platformSlug: 'api', billingMode: 'payg' });
+  const relations = prices.map((price, index) => ({
+    slug: `s${index}-m`, planSlug: `s${index}`, modelSlug: 'm',
+    usage: { monthlyTokenInM: 100 },
+  })).concat(prices.map((price, index) => ({
+    slug: `a${index}-m`, planSlug: 'api', modelSlug: 'm',
+    usage: { unitPriceCnyPerM: price === null ? null : price / 100 },
+  })));
+  const context = fixtureContext(
+    { schemaVersion: 1, platforms: ['sub', 'api', 'empty'].map((slug) => ({ slug, platformStatus: 'open' })) },
+    { plans }, { schemaVersion: 1, models: [{ slug: 'm' }] }, { planModels: relations }
+  );
+  const options = { context, usdToCnyRate: 7 };
+  const rows = (state, extra = {}) => Filters.matchingOffers(context, state, { ...options, ...extra })
+    .flatMap((offer) => offer.rows.map((row) => row.slug));
+  const base = { budgetCny: { min: 10, max: 10 }, monthlyTokenRange: { min: 100 } };
+  for (const [billingMode, expected] of [
+    ['all', ['s1-m', 'a1-m']], ['subscription', ['s1-m']], ['payg', ['a1-m']],
+  ]) {
+    const state = Filters.normalizeState({ ...base, billingMode });
+    assert.deepEqual(rows(state), expected);
+    assert.deepEqual(Filters.filterPoints(relations, state, options).map((row) => row.slug), expected);
+    const offers = Filters.matchingOffers(context, state, options);
+    assert.deepEqual(
+      Filters.filterPlans(E.buildPlanCatalog(context), state, options).map((plan) => plan.slug),
+      offers.map((offer) => offer.plan.slug)
+    );
+    assert.deepEqual(
+      new Set(Hub.select(context.platforms, state, { filterOptions: options }).visible.map((p) => p.slug)),
+      new Set(offers.map((offer) => offer.platform.slug))
+    );
+    const recommendation = Guide.recommend(context, state, {});
+    assert.deepEqual(recommendation.candidates.map((item) => item.plan.slug), offers.map((offer) => offer.plan.slug));
+    assert.ok(recommendation.candidates.every((item) => item.reasons.some((reason) => reason.includes('10–10 元'))));
+  }
+  assert.deepEqual(rows({ ...base, budgetCny: { min: 10 } }), ['s1-m', 's2-m', 'a1-m', 'a2-m']);
+  assert.deepEqual(rows({ ...base, budgetCny: { max: 10 } }), ['s0-m', 's1-m', 'a0-m', 'a1-m']);
+  assert.deepEqual(rows({ ...base, budgetCny: { max: 0 } }), ['s0-m', 'a0-m']);
+  assert.deepEqual(rows(base, { priceBasis: 'monthly' }), ['a1-m']);
+  assert.deepEqual(rows({ ...base, billingMode: 'subscription' }, { priceBasis: 'monthly' }), []);
+  const knownContext = {
+    ...context,
+    relationsByPlanSlug: new Map([...context.relationsByPlanSlug].map(([slug, rows]) =>
+      [slug, rows.filter((row) => row.slug !== 'a3-m')]
+    )),
+  };
+  for (const billingMode of ['subscription', 'payg']) {
+    const state = Filters.normalizeState({ ...base, billingMode, budgetCny: { min: 11, max: 19 } });
+    const result = Guide.recommend(knownContext, state, {});
+    assert.deepEqual(result.candidates, []);
+    assert.ok(result.alternatives.length);
+    assert.ok(result.alternatives.every((item) =>
+      item.plan.billingMode === billingMode && item.relaxedState.billingMode === billingMode
+    ), '备选只能放宽预算、用量或模型，不能偷偷切换计费类型');
+  }
+  assert.deepEqual(
+    Hub.select(context.platforms, Filters.normalizeState({ billingMode: 'subscription' }), { filterOptions: options })
+      .visible.map((platform) => platform.slug),
+    ['sub'], '只选订阅也需要存在匹配套餐，不把无套餐平台纳入'
+  );
+});
+
 test('各 Agent 框架统一使用最终 Harness 能力，Codex 和 Claude Code 额外纳入自身套餐', () => {
   const cases = [
     [{ slug: 'arbitrary', supportsHarnessApi: true }, {}, true],
@@ -215,17 +299,20 @@ test('其他智能体框架条件采用套餐覆盖与平台默认，未确认�
   assert.equal(Filters.matchingOffers(c, {}).length, plans.length);
 });
 
-test('图片输入按真实输入模态匹配，不纳入图片输出、音频与未知', () => {
+test('退役的高级筛选字段不影响共享购买筛选', () => {
   const { fixtureContext } = require('./test-fixtures.cjs');
   const models = [
-    { slug: 'speech', multimodal: true, modalities: { input: ['audio'], output: ['speech'] } },
-    { slug: 'image-output', multimodal: true, modalities: { input: ['text'], output: ['image'] } },
     { slug: 'image-input', modalities: { input: ['text', 'image'] } },
-    { slug: 'unknown', multimodal: true },
+    { slug: 'text-input', modalities: { input: ['text'] } },
   ];
   const context = fixtureContext(
     { schemaVersion: 1, platforms: [{ slug: 'p' }] },
-    { plans: [{ slug: 'plan', platformSlug: 'p', billingMode: 'subscription' }] },
+    {
+      plans: [
+        { slug: 'plan', platformSlug: 'p', billingMode: 'subscription' },
+        { slug: 'no-relations', platformSlug: 'p', billingMode: 'subscription' },
+      ],
+    },
     { schemaVersion: 1, models },
     {
       planModels: models.map((model) => ({
@@ -235,14 +322,19 @@ test('图片输入按真实输入模态匹配，不纳入图片输出、音频�
       })),
     }
   );
-  assert.deepEqual(
-    Filters.matchingOffers(context, { imageInput: true })[0].rows.map((row) => row.modelSlug),
-    ['image-input']
-  );
+  const retired = {
+    requestRanges: { weekly: { min: 100 } },
+    aaScoreMin: 60,
+    deepSWEScoreMin: 70,
+    imageInput: true,
+  };
+  assert.deepEqual(Filters.normalizeState(retired), Filters.normalizeState({}));
   const points = models.map((model) => ({ slug: model.slug }));
-  assert.deepEqual(Filters.filterPoints(points, { imageInput: true }, { context }), [
-    { slug: 'image-input' },
-  ]);
+  assert.deepEqual(Filters.filterPoints(points, retired, { context }), points);
+  assert.deepEqual(
+    Filters.filterPlans(context.plans, { ...retired, planStatusOnly: true }, { context }),
+    context.plans
+  );
 });
 
 const unrestricted = (overrides = {}) =>
@@ -459,9 +551,8 @@ test('单侧范围在多次规范化后仍保持开放，未知值不转换成�
     { min: 50, max: null },
     { min: null, max: 100 },
   ]) {
-    const state = unrestricted({ budgetCny: range, requestRanges: { weekly: range } });
+    const state = unrestricted({ budgetCny: range });
     assert.deepEqual(Filters.cloneState(state).budgetCny, range);
-    assert.deepEqual(Filters.cloneState(state).requestRanges.weekly, range);
   }
   assert.equal(unrestricted({ budgetCny: { min: '', max: null } }).budgetCny, null);
   for (const value of [null, undefined, '', ' ', 'unknown', false]) {
@@ -489,58 +580,6 @@ test('单侧范围在多次规范化后仍保持开放，未知值不转换成�
     ),
     ['0', '1']
   );
-});
-
-test('请求额度未知与不限量保持区别', () => {
-  const plans = [
-    { slug: 'unlimited', requestQuota: { weekly: 'unlimited' } },
-    { slug: 'unknown', requestQuota: { weekly: 'unknown' } },
-  ];
-  assert.deepEqual(
-    Filters.filterPlans(plans, unrestricted({ requestRanges: { weekly: { min: 100 } } })).map(
-      (p) => p.slug
-    ),
-    ['unlimited']
-  );
-  assert.deepEqual(
-    Filters.filterPlans(plans, unrestricted({ requestRanges: { weekly: { max: 100 } } })),
-    []
-  );
-});
-
-test('请求额度范围在目录与关系候选中一致处理数值、未知、缺省和不限量', () => {
-  const { fixtureContext } = require('./test-fixtures.cjs'),
-    E = require('./entity-data.js');
-  const plans = [0, 4200, 'unknown', 'unlimited', undefined].map((weekly, index) => ({
-    slug: String(index),
-    platformSlug: 'p',
-    billingMode: 'subscription',
-    firstMonthPrice: 10,
-    monthlyPrice: 10,
-    ...(weekly === undefined
-      ? {}
-      : { requestQuota: { fiveHours: 'unknown', weekly, monthly: 'unknown' } }),
-  }));
-  const context = fixtureContext(
-    { schemaVersion: 1, platforms: [{ slug: 'p', platformStatus: 'open' }] },
-    { plans },
-    { schemaVersion: 1, models: [{ slug: 'm' }] },
-    { planModels: plans.map((plan) => ({ slug: plan.slug, planSlug: plan.slug, modelSlug: 'm' })) }
-  );
-  for (const [range, expected] of [
-    [{ min: 0, max: 4200 }, ['0', '1']],
-    [{ min: 4200 }, ['1', '3']],
-  ]) {
-    const state = { requestRanges: { weekly: range } };
-    assert.deepEqual(
-      Filters.matchingOffers(context, state).map((o) => o.plan.slug),
-      expected
-    );
-    assert.deepEqual(
-      Filters.filterPlans(E.buildPlanCatalog(context), state, { context }).map((p) => p.slug),
-      expected
-    );
-  }
 });
 
 test('默认精选配置可读取并校验稳定 slug', () => {
@@ -784,7 +823,7 @@ test('空模型清单保留勾选状态但不限制业务，不能令未知额�
   );
 });
 
-test('价格点复用同一套餐资格：全模型不跨套餐拼接，零预算与未知评分保持区别', () => {
+test('价格点复用同一套餐资格：全模型不跨套餐拼接，零预算正常生效', () => {
   const { fixtureContext } = require('./test-fixtures.cjs');
   const context = fixtureContext(
     { schemaVersion: 1, platforms: [{ slug: 'p', supportsDomestic: true }] },
@@ -798,8 +837,8 @@ test('价格点复用同一套餐资格：全模型不跨套餐拼接，零预�
     {
       schemaVersion: 1,
       models: [
-        { slug: 'a', supportsDomestic: false, scores: { artificialAnalysis: { scoreExact: 0 } } },
-        { slug: 'b', supportsDomestic: true, scores: { artificialAnalysis: { scoreExact: null } } },
+        { slug: 'a', supportsDomestic: false },
+        { slug: 'b', supportsDomestic: true },
       ],
     },
     {
@@ -829,7 +868,6 @@ test('价格点复用同一套餐资格：全模型不跨套餐拼接，零预�
     'both-a',
     'both-b',
   ]);
-  assert.deepEqual(ids({ aaScoreMin: 0 }), ['both-a', 'single-a', 'api-a']);
   assert.deepEqual(ids({ mainlandRequired: true, modelSlugs: ['a'] }), []);
   assert.deepEqual(
     Filters.filterPlatforms(

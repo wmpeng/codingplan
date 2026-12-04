@@ -232,14 +232,11 @@ body
   padding: 8px;
   gap: 6px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--control-radius);
   background: var(--bg-secondary);
   box-shadow: inset 0 0 0 1px var(--border-color);
   color: var(--text-secondary);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.5;
+  font: 400 var(--control-font-size)/var(--control-line-height) var(--font-ui);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -478,21 +475,13 @@ body
 }
 .directory-featured-nudge-action {
   flex-shrink: 0;
-  min-height: 30px;
-  padding: 4px 10px;
-  border: 1px solid var(--featured-border);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--featured-color);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
+  --button-border-color: var(--featured-border);
+  --button-color: var(--featured-color);
 }
 .directory-featured-nudge-action:hover {
   background: var(--featured-hover);
 }
 .is-featured-nudge {
   box-shadow: 0 0 0 2px var(--featured-edge);
-  border-radius: 8px;
+  border-radius: var(--button-radius, var(--control-radius));
 }

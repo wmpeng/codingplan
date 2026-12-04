@@ -55,6 +55,7 @@ test('四类页面的默认条件和重置快照保持各自口径，单位和�
     assert.equal(initial.planStatusOnly, view.planOnly, view.name);
     assert.equal(initial.mainlandRequired, false, view.name);
     assert.equal(initial.modelMatch, 'any');
+    assert.equal(initial.billingMode, view.name === 'plans' ? 'subscription' : 'all');
     assert.equal(initial.tokenUnit, 'B');
     reset.budgetCny = { max: 10 };
     reset.modelSlugs = ['custom'];
@@ -72,7 +73,6 @@ test('公开状态规范化保持兼容，控件快照保留空勾选并隔离�
     excludedPlanStatuses: ['restricted'],
     budgetCny: { max: 50 },
     monthlyTokenRange: { min: 100 },
-    requestRanges: { weekly: { max: 10 } },
   };
   const before = JSON.stringify(raw),
     copy = Filters.cloneControlState(raw);
@@ -85,7 +85,6 @@ test('公开状态规范化保持兼容，控件快照保留空勾选并隔离�
   copy.excludedPlanStatuses.length = 0;
   copy.budgetCny.max = 0;
   copy.monthlyTokenRange.min = 0;
-  copy.requestRanges.weekly.max = 0;
   assert.equal(JSON.stringify(raw), before);
   for (const platformSlugs of [null, [' a ', 'a', null]]) {
     const input = { platformSlugs };
@@ -105,7 +104,7 @@ test('每次更新重施页面限制，不能通过控制器打开不适用的�
       excludedPlanStatuses: ['restricted'],
       includeDiscontinued: true,
       planStatusOnly: !view.planOnly,
-      apiOnly: true,
+      billingMode: 'payg',
       harnessApiRequired: true,
       mainlandRequired: true,
     });
@@ -115,7 +114,7 @@ test('每次更新重施页面限制，不能通过控制器打开不适用的�
     assert.deepEqual(result.excludedPlatformStatuses, view.planOnly ? [] : ['restricted']);
     assert.deepEqual(result.excludedPlanStatuses, view.planOnly ? ['restricted'] : []);
     assert.equal(result.includeDiscontinued, !['home', 'platforms'].includes(view.name));
-    assert.equal(result.apiOnly, view.name !== 'plans');
+    assert.equal(result.billingMode, view.name === 'plans' ? 'subscription' : 'payg');
     assert.equal(result.harnessApiRequired, view.name === 'plans');
     assert.equal(result.mainlandRequired, view.name === 'platforms');
     assert.deepEqual(result.platformSlugs, view.name === 'platforms' ? null : ['p']);
@@ -164,7 +163,7 @@ test('价格页静态快照与浏览器默认初始态保持逐条一致', () =>
   context.featuredPlatformSlugs = preset.platformSlugs;
   const snapshot = Snapshots.pricingSelection(context, config);
   const browserDefault = Filters.createPricingDefaultState(context, config, 'yi');
-  const browserMatched = require('./model-comparison-core').cheapestServiceRows(
+  const browserMatched = require('./model-comparison-core').preferredServiceRows(
     Filters.filterPoints(snapshot.points, browserDefault, {
       context,
       usdToCnyRate: config.usdToCnyRate,

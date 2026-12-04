@@ -118,7 +118,39 @@
     }));
   }
   function presetTableOptions(options = {}) {
-    return { limit: 5, modelFilter: true, ...options };
+    return { limit: 5, modelFilter: true, download: true, dedupeServiceTiers: true, ...options };
+  }
+  function tableExportRows(groups) {
+    const Comparison = globalThis.ModelComparisonCore || require('./model-comparison-core.js');
+    const Numbers = globalThis.NumberDisplay || require('./number-display.js');
+    return groups.map((members) => {
+      const point = members[0];
+      const multiple = globalThis.EntityData.comparisonValueMultiple(point);
+      return {
+        platformSlug: point.platformSlug,
+        modelSlug: point.modelSlug,
+        platform: point.platformName || '—',
+        model: point.relationLabel || point.modelName || '—',
+        unitPrice: Comparison.formatUnitPrice(point.unitPriceCnyPerM, 'yi').split(' / ')[0],
+        multiple: multiple === null ? '—' : `${Numbers.amount(multiple)}×`,
+        plans: members.map((member) => ({
+          name: member.planName || (member.billingMode === 'payg' ? '按量 API' : '订阅'),
+          price:
+            member.billingMode === 'payg'
+              ? '按量'
+              : Comparison.formatSubscriptionMonthlyPrice(member, {
+                  includeConversion: false,
+                  includePeriod: false,
+                }),
+          quota:
+            member.billingMode === 'payg'
+              ? '—'
+              : member.monthlyTokenInM == null
+                ? '未知'
+                : Comparison.formatTokenAmount(member.monthlyTokenInM, 'yi'),
+        })),
+      };
+    });
   }
   function mountTables(host, preset, context, config, options = {}) {
     const Comparison = globalThis.ModelComparisonCore || require('./model-comparison-core.js');
@@ -166,9 +198,48 @@
         if (!open) button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       }
     }
-    host.addEventListener('click', (event) => {
+    host.addEventListener('click', async (event) => {
       const b = event.target.closest('button');
       if (!b) return;
+      if (b.hasAttribute('data-preset-export')) {
+        if (b.disabled) return;
+        const id = b.closest('[data-preset-id]').dataset.presetId;
+        const group = preset.groups.find((item) => item.id === id);
+        const groups = Comparison.buildPresetComparisonGroups(data, group, 'featured', {
+          ...tableOptions,
+          selectedModelSlugs: selectedModels[id],
+          platformSlugs: preset.platformSlugs,
+        });
+        b.disabled = true;
+        b.setAttribute('aria-busy', 'true');
+        try {
+          const blob = await globalThis.FeaturedTableExport.render({
+            title: `${group.title}套餐比价`,
+            date: config.header?.updateDate?.match(/\d{4}[.\/-]\d{2}[.\/-]\d{2}/)?.[0] || '',
+            priceBasis: globalThis.EntityData.displayPriceBasis(),
+            domain: 'codingplan.fyi',
+            rows: tableExportRows(groups),
+          });
+          const link = document.createElement('a');
+          const objectUrl = URL.createObjectURL(blob);
+          link.href = objectUrl;
+          link.download = `${group.title}套餐比价.png`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          globalThis.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+          globalThis.CodingPlanAnalytics?.track('image_export', {
+            area: 'featured_table',
+            group: id,
+          });
+        } catch {
+          globalThis.alert('图片保存失败，请重试。');
+        } finally {
+          b.disabled = false;
+          b.removeAttribute('aria-busy');
+        }
+        return;
+      }
       if (b.hasAttribute('data-preset-expand')) {
         const card = b.closest('[data-preset-id]'),
           open = b.getAttribute('aria-expanded') !== 'true';
@@ -227,6 +298,7 @@
     modelGroups,
     points,
     presetTableOptions,
+    tableExportRows,
     mountTables,
   };
 });

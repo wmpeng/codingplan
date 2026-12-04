@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/site-analytics.js?v=8c6bcee2ed" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
@@ -11,27 +12,27 @@
 <!-- ASSETS_HEAD_END -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？</title>
-  <meta name="description" content="11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。" />
+  <title>Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</title>
+  <meta name="description" content="基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。" />
   <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/google-ai/">
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Coding Plan" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/google-ai/" />
-  <meta property="og:title" content="Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？" />
-  <meta property="og:description" content="11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。" />
+  <meta property="og:title" content="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算" />
+  <meta property="og:description" content="基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。" />
   <meta property="article:published_time" content="2026-12-02" />
-  <meta property="article:modified_time" content="2026-12-02" />
+  <meta property="article:modified_time" content="2026-12-04" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？" />
-  <meta name="twitter:description" content="11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/#article", "url": "https://codingplan.fyi/articles/quota_tests/google-ai/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/"}, "headline": "Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？", "description": "11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-02"}</script>
+  <meta name="twitter:title" content="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算" />
+  <meta name="twitter:description" content="基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/#article", "url": "https://codingplan.fyi/articles/quota_tests/google-ai/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/"}, "headline": "Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算", "description": "基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-04"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
-<link rel="stylesheet" href="/styles/reading.css?v=1cd9fc5269">
-<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
-<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
+<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -88,13 +89,13 @@
     <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
       <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
       <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
-      <span aria-current="page" title="Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？">Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？</span>
+      <span aria-current="page" title="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算">Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</span>
     </nav>
     <div class="doc-layout">
       <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#pro-token">Pro 的五小时额度，各模型能处理多少 Token</a><ul>
-<li><a href="#ultra">周额度和 Ultra：另列推算参考</a></li>
+<li><a href="#proultra-token">Pro／Ultra 的五小时额度，各模型能处理多少 Token</a><ul>
+<li><a href="#pro">Pro周额度：另列窗口推算</a></li>
 </ul>
 </li>
 <li><a href="#_1">分项扣减与换算公式</a></li>
@@ -119,11 +120,11 @@
       <article class="doc">
 
         <p class="doc-kicker">额度实测</p>
-        <h1>Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？</h1>
+        <h1>Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</h1>
         <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#pro-token">Pro 的五小时额度，各模型能处理多少 Token</a><ul>
-<li><a href="#ultra">周额度和 Ultra：另列推算参考</a></li>
+<li><a href="#proultra-token">Pro／Ultra 的五小时额度，各模型能处理多少 Token</a><ul>
+<li><a href="#pro">Pro周额度：另列窗口推算</a></li>
 </ul>
 </li>
 <li><a href="#_1">分项扣减与换算公式</a></li>
@@ -145,67 +146,68 @@
 </ul>
 </div>
 </nav></details>
-        <div class="article-body"><p>2026年11月25日，我们用同一个 Google AI Pro 账号，通过 Antigravity 命令行工具（CLI）测了 Neon High、Carbon Medium 和 Hydrogen Low，共24笔请求。本文关心的是：输入、缓存和输出分别怎样消耗额度，以及这些扣减能换算成多少 Token。</p>
+        <div class="article-body"><p>2026年11月25日，我们用同一个 Google AI Pro 账号，通过 Antigravity 命令行工具（CLI）测了 Neon High、Carbon Medium 和 Hydrogen Low，共24笔请求。本文关心的是：输入、缓存和输出分别怎样消耗额度，以及这些扣减能换算成多少 Token。前面同时列出Pro、Ultra 5×与Ultra 20×的参考量，后文保留Pro原始测量；Ultra沿用Pro的5倍、20倍容量假设换算，没有直接实测。</p>
 <p><strong>能找到接近固定比例的扣减片段，但账户余额并不总按这套比例变化。</strong> 三组实验结束后都继续回读约35分钟，仍出现余额来回跳变，整批净下降也与公式不符。下面的 Token 数量因此是短区间扣减换算的参考值，不是耗尽完整窗口测出的容量。</p>
-<h2 id="pro-token">Pro 的五小时额度，各模型能处理多少 Token</h2>
+<h2 id="proultra-token">Pro／Ultra 的五小时额度，各模型能处理多少 Token</h2>
 <p>统一采用：输入占总 Token 的99.5%，其中95%命中缓存；输出占总 Token 的0.5%，包含思考。以五小时满额100%全部用于单一模型估算：</p>
 <div class="doc-table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>本次直接测试的模型</th>
-<th style="text-align: right;">Pro 五小时参考总量（百万 Token）</th>
+<th>模型／思考档位</th>
+<th style="text-align: right;">Pro五小时参考量</th>
+<th style="text-align: right;">Ultra 5×五小时（推算）</th>
+<th style="text-align: right;">Ultra 20×五小时（推算）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Gemini 4 Neon（High）</td>
 <td style="text-align: right;">82.0</td>
+<td style="text-align: right;">409.8</td>
+<td style="text-align: right;">1639.2</td>
 </tr>
 <tr>
 <td>Gemini 4 Carbon（Medium）</td>
 <td style="text-align: right;">41.0</td>
+<td style="text-align: right;">204.9</td>
+<td style="text-align: right;">819.6</td>
 </tr>
 <tr>
 <td>Gemini 4 Hydrogen（Low）</td>
 <td style="text-align: right;">163.9</td>
+<td style="text-align: right;">819.6</td>
+<td style="text-align: right;">3278.4</td>
 </tr>
 </tbody>
 </table></div>
+<p>单位为<strong>百万总Token</strong>。Pro列由本账号短区间扣减换算；Ultra两列额外假设同一模型、思考档位和负载下，五小时容量分别为Pro的5倍、20倍，按未舍入值计算后取一位小数。<strong>三列都不是耗尽整窗后测得的容量；Ultra的套餐倍率也没有在本轮得到验证。</strong> 这里的倍率只用于表内三款Gemini，不自动套给Claude等其他额度池。</p>
 <p><strong>95%缓存是比较条件，不是这24笔请求的平均缓存命中率。</strong> 这里的大头是反复读取的上下文，不能理解为能生成同样多的代码。缓存更少、输出更多时，可用总量都会下降。</p>
 <p>这三个模型使用同一份 Gemini 额度，每行都假设整份额度只用该模型，不能相加。余额同时有五小时和周两道限制：五小时还有剩余，也可能先碰到周限额；周额度充足，也不能一次突破五小时限制。</p>
-<h3 id="ultra">周额度和 Ultra：另列推算参考</h3>
-<p>下表沿用同一负载。Pro 周额度按五小时容量的4倍推算；Ultra 的五小时容量分别按 Pro 的5倍、20倍推算。</p>
+<h3 id="pro">Pro周额度：另列窗口推算</h3>
+<p>下表沿用同一负载，将Pro周额度按五小时容量的4倍推算。套餐之间的倍率与周／五小时之间的倍率是两件事，不能只凭其中一个推出另一个。</p>
 <div class="doc-table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>模型</th>
-<th style="text-align: right;">Pro 周参考量</th>
-<th style="text-align: right;">Ultra 5× 五小时参考量</th>
-<th style="text-align: right;">Ultra 20× 五小时参考量</th>
+<th style="text-align: right;">Pro周参考量（百万Token，推算）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Neon</td>
 <td style="text-align: right;">327.8</td>
-<td style="text-align: right;">409.8</td>
-<td style="text-align: right;">1639.2</td>
 </tr>
 <tr>
 <td>Carbon</td>
 <td style="text-align: right;">163.9</td>
-<td style="text-align: right;">204.9</td>
-<td style="text-align: right;">819.6</td>
 </tr>
 <tr>
 <td>Hydrogen</td>
 <td style="text-align: right;">655.7</td>
-<td style="text-align: right;">819.6</td>
-<td style="text-align: right;">3278.4</td>
 </tr>
 </tbody>
 </table></div>
-<p>单位为百万总 Token。<strong>Ultra 本轮没有直接测试；周4倍也不是稳定结算已经得到验证。</strong> 测试中确有五小时扣减约为周扣减4倍的片段，但同时存在持平、反向修正和不符合4倍的读数。因此，这张表用于比较量级，不保证实际账户能用到这些数量。Ultra 的周参考量若继续估算，也需要同时接受这两层假设。</p>
+<p><strong>周4倍并没有通过稳定结算验证。</strong> 测试中确有五小时扣减约为周扣减4倍的片段，但同时存在持平、反向修正和不符合4倍的读数。因此，两张表都用于比较量级，不保证实际账户能用到这些数量。Ultra的周参考量若继续估算，需要同时接受套餐倍率和窗口倍率这两层假设。<a href="https://antigravity.google/docs/plans" rel="noopener noreferrer">官方套餐说明</a>也提醒，额度会受任务复杂度和可用容量影响，并可能调整。</p>
 <p>套餐与使用条件可结合<a href="/platforms/google-ai/" rel="noopener noreferrer">Google AI / Antigravity 平台介绍</a>查看。</p>
 <h2 id="_1">分项扣减与换算公式</h2>
 <p>这里直接用<strong>每百万 Token 占五小时额度多少个百分点</strong>表示。余额从80%降到79%，就是下降1个百分点；不是把剩余80%再乘1%。</p>
@@ -1639,6 +1641,7 @@
 <h3 id="_8">结果适合估量级，不适合承诺完整窗口容量</h3>
 <p>本文只覆盖11月25日、单一 Pro 账号、三个指定型号及各自一个思考档位的24笔合成文本请求。没有耗尽完整五小时或周额度，没有直接测试 Ultra，也没有验证其他账号、其他入口和后续规则是否相同。免费档和其他未测模型不从这三款推定额度。</p>
 <p>周容量4倍的参考同时保留支持片段与不稳定反例；Ultra 的5倍、20倍则是额外外推。不同模型使用同一额度池，混用时还要把各模型的加权消耗放在一起考虑。</p>
+<p>因此，Pro与Ultra用户都可以用前表比较同条件下的模型消耗量级，但Ultra结果比Pro多一层套餐倍率假设。扩大套餐覆盖范围，不代表结算跳变已经解决，也不能将Pro观察到的缓存折扣直接称为Ultra实测结论。</p>
 <p>所有样本的缓存写入字段均为零，所以缓存写入系数未知。图片、多模态输入、工具带来的完整任务消耗也不在这次测量范围内。选模型仍要结合回答质量、重试和完成任务所需的总用量，不能只看一张高缓存 Token 表。</p></div>
         <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/google-ai/"><span>Google AI / Gemini / Antigravity</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>Google AI / Gemini / Antigravity 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=google-ai">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/news/20261127_gemini_models_subscriptions/">Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？<span aria-hidden="true"> →</span></a><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
       </article>

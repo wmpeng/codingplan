@@ -34,12 +34,8 @@
     const requireMatchingOffer = !!(
       current.budgetCny ||
       current.monthlyTokenRange ||
-      current.apiOnly ||
-      (current.modelMatch === 'all' && current.modelSlugs?.length) ||
-      Object.keys(current.requestRanges).length ||
-      current.imageInput ||
-      current.aaScoreMin !== null ||
-      current.deepSWEScoreMin !== null
+      current.billingMode !== 'all' ||
+      (current.modelMatch === 'all' && current.modelSlugs?.length)
     );
     const matched = options.featuredOnly
       ? platforms.filter((p) => featured.has(p.slug))

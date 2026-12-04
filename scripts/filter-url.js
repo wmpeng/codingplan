@@ -58,6 +58,8 @@
       const value = spec.parse(params.get(spec.param));
       if (value !== INVALID) result[key] = value;
     }
+    if (schema.billingMode && !Object.hasOwn(result, 'billingMode') && params.get('api') === '1')
+      result.billingMode = 'payg';
     if (schema.sort?.param === 'priorities' && !Object.hasOwn(result, 'sort')) {
       const legacy = params.get('order');
       if (['balanced', 'cost', 'quality', 'variety'].includes(legacy)) {
@@ -76,6 +78,7 @@
   function update(url, schema, values, remove = []) {
     const next = new URL(url);
     remove.forEach((key) => next.searchParams.delete(key));
+    if (schema.billingMode) next.searchParams.delete('api');
     for (const [key, spec] of Object.entries(schema)) {
       if (!Object.hasOwn(values, key)) continue;
       const value = values[key];
@@ -125,7 +128,7 @@
       modelMatch: choice('match', ['any', 'all'], 'any'),
       budgetCny: range('budget'),
       monthlyTokenRange: range('tokens'),
-      apiOnly: flag('api'),
+      billingMode: choice('billing', ['all', 'subscription', 'payg'], 'all'),
       harnessApiRequired: flag('harness'),
       usageEntry: choice('entry', ['any', 'codex', 'claude-code', 'third-party', 'program'], 'any'),
       sort: field(

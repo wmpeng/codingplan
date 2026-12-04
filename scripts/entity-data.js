@@ -477,6 +477,7 @@
         supportsHarnessApi: resolveHarnessApi(platform, plan),
         planStatus: plan.planStatus,
         actionUrl: plan.action || platform.action || null,
+        platformActionUrl: platform.action || null,
         originalMonthlyFee: billingMode === 'subscription' ? fee : undefined,
         regularMonthlyFee: billingMode === 'subscription' ? regularFee : undefined,
         originalCurrency:

@@ -126,10 +126,27 @@ body :is(#featuredPricing + .pricing-explorer, #featuredPricingSection + .select
   margin-top: 7px;
 }
 .section-heading > a,
+.section-heading > [data-open-guide],
 .home-section-heading > a {
   flex-shrink: 0;
   font-size: 14px;
   text-decoration: none;
+}
+.section-heading > [data-open-guide] {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent-primary);
+  line-height: inherit;
+}
+.section-heading > [data-open-guide]:enabled {
+  cursor: pointer;
+}
+.section-heading > [data-open-guide]:enabled:hover {
+  color: var(--accent-hover);
+}
+.section-heading > [data-open-guide]:disabled {
+  color: var(--text-secondary);
 }
 .section-heading > span {
   color: #64748b;
@@ -285,20 +302,12 @@ body.models-page .model-directory-table tbody th {
   background: var(--bg-secondary);
   white-space: normal;
 }
-.model-table-identity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 .model-table-identity > div {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
-}
-.model-table-identity .ui-pin-button {
-  flex-shrink: 0;
 }
 .model-table-name {
   color: var(--text-primary);
@@ -332,10 +341,14 @@ body.models-page .model-directory-table .model-table-platforms {
   text-align: center;
 }
 body.models-page .model-directory-table .model-table-actions a {
-  display: block;
+  display: flex;
+  align-items: center;
   width: fit-content;
+  min-height: var(--control-compact-height);
+  padding: 4px 0;
   color: var(--accent-primary);
-  line-height: 1.8;
+  font-size: var(--control-font-size);
+  line-height: var(--control-line-height);
 }
 .model-modality {
   color: #64748b;
@@ -359,9 +372,11 @@ body.models-page .model-directory-table .model-table-actions a {
 }
 .model-offers-link,
 .model-price-link {
-  display: block;
-  font-size: 12px;
-  line-height: 1.7;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-compact-height);
+  font-size: var(--control-font-size);
+  line-height: var(--control-line-height);
   margin-top: 5px;
   text-decoration: none;
 }
@@ -477,26 +492,12 @@ body .usage-preset-card .preset-total {
   font-variant-numeric: tabular-nums;
 }
 body .usage-preset-card .preset-expand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  --button-background: var(--bg-tertiary);
+  --button-color: var(--text-secondary);
   gap: 8px;
   width: max-content;
   max-width: 100%;
-  min-height: var(--control-compact-height);
   margin: 0;
-  padding: 5px 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  font: 400 13px/1.5 var(--font-ui);
-  cursor: pointer;
-  box-shadow: none;
-  transition:
-    background 0.16s,
-    border-color 0.16s,
-    color 0.16s;
 }
 body .usage-preset-card .preset-expand::after {
   content: '';
@@ -719,9 +720,9 @@ body .offer-card-refined .offer-models > .offer-quota-summary {
   background: transparent;
   border-radius: 0;
   color: var(--accent-primary);
-  font-size: 13px;
+  font-size: var(--control-font-size);
   font-weight: 500;
-  line-height: 1.6;
+  line-height: var(--control-line-height);
   cursor: pointer;
 }
 body .offer-card-refined .offer-models > .offer-quota-summary::before {
@@ -868,7 +869,8 @@ body .offer-card-refined .offer-reasons > summary {
   min-height: var(--control-compact-height);
   padding: 0;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--control-font-size);
+  line-height: var(--control-line-height);
   cursor: pointer;
 }
 body .offer-card-refined .offer-reasons ul {
@@ -892,7 +894,8 @@ body .offer-card-refined .offer-card-links .platform-guide-link {
   min-height: var(--control-compact-height);
   padding: 4px 0;
   color: var(--accent-primary);
-  font-size: 13px;
+  font-size: var(--control-font-size);
+  line-height: var(--control-line-height);
   text-decoration: none;
 }
 body .offer-card-refined .offer-card-links .platform-guide-link:hover {
@@ -902,7 +905,6 @@ body .offer-card-refined .offer-card-links .platform-guide-link:hover {
 }
 body .offer-card-refined .offer-buy-link {
   margin-left: auto;
-  --button-font-size: 13px;
 }
 body .offer-card-refined .offer-buy-link .link-icon {
   width: 13px;
@@ -1039,11 +1041,6 @@ body .offer-card-refined .offer-buy-link .link-icon {
 .model-browser-controls input,
 .model-browser-controls select {
   min-width: 0;
-  padding: 9px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background: #fff;
-  font: inherit;
 }
 .model-browser-controls input[type='search'] {
   width: min(280px, 100%);

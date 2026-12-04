@@ -5,6 +5,7 @@ const Detail = require('./platform-detail.js');
 const Offers = require('./offer-results.js');
 const Plans = require('./plan-table.js');
 const Prices = require('./model-comparison-core.js');
+const { fixtureContext } = require('./test-fixtures.cjs');
 
 test('平台详情提供真实站内链接，无介绍的平台回退到预选平台目录', () => {
   assert.match(Platforms.buildPlatformDetailLinkHtml('minimax'), /href="\/platforms\/minimax\/"/);
@@ -16,7 +17,12 @@ test('平台详情提供真实站内链接，无介绍的平台回退到预选�
 });
 
 test('推荐卡与比较表提供平台详情，套餐购买入口保持独立', () => {
-  const platform = { slug: 'minimax', name: 'MiniMax', platformStatus: 'open' };
+  const platform = {
+    slug: 'minimax',
+    name: 'MiniMax',
+    platformStatus: 'open',
+    action: 'https://example.com/platform',
+  };
   const plan = {
     slug: 'standard',
     name: '标准',
@@ -35,6 +41,7 @@ test('推荐卡与比较表提供平台详情，套餐购买入口保持独立',
     planName: plan.name,
     modelSlug: 'model',
     actionUrl: plan.action,
+    platformActionUrl: platform.action,
     unitPriceCnyPerM: 1,
     monthlyTokenInM: 20,
   };
@@ -50,7 +57,11 @@ test('推荐卡与比较表提供平台详情，套餐购买入口保持独立',
       pinned: new Set(),
       effectiveState: { tokenUnit: 'yi' },
     },
-    {}
+    fixtureContext(
+      { schemaVersion: 1, platforms: [platform] },
+      { plans: [plan] },
+      { schemaVersion: 1, models: [] }
+    )
   );
   const price = Prices.comparisonTableRowHtml(point, 'yi', { compactIdentity: true });
   for (const html of [card, row, price]) {
@@ -61,7 +72,9 @@ test('推荐卡与比较表提供平台详情，套餐购买入口保持独立',
   assert.match(card, />平台介绍 →<\/a>/);
   for (const html of [row, price]) {
     assert.match(html, /href="\/platforms\/minimax\/" data-platform-detail="minimax"/);
-    assert.match(html, />(?:<strong>)?MiniMax(?:<\/strong>)?<\/a>/);
+    assert.match(html, /href="https:\/\/example.com\/platform" target="_blank"/);
+    assert.match(html.replace(/<[^>]*>/g, ''), /MiniMax/);
+    assert.match(html, /class="ui-icon-button platform-table-detail"/);
     assert.doesNotMatch(html, />平台介绍 →<\/a>/);
   }
   const featured = Prices.presetComparisonTableHtml(

@@ -12,6 +12,18 @@ body
     .back-home-btn,
     .platform-detail-action,
     .platform-detail-jump-plans,
+    :where(.usage-preset-card) .preset-model-filters button,
+    :where(.usage-preset-card) .preset-expand,
+    .usage-legend-item,
+    .usage-legend-toggle,
+    .guide-quota-plan-toggle,
+    .guide-usage-details > summary,
+    .updates-jumps a,
+    .budget-range-clear,
+    .directory-featured-nudge-action,
+    .articles-chip,
+    .community-invite-link,
+    .community-join,
     :where(#purchaseGuide) button
   ) {
   display: inline-flex;
@@ -19,12 +31,13 @@ body
   justify-content: center;
   gap: 8px;
   min-height: var(--button-height, var(--control-height));
-  padding: var(--button-padding, 8px 14px);
-  border: 1px solid var(--border-color);
-  border-radius: var(--button-radius, var(--radius-md));
+  padding: var(--button-padding, var(--control-padding));
+  border: 1px solid var(--button-border-color, var(--border-color));
+  border-radius: var(--button-radius, var(--control-radius));
   background: var(--button-background, var(--bg-secondary));
   color: var(--button-color, var(--text-primary));
-  font: 400 var(--button-font-size, 14px)/1.5 var(--font-ui);
+  font: var(--button-font-weight, 400)
+    var(--button-font-size, var(--control-font-size))/var(--control-line-height) var(--font-ui);
   text-decoration: none;
   box-shadow: none;
   cursor: pointer;
@@ -45,6 +58,18 @@ body
     .back-home-btn,
     .platform-detail-action,
     .platform-detail-jump-plans,
+    :where(.usage-preset-card) .preset-model-filters button,
+    :where(.usage-preset-card) .preset-expand,
+    .usage-legend-item,
+    .usage-legend-toggle,
+    .guide-quota-plan-toggle,
+    .guide-usage-details > summary,
+    .updates-jumps a,
+    .budget-range-clear,
+    .directory-featured-nudge-action,
+    .articles-chip,
+    .community-invite-link,
+    .community-join,
     :where(#purchaseGuide) button
   ):hover {
   background: var(--button-hover, var(--bg-tertiary));
@@ -59,6 +84,7 @@ body
     .tool-button.primary,
     .filter-state-btn.primary,
     .guide-button:not(.secondary),
+    .community-join,
     :where(#purchaseGuide) .guide-primary
   ) {
   color: white;
@@ -71,6 +97,7 @@ body
     .tool-button.primary,
     .filter-state-btn.primary,
     .guide-button:not(.secondary),
+    .community-join,
     :where(#purchaseGuide) .guide-primary
   ):hover {
   color: white;
@@ -83,13 +110,12 @@ body :is(button, .tool-button):disabled {
 }
 body :is(input[type='search'], input[type='text'], input[type='number'], select, textarea) {
   min-height: var(--control-height);
-  padding: 8px 12px;
+  padding: var(--control-padding);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: var(--control-radius);
   background-color: var(--bg-secondary);
   color: var(--text-primary);
-  font-size: 14px;
-  line-height: 1.5;
+  font: 400 var(--control-font-size)/var(--control-line-height) var(--font-ui);
   box-shadow: none;
 }
 body select,
@@ -103,8 +129,8 @@ body:is(.homepage-unified-active, .tool-unified-active) .filter-choice select {
   background-position: right 10px center;
   background-size: 16px;
   min-height: var(--control-height);
-  border-radius: var(--radius-md);
-  font-size: 14px;
+  border-radius: var(--control-radius);
+  font-size: var(--control-font-size);
 }
 body :is(input, textarea)::placeholder {
   color: var(--text-secondary);
@@ -223,16 +249,20 @@ body
 }
 
 /* 图标按钮与信息标签分开：共用图形、状态和命中区，页面只安排位置。 */
-body .ui-icon-button {
+body :is(.ui-icon-button, .settings-btn) {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
   width: var(--control-icon-size);
   height: var(--control-icon-size);
+  min-width: var(--control-icon-size);
+  min-height: var(--control-icon-size);
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border: 0;
+  border-radius: var(--control-icon-radius);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
@@ -241,26 +271,174 @@ body .ui-icon-button {
     border-color 0.15s,
     color 0.15s;
 }
+/* 可见外框与点击区域分离，所有可见状态都画在同一层。 */
+body :is(.ui-icon-button, .settings-btn)::before {
+  content: '';
+  position: absolute;
+  inset: var(--control-icon-inset);
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: var(--control-icon-radius);
+  background: transparent;
+  pointer-events: none;
+}
 body .ui-icon-button svg {
   width: 16px;
   height: 16px;
   pointer-events: none;
 }
-body .ui-icon-button:hover {
-  background: var(--bg-tertiary);
+/* Table names open the platform; the separate small corners open its details. */
+:is(#plansPage, #pricingPage) {
+  --table-platform-width: 200px;
+  --table-pin-gap: 4px;
+}
+@media (max-width: 1100px) {
+  :is(#plansPage, #pricingPage) {
+    --table-platform-width: 180px;
+  }
+}
+@media (max-width: 650px) {
+  :is(#plansPage, #pricingPage) {
+    --table-platform-width: 140px;
+  }
+  body.tool-page
+    :is(#plansPage .tool-table, #pricingPage .usage-data-table)
+    > :is(thead, tbody)
+    > tr
+    > .table-pin-cell {
+    --table-pin-inset: 0px;
+    padding-inline-end: 0;
+  }
+}
+@media (max-width: 360px) {
+  :is(#plansPage, #pricingPage) {
+    --table-platform-width: 128px;
+  }
+}
+.platform-table-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+:is(#plansPage, #pricingPage) .platform-table-links > a:first-child {
+  display: block;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.platform-table-links .platform-table-name-tail {
+  font: inherit;
+  white-space: nowrap;
+}
+.platform-table-name-tail .link-icon {
+  display: inline-block;
+  margin-left: 3px;
+}
+body .platform-table-detail {
+  --control-icon-size: 28px;
+  --control-icon-visual-size: 28px;
+  --control-icon-inset: calc((var(--control-icon-size) - var(--control-icon-visual-size)) / 2);
+  height: 32px;
+  min-height: 32px;
+}
+body .platform-table-detail svg {
+  width: 11px;
+  height: 11px;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  body .platform-table-detail {
+    --control-icon-size: 40px;
+    --control-icon-visual-size: 32px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .platform-table-name-tail .link-icon {
+    margin-left: 2px;
+  }
+}
+body :is(.ui-icon-button, .settings-btn):hover {
+  background: transparent;
   color: var(--text-primary);
 }
-body .ui-icon-button[aria-pressed='true'] {
-  background: var(--accent-soft);
+body :is(.ui-icon-button, .settings-btn):hover::before {
+  background: var(--bg-tertiary);
+}
+body :is(.ui-icon-button[aria-pressed='true'], .settings-btn.active) {
+  background: transparent;
+  border-color: transparent;
   color: var(--accent-primary);
 }
-body .ui-icon-button--outlined {
+body :is(.ui-icon-button[aria-pressed='true'], .settings-btn.active)::before {
+  background: var(--accent-soft);
+}
+body .ui-icon-button--outlined::before {
   border-color: var(--border-color);
   background: var(--bg-secondary);
+}
+/* A close-fitting frame keeps the icon compact without shrinking its hit area. */
+body .ui-icon-button--soft {
+  color: #626f80;
+}
+body .ui-icon-button--soft::before {
+  border: 1px solid #e9ecf0;
+  background: #fff;
+  pointer-events: none;
+}
+body .ui-icon-button--soft svg {
+  width: 19px;
+  height: 19px;
+}
+body .ui-icon-button--soft:hover {
+  background: transparent;
+  color: #3d597c;
+}
+body .ui-icon-button--soft:hover::before {
+  border-color: #d4dbe4;
+  background: #f3f6fa;
+}
+body :is(.ui-icon-button, .settings-btn):focus-visible {
+  outline: none;
+}
+body :is(.ui-icon-button, .settings-btn):focus-visible::before {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 body .ui-pin-button {
   position: relative;
   z-index: 2;
+}
+/* Keep names and headings aligned; pins sit in the leading gutter. */
+body.tool-page
+  :is(#plansPage .tool-table, #pricingPage .usage-data-table, .model-directory-table)
+  > :is(thead, tbody)
+  > tr
+  > .table-pin-cell {
+  padding-inline-start: calc(
+    var(--table-pin-inset, 10px) + var(--control-icon-size) + var(--table-pin-gap, 6px)
+  );
+}
+.table-pin-identity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-icon-size);
+}
+.table-pin-identity > div {
+  min-width: 0;
+}
+body .table-pin-identity > .ui-pin-button {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--table-pin-gap, 6px));
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media (max-width: 650px) {
+  .table-pin-cell {
+    --table-pin-inset: 6px;
+  }
 }
 body .plan-open-link {
   display: inline-flex;
@@ -274,7 +452,7 @@ body :is(.platform-guide-link, .platform-card-hint) {
 }
 
 @media (max-width: 800px), (pointer: coarse) {
-  body :is(.community-dialog-close, .community-float-dismiss) {
+  body .community-float-dismiss {
     min-width: 44px;
     min-height: 44px;
   }
@@ -360,7 +538,7 @@ body
   box-sizing: border-box;
   min-height: var(--control-height);
   padding: 0 6px 0 8px;
-  border-radius: 8px;
+  border-radius: var(--control-radius);
   background: transparent;
   color: var(--text-secondary);
   font-size: 13px;
@@ -453,12 +631,12 @@ body .filter-picker > summary {
   box-sizing: border-box;
   width: 100%;
   min-height: var(--control-height);
-  padding: 8px 12px;
+  padding: var(--control-padding);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--control-radius);
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font: 400 13px/1.5 var(--font-ui);
+  font: 400 var(--control-font-size)/var(--control-line-height) var(--font-ui);
   list-style: none;
   cursor: pointer;
   transition:
@@ -550,7 +728,7 @@ body .guide-select .single-select-picker {
 }
 
 /* 分段选择：按钮本身占满命中区，内嵌底色不再增加整组高度。 */
-body :is(.usage-segments, .model-preset-segments, .settings-unit-options) {
+body :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options) {
   --segment-background: var(--bg-tertiary);
   --segment-color: var(--text-secondary);
   --segment-selected: var(--bg-secondary);
@@ -558,6 +736,8 @@ body :is(.usage-segments, .model-preset-segments, .settings-unit-options) {
   --segment-border: var(--border-color);
   --segment-height: var(--control-height);
   --segment-padding: 12px;
+  --segment-radius: var(--control-radius);
+  --segment-inset: 4px;
   display: inline-flex;
   align-items: center;
   gap: 0;
@@ -565,11 +745,13 @@ body :is(.usage-segments, .model-preset-segments, .settings-unit-options) {
   min-height: var(--segment-height);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--segment-radius);
   background: var(--segment-background);
   box-shadow: inset 0 0 0 1px var(--segment-border);
 }
-body :is(.usage-segments, .model-preset-segments, .settings-unit-options) > button {
+body
+  :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options)
+  > button {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -581,40 +763,44 @@ body :is(.usage-segments, .model-preset-segments, .settings-unit-options) > butt
   margin: 0;
   padding: 4px var(--segment-padding);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--segment-radius);
   background: transparent;
   color: var(--segment-color);
-  font: 400 13px/1.5 var(--font-ui);
+  font: 400 var(--control-font-size)/var(--control-line-height) var(--font-ui);
   white-space: nowrap;
   cursor: pointer;
   box-shadow: none;
 }
-body :is(.usage-segments, .model-preset-segments, .settings-unit-options) > button::before {
+body
+  :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options)
+  > button::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 4px;
-  border-radius: 5px;
+  inset: var(--segment-inset);
+  border-radius: max(0px, calc(var(--segment-radius) - var(--segment-inset)));
   pointer-events: none;
 }
 body
-  :is(.usage-segments, .model-preset-segments, .settings-unit-options)
+  :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options)
   > button:hover:not(:disabled)::before {
   background: var(--segment-selected);
 }
 body
-  :is(.usage-segments, .model-preset-segments, .settings-unit-options)
+  :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options)
   > :is(.is-active, [aria-pressed='true']) {
   color: var(--segment-selected-color);
   font-weight: 600;
 }
 body
-  :is(.usage-segments, .model-preset-segments, .settings-unit-options)
+  :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options)
   > :is(.is-active, [aria-pressed='true'])::before {
   background: var(--segment-selected);
   box-shadow: var(--shadow-sm);
 }
-body :is(.usage-segments, .model-preset-segments, .settings-unit-options) > button:focus-visible {
+body
+  :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options)
+  > button:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: -2px;
 }
@@ -644,11 +830,11 @@ body :is(.usage-color-control, .usage-benchmark-control, .usage-scale-control) {
   max-width: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--control-radius);
   background: var(--bg-secondary);
   box-shadow: inset 0 0 0 1px var(--border-color);
   color: var(--text-secondary);
-  font: 400 13px/1.5 var(--font-ui);
+  font: 400 var(--control-font-size)/var(--control-line-height) var(--font-ui);
 }
 body :is(.usage-color-control, .usage-benchmark-control, .usage-scale-control) > span {
   padding: 0 12px;
@@ -684,11 +870,27 @@ body .model-image-input-select {
   --button-color: var(--text-secondary);
 }
 body :is(.filter-picker-tools, .model-preset-error, .model-match-confirm),
-body .model-image-input-select {
+body
+  :is(
+    .model-image-input-select,
+    :where(.usage-preset-card) .preset-model-filters button,
+    :where(.usage-preset-card) .preset-expand,
+    .usage-legend-item,
+    .usage-legend-toggle,
+    .guide-quota-plan-toggle,
+    .guide-usage-details > summary,
+    .updates-jumps a,
+    .budget-range-clear,
+    .directory-featured-nudge-action,
+    .price-pagination button,
+    .price-chart-actions button,
+    .articles-chip,
+    :where(.pc-board, .pc-toast) .tool-button
+  ) {
   --button-height: var(--control-compact-height);
-  --button-radius: var(--radius-sm);
-  --button-font-size: 13px;
-  --button-padding: 4px 12px;
+  --button-radius: var(--control-compact-radius);
+  --button-font-size: var(--control-font-size);
+  --button-padding: var(--control-compact-padding);
 }
 body :is(.filter-picker-tools, .model-preset-error, .model-match-confirm) button,
 body .model-image-input-select {
@@ -696,6 +898,7 @@ body .model-image-input-select {
 }
 body [data-picker] .model-preset-segments {
   --segment-height: var(--control-compact-height);
+  --segment-radius: var(--control-compact-radius);
 }
 /* 同级布尔条件共用外框，内部继续保留开关/复选框的原语义。 */
 body
@@ -712,10 +915,10 @@ body
   min-height: var(--control-height);
   padding: 0 12px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: var(--control-radius);
   background: var(--bg-secondary);
   color: var(--text-primary);
-  font: 400 13px/1.5 var(--font-ui);
+  font: 400 var(--control-font-size)/var(--control-line-height) var(--font-ui);
   cursor: pointer;
 }
 body
@@ -739,10 +942,4 @@ body
   min-height: var(--control-compact-height);
   display: flex;
   align-items: center;
-}
-
-@media (max-width: 650px) {
-  body .filter-picker > summary {
-    padding-inline: 9px;
-  }
 }

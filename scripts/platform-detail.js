@@ -581,7 +581,7 @@
         overlay.addEventListener('click', onOverlayClick);
         if (closeBtn) {
           closeBtn.innerHTML = UI.collapseIcon;
-          closeBtn.classList.add('ui-icon-button', 'ui-icon-button--outlined');
+          closeBtn.classList.add('ui-icon-button', 'ui-icon-button--soft');
           closeBtn.addEventListener('click', () => close());
         }
         closeBound = true;

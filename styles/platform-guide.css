@@ -23,10 +23,12 @@ html:has(body.platform-guide) {
 .guide-model-controls {
   gap: 10px;
 }
-.guide-model-controls input[type='search'] {
+body .guide-model-controls input[type='search'] {
   flex: 1 1 160px;
   min-width: 0;
   max-width: 280px;
+  font-size: var(--control-font-size);
+  line-height: var(--control-line-height);
 }
 body .guide-model-controls .tool-button[aria-pressed='true'] {
   background: var(--accent-soft, #edf3fc);
@@ -632,16 +634,9 @@ body
   margin: 14px 0;
 }
 .guide-usage-details > summary {
+  --button-background: var(--bg-tertiary);
+  --button-color: var(--text-secondary);
   width: fit-content;
-  min-height: var(--control-compact-height);
-  padding: 5px 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-size: 13px;
-  line-height: 1.6;
 }
 .guide-usage-details > summary:hover {
   background: color-mix(in srgb, var(--bg-tertiary), var(--border-color) 35%);
@@ -1080,23 +1075,9 @@ body
   gap: 8px;
 }
 .guide-quota-plan-toggle {
-  display: inline-flex;
-  align-items: center;
+  --button-background: var(--bg-tertiary);
+  --button-color: var(--text-secondary);
   gap: 6px;
-  min-height: var(--control-compact-height);
-  padding: 4px 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 7px;
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.5;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    color 0.15s,
-    opacity 0.15s;
 }
 .guide-quota-plan-toggle[aria-pressed='true'] {
   background: var(--bg-secondary);

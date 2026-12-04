@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/site-analytics.js?v=8c6bcee2ed" defer></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/article-toc.js?v=6437675c73" defer></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算</title>
+  <meta name="description" content="基于Lite的13个模型入口、52次请求，列出方舟Coding Plan的Lite／Pro五小时、周、月参考用量；Pro按Lite的5倍推算。公开分项扣量和逐笔数据，保留缓存未知与未逐档复测的限制。" />
+  <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/bytedance-ark/">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Coding Plan" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/bytedance-ark/" />
+  <meta property="og:title" content="字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算" />
+  <meta property="og:description" content="基于Lite的13个模型入口、52次请求，列出方舟Coding Plan的Lite／Pro五小时、周、月参考用量；Pro按Lite的5倍推算。公开分项扣量和逐笔数据，保留缓存未知与未逐档复测的限制。" />
+  <meta property="article:published_time" content="2026-12-04" />
+  <meta property="article:modified_time" content="2026-12-04" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算" />
+  <meta name="twitter:description" content="基于Lite的13个模型入口、52次请求，列出方舟Coding Plan的Lite／Pro五小时、周、月参考用量；Pro按Lite的5倍推算。公开分项扣量和逐笔数据，保留缓存未知与未逐档复测的限制。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/#article", "url": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/"}, "headline": "字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算", "description": "基于Lite的13个模型入口、52次请求，列出方舟Coding Plan的Lite／Pro五小时、周、月参考用量；Pro按Lite的5倍推算。公开分项扣量和逐笔数据，保留缓存未知与未逐档复测的限制。", "inLanguage": "zh-CN", "datePublished": "2026-12-04", "dateModified": "2026-12-04"}</script>
+  <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
+<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="article-page">
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/" aria-current="page">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="doc-wrap">
+    <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
+      <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
+      <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
+      <span aria-current="page" title="字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算">字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算</span>
+    </nav>
+    <div class="doc-layout">
+      <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#litepro-token">Lite／Pro各模型能用多少 Token</a></li>
+<li><a href="#_1">普通输入、缓存与输出怎样扣量</a><ul>
+<li><a href="#_2">额度怎样换算</a></li>
+</ul>
+</li>
+<li><a href="#_3">测试方法与逐笔数据</a><ul>
+<li><a href="#_4">每个入口怎样测</a></li>
+<li><a href="#52">主实验52笔请求</a></li>
+<li><a href="#_5">同会话补试测到了什么</a></li>
+</ul>
+</li>
+<li><a href="#_6">这次实测有哪些发现</a><ul>
+<li><a href="#_7">命中缓存，不一定更省套餐额度</a></li>
+<li><a href="#_8">有些模型与此前参考用量差得不少</a></li>
+<li><a href="#agentcoding">Agent官方比例不能直接套给Coding</a></li>
+<li><a href="#_9">一次额度查询还不足以确认结算</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></aside>
+      <article class="doc">
+
+        <p class="doc-kicker">额度实测</p>
+        <h1>字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算</h1>
+        <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#litepro-token">Lite／Pro各模型能用多少 Token</a></li>
+<li><a href="#_1">普通输入、缓存与输出怎样扣量</a><ul>
+<li><a href="#_2">额度怎样换算</a></li>
+</ul>
+</li>
+<li><a href="#_3">测试方法与逐笔数据</a><ul>
+<li><a href="#_4">每个入口怎样测</a></li>
+<li><a href="#52">主实验52笔请求</a></li>
+<li><a href="#_5">同会话补试测到了什么</a></li>
+</ul>
+</li>
+<li><a href="#_6">这次实测有哪些发现</a><ul>
+<li><a href="#_7">命中缓存，不一定更省套餐额度</a></li>
+<li><a href="#_8">有些模型与此前参考用量差得不少</a></li>
+<li><a href="#agentcoding">Agent官方比例不能直接套给Coding</a></li>
+<li><a href="#_9">一次额度查询还不足以确认结算</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></details>
+        <div class="article-body"><p>2026年12月4日，本站对方舟 Coding Plan Lite 的13个模型入口进行了52次请求测试，拆开普通输入、缓存读取和输出，观察它们怎样扣减五小时、每周和每月额度。</p>
+<p>本次短上下文样本中，DeepSeek V4 Flash 的五小时参考总量仍约为4000万 Token；Kimi K3.1 Pro 约为800万，DeepSeek V4 Pro、Kimi K2.8 Preview和GLM 5.3各约364万。<strong>9个完成独立验证的入口，三类 Token 的扣量倍率基本相同，没有观察到缓存命中带来额度折扣。</strong> 另外4个入口的缓存证据不足，下面单独保留未知或验证限制。</p>
+<p>上面的数量对应Lite。按<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh" rel="noopener noreferrer">官方套餐说明</a>，Pro为Lite的5倍用量；下面同时列出两档参考量，方便按自己的套餐查看。<strong>Lite基于本次实测折算，Pro按5倍推算，没有逐项复测Pro。</strong></p>
+<h2 id="litepro-token">Lite／Pro各模型能用多少 Token</h2>
+<p>下表单位为<strong>百万总 Token</strong>，包含普通输入、缓存读取和输出，不是能生成的代码量。主实验每次约7K—10K输入，短输入长输出轮约1.6K总 Token；表格采用与实测接近的简洁倍率折算，没有把整个额度池实际耗尽。Pro的五小时、周、月分别按Lite对应窗口的5倍换算，使用未舍入值计算后再取两位小数。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型／入口</th>
+<th style="text-align: right;">Lite五小时</th>
+<th style="text-align: right;">Lite每周</th>
+<th style="text-align: right;">Lite每月</th>
+<th style="text-align: right;">Pro五小时（推算）</th>
+<th style="text-align: right;">Pro每周（推算）</th>
+<th style="text-align: right;">Pro每月（推算）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek V4 Flash</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Lite</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.0 Mini</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">6000</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">19.05</td>
+<td style="text-align: right;">142.86</td>
+<td style="text-align: right;">285.71</td>
+<td style="text-align: right;">95.24</td>
+<td style="text-align: right;">714.29</td>
+<td style="text-align: right;">1428.57</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Economy</td>
+<td style="text-align: right;">16.67</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">83.33</td>
+<td style="text-align: right;">625</td>
+<td style="text-align: right;">1250</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Pro</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">600</td>
+</tr>
+<tr>
+<td>Doubao Seed Evolving</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">750</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">600</td>
+</tr>
+<tr>
+<td>Kimi K2.8 Preview</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">27.27</td>
+<td style="text-align: right;">54.55</td>
+<td style="text-align: right;">18.18</td>
+<td style="text-align: right;">136.36</td>
+<td style="text-align: right;">272.73</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">27.27</td>
+<td style="text-align: right;">54.55</td>
+<td style="text-align: right;">18.18</td>
+<td style="text-align: right;">136.36</td>
+<td style="text-align: right;">272.73</td>
+</tr>
+<tr>
+<td>GLM 5.3</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">27.27</td>
+<td style="text-align: right;">54.55</td>
+<td style="text-align: right;">18.18</td>
+<td style="text-align: right;">136.36</td>
+<td style="text-align: right;">272.73</td>
+</tr>
+<tr>
+<td>GLM 5.4</td>
+<td style="text-align: right;">4.55</td>
+<td style="text-align: right;">34.09</td>
+<td style="text-align: right;">68.18</td>
+<td style="text-align: right;">22.73</td>
+<td style="text-align: right;">170.45</td>
+<td style="text-align: right;">340.91</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每行假设额度全部用于该模型，各行不能相加。</strong> 五小时、周、月是同时约束使用的三个窗口，不能理解成三份额外可领取的额度。模型混用时，剩余量取决于实际组合。</p>
+<p>已完成三项独立验证的9个入口，本批观察到的三类 Token 系数相同，因此表格不需要额外假设95%缓存命中。<strong>Lite、Mini的缓存系数未知，表内采用未缓存输入与输出的系数；Seed Pro、Evolving的缓存仅有一个命中样本，涉及高缓存负载时应保留额外不确定性。</strong></p>
+<p>Pro推算以同一模型、同一扣量规则和相同使用条件为前提，沿用Lite样本的缓存未知项与验证限制；没有将Pro的缓存折扣或分项系数视为已实测。大项目长上下文、跨时段使用、活动调整和底层模型更新后，不能保证仍有相同可用量。套餐与接入条件可结合<a href="/platforms/bytedance-ark/" rel="noopener noreferrer">字节方舟 Coding Plan介绍</a>查看。</p>
+<h2 id="_1">普通输入、缓存与输出怎样扣量</h2>
+<p>为方便比较，下面把DeepSeek V4 Flash的扣量定为1。<strong>倍率越大，相同 Token 占用的额度越多。</strong> 这是本账户实验反推的相对扣量，不是官方AFP积分，也不是普通方舟按量API单价。</p>
+<p>输出列包含原生输出字段中已经计入的思考 Token。本次把“输出与思考同价”作为拟合前提，没有再拆成第四项独立测量；也没有把思考重复加到总输出上。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型／入口</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出及思考</th>
+<th>验证情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek V4 Flash</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>三项独立验证通过</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Lite</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">未知</td>
+<td style="text-align: right;">1</td>
+<td>输入、输出验证通过；未命中缓存</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.0 Mini</td>
+<td style="text-align: right;">约0.5</td>
+<td style="text-align: right;">未知</td>
+<td style="text-align: right;">约0.5</td>
+<td>输入、输出验证通过；未命中缓存</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>三项独立验证通过，含思考样本</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">约2.1</td>
+<td style="text-align: right;">约2.1</td>
+<td style="text-align: right;">约2.1</td>
+<td>三项独立验证通过</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Economy</td>
+<td style="text-align: right;">约2.4</td>
+<td style="text-align: right;">约2.4</td>
+<td style="text-align: right;">约2.4</td>
+<td>三项独立验证通过</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Pro</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">约5</td>
+<td style="text-align: right;">5</td>
+<td>缓存仅一条命中样本，无独立验证</td>
+</tr>
+<tr>
+<td>Doubao Seed Evolving</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">约4</td>
+<td style="text-align: right;">4</td>
+<td>缓存仅一条命中样本，无独立验证</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>三项独立验证通过</td>
+</tr>
+<tr>
+<td>Kimi K2.8 Preview</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td>三项独立验证通过</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td>三项独立验证通过</td>
+</tr>
+<tr>
+<td>GLM 5.3</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td>三项独立验证通过，含思考样本</td>
+</tr>
+<tr>
+<td>GLM 5.4</td>
+<td style="text-align: right;">约8.8</td>
+<td style="text-align: right;">约8.8</td>
+<td style="text-align: right;">约8.8</td>
+<td>三项独立验证通过，含思考样本</td>
+</tr>
+</tbody>
+</table></div>
+<p>原始拟合值会有小幅浮点和取整误差。例如V4.1标准版三项分别约为2.0999、2.0999、2.0990，Economy约为2.3998、2.3998、2.3994。表中用2.1和2.4表达其量级；这些小数差异不足以证明输出享有额外折扣。</p>
+<h3 id="_2">额度怎样换算</h3>
+<p>先用DeepSeek V4 Flash核对尺度。额外的一次13,867 Token小样本，使正确账户的五小时、周、月用量分别增加0.0346675、0.004622333333333335、0.0023111666666666667个百分点，反推容量接近40M、300M、600M，与历史基准一致。</p>
+<p>设本次要估算的三类 Token 数分别为I、K、O，相对倍率为a、b、c：</p>
+<pre><code class="language-text">本次占用的基准额度Token ≈ I×a + K×b + O×c
+五小时扣减（百分点）≈ 基准额度Token ÷ 400,000
+周扣减（百分点）≈ 基准额度Token ÷ 3,000,000
+月扣减（百分点）≈ 基准额度Token ÷ 6,000,000
+
+当三类倍率都近似为r：
+五小时参考量 ≈ 40 ÷ r 百万Token
+每周参考量 ≈ 300 ÷ r 百万Token
+每月参考量 ≈ 600 ÷ r 百万Token
+
+Pro同一窗口参考量 ≈ Lite同一窗口未舍入参考量 × 5
+</code></pre>
+<p>例如Kimi K3.1 Pro的r约为5，Lite得到8M／60M／120M；同条件下Pro推算为40M／300M／600M。缓存未知时不能默认b等于a；上面的两系数模型参考量只覆盖已测的未缓存输入与输出。</p>
+<h2 id="_3">测试方法与逐笔数据</h2>
+<h3 id="_4">每个入口怎样测</h3>
+<p>主实验使用Lite账户，在Coding专用端点固定模型名称，直接发送合成请求，以便保留完整请求和原始响应；测试入口与日常编程工具的实际请求可能不同。每个入口最多四次成功请求，按顺序执行，上一轮结算后才开始下一轮：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>请求构成</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>较长的新输入、极短输出</td>
+<td>测普通输入，预热缓存</td>
+</tr>
+<tr>
+<td>2</td>
+<td>完整重复第一轮请求</td>
+<td>尝试取得缓存对照</td>
+</tr>
+<tr>
+<td>3</td>
+<td>短输入、长输出</td>
+<td>拉开输入与输出比例</td>
+</tr>
+<tr>
+<td>4</td>
+<td>复用长前缀、中等输出</td>
+<td>检查前三轮预测是否吻合</td>
+</tr>
+</tbody>
+</table></div>
+<p>Token取原生响应，额度取控制台三个窗口的完整小数百分比。五小时窗口没有跨重置；每次差值按三个容量还原后，应得到同一笔基准额度消耗。</p>
+<p>9个入口的前三轮足以解出三个系数，第四轮用于独立验证，绝对误差最大约1.52个基准额度Token，接近本批观察到的取整尺度。Lite、Mini始终没有缓存输入，只拟合输入与输出，再用第四轮验证。Seed Pro、Evolving到第四轮才首次命中缓存，因此改用第1、3、4轮识别系数，<strong>第四轮不能再充当缓存系数的独立验证</strong>。</p>
+<p>主实验请求关闭思考；GLM 5.3 Flash和GLM 5.3拒绝了这个参数，改用默认思考。GLM 5.4也采用默认思考。两次参数拒绝未观察到额度增加，不计入52次成功样本。响应中总输出已含思考，下面只列一次。</p>
+<p>DeepSeek V4 Flash返回了带260731的响应标识，GLM 5.4返回带261123的标识；不少其他入口只返回不带日期的名称。本文按当时入口记录结果，不能仅凭这些无日期名称确认全部精确后端版本。</p>
+<h3 id="52">主实验52笔请求</h3>
+<p>输入、缓存、输出单位均为Token；“实扣基准”按三窗口差值还原，保留到整数，以便阅读。它是本文用于复算的共同单位，不是平台公布的AFP余额。每个型号的1—4对应上面的四轮设计。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>型号／轮次</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">总输出</th>
+<th style="text-align: right;">实扣基准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek V4 Flash／1</td>
+<td style="text-align: right;">7,235</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7,237</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Flash／2</td>
+<td style="text-align: right;">1,091</td>
+<td style="text-align: right;">6,144</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7,236</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Flash／3</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">1,604</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Flash／4</td>
+<td style="text-align: right;">1,125</td>
+<td style="text-align: right;">6,144</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">8,037</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Lite／1</td>
+<td style="text-align: right;">8,867</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8,868</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Lite／2</td>
+<td style="text-align: right;">8,867</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8,868</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Lite／3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">1,636</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Lite／4</td>
+<td style="text-align: right;">8,904</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">9,672</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.0 Mini／1</td>
+<td style="text-align: right;">8,874</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4,437</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.0 Mini／2</td>
+<td style="text-align: right;">8,874</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4,438</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.0 Mini／3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">818</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.0 Mini／4</td>
+<td style="text-align: right;">8,911</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">4,839</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash／1</td>
+<td style="text-align: right;">7,751</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">7,815</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash／2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7,744</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">7,815</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash／3</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">1,613</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash／4</td>
+<td style="text-align: right;">7,785</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">8,553</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash／1</td>
+<td style="text-align: right;">7,237</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15,199</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash／2</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15,199</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash／3</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">3,369</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash／4</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">16,881</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Economy／1</td>
+<td style="text-align: right;">7,237</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17,370</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Economy／2</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17,370</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Economy／3</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">3,851</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Economy／4</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">19,293</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Pro／1</td>
+<td style="text-align: right;">8,868</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">44,345</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Pro／2</td>
+<td style="text-align: right;">8,868</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">44,345</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Pro／3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">8,180</td>
+</tr>
+<tr>
+<td>Doubao Seed 2.1 Pro／4</td>
+<td style="text-align: right;">913</td>
+<td style="text-align: right;">7,992</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">48,365</td>
+</tr>
+<tr>
+<td>Doubao Seed Evolving／1</td>
+<td style="text-align: right;">8,873</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">35,496</td>
+</tr>
+<tr>
+<td>Doubao Seed Evolving／2</td>
+<td style="text-align: right;">8,873</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">35,496</td>
+</tr>
+<tr>
+<td>Doubao Seed Evolving／3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">6,544</td>
+</tr>
+<tr>
+<td>Doubao Seed Evolving／4</td>
+<td style="text-align: right;">918</td>
+<td style="text-align: right;">7,992</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">38,712</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro／1</td>
+<td style="text-align: right;">7,252</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">36,300</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro／2</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">36,300</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro／3</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">8,135</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro／4</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">40,265</td>
+</tr>
+<tr>
+<td>Kimi K2.8 Preview／1</td>
+<td style="text-align: right;">7,254</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">79,915</td>
+</tr>
+<tr>
+<td>Kimi K2.8 Preview／2</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">79,915</td>
+</tr>
+<tr>
+<td>Kimi K2.8 Preview／3</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">17,897</td>
+</tr>
+<tr>
+<td>Kimi K2.8 Preview／4</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">88,605</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro／1</td>
+<td style="text-align: right;">7,227</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">79,508</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro／2</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">79,508</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro／3</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">17,644</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro／4</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">88,319</td>
+</tr>
+<tr>
+<td>GLM 5.3／1</td>
+<td style="text-align: right;">7,746</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">85,415</td>
+</tr>
+<tr>
+<td>GLM 5.3／2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7,744</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">85,591</td>
+</tr>
+<tr>
+<td>GLM 5.3／3</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">17,743</td>
+</tr>
+<tr>
+<td>GLM 5.3／4</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">7,680</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">94,028</td>
+</tr>
+<tr>
+<td>GLM 5.4／1</td>
+<td style="text-align: right;">7,746</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">68,181</td>
+</tr>
+<tr>
+<td>GLM 5.4／2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7,744</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">68,190</td>
+</tr>
+<tr>
+<td>GLM 5.4／3</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,536</td>
+<td style="text-align: right;">14,193</td>
+</tr>
+<tr>
+<td>GLM 5.4／4</td>
+<td style="text-align: right;">612</td>
+<td style="text-align: right;">7,168</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">75,222</td>
+</tr>
+</tbody>
+</table></div>
+<p>这52笔合计338,235原始Token，实际消耗1,624,375个基准额度Token，约为五小时额度的4.06%、周额度的0.54%、月额度的0.27%。主实验前的基准小样本没有混入这52笔。</p>
+<h3 id="_5">同会话补试测到了什么</h3>
+<p>为了检查未命中缓存是否与会话复用有关，又通过OpenCode做了有限补试。Lite在同一会话里放入长文本后连续短追问，消息数从2条增到4、6、8条，每轮都完整保留先前消息；Mini只完成一次预热。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>型号／轮次</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">总输出</th>
+<th style="text-align: right;">实扣基准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seed 2.1 Lite／1</td>
+<td style="text-align: right;">16,073</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16,076</td>
+</tr>
+<tr>
+<td>Seed 2.1 Lite／2</td>
+<td style="text-align: right;">16,112</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16,115</td>
+</tr>
+<tr>
+<td>Seed 2.1 Lite／3</td>
+<td style="text-align: right;">16,151</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16,154</td>
+</tr>
+<tr>
+<td>Seed 2.1 Lite／4</td>
+<td style="text-align: right;">16,190</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16,193</td>
+</tr>
+<tr>
+<td>Seed 2.0 Mini／预热</td>
+<td style="text-align: right;">16,073</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8,037</td>
+</tr>
+</tbody>
+</table></div>
+<p>这5笔均未报告缓存命中，合计80,614原始Token，额外消耗五小时额度约0.18%。但<strong>采集代理没有保留原工具的完整会话路由请求头</strong>，所以它们不能代表完整直连OpenCode的缓存条件，也不能据此排除路由因素。Mini只有预热，更无法判断后续缓存是否可用。</p>
+<p>补试到此结束，缓存未知项没有被改成“免费”或“不支持”。这些数据用于说明观测范围，没有用于补齐三项费率或重算主实验结果。</p>
+<h2 id="_6">这次实测有哪些发现</h2>
+<h3 id="_7">命中缓存，不一定更省套餐额度</h3>
+<p>主实验里DeepSeek V4 Flash、两种V4.1入口、Kimi和GLM等取得了缓存命中，9个独立验证入口的缓存读取系数与普通输入基本一致。缓存可以减少重复计算，但在本批Coding Plan样本里，没有因此少扣套餐额度。</p>
+<p>这与普通按量API“缓存价更便宜”的经验要分开看。也不能反过来推断“既然同价，平台一定没有做缓存”：缓存计数字段为0，仅说明这次没有报告命中，不能揭示全部底层实现。</p>
+<h3 id="_8">有些模型与此前参考用量差得不少</h3>
+<p>此前不少参考量是用DeepSeek基准，参照Agent Plan的模型系数换算。这次实测发现7个入口存在差异。下表仍是Lite每月参考总量，单位为百万Token；“变化”表示与原估算相比能处理的总量差异。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型／入口</th>
+<th style="text-align: right;">原估算月参考量</th>
+<th style="text-align: right;">本次实测折算</th>
+<th style="text-align: right;">可用量差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V4.1 Flash</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">285.71</td>
+<td style="text-align: right;">约−28.6%</td>
+</tr>
+<tr>
+<td>V4.1 Flash Economy</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">约−16.7%</td>
+</tr>
+<tr>
+<td>Seed Evolving</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">约＋25%</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td style="text-align: right;">85.71</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">约＋40%</td>
+</tr>
+<tr>
+<td>Kimi K2.8 Preview</td>
+<td style="text-align: right;">62.5</td>
+<td style="text-align: right;">54.55</td>
+<td style="text-align: right;">约−12.7%</td>
+</tr>
+<tr>
+<td>GLM 5.3</td>
+<td style="text-align: right;">66.67</td>
+<td style="text-align: right;">54.55</td>
+<td style="text-align: right;">约−18.2%</td>
+</tr>
+<tr>
+<td>GLM 5.4</td>
+<td style="text-align: right;">83.33</td>
+<td style="text-align: right;">68.18</td>
+<td style="text-align: right;">约−18.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这些差异不能直接称为“最近涨价、缩水或提额”。</strong> 原值大多没有逐型号实测，且此前比较负载和本次短上下文不同；当前结果既可能纠正原估算，也可能受到上下文、时段或模型版本影响。本次没有隔离这些原因。</p>
+<h3 id="agentcoding">Agent官方比例不能直接套给Coding</h3>
+<p>2026年12月4日查阅的<a href="https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-afp-credits-billing-rules" rel="noopener noreferrer">Agent Plan AFP抵扣表</a>中，DeepSeek V4 Flash系数为0.5、V4.1 Flash为0.75、Kimi K3.1 Pro为3.5。若直接以Flash归一，后两者应为1.5和7；Coding实测却约为2.1和5。</p>
+<p>但<a href="https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-discount" rel="noopener noreferrer">Coding活动说明</a>写的是可用量与Agent对应折扣活动期间“相当”，没有直接承诺采用相同AFP系数。<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh" rel="noopener noreferrer">Coding套餐概览</a>也提醒，请求上下文和模型差异会影响可用次数。</p>
+<p>因此可以确认跨产品直接照搬比例不够可靠；还不能据此认定官方没有执行活动。Coding的实测倍率与Agent的官方AFP，应分别使用。</p>
+<h3 id="_9">一次额度查询还不足以确认结算</h3>
+<p>本批读取精确用量时，GET和控制台原生POST都曾返回过旧快照，表现为已用百分比短暂增大、随后回退，或短暂保持不变。服务端更新时间也可能回退。</p>
+<p>实验从第14笔成功请求起，要求间隔至少5秒的两次连续读数相同，再采纳为结算值；三个窗口还原出的扣量也要一致。前13笔采用首次完整入账快照，后续基线连续性、逐模型验证和整批初末差值提供交叉核对。本文主实验表保留最终采用的结算差值，没有把中间跳动解释为模型临时加价。</p>
+<p>历史长上下文测试曾出现部分请求约1.5倍入账，本次没有重新覆盖那些长度或全天时段。因此，<strong>Lite用户可参考本批短上下文测量，Pro用户可在相同条件下按对应窗口的5倍估算；两档都应结合真实工作流观察消耗。</strong> 套餐倍率扩展的是参考用量，不会把缓存未知项或未覆盖的长上下文变成已验证结论。</p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/bytedance-ark/"><span>字节·方舟 Coding Plan</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>字节·方舟 Coding Plan 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=bytedance-ark">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
+      </article>
+    </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

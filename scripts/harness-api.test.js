@@ -88,7 +88,7 @@ test('接入能力筛选使用套餐覆盖，未知不当成支持，目录与�
     expected
   );
   assert.deepEqual(
-    F.matchingOffers(c, all({ harnessApiRequired: true, apiOnly: true })).map(
+    F.matchingOffers(c, all({ harnessApiRequired: true, billingMode: 'payg' })).map(
       (item) => item.plan.slug
     ),
     ['api']

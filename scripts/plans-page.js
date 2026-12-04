@@ -19,6 +19,7 @@
         });
         root.PlatformDetail.bindLinks(host, context);
         const search = host.querySelector('[data-plan-search]');
+        const compare = host.querySelector('[data-plan-compare]');
         let state = Filters.createDefaultState(config, { mode: 'full' }),
           pins = Directory.readPins(root.localStorage, allPlans);
         let sort = { key: 'platformOrder', direction: 'asc' },
@@ -43,7 +44,7 @@
         host.classList.toggle('show-all-columns', !!saved.extraColumns);
         host
           .querySelectorAll('[data-plan-quota-row] > td')
-          .forEach((cell) => (cell.colSpan = saved.extraColumns ? 14 : 7));
+          .forEach((cell) => (cell.colSpan = saved.extraColumns ? 15 : 8));
         const tableBody = host.querySelector('[data-plan-body]'),
           count = host.querySelector('[data-plan-count]');
         const expandedQuotas = new Set(),
@@ -66,6 +67,8 @@
           root.PlanQuota.render(plan, context, selection.effectiveState, {
             notesOpen: expandedNotes.has(plan.slug),
             sort: quotaSorts.get(plan.slug),
+            usdToCnyRate: config.usdToCnyRate,
+            priceBasis: root.EntityData.displayPriceBasis(),
           });
         function syncSort() {
           host.querySelectorAll('.tool-table > thead > tr > th').forEach((th) => {
@@ -81,7 +84,7 @@
             );
           });
         }
-        function apply() {
+        function apply(meta = {}) {
           Url.replace(urlSchema, {
             query: search.value,
             extraColumns: !!colsToggle?.checked,
@@ -99,15 +102,32 @@
           search.disabled = featuredOnly;
           search.closest('.tool-result-bar').classList.toggle('is-search-paused', featuredOnly);
           count.textContent = Directory.countLabel(selection);
+          root.CodingPlanAnalytics?.results(state, selection.matchedCount, {
+            source: meta.source,
+            query: search.value,
+            featuredOnly,
+          });
+          if (compare) {
+            compare.querySelector('[data-plan-compare-label]').textContent = pins.length
+              ? '对比套餐'
+              : '选择套餐对比';
+            const badge = compare.querySelector('[data-plan-compare-count]');
+            badge.textContent = pins.length;
+            badge.hidden = !pins.length;
+            compare.href =
+              UI.route('plans/compare') + '?plans=' + encodeURIComponent(pins.join(','));
+          }
           syncSort();
           tableBody.innerHTML = selection.rows.length
             ? root.PlanTable.rowsHtml(selection, context, {
                 expandedQuotas,
+                usdToCnyRate: config.usdToCnyRate,
+                priceBasis: root.EntityData.displayPriceBasis(),
                 expandedPlanNotes,
                 quotaContent,
                 showAllColumns: host.classList.contains('show-all-columns'),
               })
-            : `<tr><td data-plan-empty colspan="${host.classList.contains('show-all-columns') ? 14 : 7}"><div class="tool-empty">${featuredOnly ? '暂无符合精选范围的套餐，可关闭“显示精选”查看其他套餐。' : '没有匹配套餐，试着清空搜索或减少筛选条件。'}</div></td></tr>`;
+            : `<tr><td data-plan-empty colspan="${host.classList.contains('show-all-columns') ? 15 : 8}"><div class="tool-empty">${featuredOnly ? '暂无符合精选范围的套餐，可关闭“显示精选”查看其他套餐。' : '没有匹配套餐，试着清空搜索或减少筛选条件。'}</div></td></tr>`;
           root.StaticContent?.ready(host);
           UI.syncNotePreviews(host);
           modelRows.refresh();
@@ -115,6 +135,13 @@
         }
         search.disabled = false;
         search.addEventListener('input', apply);
+        root.addEventListener('codingplan:price-basis-changed', apply);
+        root.addEventListener('storage', (event) => {
+          if (event.key === Directory.pinKey || event.key === null) {
+            pins = Directory.readPins(root.localStorage, allPlans);
+            apply();
+          }
+        });
         host.addEventListener('click', (event) => {
           if (UI.toggleModels(event)) return;
           const toggledNote = UI.toggleNotePreview(event);
@@ -190,10 +217,10 @@
           modelRows.refresh();
           host
             .querySelectorAll('[data-plan-quota-row] > td, [data-plan-empty]')
-            .forEach((cell) => (cell.colSpan = event.target.checked ? 14 : 7));
+            .forEach((cell) => (cell.colSpan = event.target.checked ? 15 : 8));
           host
             .querySelectorAll('.plan-no-subscription')
-            .forEach((cell) => (cell.colSpan = event.target.checked ? 13 : 6));
+            .forEach((cell) => (cell.colSpan = event.target.checked ? 14 : 7));
         });
         root.CodingPlanToolPage.filters({ context, config }, 'plans', (next, meta) => {
           const key = JSON.stringify([
@@ -210,7 +237,7 @@
             search.value = '';
             sort = { key: 'platformOrder', direction: 'asc' };
           }
-          apply();
+          apply(meta);
         });
         root.CodingPlanToolPage.mountSearch(search, count);
         syncSort();

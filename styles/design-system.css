@@ -60,19 +60,19 @@ body .tool-nav {
   padding: 4px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-light);
-  border-radius: 10px;
+  border-radius: var(--nav-control-outer-radius);
 }
 body .tool-nav a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 6px 16px;
-  border-radius: 6px;
+  min-height: var(--nav-control-height);
+  padding: 10px 16px;
+  border-radius: var(--nav-control-radius);
   color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -221,14 +221,6 @@ body :is(.settings-panel, .filter-picker-menu, .platform-detail-dialog) {
   box-shadow: var(--shadow-xl);
   backdrop-filter: none;
 }
-body .settings-btn {
-  border-radius: 8px;
-  color: var(--text-secondary);
-}
-body .settings-btn:hover {
-  background: var(--bg-tertiary);
-}
-
 /* 首页与方案：让平台、价格成为固定阅读锚点，其余信息服从这条顺序。 */
 body.discovery-page {
   background: var(--bg-primary);
@@ -288,17 +280,8 @@ body .community-invite p {
   color: var(--text-secondary);
 }
 body .community-invite-link {
-  min-height: 44px;
-  padding: 9px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
+  --button-font-weight: 500;
   white-space: nowrap;
-  text-decoration: none;
   transition:
     background 0.18s,
     border-color 0.18s,
@@ -920,7 +903,6 @@ body .usage-chart-head p {
   font-size: 13px;
 }
 body .usage-legend-item {
-  border-radius: 6px;
   box-shadow: none;
 }
 body .usage-legend-item:hover,
@@ -1188,12 +1170,6 @@ body .tool-brand::before {
   flex: 0 0 32px;
   background: url('/assets/brand-mark.svg?v=260924a') center / contain no-repeat;
 }
-body .tool-nav a {
-  min-height: 44px;
-  color: var(--text-primary);
-  font-size: 16px;
-  font-weight: 600;
-}
 body .tool-nav a:hover {
   color: var(--accent-primary);
   background: var(--accent-soft);
@@ -1432,22 +1408,12 @@ body .site-header .tool-nav {
   max-width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 4px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
 }
 body .site-header .tool-nav a {
   flex: none;
-  min-height: 44px;
   margin: 0;
-  padding: 10px 16px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
   color: var(--text-primary);
   border: 0;
-  border-radius: 8px;
   text-decoration: none;
   white-space: nowrap;
   background: transparent;
@@ -1473,15 +1439,6 @@ body .site-header .settings-wrapper {
   top: auto;
   right: auto;
   margin: 0;
-}
-body .site-header .settings-btn {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  padding: 10px;
-  border-radius: 8px;
-  box-shadow: none;
-  color: var(--text-secondary);
 }
 body .site-header .settings-panel {
   top: calc(100% + 8px);

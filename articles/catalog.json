@@ -530,10 +530,10 @@
     {
       "series": "quota_tests",
       "slug": "qoder-cn",
-      "title": "Qoder 国内版额度实测：2000 Credits 能用多少 Token？",
+      "title": "Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算",
       "publishedAt": "2026-12-01",
-      "updatedAt": "2026-12-02",
-      "description": "同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。",
+      "updatedAt": "2026-12-04",
+      "description": "公开Qoder国内版12个型号的实测分项费率，按Pro／Pro+／Ultra的2000／6000／20000 Credits换算月Token参考量。保留高缓存条件、未逐档复测的限制及7条SDK账单约1.5倍的显示差异。",
       "kicker": "额度实测",
       "url": "/articles/quota_tests/qoder-cn/",
       "archiveUrl": "/articles/quota_tests/qoder-cn/",
@@ -545,10 +545,10 @@
     {
       "series": "quota_tests",
       "slug": "google-ai",
-      "title": "Antigravity（反重力）额度实测：Pro 的五小时额度能用多少 Token？",
+      "title": "Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算",
       "publishedAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "description": "11月25日通过24笔Pro请求，测量Antigravity的Neon、Carbon、Hydrogen分项扣减。统一高缓存负载下，五小时参考约82、41、164百万Token；同时公开整批预测不符与35分钟余额跳变，周和Ultra另列推算。",
+      "updatedAt": "2026-12-04",
+      "description": "基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。",
       "kicker": "额度实测",
       "url": "/articles/quota_tests/google-ai/",
       "archiveUrl": "/articles/quota_tests/google-ai/",
@@ -560,15 +560,30 @@
     {
       "series": "quota_tests",
       "slug": "workbuddy",
-      "title": "WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？",
+      "title": "WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算",
       "publishedAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "description": "实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。",
+      "updatedAt": "2026-12-04",
+      "description": "实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由，按标准／高级／旗舰含限时加赠的4000／9000／50000月积分换算Token参考量。公开分项费率与147个计费阶段，区分实测和三档套餐推算。",
       "kicker": "额度实测",
       "url": "/articles/quota_tests/workbuddy/",
       "archiveUrl": "/articles/quota_tests/workbuddy/",
       "platformSlugs": [
         "workbuddy"
+      ],
+      "cover": null
+    },
+    {
+      "series": "quota_tests",
+      "slug": "bytedance-ark",
+      "title": "字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算",
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
+      "description": "基于Lite的13个模型入口、52次请求，列出方舟Coding Plan的Lite／Pro五小时、周、月参考用量；Pro按Lite的5倍推算。公开分项扣量和逐笔数据，保留缓存未知与未逐档复测的限制。",
+      "kicker": "额度实测",
+      "url": "/articles/quota_tests/bytedance-ark/",
+      "archiveUrl": "/articles/quota_tests/bytedance-ark/",
+      "platformSlugs": [
+        "bytedance-ark"
       ],
       "cover": null
     }

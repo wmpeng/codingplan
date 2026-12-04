@@ -2,25 +2,19 @@
   'use strict';
   async function boot() {
     const host = document.getElementById('pricingPage');
+    const presets = document.getElementById('pricingPresets');
+    const filters = document.getElementById('toolFilters');
+    const restore = root.CodingPlanToolPage?.capturePreview(host, presets);
+    if (!restore) return;
+    let columns;
     try {
       const data = await root.CodingPlanToolPage.load();
       const preset = await root.CodingPlanToolPage.loadPreset();
+      root.FeaturedCatalog.validate(preset, data.context);
+      // Keep the published tables untouched until every required download is ready.
+      await root.ModelComparison.loadCharts();
       const plans = root.EntityData.buildPlanCatalog(data.context).filter(
         (plan) => plan.billingMode === 'subscription'
-      );
-      root.PlatformDetail.init({
-        getPlans: () => plans,
-        getEntityContext: () => data.context,
-        getConfig: () => data.config,
-      });
-      root.PlatformDetail.bindLinks(host, data.context);
-      root.FeaturedCatalog.validate(preset, data.context);
-      root.FeaturedCatalog.mountTables(
-        document.getElementById('pricingPresets'),
-        preset,
-        data.context,
-        data.config,
-        { hideHeading: true, cheapestServiceTiers: true }
       );
       root.CodingPlanToolPage.filters(data, 'pricing');
       const results = document.createElement('div');
@@ -35,7 +29,7 @@
         'beforebegin',
         root.CodingPlanUI.columnsControl({ attribute: 'data-price-columns' })
       );
-      const columns = host.previousElementSibling;
+      columns = host.previousElementSibling;
       const params = new URLSearchParams(location.search);
       const relation = params.get('relation');
       const plan = data.context.planBySlug.get(params.get('plan'));
@@ -81,9 +75,18 @@
         count,
         columns: columns.querySelector('input'),
       });
-      root.StaticContent?.ready(host);
       root.CodingPlanToolPage.mountDirectoryFilters('pricing', search, count);
       host.append(method);
+      root.FeaturedCatalog.mountTables(presets, preset, data.context, data.config, {
+        hideHeading: true,
+      });
+      root.PlatformDetail.init({
+        getPlans: () => plans,
+        getEntityContext: () => data.context,
+        getConfig: () => data.config,
+      });
+      root.PlatformDetail.bindLinks(host, data.context);
+      root.StaticContent?.ready(host);
       const details = host.querySelector('.usage-data-card');
       details.id = 'pricingDetails';
       const openAnchor = () => {
@@ -104,9 +107,16 @@
         rows[0].focus({ preventScroll: true });
         rows[0].scrollIntoView({ block: 'center' });
       }
+      host.__usageSyncUrl();
+      document.querySelector('[data-load-status]').remove();
     } catch (error) {
+      host.__usageCleanup?.();
+      restore();
+      // Partly mounted controls have no usable dynamic result after a failed boot.
+      filters.replaceWith(filters.cloneNode(false));
+      columns?.remove();
       root.StaticContent?.fail();
-      root.CodingPlanToolPage.error(host, error, { preserveContent: true });
+      console.error('Coding Plan 数据加载失败', error);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

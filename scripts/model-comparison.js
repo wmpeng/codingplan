@@ -75,6 +75,8 @@
   }
 
   function renderShell(container, compact, methodHost, context) {
+    const exportButton = (chart) =>
+      `<button type="button" class="ui-icon-button ui-icon-button--soft" data-chart-export="${chart}" aria-label="保存图片" title="保存图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg></button>`;
     if (methodHost)
       methodHost.innerHTML = `<strong>统一口径：</strong>价格筛选和坐标统一按折合人民币计算，美元按当前站点汇率 USD 1 ≈ ¥${formatNumber(Number(root.appConfig && root.appConfig.usdToCnyRate) || 6.8, 2)}；表格保留原始币种。参考额度分别来自真实使用记录、官方 Token 额度、按扣减价格计算、请求估算或倍率换算，估算依据见备注。按价格计算时统一假设${formatNumber(context.workload.cacheHitRate * 100, 2)}%缓存命中率和${formatNumber(context.workload.outputRatio * 100, 2)}%的输出占比，未知额度不等于零。`;
     container.innerHTML = `
@@ -94,15 +96,13 @@
                 <section class="pricing-chart-group" aria-label="价格与额度图表">
                 <div class="tool-legend"><div class="usage-color-legend"><div data-color-legend></div></div></div>
                 <article class="usage-chart-card price-intelligence-card">
-                    <div class="usage-chart-head"><div><h3>模型能力与价格</h3><p>越靠左，综合单价越低；越靠上，模型评分越高。</p></div><button type="button" class="tool-button price-chart-export" data-chart-export>保存图表 ↓</button></div>
+                    <div class="usage-chart-head"><div><h3>模型能力与价格</h3><p>越靠左，综合单价越低；越靠上，模型评分越高。</p></div>${exportButton('intelligence')}</div>
                     <div class="price-chart-key"><span class="price-chart-frontier" title="当前筛选下，不存在另一个价格不高、评分不低且至少一项更好的方案。仅比较综合单价与评分。">价格—能力优势前沿</span></div>
                     <div class="usage-chart-stage"><div class="usage-chart" data-chart="intelligence" role="img" aria-label="模型能力和综合单价散点图"></div><div class="usage-empty" data-empty="intelligence" hidden>当前条件下没有可绘制的评分与价格；请调整上方筛选或坐标轴。</div></div>
-                    <div class="price-chart-meta" data-chart-meta aria-live="polite"></div>
                     <div class="price-chart-detail" data-chart-detail></div>
-                    <p class="price-chart-method">综合单价按全站显示设置的首月／每月价格口径计算，订阅按参考额度折算，不代表固定任务成本。<a href="/pricing/#pricingMethod">查看价格与额度口径</a></p>
                 </article>
                 <article class="usage-chart-card" data-usage-card>
-                    <div class="usage-chart-head"><div><h3 data-usage-title>首月价格 vs 月 Token</h3><p>一个点代表一个平台 × 套餐 × 模型；越靠左上越有吸引力。</p></div></div>
+                    <div class="usage-chart-head"><div><h3 data-usage-title>首月价格 vs 月 Token</h3><p>一个点代表一个平台 × 套餐 × 模型；越靠左上越有吸引力。</p></div>${exportButton('usage')}</div>
                     <div class="usage-chart-stage"><div class="usage-chart" data-chart="usage" role="img" aria-label="首月价格和月 Token 散点图"></div><div class="usage-empty" data-empty="usage" hidden>当前条件下没有可绘制的首月价格与月额度。<button type="button" class="price-chart-clear" data-chart-reset>重置筛选</button></div></div>
                 </article>
                 </section>
@@ -218,6 +218,59 @@
     });
   }
 
+  function labelUsageBudgets(chart, option) {
+    const scatter = option.series.filter((series) => series.type === 'scatter');
+    // Single-model/platform views already label the complementary dimension.
+    if (scatter.some((series) => series.label.show)) return;
+    const points = scatter.flatMap((series) => series.data);
+    const plans = new Map();
+    for (const point of points) {
+      const current = plans.get(point.meta.planSlug);
+      if (!current || point.value[1] > current.value[1]) plans.set(point.meta.planSlug, point);
+    }
+    const compact = chart.getWidth() < 600;
+    const selected = new Set();
+    let floor = -Infinity;
+    for (const ceiling of [50, 100, 200, 500, 1000, 2000, Infinity]) {
+      const candidates = [...plans.values()]
+        .filter((point) => point.value[0] > floor && point.value[0] <= ceiling)
+        .sort((a, b) => b.value[1] - a.value[1] || a.value[0] - b.value[0]);
+      candidates.slice(0, compact ? 1 : 2).forEach((point) => selected.add(point));
+      floor = ceiling;
+    }
+    const layout = PriceChart.labelLayout(chart);
+    for (const series of scatter) {
+      series.labelLayout = layout;
+      series.labelLine = {
+        show: false,
+        length2: 0,
+        lineStyle: { color: '#94a3b8', width: 0.8, opacity: 0.7 },
+      };
+      for (const point of series.data) {
+        const show = selected.has(point);
+        point.symbolSize = show ? 12 : 11;
+        point.labelPriority = show ? 2 : 0;
+        point.label = {
+          show,
+          formatter:
+            `{plan|${point.meta.platformName} · ${point.meta.planName}}\n` +
+            `{model|${point.meta.relationLabel || point.meta.modelName}}`,
+          position: 'top',
+          distance: 9,
+          fontSize: 11,
+          lineHeight: 17,
+          rich: {
+            plan: { fontSize: compact ? 10 : 11, fontWeight: 600, color: '#334155' },
+            model: { fontSize: compact ? 10 : 11, color: '#78879a' },
+          },
+          backgroundColor: 'rgba(255,255,255,.94)',
+          padding: [3, 5],
+          borderRadius: 3,
+        };
+      }
+    }
+  }
+
   async function mountModelComparisonView(container, options) {
     if (!container) return;
     if (container.__usageMounted) {
@@ -228,8 +281,16 @@
     }
     if (container.__usageMountPromise) return container.__usageMountPromise;
     const mountOptions = options || {};
-    const snapshotKind = container.getAttribute('data-static-content');
-    const snapshotHtml = snapshotKind ? container.innerHTML : null;
+    let cleanupListeners;
+    container.__usageCleanup = () => {
+      cleanupListeners?.();
+      container.__usageCharts?.forEach((chart) => chart.dispose());
+      container.__usageCharts = null;
+      container.__usageMounted = false;
+      container.__usageMountPromise = null;
+      container.__usageSyncUrl = null;
+      container.__usageCleanup = null;
+    };
     container.__usageMountPromise = (async () => {
       const Directory = mountOptions.directory;
       container.classList.toggle('pricing-directory', Boolean(Directory));
@@ -238,7 +299,6 @@
         mountOptions.data || root.CodingPlanToolPage.load(),
         mountOptions.preset || loadPresetConfig(),
       ]);
-      root.StaticContent?.ready(container);
       renderShell(container, Boolean(Directory), mountOptions.methodHost, data.context);
       const context = data.context;
       context.modelGroups = presetConfig.groups || [];
@@ -320,12 +380,13 @@
       }
       scaleControl.addEventListener('click', onAxisScaleClick);
       const usageChart = echarts.init(container.querySelector('[data-chart="usage"]'));
+      container.__usageCharts = [usageChart];
       const intelligenceChart = echarts.init(
         container.querySelector('[data-chart="intelligence"]')
       );
+      container.__usageCharts.push(intelligenceChart);
       enableClickPinnedTooltip(usageChart);
 
-      container.__usageCharts = [usageChart, intelligenceChart];
       const tableSortState = {
         comparison: { key: 'unitPriceCnyPerM', direction: 'asc' },
       };
@@ -364,6 +425,7 @@
       const latestTableRows = { comparison: [] };
       let renderedPresetKey = null;
       let latestPriceGroups = [];
+      let onPinStorage;
 
       function applyExternalFilter(external) {
         const view = mountOptions.getFilterView?.();
@@ -464,16 +526,13 @@
         layoutColorLegend();
       }
 
-      function renderDataTable(tableName, rows) {
-        latestTableRows[tableName] = rows || [];
-        const sort = tableSortState[tableName];
-        const retainSlugs = [mountOptions.focusRelationSlug, locatedRelationSlug];
+      function syncUrl() {
         if (Directory)
           Url.replace(
             urlSchema,
             {
               query: search.value,
-              ...sort,
+              ...tableSortState.comparison,
               benchmark: state.benchmark,
               colorMode: state.colorMode,
               axisScale: state.axisScale,
@@ -481,6 +540,13 @@
             },
             { remove: ['allScores', 'chartBilling'] }
           );
+      }
+
+      function renderDataTable(tableName, rows, locateSlug) {
+        latestTableRows[tableName] = rows || [];
+        const sort = tableSortState[tableName];
+        const retainSlugs = [mountOptions.focusRelationSlug, locatedRelationSlug];
+        if (container.__usageMounted) syncUrl();
         let sorted = Directory
           ? Directory.tableRows(rows, points, pins, sortComparisonRows, sort, {
               priceBasis,
@@ -504,7 +570,8 @@
           const pagination = Directory.paginate(
             sorted,
             [...pins, ...focusRelationSlugs],
-            pageIndex
+            pageIndex,
+            { locateSlug }
           );
           pageIndex = pagination.page;
           container.querySelector('.usage-data-card .usage-chart-head').hidden =
@@ -532,10 +599,20 @@
             state.benchmark,
             featuredStyleKey,
           ]);
-          const matchedRows = Core.cheapestServiceRows(rows, retainSlugs);
-          const totalRows = Core.cheapestServiceRows(points, retainSlugs).length;
+          const matchedRows = Core.preferredServiceRows(rows, retainSlugs);
+          const totalRows = Core.preferredServiceRows(points, retainSlugs).length;
           const label = `${state.featuredOnly ? '精选 ' + matchedRows.length + ' 条明细' : matchedRows.length + ' / ' + totalRows + ' 条明细'}${pins.length ? ' · 置顶 ' + pins.length + ' 条' : ''}`;
           mountOptions.count.textContent = label;
+          root.CodingPlanAnalytics?.results(
+            mountOptions.getFilterView().state,
+            matchedRows.length,
+            {
+              source: analyticsSource,
+              query: mountOptions.search.value,
+              featuredOnly: state.featuredOnly,
+              resultType: 'quotes',
+            }
+          );
           if (tableRenderKey === renderKey) {
             if (tableScaleType !== state.axisScale) {
               const bySlug = new Map(sorted.map((point) => [point.slug, point]));
@@ -643,12 +720,13 @@
           },
           true
         );
-        root.addEventListener('storage', (event) => {
+        onPinStorage = (event) => {
           if (event.key === Directory.pinKey || event.key === null) {
             pins = Directory.readPins(root.localStorage, points);
             renderDataTable('comparison', latestTableRows.comparison);
           }
-        });
+        };
+        root.addEventListener('storage', onPinStorage);
       }
 
       const compactLayouts = new Map();
@@ -701,9 +779,22 @@
             };
           };
         }
+        if (usage) labelUsageBudgets(chart, option);
         chart.setOption(option, true);
       }
 
+      function intelligenceSeries(compact) {
+        return PriceChart.buildSeries(latestPriceGroups, {
+          benchmark: state.benchmark,
+          colors: state.colorMode === 'model' ? modelColors : platformColors,
+          colorMode: state.colorMode,
+          tokenUnit: state.tokenUnit,
+          compact,
+          selectedSlug: state.selectedChartSlug,
+        });
+      }
+
+      let analyticsSource;
       function render() {
         const priceLabel = priceBasis === 'monthly' ? '每月价格' : '首月价格';
         container.querySelector('[data-usage-title]').textContent = `${priceLabel} vs 月 Token`;
@@ -770,7 +861,7 @@
         );
         const usageCard = container.querySelector('[data-usage-card]');
         const wasUsageHidden = usageCard.hidden;
-        usageCard.hidden = state.filters.apiOnly === true;
+        usageCard.hidden = state.filters.billingMode === 'payg';
         if (wasUsageHidden && !usageCard.hidden) usageChart.resize();
         const usagePoints = buildUsageChartPoints(visibleFiltered);
         const intelligencePoints = buildIntelligenceChartPoints(
@@ -796,7 +887,7 @@
             state.benchmark,
             state.axisScale
           ).length;
-          counts.textContent = `额度图 ${usagePoints.length}/${totalUsage} · 智力图 ${intelligencePoints.length}/${totalIntelligence} · 明细 ${Directory ? Core.cheapestServiceRows(visibleFiltered).length : visibleFiltered.length}/${Directory ? Core.cheapestServiceRows(points).length : points.length}`;
+          counts.textContent = `额度图 ${usagePoints.length}/${totalUsage} · 智力图 ${intelligencePoints.length}/${totalIntelligence} · 明细 ${Directory ? Core.preferredServiceRows(visibleFiltered).length : visibleFiltered.length}/${Directory ? Core.preferredServiceRows(points).length : points.length}`;
         }
 
         const tokenUnitLabel = Numbers.tokenUnit(state.tokenUnit);
@@ -858,14 +949,6 @@
           true
         );
 
-        const intelligenceSeries = PriceChart.buildSeries(latestPriceGroups, {
-          benchmark: state.benchmark,
-          colors: color.colors,
-          colorMode: state.colorMode,
-          tokenUnit: state.tokenUnit,
-          compact: intelligenceChart.getWidth() < 800,
-          selectedSlug: state.selectedChartSlug,
-        });
         setScatterOptions(
           intelligenceChart,
           Object.assign(
@@ -910,17 +993,10 @@
                 },
                 splitLine: { lineStyle: { color: '#edf1f6' } },
               },
-              series: intelligenceSeries,
+              series: intelligenceSeries(intelligenceChart.getWidth() < 800),
             }
           ),
           false
-        );
-        container.querySelector('[data-chart-meta]').innerHTML = PriceChart.metadataHtml(
-          latestPriceGroups,
-          state.benchmark,
-          context.benchmarks?.[state.benchmark],
-          priceBasis,
-          visibleFiltered.length - intelligencePoints.length
         );
         renderChartDetail();
         renderDataTable('comparison', filtered);
@@ -970,6 +1046,7 @@
         }
       });
       function onSharedFilterChange(event) {
+        analyticsSource = event?.detail?.source;
         const nextBasis = root.EntityData.displayPriceBasis();
         if (priceBasis !== nextBasis) {
           priceBasis = nextBasis;
@@ -984,6 +1061,7 @@
         if (event?.detail?.source === 'reset') state.axisScale = 'log';
         applyExternalFilter(event && event.detail && event.detail.state);
         render();
+        analyticsSource = undefined;
       }
       root.addEventListener('codingplan:filters-changed', onSharedFilterChange);
       const onTokenUnitChange = (event) => {
@@ -999,7 +1077,7 @@
         render();
       };
       root.addEventListener('codingplan:price-basis-changed', onPriceBasisChange);
-      container.__usageCleanup = () => {
+      cleanupListeners = () => {
         chartSelects?.destroy();
         colorControl.removeEventListener('click', onColorModeClick);
         benchmarkControl.removeEventListener('click', onBenchmarkClick);
@@ -1007,6 +1085,7 @@
         root.removeEventListener('codingplan:filters-changed', onSharedFilterChange);
         root.removeEventListener('codingplan:token-unit-changed', onTokenUnitChange);
         root.removeEventListener('codingplan:price-basis-changed', onPriceBasisChange);
+        if (onPinStorage) root.removeEventListener('storage', onPinStorage);
       };
       function setChartSeriesHighlight(chart, targetIds, active) {
         const series = (chart.getOption().series || []).filter(
@@ -1064,15 +1143,29 @@
           render();
           return;
         }
-        if (event.target.closest('[data-chart-export]')) {
+        const exportButton = event.target.closest('[data-chart-export]');
+        if (exportButton) {
+          const usage = exportButton.dataset.chartExport === 'usage';
+          const option = (usage ? usageChart : intelligenceChart).getOption();
+          if (!usage) option.series = intelligenceSeries(false);
+          const basis = priceBasis === 'monthly' ? '每月价格' : '首月价格';
+          const title = usage ? `${basis}与月额度` : '模型能力与价格';
           const link = document.createElement('a');
-          link.download = `模型能力与价格-${BENCHMARKS[state.benchmark].short}.png`;
-          link.href = intelligenceChart.getDataURL({
-            type: 'png',
-            pixelRatio: 2,
-            backgroundColor: '#fff',
+          link.download =
+            (usage ? title : `${title}-${BENCHMARKS[state.benchmark].short}`) + '.png';
+          link.href = root.PricingChartExport.render(option, {
+            usage,
+            title,
+            colorMode: state.colorMode,
+            subtitle: usage
+              ? '每个点是一组平台、套餐和模型。越靠左上，花费越少、参考月额度越多。'
+              : `订阅按${basis}折算。越靠左上，综合单价越低、模型评分越高。`,
+            date: data.config?.header?.updateDate?.match(/\d{4}[.\/-]\d{2}[.\/-]\d{2}/)?.[0],
           });
           link.click();
+          root.CodingPlanAnalytics?.track('image_export', {
+            area: usage ? 'usage_chart' : 'price_chart',
+          });
           return;
         }
         const locate = event.target.closest('[data-chart-locate]');
@@ -1080,20 +1173,7 @@
           const slug = locate.dataset.chartLocate;
           if (Directory) {
             locatedRelationSlug = slug;
-            const sorted = Directory.tableRows(
-              latestTableRows.comparison,
-              points,
-              pins,
-              sortComparisonRows,
-              tableSortState.comparison,
-              { priceBasis, retainSlugs: [mountOptions.focusRelationSlug, locatedRelationSlug] }
-            );
-            const ordinary = sorted.filter(
-              (point) => !pins.includes(point.slug) && !focusRelationSlugs.has(point.slug)
-            );
-            const index = ordinary.findIndex((point) => point.slug === slug);
-            if (index >= 0) pageIndex = Math.floor(index / 200);
-            renderDataTable('comparison', latestTableRows.comparison);
+            renderDataTable('comparison', latestTableRows.comparison, slug);
           }
           const row = [...container.querySelectorAll('[data-point-id]')].find(
             (row) => row.dataset.pointId === slug
@@ -1185,10 +1265,13 @@
       });
       let resizeFrame = 0;
       let compactPriceLabels = intelligenceChart.getWidth() < 800;
+      let compactUsageLabels = usageChart.getWidth() < 600;
       const resize = () => {
+        if (!container.__usageMounted) return;
         if (resizeFrame) return;
         resizeFrame = requestAnimationFrame(() => {
           resizeFrame = 0;
+          if (!container.__usageMounted) return;
           [usageChart, intelligenceChart].forEach((chart, index) => {
             const element = chart.getDom();
             if (
@@ -1200,8 +1283,10 @@
             fitScatterLayout(chart, index === 0);
           });
           const nextCompact = intelligenceChart.getWidth() < 800;
-          if (compactPriceLabels !== nextCompact) {
+          const nextUsageCompact = usageChart.getWidth() < 600;
+          if (compactPriceLabels !== nextCompact || compactUsageLabels !== nextUsageCompact) {
             compactPriceLabels = nextCompact;
+            compactUsageLabels = nextUsageCompact;
             render();
           }
           UI.syncNotePreviews(container);
@@ -1215,6 +1300,7 @@
       if (root.ResizeObserver) {
         let legendWidth = 0;
         const legendObserver = new root.ResizeObserver((entries) => {
+          if (!container.__usageMounted) return;
           const width = entries[0].contentRect.width;
           if (width !== legendWidth) {
             legendWidth = width;
@@ -1224,22 +1310,21 @@
         legendObserver.observe(container.querySelector('[data-color-legend]'));
       }
       document.fonts?.ready.then(() => {
+        if (!container.__usageMounted) return;
         layoutColorLegend();
         UI.syncNotePreviews(container);
       });
       render();
       if (Directory) mountStickyLegend(container);
       container.__usageMounted = true;
+      container.__usageSyncUrl = syncUrl;
+      if (!Directory) root.StaticContent?.ready(container);
     })().catch((error) => {
-      if (snapshotHtml !== null) {
-        container.innerHTML = snapshotHtml;
-        container.setAttribute('data-static-content', snapshotKind);
-      } else container.innerHTML = '<div class="usage-load-error">数据加载失败，请重试。</div>';
-      container.__usageMountPromise = null;
+      container.__usageCleanup?.();
       throw error;
     });
     return container.__usageMountPromise;
   }
 
-  return { mountModelComparisonView };
+  return { mountModelComparisonView, loadCharts: loadEcharts };
 });

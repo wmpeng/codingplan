@@ -6,7 +6,7 @@
 
 智谱AI、Kimi、MiniMax、阿里·百炼、字节·方舟、小米·MiMo、OpenCode、Command Code、Codex、Claude Code、Cursor、Qoder、WorkBuddy、TRAE等平台，订阅套餐与按量API对比。 涵盖GPT-6.2-Astra / Sol、GPT-6.1-Terra、Claude 5.5系列、MiniMax-M3.1-Flash、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Step-5 / Step-5-Preview、LongCat-2.5-Preview、DeepSeek-V4.1-Flash、GLM-5.4、Qwen4-Max与Hy4-Flash等模型
 
-> 更新日期 2026.12.01 | 全站数据与活动更新
+> 更新日期 2026.12.04 | 方舟Coding Plan实测用量更新
 
 当前展示 **43 个平台、148 个在售订阅套餐、2 个按量 API、204 个模型和 2759 条套餐模型关系**。
 
@@ -41,7 +41,7 @@
 | 平台 | 状态 | 评分 | 简介 | 平台介绍 |
 |---|---|---|---|---|
 | [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
-| [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与 Auto 接入；部分模型额度为估算值。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
+| [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与Auto接入；提供Token实测参考用量。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
 | [DeepSeek](https://api.dreamfree.space/c/s/cpyqdeepseek) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。 | [详细介绍](https://codingplan.fyi/platforms/deepseek-official/) |
 | [Kimi](https://api.dreamfree.space/c/s/cpyqkimi) | 可以购买 | ⭐️⭐️⭐️⭐️ | 当前Go/Plus/Pro/Max/Ultra订阅；Plus起支持Coding，旧四档仅老用户续费。 | [详细介绍](https://codingplan.fyi/platforms/kimi/) |
 | [智谱AI](https://api.dreamfree.space/c/s/cpyqzhipu) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 涨价后新套餐无需抢购。 | [详细介绍](https://codingplan.fyi/platforms/zhipu/) |
@@ -137,10 +137,10 @@
 
 | 平台 / 套餐 | 档位 | 计费 | 5小时 | 每周 | 每月 | 综合单价 |
 |---|---|---|---:|---:|---:|---:|
+| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/首月 | 8M | 60M | 120M | ¥0.3333/M |
+| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/首月 | 40M | 300M | 600M | ¥0.3333/M |
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpcommandcode) | - | $1/首月 | - | - | 17.72M | ¥0.3837/M |
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/首月 | 35.45M | 88.61M | 177.23M | ¥0.3837/M |
-| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/首月 | 5.71M | 42.86M | 85.71M | ¥0.4667/M |
-| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/首月 | 28.57M | 214.29M | 428.57M | ¥0.4667/M |
 | [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/首月 | 28.57M | 100M | 285.71M | ¥0.7/M |
 | [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/首月 | 5.71M | 20M | 57.14M | ¥0.7/M |
 | [OpenCode · Go Teams](https://api.dreamfree.space/c/s/cpyqopencode) | - | $20/首月 | 38.4M | 96M | 192M | ¥0.7084/M |
@@ -225,8 +225,8 @@
 |---|---|---|---:|---:|---:|---:|
 | [Kimi · Pro](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥199/首月 | 19.84M | 496.04M | 496.04M | ¥0.4012/M |
 | [Kimi · Max](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥699/首月 | 63.49M | 1,587.32M | 1,587.32M | ¥0.4404/M |
-| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/首月 | 4.17M | 31.25M | 62.5M | ¥0.64/M |
-| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/首月 | 20.83M | 156.25M | 312.5M | ¥0.64/M |
+| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/首月 | 3.64M | 27.27M | 54.55M | ¥0.7333/M |
+| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/首月 | 18.18M | 136.36M | 272.73M | ¥0.7333/M |
 | [WorkBuddy / CodeBuddy · 旗舰版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥700/首月 | 853.18M | 853.18M | 853.18M | ¥0.8205/M |
 | [WorkBuddy / CodeBuddy · 高级版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥140/首月 | 153.57M | 153.57M | 153.57M | ¥0.9116/M |
 | [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/首月 | 4.17M | 14.58M | 41.67M | ¥0.96/M |
@@ -265,7 +265,7 @@
 | 平台 | 状态 | 综合评分 | 简介 | 平台介绍 |
 |---|---|---|---|---|
 | [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
-| [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与 Auto 接入；部分模型额度为估算值。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
+| [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与Auto接入；提供Token实测参考用量。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
 | [DeepSeek](https://api.dreamfree.space/c/s/cpyqdeepseek) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。 | [详细介绍](https://codingplan.fyi/platforms/deepseek-official/) |
 | [Kimi](https://api.dreamfree.space/c/s/cpyqkimi) | 可以购买 | ⭐️⭐️⭐️⭐️ | 当前Go/Plus/Pro/Max/Ultra订阅；Plus起支持Coding，旧四档仅老用户续费。 | [详细介绍](https://codingplan.fyi/platforms/kimi/) |
 | [智谱AI](https://api.dreamfree.space/c/s/cpyqzhipu) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 涨价后新套餐无需抢购。 | [详细介绍](https://codingplan.fyi/platforms/zhipu/) |
@@ -289,7 +289,7 @@
 | [WorkBuddy / CodeBuddy](https://api.dreamfree.space/c/s/cpyqworkbuddy) | 可以购买 | ⭐️⭐️⭐️ | 体验版与三档付费个人订阅，WorkBuddy与CodeBuddy共享积分。 | [详细介绍](https://codingplan.fyi/platforms/workbuddy/) |
 | [TRAE 国内版](https://api.dreamfree.space/c/s/cpyqtraecn) | 可以购买 | ⭐️⭐️⭐️ | TRAE统一积分会员，31天一个周期；Lite首月39元，模型权限按档位区分。 | [详细介绍](https://codingplan.fyi/platforms/trae-cn/) |
 | [TRAE 国际版](https://api.dreamfree.space/c/s/cpyqtraeintl) | 可以购买 | ⭐️⭐️⭐️ | Free仅Auto；新Lite/Pro/Pro+/Ultra与老套餐并存，按模型Token价扣减月Usage。 | [详细介绍](https://codingplan.fyi/platforms/trae-intl/) |
-| [Cursor](https://api.dreamfree.space/c/s/cpyqcursor) | 可以购买 | - | AI 编程编辑器与 Agent；新 X Subscription 从免费至 $200/月，旧 Pro 系列仅存量保留。 | [详细介绍](https://codingplan.fyi/platforms/cursor/) |
+| [Cursor](https://api.dreamfree.space/c/s/cpyqcursor) | 可以购买 | ⭐️⭐️⭐️⭐️ | AI 编程编辑器与 Agent；新 X Subscription 从免费至 $200/月，旧 Pro 系列仅存量保留。 | [详细介绍](https://codingplan.fyi/platforms/cursor/) |
 | [阿里·百炼 Coding Plan](https://api.dreamfree.space/c/s/cpyqbailianc) | 购买受限 | ⭐️⭐️⭐️⭐️ | Pro 套餐性价比高，但供应有限。 | [详细介绍](https://codingplan.fyi/platforms/aliyun-bailian-coding/) |
 | [GitHub](https://api.dreamfree.space/c/s/cpyqghcopilot) | 可以购买 | ⭐️⭐️⭐️ | Copilot个人方案现按AI Credits计费，新增Max；免费与学生档仅Auto选择。 | - |
 | [讯飞·星火](https://api.dreamfree.space/c/s/cpyqxunfei) | 可以购买 | ⭐️⭐️⭐️ | 个人版分高效版与速通版；当前价格和完整模型支持范围待确认。 | - |
@@ -300,13 +300,13 @@
 | [超算](https://api.dreamfree.space/c/s/cpyqscnetcp) | 购买受限 | ⭐️⭐️ | 旧 Coding Plan 支持两个模型，与新 Credits Token Plan 为独立产品。 | - |
 | [商汤·日日新](https://api.dreamfree.space/c/s/cpyqsensenova) | 购买受限 | ⭐️⭐️ | 免费公测，支持SenseNova6.8 Flash；当前额度与Token换算待确认。 | - |
 | [摩尔线程](https://api.dreamfree.space/c/s/cpyqmoorefree) | 购买受限 | ⭐️⭐️ | KUAE Coding Plan当前GLM4.7；免费试用30天，付费套餐经官方京东入口销售。 | - |
-| [腾讯云 · Hy](https://api.dreamfree.space/c/s/cpyqtengxunt) | 可以购买 | - | Hy3、Hy4、Hy4 preview及Hy4 Flash专属订阅，与通用套餐可并存。 | [详细介绍](https://codingplan.fyi/platforms/tencent-cloud-hy/) |
-| [百度千帆 · 积分制](https://api.dreamfree.space/c/s/cpyqqianfan) | 可以购买 | - | 按模型与Token类型抵扣积分，可与Token制区分选购。 | - |
-| [天翼云 · 积分制](https://api.dreamfree.space/c/s/cpyqctyun) | 可以购买 | - | 2026-09-23启用积分制；旧Token制仅周期内用户可续订。 | - |
-| [京东云 · Token Plan](https://api.dreamfree.space/c/s/cpyqjingdongtp) | 可以购买 | - | 个人Credits订阅，按模型和输入长度计费，可与Coding Plan同时订阅。 | - |
-| [淘Token · Token Plan](https://api.dreamfree.space/c/s/cpyqtaotoken) | 可以购买 | - | 多模型Credits月订阅，独立/token入口；与双Flash Coding Plan分开抵扣。 | - |
-| [超算 · Token Plan](https://api.dreamfree.space/c/s/cpyqchaosuantp) | 可以购买 | - | 19个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。 | - |
-| [讯飞 · Astron Token Plan](https://api.dreamfree.space/c/s/cpyqxunfei) | 可以购买 | - | 面向企业/团队的成员积分订阅；活动已结束，现按常规月价购买。 | - |
+| [腾讯云 · Hy](https://api.dreamfree.space/c/s/cpyqtengxunt) | 可以购买 | ⭐️⭐️⭐️ | Hy3、Hy4、Hy4 preview及Hy4 Flash专属订阅，与通用套餐可并存。 | [详细介绍](https://codingplan.fyi/platforms/tencent-cloud-hy/) |
+| [百度千帆 · 积分制](https://api.dreamfree.space/c/s/cpyqqianfan) | 可以购买 | ⭐️⭐️⭐️ | 按模型与Token类型抵扣积分，可与Token制区分选购。 | - |
+| [天翼云 · 积分制](https://api.dreamfree.space/c/s/cpyqctyun) | 可以购买 | ⭐️⭐️ | 2026-09-23启用积分制；旧Token制仅周期内用户可续订。 | - |
+| [京东云 · Token Plan](https://api.dreamfree.space/c/s/cpyqjingdongtp) | 可以购买 | ⭐️⭐️ | 个人Credits订阅，按模型和输入长度计费，可与Coding Plan同时订阅。 | - |
+| [淘Token · Token Plan](https://api.dreamfree.space/c/s/cpyqtaotoken) | 可以购买 | ⭐️⭐️⭐️ | 多模型Credits月订阅，独立/token入口；与双Flash Coding Plan分开抵扣。 | - |
+| [超算 · Token Plan](https://api.dreamfree.space/c/s/cpyqchaosuantp) | 可以购买 | ⭐️⭐️⭐️ | 19个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。 | - |
+| [讯飞 · Astron Token Plan](https://api.dreamfree.space/c/s/cpyqxunfei) | 可以购买 | ⭐️⭐️ | 面向企业/团队的成员积分订阅；活动已结束，现按常规月价购买。 | - |
 
 更详细的性价比、模型覆盖、稳定性评价和状态筛选见[在线平台中心](https://codingplan.fyi/platforms/)。
 

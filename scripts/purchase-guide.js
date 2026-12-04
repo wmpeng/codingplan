@@ -85,7 +85,6 @@
     const s = F.normalizeState(state),
       opts = {
         usdToCnyRate: config.usdToCnyRate,
-        platformCatalog: config.platformCatalog,
         priceBasis: options.priceBasis,
       };
     // Restricted or delisted products may be browsed, but aren't purchase recommendations.
@@ -119,12 +118,19 @@
         .filter((x) => x.score !== null)
         .sort((a, b) => b.score - a.score);
       const reasons = [];
-      if (s.budgetCny?.max != null && cost !== null)
+      if (s.budgetCny && cost !== null) {
+        const { min, max } = s.budgetCny;
+        const budget = min != null && max != null
+          ? `${Numbers.monthlyFee(min, '')}–${Numbers.monthlyFee(max, '')} 元`
+          : min != null
+            ? `不低于 ${Numbers.monthlyFee(min, '')} 元`
+            : `不超过 ${Numbers.monthlyFee(max, '')} 元`;
         reasons.push(
           api
-            ? `各匹配档位的月支出估算在 ${s.budgetCny.max} 元预算内`
-            : `${offer.priceBasis === 'monthly' ? '每月' : '首月'}费用 ${Numbers.monthlyFee(cost, '')} 元，在 ${s.budgetCny.max} 元预算内`
+            ? `各匹配档位的月支出估算符合预算（${budget}）`
+            : `${offer.priceBasis === 'monthly' ? '每月' : '首月'}费用 ${Numbers.monthlyFee(cost, '')} 元，符合预算（${budget}）`
         );
+      }
       if (s.monthlyTokenRange)
         reasons.push(
           offer.plan.billingMode === 'payg'
@@ -139,7 +145,6 @@
           : `${models.length} 个符合条件的模型`
       );
       if (s.mainlandRequired) reasons.push('支持境内使用');
-      if (s.imageInput) reasons.push('符合条件的模型支持图片输入');
       const cautions = [];
       const unconfirmed = unconfirmedFacts({ ...offer, cost, apiEstimates }, s);
       if (offer.toolSupport === null) cautions.push('尚未确认能否在所选工具中使用');
@@ -248,62 +253,6 @@
       return comparators[sort](a, b) || (sort === 'balanced' ? 0 : featured(b) - featured(a));
     };
     candidates.sort(order);
-    const seen = new Set();
-    function take(list, count) {
-      const out = [];
-      for (const item of list) {
-        if (seen.has(item.plan.slug)) continue;
-        seen.add(item.plan.slug);
-        out.push(item);
-        if (out.length === count) break;
-      }
-      return out;
-    }
-    const primary = take(candidates, 2);
-    const baseline = primary.map((x) => x.cost).filter((x) => x !== null);
-    const cheaper = take(
-      candidates
-        .filter((x) => x.cost !== null && baseline.length && x.cost < Math.min(...baseline))
-        .sort(compare('cost', false)),
-      2
-    );
-    const alternative = take(
-      candidates.filter((x) => !primary.some((p) => p.platform.slug === x.platform.slug)),
-      2
-    );
-    const groups = [
-      ['优先考虑', primary],
-      ['更省钱的备选', cheaper],
-      ['其他路线', alternative],
-    ].filter(([, items]) => items.length);
-    const conflicts = [];
-    if (!candidates.length && !options.internal) {
-      const changes = [
-        ['platformSlugs', null, '平台范围'],
-        ['modelSlugs', null, '指定模型'],
-        ['modelMatch', 'any', '全部模型要求'],
-        ['budgetCny', null, '月预算'],
-        ['monthlyTokenRange', null, '月用量'],
-        ['apiOnly', false, '仅按量 API'],
-        ['imageInput', false, '图片输入能力'],
-        ['mainlandRequired', false, '境内使用要求'],
-        ['excludedPlatformStatuses', [], '购买状态排除'],
-      ];
-      for (const [key, value, label] of changes) {
-        if (JSON.stringify(s[key]) === JSON.stringify(value)) continue;
-        const relaxed = F.matchingOffers(
-          context,
-          {
-            ...s,
-            [key]: value,
-            includeDiscontinued: options.allMatching ? s.includeDiscontinued : false,
-            platformStatusMax: options.allMatching ? s.platformStatusMax : 'open',
-          },
-          opts
-        ).filter((offer) => options.allMatching || (offer.plan.planStatus || 'open') === 'open');
-        if (relaxed.length) conflicts.push({ key, value, label, count: relaxed.length });
-      }
-    }
     let modelConflict = '';
     if (
       !candidates.length &&
@@ -332,7 +281,7 @@
         // Preserve actual access constraints and selected platform scope. Relax only
         // budget, quantity and model range; each changed condition remains explicit.
         const changes = [
-          { key: 'budgetCny', value: null, label: '月预算', dimension: 'cost' },
+          { key: 'budgetCny', value: null, label: '月价格', dimension: 'cost' },
           { key: 'monthlyTokenRange', value: null, label: '月用量', dimension: 'volume' },
           { key: 'modelSlugs', value: null, label: '模型范围', dimension: 'quality' },
           { key: 'modelMatch', value: 'any', label: '同时支持全部所选模型', dimension: 'quality' },
@@ -374,7 +323,7 @@
         alternatives = [...choices.values()].sort(compareLoss).slice(0, 3);
       }
     }
-    return { candidates, groups, conflicts, modelConflict, alternatives };
+    return { candidates, modelConflict, alternatives };
   }
   return {
     sortOptions,

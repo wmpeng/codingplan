@@ -9,8 +9,9 @@
   padding: 4px;
   min-height: var(--control-compact-height);
   background: transparent;
-  color: var(--accent-primary);
+  color: var(--text-primary);
   font: inherit;
+  font-weight: 650;
   cursor: pointer;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -30,9 +31,11 @@
 #plansPage .plan-quota-toggle:hover {
   background: var(--bg-tertiary);
 }
-#plansPage .plan-quota-unknown {
+#plansPage .plan-quota-unknown,
+#plansPage .plan-quota-toggle.is-unknown-quota {
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
+  font-weight: 400;
 }
 #plansPage
   :is(.plan-quota-toggle, .plan-quota-notes > summary, [data-plan-quota-sort]):focus-visible {
@@ -50,18 +53,6 @@
   max-width: 100%;
   box-sizing: border-box;
   padding: 16px 20px 18px;
-}
-#plansPage .plan-quota-heading {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-bottom: 10px;
-}
-#plansPage .plan-quota-heading h2 {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
 }
 #plansPage .plan-quota-requests {
   display: flex;
@@ -91,7 +82,7 @@
   background: transparent;
 }
 #plansPage .plan-quota-table th:first-child {
-  width: 36%;
+  width: 30%;
   text-align: left;
 }
 #plansPage .plan-quota-table tbody th {
@@ -170,14 +161,14 @@
 
 /* The platform and first-month cost stay visible while plan details scroll. */
 #plansPage {
-  --plan-platform-width: 180px;
+  --plan-platform-width: var(--table-platform-width);
   --plan-price-width: 112px;
 }
 #plansPage .tool-table {
-  min-width: 1750px;
+  min-width: 2000px;
 }
 #plansPage.show-all-columns .tool-table {
-  min-width: 2618px;
+  min-width: 2868px;
 }
 #plansPage .tool-table [data-plan-col='platform'] {
   width: var(--plan-platform-width);
@@ -217,18 +208,6 @@
 #plansPage .tool-table [data-plan-col='note'] {
   width: auto;
   min-width: 640px;
-}
-#plansPage .plan-platform {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-}
-#plansPage .plan-platform > .ui-pin-button {
-  flex: 0 0 auto;
-}
-#plansPage [data-plan-platform-only] .plan-platform::before {
-  content: '';
-  flex: 0 0 var(--control-icon-size);
 }
 #plansPage .plan-platform-link {
   display: flex;
@@ -271,14 +250,13 @@
 }
 @media (max-width: 650px) {
   #plansPage {
-    --plan-platform-width: 128px;
     --plan-price-width: 88px;
   }
   #plansPage .tool-table {
-    min-width: 1624px;
+    min-width: 1864px;
   }
   #plansPage.show-all-columns .tool-table {
-    min-width: 2468px;
+    min-width: 2708px;
   }
   #plansPage .tool-table [data-plan-col='identity'] {
     width: 180px;
@@ -286,7 +264,155 @@
   #plansPage .tool-table :is([data-plan-col='platform'], [data-plan-col='firstMonthPrice']) {
     padding-inline: 6px;
   }
-  #plansPage .plan-platform {
-    gap: 4px;
+}
+
+/* Value ranges and model detail rows. */
+#plansPage .tool-table [data-plan-col='value'] {
+  width: 250px;
+}
+#plansPage [data-plan-col='value'] {
+  font-weight: 650;
+}
+#plansPage .plan-value-range {
+  white-space: nowrap;
+}
+#plansPage .plan-value-amount {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  white-space: nowrap;
+}
+#plansPage .plan-value-partial {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+#plansPage .plan-quota-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+#plansPage .plan-quota-table {
+  min-width: 690px;
+}
+#plansPage .plan-quota-table th:last-child {
+  width: 210px;
+}
+/* Override outer-table descendant rules; only the hovered model row changes. */
+#plansPage .plan-quota-table tbody tr {
+  height: 52px;
+}
+#plansPage .plan-quota-table tbody tr > :is(th, td) {
+  padding: 10px 12px;
+  vertical-align: middle;
+  background: var(--bg-secondary);
+}
+#plansPage .plan-quota-table tbody tr:nth-child(even) > :is(th, td) {
+  background: color-mix(in srgb, var(--bg-secondary), var(--bg-tertiary) 45%);
+}
+#plansPage .plan-quota-table tbody tr:hover > :is(th, td) {
+  background: var(--bg-tertiary);
+}
+#plansPage .plan-quota-table [data-quota-window='monthlyTokenInM'].is-known-quota {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+#plansPage .plan-quota-table [data-quota-window]:not(.is-known-quota) {
+  color: var(--text-secondary);
+}
+#plansPage .value-multiple-button {
+  width: auto;
+  max-width: 100%;
+  min-width: var(--control-compact-height);
+  min-height: var(--control-compact-height);
+  height: auto;
+  border-radius: 3px;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 650;
+  white-space: normal;
+  text-align: right;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+#plansPage .value-multiple-button > span {
+  display: inline;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+}
+#plansPage .value-multiple-button .ui-help-button-suffix {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+#plansPage .value-multiple-button + .ui-help-content {
+  width: max-content;
+  white-space: pre-line;
+}
+#plansPage .value-multiple-button + .ui-help-content::first-line {
+  font-weight: 650;
+}
+@media (max-width: 650px) {
+  #plansPage .tool-table [data-plan-col='value'] {
+    width: 240px;
+  }
+}
+.plans-table-actions {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.plan-compare-entry {
+  white-space: nowrap;
+}
+.plan-compare-entry svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.plan-compare-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 20%);
+  font-size: 12px;
+}
+.plan-compare-count[hidden] {
+  display: none;
+}
+@media (max-width: 800px) {
+  .plans-table-actions .plan-compare-entry {
+    --button-font-size: 12px;
+    --button-padding: 8px 10px;
+    gap: 6px;
+  }
+  .plan-compare-entry svg {
+    width: 16px;
+    height: 16px;
+  }
+  .plan-compare-count {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  .plan-compare-arrow {
+    display: none;
   }
 }

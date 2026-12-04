@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/site-analytics.js?v=8c6bcee2ed" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
@@ -11,27 +12,27 @@
 <!-- ASSETS_HEAD_END -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？</title>
-  <meta name="description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。" />
+  <title>WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算</title>
+  <meta name="description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由，按标准／高级／旗舰含限时加赠的4000／9000／50000月积分换算Token参考量。公开分项费率与147个计费阶段，区分实测和三档套餐推算。" />
   <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/workbuddy/">
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Coding Plan" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/workbuddy/" />
-  <meta property="og:title" content="WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？" />
-  <meta property="og:description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。" />
+  <meta property="og:title" content="WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算" />
+  <meta property="og:description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由，按标准／高级／旗舰含限时加赠的4000／9000／50000月积分换算Token参考量。公开分项费率与147个计费阶段，区分实测和三档套餐推算。" />
   <meta property="article:published_time" content="2026-12-02" />
-  <meta property="article:modified_time" content="2026-12-02" />
+  <meta property="article:modified_time" content="2026-12-04" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？" />
-  <meta name="twitter:description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/workbuddy/#article", "url": "https://codingplan.fyi/articles/quota_tests/workbuddy/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/workbuddy/"}, "headline": "WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？", "description": "实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由。按统一缓存与输出条件估算4000、9000、50000积分的Token用量，公开三项费率、147个最终采用计费阶段，以及缓存命中、自动续写和报错扣费的发现。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-02"}</script>
+  <meta name="twitter:title" content="WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算" />
+  <meta name="twitter:description" content="实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由，按标准／高级／旗舰含限时加赠的4000／9000／50000月积分换算Token参考量。公开分项费率与147个计费阶段，区分实测和三档套餐推算。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/workbuddy/#article", "url": "https://codingplan.fyi/articles/quota_tests/workbuddy/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/workbuddy/"}, "headline": "WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算", "description": "实测WorkBuddy / CodeBuddy的16个付费档位和1条免费路由，按标准／高级／旗舰含限时加赠的4000／9000／50000月积分换算Token参考量。公开分项费率与147个计费阶段，区分实测和三档套餐推算。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-04"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
-<link rel="stylesheet" href="/styles/reading.css?v=1cd9fc5269">
-<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
-<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
+<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -88,12 +89,12 @@
     <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
       <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
       <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
-      <span aria-current="page" title="WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？">WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？</span>
+      <span aria-current="page" title="WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算">WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算</span>
     </nav>
     <div class="doc-layout">
       <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#token">各模型能用多少 Token</a></li>
+<li><a href="#token">标准／高级／旗舰版，各模型能用多少 Token</a></li>
 <li><a href="#_1">普通输入、缓存读取和输出分别怎么收费</a></li>
 <li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
 <li><a href="#_3">怎样从扣费反推费率</a></li>
@@ -114,10 +115,10 @@
       <article class="doc">
 
         <p class="doc-kicker">额度实测</p>
-        <h1>WorkBuddy / CodeBuddy额度实测：4000积分能用多少 Token？</h1>
+        <h1>WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算</h1>
         <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#token">各模型能用多少 Token</a></li>
+<li><a href="#token">标准／高级／旗舰版，各模型能用多少 Token</a></li>
 <li><a href="#_1">普通输入、缓存读取和输出分别怎么收费</a></li>
 <li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
 <li><a href="#_3">怎样从扣费反推费率</a></li>
@@ -135,8 +136,8 @@
 </ul>
 </div>
 </nav></details>
-        <div class="article-body"><p>2026年11月29–30日，我们通过 CodeBuddy 的命令行工具（CLI），测试了16个付费模型档位和1条免费路由。重点不是回答了多少次，而是把普通输入、缓存读取和输出拆开，看看各自扣多少积分。同样4000积分，高缓存、少输出时，Hy4 Flash付费档约能处理2681百万 Token，Kimi K3约40百万 Token；负载一变，这些数字也会明显变化。</p>
-<h2 id="token">各模型能用多少 Token</h2>
+        <div class="article-body"><p>2026年11月29–30日，我们通过 CodeBuddy 的命令行工具（CLI），测试了16个付费模型档位和1条免费路由，再按标准、高级、旗舰三档的月积分换算参考用量。重点不是回答了多少次，而是把普通输入、缓存读取和输出拆开，看看各自扣多少积分。以标准版4000积分为例，高缓存、少输出时，Hy4 Flash付费档约能处理2681百万 Token，Kimi K3约40百万 Token；负载一变，这些数字也会明显变化。</p>
+<h2 id="token">标准／高级／旗舰版，各模型能用多少 Token</h2>
 <p>先统一比较条件：<strong>输入占总 Token 的99.5%，其中95%命中缓存；输出占总 Token 的0.5%。</strong> 下表单位为<strong>百万总 Token</strong>，包含普通输入、缓存读取和输出，不是能生成的代码量。</p>
 <p>套餐采用2026年11月30日已核对的<a href="https://www.workbuddy.cn/docs/workbuddy/Pricing" rel="noopener noreferrer">官方定价</a>：标准、高级、旗舰每月含限时加赠分别为4000、9000、50000积分；基础积分分别为2000、4000、20000。加赠活动的起止日期未公布，表中不能当作长期保证。仅按基础积分计算时，标准版约为表内一半，高级版为4/9，旗舰版为2/5。</p>
 <div class="doc-table-wrap" tabindex="0"><table>
@@ -253,7 +254,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>每格都假设<strong>整个月的共享积分全部用在该行模型</strong>，各行不能相加，WorkBuddy 与 CodeBuddy 也不是各领一份额度。三档采用同一组实测费率进行情景估算；实验没有分别购买三档套餐重新测量。按<a href="https://www.codebuddy.cn/docs/ide/Account/credits" rel="noopener noreferrer">官方积分说明</a>，月积分当月有效、不累积结转。</p>
+<p>每格都假设<strong>整个月的共享积分全部用在该行模型</strong>，各行不能相加，WorkBuddy 与 CodeBuddy 也不是各领一份额度。<strong>同一模型、同一服务档和负载下，高级版、旗舰版的参考量分别为标准版的2.25倍、12.5倍。</strong> 三档采用同一组实测费率进行情景估算；实验没有分别购买三档套餐重新测量，也没有逐档验证费率相同。这个比例按含加赠积分计算，不能套用到仅含基础积分的情形。按<a href="https://www.codebuddy.cn/docs/ide/Account/credits" rel="noopener noreferrer">官方积分说明</a>，月积分当月有效、不累积结转。</p>
 <p><strong>95%缓存是比较条件，不是本次测出的平均命中率。</strong> 频繁新开任务、输入变化很大或长篇生成时，实际可用总量通常更少。多轮修改会反复读取同一段上下文，累计 Token 很大，也不等于完成了更多独立任务。</p>
 <p>免费路由沿用前序8个模型计费阶段均返回0积分的记录，11月30日精度补测未重测这条路由。免费期、月 Token 上限仍未知，不能用“4000÷0”写成无限额度。更多套餐、接入和型号说明见<a href="/platforms/workbuddy/" rel="noopener noreferrer">WorkBuddy / CodeBuddy介绍</a>。</p>
 <h2 id="_1">普通输入、缓存读取和输出分别怎么收费</h2>
@@ -1676,7 +1677,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>这些记录已经逐阶段核对用量、小计与重复计数，但尚未用账户余额差或后台逐笔账单交叉确认。它们支持本次账户、入口、时间和负载范围下的估算，不能保证未来路由、活动或计费规则变化后仍完全相同。</p>
+<p>这些记录已经逐阶段核对用量、小计与重复计数，但尚未用账户余额差或后台逐笔账单交叉确认。它们支持本次账户、入口、时间和负载范围下的估算；标准、高级、旗舰的参考量都沿用这组费率和验证限制，不能保证未来路由、活动或计费规则变化后仍完全相同。</p>
 <h2 id="_5">实验中的发现</h2>
 <h3 id="_6">官方倍率相同，分项费率仍可能差很多</h3>
 <p>GLM-5.3-Flash、Space-Bunny和MiniMax-M3.1-Flash在目录里都标×0.08，但普通输入估计约为17.7、17.9和34.1积分／百万 Token，输出约为61.5、70.9和133.2；缓存读取也不同。一个倍率不能同时表达这三项价格，拿倍率直接反推统一 Token 单价容易失真。</p>

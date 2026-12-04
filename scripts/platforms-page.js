@@ -20,7 +20,6 @@
         const plans = root.EntityData.buildPlanCatalog(context).filter(
           (plan) => plan.billingMode === 'subscription'
         );
-        const config = (appConfig && appConfig.platformCatalog) || {};
         let state = root.CodingPlanFilters.createDefaultState(appConfig, { mode: 'full' });
         let featuredOnly = false;
         const search = host.querySelector('[data-hub-search]');
@@ -47,7 +46,6 @@
             pinnedIds,
             query: search.value,
             filterOptions: {
-              platformCatalog: config,
               context,
               usdToCnyRate: appConfig.usdToCnyRate,
               entityData: root.EntityData,

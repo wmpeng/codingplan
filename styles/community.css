@@ -64,26 +64,6 @@
     height: auto;
   }
 }
-body .community-join {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid var(--accent-primary);
-  border-radius: 8px;
-  color: white;
-  background: var(--accent-primary);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-  text-decoration: none;
-}
-body .community-join:hover {
-  color: white;
-  background: var(--accent-hover);
-  text-decoration: none;
-}
 .community-float {
   position: fixed;
   bottom: 24px;
@@ -135,8 +115,7 @@ body .community-join:hover {
 .community-float-trigger:hover {
   background: #edf3fb;
 }
-.community-float-dismiss,
-.community-dialog-close {
+.community-float-dismiss {
   border: 0;
   background: transparent;
   color: var(--text-secondary);
@@ -155,8 +134,7 @@ body .community-join:hover {
   width: 16px;
   height: 16px;
 }
-.community-float-dismiss:hover,
-.community-dialog-close:hover {
+.community-float-dismiss:hover {
   color: var(--accent-primary);
   background: var(--bg-tertiary);
 }
@@ -192,8 +170,6 @@ body .community-join:hover {
   margin: 0;
 }
 .community-dialog-close {
-  min-height: 36px;
-  border-radius: 8px;
   margin: -6px -8px -6px 0;
 }
 .community-dialog p {
@@ -260,8 +236,5 @@ body .community-join:hover {
     max-height: 85dvh;
     border-radius: 16px 16px 0 0;
     padding: 22px 24px calc(24px + env(safe-area-inset-bottom));
-  }
-  .community-dialog .community-join {
-    min-height: 44px;
   }
 }

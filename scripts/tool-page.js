@@ -92,7 +92,7 @@
     box.className = 'tool-empty';
     box.setAttribute('role', 'alert');
     const text = document.createElement('p');
-    text.textContent = '数据加载失败，请重试。';
+    text.textContent = options.message || '数据加载失败，请重试。';
     const retry = document.createElement('button');
     retry.className = 'tool-button';
     retry.type = 'button';
@@ -105,7 +105,15 @@
       host.prepend(box);
     } else host.replaceChildren(box);
   }
+  function capturePreview(...hosts) {
+    if (root.StaticContent) return root.StaticContent.capture(...hosts);
+    error(document.querySelector('[data-load-status]'), new Error('静态内容脚本加载失败'), {
+      message: '加载失败，当前显示默认内容。',
+    });
+    return null;
+  }
   root.CodingPlanToolPage = {
+    capturePreview,
     load,
     loadPreset,
     filters,

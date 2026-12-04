@@ -256,6 +256,9 @@
 }
 
 /* 左侧介绍链接与右侧展开图标共用卡片底部分隔线。 */
+body :is(.platform-card-hint, .platform-detail-close) {
+  --icon-button-hit-size: max(40px, var(--control-icon-size));
+}
 .platform-card-links .platform-card-hint {
   margin-left: auto;
   margin-right: -8px;
@@ -366,7 +369,7 @@ body .platform-card:focus-visible .platform-card-hint {
   transform: translateY(0) scale(1);
 }
 
-.platform-detail-close {
+.platform-detail-dialog .platform-detail-close {
   position: absolute;
   top: 14px;
   right: 14px;

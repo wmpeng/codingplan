@@ -111,7 +111,7 @@ test('境内使用和图片转换成显式名单；空交集报错，不能退�
   assert.deepEqual(errors, []);
   assert.deepEqual(state.platformSlugs, ['p']);
   assert.deepEqual(state.modelSlugs, ['gpt-big']);
-  assert.equal(state.imageInput, false);
+  assert.equal(Object.hasOwn(state, 'imageInput'), false);
   assert.equal(state.mainlandRequired, false);
   assert.ok(Flow.compile(c, { ...a, modelKind: 'family', family: 'claude' }).errors.length);
   const exact = Flow.compile(c, { ...a, modelKind: 'exact', exact: ['gpt-small'], image: 'yes' });
@@ -206,11 +206,11 @@ test('无结果按所选排序保护条件，展示牺牲项，保留工具和�
   assert.equal(r.candidates.length, 0);
   assert.equal(r.alternatives[0].id, 'cheap');
   assert.ok(r.alternatives[0].sacrifices.includes('模型范围'));
-  assert.ok(!r.alternatives[0].sacrifices.includes('月预算'));
+  assert.ok(!r.alternatives[0].sacrifices.includes('月价格'));
   assert.equal(JSON.stringify(s), before);
   const quality = G.recommend(c, { ...s, sort: 'quality' }, {}, { allMatching: true });
   assert.equal(quality.alternatives[0].id, 'large');
-  assert.deepEqual(quality.alternatives[0].sacrifices, ['月预算']);
+  assert.deepEqual(quality.alternatives[0].sacrifices, ['月价格']);
   assert.ok(r.alternatives.every((item) => item.platform.slug === 'p'));
   c.platformBySlug.get('codex').rating = 6;
   const platformFirst = G.recommend(

@@ -215,7 +215,6 @@ test('无模型明细的套餐仍可按套餐价格筛选，模型或用量条�
   for (const condition of [
     { modelSlugs: ['m'] },
     { monthlyTokenRange: { min: 0 } },
-    { aaScoreMin: 0 },
     { modelSlugs: context.models.map((m) => m.slug), modelMatch: 'all' },
   ]) {
     assert.deepEqual(Filters.filterPlans(plans, { ...state, ...condition }, { context }), []);

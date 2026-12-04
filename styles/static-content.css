@@ -1,9 +1,18 @@
 /* 仅隐藏尚未接管的默认快照；无 JavaScript 时正文始终可读。 */
-html.static-custom-results [data-static-content~='results']:not([data-static-fallback]),
-html.static-custom-prices [data-static-content~='prices']:not([data-static-fallback]),
-html.static-custom-platforms [data-static-content~='platforms']:not([data-static-fallback]) {
+html.static-custom-results body:not([data-static-preview]) [data-static-content~='results']:not([data-static-fallback]),
+html.static-custom-prices body:not([data-static-preview]) [data-static-content~='prices']:not([data-static-fallback]),
+html.static-custom-platforms body:not([data-static-preview]) [data-static-content~='platforms']:not([data-static-fallback]) {
   display: none;
 }
 [data-static-content] .ui-pin-button {
   visibility: hidden;
+}
+[data-load-status] [hidden] {
+  display: none;
+}
+[data-load-status][role='alert'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }

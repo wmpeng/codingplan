@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=ba3412f343","plans.json":"/plans.json?v=745b85cf17","models.json":"/models.json?v=1eaf20ebec","config.json":"/config.json?v=b10e0947e4","featured-catalog.json":"/featured-catalog.json?v=61796548c2","changes.json":"/changes.json?v=1e9f9bab56"}</script>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/site-analytics.js?v=8c6bcee2ed" defer></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
+<script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=d4a9151909" defer></script>
+<script src="/scripts/change-notices.js?v=57cae05299"></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>套餐对比：价格、模型额度、价值与使用条件 - Coding Plan</title>
+  <meta name="description" content="将置顶的 AI 编程套餐放在一起比较价格、Token 参考额度、价值与使用条件，自由添加、移除和调整套餐顺序。">
+  <link rel="canonical" href="https://codingplan.fyi/plans/compare/">
+  <link rel="icon" href="/favicon.ico?v=260924a">
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
+<link rel="stylesheet" href="/styles/tool-page.css?v=3801765a4c">
+<link rel="stylesheet" href="/styles/platform-cards.css?v=876cc4c866">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/plan-compare.css?v=cbeaf36aff">
+<link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
+<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="tool-page plan-compare-page">
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/">平台</a>
+    <a href="/plans/" aria-current="page">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<main class="tool-page-main" id="planComparePage">
+    <a class="pc-back" href="/plans/">返回套餐</a>
+    <header class="tool-hero"><div><h1>套餐对比</h1><span class="tool-count" data-compare-count aria-live="polite"></span></div></header>
+    <noscript><p class="tool-muted">启用 JavaScript 后可选择套餐并查看对比。也可以前往<a href="/plans/">套餐目录</a>查看价格和额度。</p></noscript>
+    <div id="planCompareSortStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <section id="planCompareContent" aria-label="套餐对比"><p class="tool-filter-loading" role="status">正在加载套餐…</p></section>
+    <footer class="tool-footer"><span>价格和额度可能变化；未知值表示官方或公开资料未给出。</span><div class="tool-footer-links"><a href="/plans/">套餐目录</a><a href="/pricing/">价格与额度</a></div></footer>
+  </main>
+  <div id="planComparePicker" class="pc-picker-overlay" hidden>
+    <section class="pc-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="planComparePickerTitle">
+      <header class="pc-picker-top"><h2 id="planComparePickerTitle">添加对比套餐</h2><button type="button" class="ui-icon-button" data-compare-cancel aria-label="关闭">×</button></header>
+      <div class="pc-picker-search"><input type="search" data-compare-search placeholder="搜索平台或套餐名称" aria-label="搜索平台或套餐名称"></div>
+      <div class="pc-picker-choices" data-compare-choices></div>
+      <footer class="pc-picker-bottom"><span data-compare-picked aria-live="polite"></span><div><button type="button" class="tool-button" data-compare-cancel>取消</button><button type="button" class="tool-button" data-compare-apply>完成</button></div></footer>
+    </section>
+  </div>
+  <div id="planCompareToast" class="pc-toast" role="status" aria-live="polite" hidden></div>
+  <div id="planCompareDragGhost" class="pc-drag-ghost" aria-hidden="true" hidden></div>
+<!-- ASSETS_BODY_START -->
+<script src="/scripts/entity-data.js?v=c303d663b3"></script>
+<script src="/scripts/tool-page.js?v=9224fbabce"></script>
+<script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
+<script src="/scripts/filter-state.js?v=1fd1c2b7bb"></script>
+<script src="/scripts/comparison-value.js?v=5569199270"></script>
+<script src="/scripts/plan-directory.js?v=b4c5c801db"></script>
+<script src="/scripts/platform-pages.js?v=53e5cab1bc"></script>
+<script src="/scripts/platform-catalog.js?v=d8c4d19df1"></script>
+<script src="/scripts/plan-compare.js?v=14deae82ba"></script>
+<script src="/scripts/platform-detail.js?v=52ad02b52c"></script>
+<script src="/scripts/plan-compare-page.js?v=87e55faa62"></script>
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

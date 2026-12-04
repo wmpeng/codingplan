@@ -2,7 +2,7 @@
 
 # AI Coding Plan & Token Plan Comparison
 
-> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-01
+> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-04
 
 Side-by-side pricing, token quotas, and benchmark comparisons for AI coding subscriptions and pay-as-you-go APIs — covering **Claude Code, OpenAI Codex, Google Antigravity, Cursor, GitHub Copilot, OpenCode Go, Command Code, DeepSeek, Zhipu GLM, Kimi Code, MiniMax, ByteDance Ark, Alibaba Bailian, Qoder, TRAE**, and more.
 
@@ -111,10 +111,10 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
+| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 8M | 60M | 120M | ¥0.3333/M |
+| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/1st mo | 40M | 300M | 600M | ¥0.3333/M |
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpcommandcode) | - | $1/1st mo | - | - | 17.72M | ¥0.3837/M |
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/1st mo | 35.45M | 88.61M | 177.23M | ¥0.3837/M |
-| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 5.71M | 42.86M | 85.71M | ¥0.4667/M |
-| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/1st mo | 28.57M | 214.29M | 428.57M | ¥0.4667/M |
 | [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 28.57M | 100M | 285.71M | ¥0.7/M |
 | [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 5.71M | 20M | 57.14M | ¥0.7/M |
 | [OpenCode · Go Teams](https://api.dreamfree.space/c/s/cpyqopencode) | - | $20/1st mo | 38.4M | 96M | 192M | ¥0.7084/M |
@@ -199,8 +199,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 |---|---|---|---:|---:|---:|---:|
 | [Kimi · Pro](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥199/1st mo | 19.84M | 496.04M | 496.04M | ¥0.4012/M |
 | [Kimi · Max](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥699/1st mo | 63.49M | 1,587.32M | 1,587.32M | ¥0.4404/M |
-| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 4.17M | 31.25M | 62.5M | ¥0.64/M |
-| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/1st mo | 20.83M | 156.25M | 312.5M | ¥0.64/M |
+| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 3.64M | 27.27M | 54.55M | ¥0.7333/M |
+| [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/1st mo | 18.18M | 136.36M | 272.73M | ¥0.7333/M |
 | [WorkBuddy / CodeBuddy · 旗舰版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥700/1st mo | 853.18M | 853.18M | 853.18M | ¥0.8205/M |
 | [WorkBuddy / CodeBuddy · 高级版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥140/1st mo | 153.57M | 153.57M | 153.57M | ¥0.9116/M |
 | [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 4.17M | 14.58M | 41.67M | ¥0.96/M |

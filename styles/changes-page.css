@@ -30,19 +30,9 @@ body .updates-main > .content-list-header {
   scroll-margin-top: 0;
 }
 .updates-jumps a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--control-compact-height);
-  padding: 7px 13px;
-  border: 1px solid var(--border-light);
-  border-radius: 7px;
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  text-decoration: none;
+  --button-background: var(--bg-tertiary);
+  --button-color: var(--text-secondary);
+  --button-border-color: var(--border-light);
   white-space: nowrap;
 }
 .updates-jumps a:hover {
@@ -294,9 +284,6 @@ body .updates-main > .content-list-header {
 @media (max-width: 600px) {
   html:has(.updates-jumps) {
     --updates-nav-height: 69px;
-  }
-  .updates-jumps a {
-    padding-inline: 10px;
   }
   .change-record {
     grid-template-columns: minmax(0, 1fr);

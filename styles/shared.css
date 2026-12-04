@@ -60,7 +60,20 @@ html {
   --border-strong: #aab8ca;
   --control-height: 40px;
   --control-compact-height: 32px;
-  --control-icon-size: 32px;
+  --control-font-size: 13px;
+  --control-line-height: 1.5;
+  --control-padding: 8px 12px;
+  --control-radius: 10px;
+  --control-compact-padding: 4px 10px;
+  --control-compact-radius: 8px;
+  --control-icon-size: 40px;
+  --control-icon-visual-size: 32px;
+  --control-icon-radius: 8px;
+  --control-icon-inset: calc((var(--control-icon-size) - var(--control-icon-visual-size)) / 2);
+  --nav-control-height: 44px;
+  --nav-control-radius: 10px;
+  --nav-control-inset: 5px;
+  --nav-control-outer-radius: calc(var(--nav-control-radius) + var(--nav-control-inset));
   --control-range-height: 24px;
   --accent-secondary: #245eb8;
   --accent-success: #10b981;
@@ -86,10 +99,9 @@ html {
   --radius-xl: 16px;
 }
 
-/* 普通控件跨设备共用高度；小图标与滑块保留较大的触摸区域。 */
+/* 控件及纯图标点击区跨设备共用尺寸，滑块仍保留触摸扩大。 */
 @media (max-width: 800px), (pointer: coarse) {
   :root {
-    --control-icon-size: 44px;
     --control-range-height: 44px;
   }
 }
@@ -230,32 +242,6 @@ body :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible 
   position: relative;
   display: flex;
   align-items: center;
-}
-
-.settings-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.settings-btn:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.78);
-  border-color: var(--border-color);
-}
-
-.settings-btn.active {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.78);
-  border-color: var(--border-color);
 }
 
 .settings-panel {

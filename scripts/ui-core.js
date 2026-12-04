@@ -308,7 +308,7 @@
     if (attrName && !/^data-[a-z][a-z0-9-]*$/.test(attrName))
       throw new Error(`不支持的备注属性: ${attrName}`);
     const attr = attrName ? ` ${attrName}="${escapeHtml(attrValue ?? '')}"` : '';
-    return `<div class="usage-note-preview${expanded ? ' is-expanded' : ''}" data-note-preview${attr}><div class="usage-note-text">${formatInlineMarkdown(text)}</div><button type="button" class="usage-note-toggle" data-note-toggle aria-expanded="${expanded}" hidden>${expanded ? '收起' : '展开'}</button></div>`;
+    return `<div class="usage-note-preview${expanded ? ' is-expanded' : ' is-clamped'}" data-note-preview${attr}><div class="usage-note-text">${formatInlineMarkdown(text)}</div><button type="button" class="usage-note-toggle" data-note-toggle aria-expanded="${expanded}" hidden>${expanded ? '收起' : '展开'}</button></div>`;
   }
   function syncNotePreviews(container) {
     if (!container) return;

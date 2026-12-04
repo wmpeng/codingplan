@@ -144,13 +144,9 @@
         modelSlugs: models.map((model) => model.slug),
         modelMatch: a.modelKind === 'exact' && a.match === 'all' ? 'all' : 'any',
         usageEntry: a.entry || 'any',
-        apiOnly: false,
+        billingMode: 'all',
         harnessApiRequired: false,
         mainlandRequired: false,
-        imageInput: false,
-        aaScoreMin: null,
-        deepSWEScoreMin: null,
-        requestRanges: {},
         budgetCny:
           a.budgetMode === 'free'
             ? { min: null, max: 0 }

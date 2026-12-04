@@ -14,7 +14,7 @@
     modelSlugs: null,
     modelMatch: 'any',
     budgetCny: null,
-    apiOnly: false,
+    billingMode: 'all',
     harnessApiRequired: false,
     mainlandRequired: false,
     monthlyTokenRange: null,
@@ -24,10 +24,6 @@
     excludedPlanStatuses: [],
     planStatusOnly: false,
     includeDiscontinued: false,
-    requestRanges: {},
-    imageInput: false,
-    aaScoreMin: null,
-    deepSWEScoreMin: null,
   });
 
   const STATUS_RANK = { open: 0, restricted: 1, delisted: 2 };
@@ -51,33 +47,22 @@
 
   function cloneRange(range) {
     if (!range || typeof range !== 'object') return null;
-    const min = nullableNumber(range.min, null);
-    const max = nullableNumber(range.max, null);
+    const min = nullableNumber(range.min);
+    const max = nullableNumber(range.max);
     if (min === null && max === null) return null;
     return { min, max };
   }
 
-  function normalizeRangeMap(value, allowedKeys) {
-    const output = {};
-    if (!value || typeof value !== 'object') return output;
-    for (const [key, range] of Object.entries(value)) {
-      if (allowedKeys && !allowedKeys.includes(key)) continue;
-      const normalized = cloneRange(range);
-      if (normalized) output[key] = normalized;
-    }
-    return output;
-  }
-
-  function nullableNumber(value, fallback) {
+  function nullableNumber(value) {
     if (
       value === null ||
       value === undefined ||
       typeof value === 'boolean' ||
       (typeof value === 'string' && !value.trim())
     )
-      return fallback;
+      return null;
     const number = Number(value);
-    return Number.isFinite(number) ? number : fallback;
+    return Number.isFinite(number) ? number : null;
   }
 
   function entitySelection(value) {
@@ -106,7 +91,10 @@
       // Empty model picks mean unrestricted, while preserving the cleared checklist.
       modelSlugs: arrayOrNull(input.modelSlugs === undefined ? base.modelSlugs : input.modelSlugs),
       modelMatch: input.modelMatch === 'all' ? 'all' : 'any',
-      apiOnly: input.apiOnly === true,
+      // Migrate old saved inputs at the boundary; all consumers use one billing choice.
+      billingMode: ['all', 'subscription', 'payg'].includes(input.billingMode)
+        ? input.billingMode
+        : input.apiOnly === true ? 'payg' : 'all',
       harnessApiRequired: input.harnessApiRequired === true,
       usageEntry: ['codex', 'claude-code', 'third-party', 'program'].includes(input.usageEntry)
         ? input.usageEntry
@@ -139,13 +127,6 @@
         input.includeDiscontinued === undefined
           ? base.includeDiscontinued
           : input.includeDiscontinued === true,
-      requestRanges: normalizeRangeMap(
-        input.requestRanges === undefined ? base.requestRanges : input.requestRanges,
-        ['fiveHours', 'weekly', 'monthly']
-      ),
-      imageInput: input.imageInput === true,
-      aaScoreMin: nullableNumber(input.aaScoreMin, base.aaScoreMin),
-      deepSWEScoreMin: nullableNumber(input.deepSWEScoreMin, base.deepSWEScoreMin),
     };
   }
 
@@ -194,7 +175,7 @@
         state.excludedPlatformStatuses = [];
       } else state.excludedPlanStatuses = [];
       if (!platformHub) state.mainlandRequired = false;
-      if (plansPage) state.apiOnly = false;
+      if (plansPage) state.billingMode = 'subscription';
       if (!plansPage) state.harnessApiRequired = false;
       if (full) state.usageEntry = 'any';
       if (platformHub) {
@@ -261,7 +242,7 @@
   }
 
   function toCny(value, currency, rate) {
-    const number = nullableNumber(value, null);
+    const number = nullableNumber(value);
     if (number === null) return null;
     const normalized = String(currency || '¥')
       .trim()
@@ -282,7 +263,7 @@
 
   function inRange(value, range) {
     if (!range) return true;
-    const number = nullableNumber(value, null);
+    const number = nullableNumber(value);
     if (number === null) return false;
     if (range.min !== null && number < range.min) return false;
     if (range.max !== null && number > range.max) return false;
@@ -383,13 +364,7 @@
         current.modelMatch,
         opts.context?.models
       );
-    const requiresModelRows = !!(
-      current.modelSlugs?.length ||
-      current.monthlyTokenRange ||
-      current.imageInput ||
-      current.aaScoreMin !== null ||
-      current.deepSWEScoreMin !== null
-    );
+    const requiresModelRows = Boolean(current.modelSlugs?.length || current.monthlyTokenRange);
     // Catalog browsing and plan-level conditions do not require model details.
     if (
       opts.context &&
@@ -402,7 +377,7 @@
       return (plans || []).filter((plan) => ids.has(plan.slug));
     }
     return (plans || []).filter((plan) => {
-      if (current.apiOnly && plan.billingMode !== 'payg') return false;
+      if (current.billingMode !== 'all' && plan.billingMode !== current.billingMode) return false;
       if (!planStatusMatches(plan, current)) return false;
       if (!selectedMatch(plan.platformSlug, current.platformSlugs)) return false;
       if (
@@ -423,14 +398,6 @@
         !inRange(subscriptionCost(plan, rate, opts.priceBasis), current.budgetCny)
       )
         return false;
-      for (const [key, range] of Object.entries(current.requestRanges)) {
-        const quota = plan.requestQuota?.[key];
-        if (quota === 'unlimited') {
-          if (range.max !== null) return false;
-          continue;
-        }
-        if (!inRange(quota, range)) return false;
-      }
       return true;
     });
   }
@@ -462,16 +429,6 @@
     });
   }
 
-  function scoreAtLeast(point, key, minimum) {
-    if (minimum === null) return true;
-    const score = point && point.scores && point.scores[key];
-    const exact = nullableNumber(
-      score && (score.scoreExact === undefined ? score.score : score.scoreExact),
-      null
-    );
-    return exact !== null && exact >= minimum;
-  }
-
   function filterPoints(points, state, options) {
     const ids = new Set(
       matchingOffers(options.context, state, options).flatMap((offer) =>
@@ -496,10 +453,7 @@
 
   function apiCost(row, state) {
     const amount = targetTokens(state);
-    const unit = nullableNumber(
-      row.usage ? row.usage.unitPriceCnyPerM : row.unitPriceCnyPerM,
-      null
-    );
+    const unit = nullableNumber(row.usage ? row.usage.unitPriceCnyPerM : row.unitPriceCnyPerM);
     return amount === null || unit === null ? null : amount * unit;
   }
 
@@ -534,7 +488,7 @@
       const toolSupport = toolCompatibility(platform, plan, s.usageEntry);
       if (toolSupport !== true && !(opts.allowUnconfirmedTool && toolSupport === null)) continue;
       if (s.harnessApiRequired && supportsHarnessApi !== true) continue;
-      if (s.apiOnly && plan.billingMode !== 'payg') continue;
+      if (s.billingMode !== 'all' && plan.billingMode !== s.billingMode) continue;
       const cost = subscriptionCost(plan, opts.usdToCnyRate, opts.priceBasis);
       if (
         plan.billingMode !== 'payg' &&
@@ -542,22 +496,10 @@
         !(opts.allowUnknown && cost === null)
       )
         continue;
-      if (
-        Object.entries(s.requestRanges).some(
-          ([key, range]) => !tokenInRange(plan.requestQuota?.[key], range)
-        )
-      )
-        continue;
       const rows = (context.relationsByPlanSlug.get(plan.slug) || []).filter((row) => {
         const model = context.modelBySlug.get(row.modelSlug);
         if (!model || !selectedMatch(model.slug, s.modelSlugs)) return false;
         if (s.mainlandRequired && opts.mainlandModels !== false && !isMainlandModel(model))
-          return false;
-        if (s.imageInput && !EntityData.supportsImageInput(model)) return false;
-        if (
-          !scoreAtLeast(model, 'artificialAnalysis', s.aaScoreMin) ||
-          !scoreAtLeast(model, 'deepSWE', s.deepSWEScoreMin)
-        )
           return false;
         if (plan.billingMode === 'payg')
           return (

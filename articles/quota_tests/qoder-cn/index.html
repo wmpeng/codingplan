@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/site-analytics.js?v=8c6bcee2ed" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
@@ -11,27 +12,27 @@
 <!-- ASSETS_HEAD_END -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qoder 国内版额度实测：2000 Credits 能用多少 Token？</title>
-  <meta name="description" content="同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。" />
+  <title>Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算</title>
+  <meta name="description" content="公开Qoder国内版12个型号的实测分项费率，按Pro／Pro+／Ultra的2000／6000／20000 Credits换算月Token参考量。保留高缓存条件、未逐档复测的限制及7条SDK账单约1.5倍的显示差异。" />
   <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/qoder-cn/">
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Coding Plan" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/qoder-cn/" />
-  <meta property="og:title" content="Qoder 国内版额度实测：2000 Credits 能用多少 Token？" />
-  <meta property="og:description" content="同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。" />
+  <meta property="og:title" content="Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算" />
+  <meta property="og:description" content="公开Qoder国内版12个型号的实测分项费率，按Pro／Pro+／Ultra的2000／6000／20000 Credits换算月Token参考量。保留高缓存条件、未逐档复测的限制及7条SDK账单约1.5倍的显示差异。" />
   <meta property="article:published_time" content="2026-12-01" />
-  <meta property="article:modified_time" content="2026-12-02" />
+  <meta property="article:modified_time" content="2026-12-04" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Qoder 国内版额度实测：2000 Credits 能用多少 Token？" />
-  <meta name="twitter:description" content="同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/qoder-cn/#article", "url": "https://codingplan.fyi/articles/quota_tests/qoder-cn/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/qoder-cn/"}, "headline": "Qoder 国内版额度实测：2000 Credits 能用多少 Token？", "description": "同一高缓存负载下，2000 Credits 对应 DeepSeek-Flash 约812百万 Token、Qwen3.8-Flash 常规时段约529百万。公开12个型号的分项费率、最终采用样本与复算方法，并对照7条 SDK 后台账单中约1.5倍的显示差异。", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-02"}</script>
+  <meta name="twitter:title" content="Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算" />
+  <meta name="twitter:description" content="公开Qoder国内版12个型号的实测分项费率，按Pro／Pro+／Ultra的2000／6000／20000 Credits换算月Token参考量。保留高缓存条件、未逐档复测的限制及7条SDK账单约1.5倍的显示差异。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/qoder-cn/#article", "url": "https://codingplan.fyi/articles/quota_tests/qoder-cn/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/qoder-cn/"}, "headline": "Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算", "description": "公开Qoder国内版12个型号的实测分项费率，按Pro／Pro+／Ultra的2000／6000／20000 Credits换算月Token参考量。保留高缓存条件、未逐档复测的限制及7条SDK账单约1.5倍的显示差异。", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-04"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
-<link rel="stylesheet" href="/styles/reading.css?v=1cd9fc5269">
-<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
-<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
+<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -88,12 +89,12 @@
     <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
       <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
       <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
-      <span aria-current="page" title="Qoder 国内版额度实测：2000 Credits 能用多少 Token？">Qoder 国内版额度实测：2000 Credits 能用多少 Token？</span>
+      <span aria-current="page" title="Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算">Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算</span>
     </nav>
     <div class="doc-layout">
       <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#2000-credits-token">2000 Credits，各模型能处理多少 Token</a></li>
+<li><a href="#proproultra-token">Pro／Pro+／Ultra，各模型能处理多少 Token</a></li>
 <li><a href="#_1">分项费率与换算公式</a></li>
 <li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
 <li><a href="#_3">最终采用的原始数据</a></li>
@@ -112,10 +113,10 @@
       <article class="doc">
 
         <p class="doc-kicker">额度实测</p>
-        <h1>Qoder 国内版额度实测：2000 Credits 能用多少 Token？</h1>
+        <h1>Qoder 国内版额度实测：各模型费率与 Pro／Pro+／Ultra 用量换算</h1>
         <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#2000-credits-token">2000 Credits，各模型能处理多少 Token</a></li>
+<li><a href="#proproultra-token">Pro／Pro+／Ultra，各模型能处理多少 Token</a></li>
 <li><a href="#_1">分项费率与换算公式</a></li>
 <li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
 <li><a href="#_3">最终采用的原始数据</a></li>
@@ -132,76 +133,107 @@
 </div>
 </nav></details>
         <div class="article-body"><p>2026年11月29–30日，我们通过 Qoder 国内版的命令行工具（CLI）和程序调用工具包（SDK），测了12个模型的输入、缓存读取和输出分别消耗多少 Credits。Credits 是平台的用量额度；同样2000 Credits，模型、缓存和输出量不同，能处理的 Token 总量可以相差几十倍。先看统一条件下的结果。</p>
-<h2 id="2000-credits-token">2000 Credits，各模型能处理多少 Token</h2>
-<p>以下按<strong>每次请求报告的 Credits 消耗</strong>估算，所有型号都采用同一组条件：输入占总 Token 的99.5%，其中95%命中缓存，输出占总 Token 的0.5%。不计赠额，不把2000 Credits 同时分配给多个模型。</p>
+<h2 id="proproultra-token">Pro／Pro+／Ultra，各模型能处理多少 Token</h2>
+<p>按<a href="https://docs.qoder.cn/product-overview/billing-description" rel="noopener noreferrer">官方计费说明</a>，个人Pro、Pro+、Ultra的基础月额度分别为2000、6000、20000 Credits。<strong>同一模型、同一服务档与时段、相同输入输出组成下，三档参考Token量按1∶3∶10换算。</strong> 这不是分别购买三档后逐档实测的结果。</p>
+<p>以下按<strong>每次请求报告的 Credits 消耗</strong>估算，所有型号都采用同一组条件：输入占总 Token 的99.5%，其中95%命中缓存，输出占总 Token 的0.5%。不计专属赠额和每日领取奖励；三列均采用下文实测费率换算，使用未舍入值计算后再取一位小数。单位为<strong>百万总 Token</strong>。</p>
 <div class="doc-table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>模型／时段</th>
-<th style="text-align: right;">2000 Credits 估算总量（百万 Token）</th>
+<th style="text-align: right;">Pro 2000 Credits</th>
+<th style="text-align: right;">Pro+ 6000 Credits</th>
+<th style="text-align: right;">Ultra 20000 Credits</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Qwen3.8-Max（常规）</td>
 <td style="text-align: right;">43.7</td>
+<td style="text-align: right;">131.0</td>
+<td style="text-align: right;">436.8</td>
 </tr>
 <tr>
 <td>Qwen3.8-Max（夜间）</td>
 <td style="text-align: right;">109.2</td>
+<td style="text-align: right;">327.6</td>
+<td style="text-align: right;">1092.1</td>
 </tr>
 <tr>
 <td>Qwen3.8-Flash（常规）</td>
 <td style="text-align: right;">528.8</td>
+<td style="text-align: right;">1586.4</td>
+<td style="text-align: right;">5288.0</td>
 </tr>
 <tr>
 <td>Qwen3.8-Flash（夜间）</td>
 <td style="text-align: right;">1322.0</td>
+<td style="text-align: right;">3966.0</td>
+<td style="text-align: right;">13220.1</td>
 </tr>
 <tr>
 <td>Qwen4-Max</td>
 <td style="text-align: right;">72.3</td>
+<td style="text-align: right;">217.0</td>
+<td style="text-align: right;">723.3</td>
 </tr>
 <tr>
 <td>DeepSeek-V4-Pro-0813</td>
 <td style="text-align: right;">166.2</td>
+<td style="text-align: right;">498.6</td>
+<td style="text-align: right;">1662.1</td>
 </tr>
 <tr>
 <td>DeepSeek-V4.1-Flash-1017</td>
 <td style="text-align: right;">812.1</td>
+<td style="text-align: right;">2436.2</td>
+<td style="text-align: right;">8120.7</td>
 </tr>
 <tr>
 <td>GLM-5.3</td>
 <td style="text-align: right;">29.6</td>
+<td style="text-align: right;">88.9</td>
+<td style="text-align: right;">296.5</td>
 </tr>
 <tr>
 <td>GLM-5.3-Flash</td>
 <td style="text-align: right;">265.5</td>
+<td style="text-align: right;">796.4</td>
+<td style="text-align: right;">2654.6</td>
 </tr>
 <tr>
 <td>GLM-5.4</td>
 <td style="text-align: right;">18.5</td>
+<td style="text-align: right;">55.6</td>
+<td style="text-align: right;">185.3</td>
 </tr>
 <tr>
 <td>Kimi-K3.1-Pro</td>
 <td style="text-align: right;">20.3</td>
+<td style="text-align: right;">60.9</td>
+<td style="text-align: right;">203.1</td>
 </tr>
 <tr>
 <td>Kimi-K2.8-Preview</td>
 <td style="text-align: right;">21.8</td>
+<td style="text-align: right;">65.4</td>
+<td style="text-align: right;">217.9</td>
 </tr>
 <tr>
 <td>MiniMax-M3.1-Flash</td>
 <td style="text-align: right;">438.3</td>
+<td style="text-align: right;">1314.8</td>
+<td style="text-align: right;">4382.5</td>
 </tr>
 <tr>
 <td>Step-5-Preview</td>
 <td style="text-align: right;">40.5</td>
+<td style="text-align: right;">121.6</td>
+<td style="text-align: right;">405.5</td>
 </tr>
 </tbody>
 </table></div>
 <p>这里的大头是重复读取的输入，不能理解成能生成这么多代码。部分模型尚未完成后台账单核对，下文也发现了请求返回用量与账单显示不一致的情况，因此表中是参考额度，不保证账户实际能用到完全相同的数量。</p>
-<p>表内每行都是「整份2000 Credits 全用这个型号」的情形，不能相加。Qwen 的日夜用量也共用额度；全部放在夜间时，理论总量才是常规时段的2.5倍。</p>
+<p>表内每格都是「对应套餐整份月额度全用这个型号」的情形，各行不能相加。Qwen 的日夜用量也共用额度；全部放在夜间时，理论总量才是常规时段的2.5倍。这里只覆盖实测型号与档位，不因套餐积分更多就推定它支持所有未测型号或采用相同费率。</p>
 <p><strong>95%缓存是统一比较条件，不是这批实验测出的平均命中率。</strong> 改成缓存更少或输出更多，2000 Credits 的结果会变成这样：</p>
 <div class="doc-table-wrap" tabindex="0"><table>
 <thead>
@@ -234,7 +266,7 @@
 </tbody>
 </table></div>
 <p>单位仍是百万总 Token；缓存比例以输入为分母，输出比例以总 Token 为分母。长代码生成、频繁新开会话，通常不该直接拿第一列做预算。反过来，高缓存的多轮修改会反复读取已有上下文，总 Token 很大，也不代表完成了更多独立任务。</p>
-<p>套餐和接入方式可以结合<a href="/platforms/qoder-cn/" rel="noopener noreferrer">Qoder 国内版介绍</a>一起看。</p>
+<p>对于Pro+和Ultra，上面的负载情景也分别按3倍、10倍换算；额度更多不会消除缓存比例和输出量带来的差异。套餐和接入方式可以结合<a href="/platforms/qoder-cn/" rel="noopener noreferrer">Qoder 国内版介绍</a>一起看。</p>
 <h2 id="_1">分项费率与换算公式</h2>
 <p>单位都是 <strong>Credits／百万 Token</strong>。普通输入指未命中缓存的输入，缓存读取只算实际命中的部分；输出采用服务返回的输出 Token，包含计入该字段的思考用量。</p>
 <div class="doc-table-wrap" tabindex="0"><table>
@@ -337,7 +369,8 @@
 <p>按实验时的<a href="https://docs.qoder.cn/product-overview/qwen-3-7-series-model-staggering-discount" rel="noopener noreferrer">官方分时规则</a>，两款 Qwen3.8 在北京时间22:00至次日08:00为常规费率的四折，所以各列两行。其他型号没有自动套用这个折扣。Qwen3.8-Flash 的底层版本尚未独立确认；Step-5-Preview 的结果也不能直接套到 Step-5 正式版。</p>
 <p>设普通输入、缓存读取、输出单价分别为 A、B、C：</p>
 <pre><code class="language-text">每百万总 Token 成本 = 0.995 ×（0.05 × A + 0.95 × B）+ 0.005 × C
-可用总量（百万 Token）= 2000 ÷ 每百万总 Token 成本
+可用总量（百万 Token）= 套餐月Credits ÷ 每百万总 Token 成本
+套餐月Credits：Pro = 2000，Pro+ = 6000，Ultra = 20000
 </code></pre>
 <h2 id="_2">测试方法与最终采用的原始数据</h2>
 <p>测试使用官方 Qoder CN CLI 1.1.101，部分早期样本通过官方 Agent SDK 1.0.61采集。提示只含专门构造的测试文本，在空目录中运行，关闭工具、MCP和项目设置，固定型号及各自支持的思考配置，再分别改变输入长度、重复前缀和输出量。</p>
@@ -1279,7 +1312,7 @@
 </tbody>
 </table></div>
 <p>匹配依据是时间、型号和出现顺序，没有逐条账单 ID；后台还注明按对话合并，金额只显示两位小数。<strong>这7条记录近似支持1.5倍关系，但小数舍入让精确系数无法唯一确定。</strong></p>
-<p>11月30日21:45的 MiniMax 独立 CLI 样本（MM-05），返回0.080495328、后台显示0.08，吻合请求原值保留两位小数，而非乘1.5后的0.12。它和7条 SDK 记录提示：请求返回与后台显示之间的关系，可能随入口而变。但两批并非同一时间、同一负载的严格对照，还不能宣称「所有 SDK 请求固定比 CLI 贵50%」。也不能把1.5统一乘到整张费率表上，或认为本文的2000 Credits 估算都已通过后台实扣验证。</p>
+<p>11月30日21:45的 MiniMax 独立 CLI 样本（MM-05），返回0.080495328、后台显示0.08，吻合请求原值保留两位小数，而非乘1.5后的0.12。它和7条 SDK 记录提示：请求返回与后台显示之间的关系，可能随入口而变。但两批并非同一时间、同一负载的严格对照，还不能宣称「所有 SDK 请求固定比 CLI 贵50%」。也不能把1.5统一乘到整张费率表上，或认为本文三档套餐的估算都已通过后台实扣验证。</p>
 <p>后台显示精度也会干扰判断。11月30日另一批33条 CLI 成功请求返回合计18.952169 Credits，按型号、分钟和顺序对应的后台记录，两位小数相加为18.78；其中32条符合原值截断到两位小数，另有一条 GLM-5.4 显示1.15、请求返回1.16361696，原因未明。不能据此把差额全当优惠，也不能把界面小数相加当成精确余额对账。</p>
 <h3 id="token">官方倍率不能直接当作 Token 单价</h3>
 <p>实验时读取的<a href="https://docs.qoder.cn/qoder/model-selector#指定模型" rel="noopener noreferrer">官方模型选择说明</a>和<a href="https://docs.qoder.cn/product-overview/credits" rel="noopener noreferrer">Credits 规则</a>把倍率作为类似任务的相对参考。它没有承诺普通输入、缓存读取和输出都按同一个比例缩放。当时 GLM-5.3 与 GLM-5.4 的参考倍率同为0.8×，实测 GLM-5.4 的三项费率却均约为 GLM-5.3 的1.6倍。估算 Token 用量时，应看分项价格和自己的负载。</p>
@@ -1289,7 +1322,7 @@
 <h3 id="_6">适用范围和未知项</h3>
 <p>本文的费率主要依据请求返回的用量，后台账单提供补充对照，账户实际扣减尚未全部验证。用量记录的含义可参阅<a href="https://docs.qoder.cn/cli/sdk/cost-usage" rel="noopener noreferrer">官方成本和用量文档</a>。</p>
 <p>所有有效样本的缓存写入字段都为零，所以缓存写入单价未知，不能推断为免费。排队、超时且没有最终用量记录的尝试没有用于费率计算，也没有按零扣费处理。</p>
-<p>这些结果只覆盖11月29–30日单账号、上述版本和专门构造的测试文本，不保证其他账号、客户端、上下文档位、工具或图片输入、未来路由和费率都相同。它适合回答「这份 Credits 在什么负载下大约能处理多少 Token」；选模型还要看完成质量、重试次数和完整任务成本，不能仅凭这张表决定谁更值得用。</p></div>
+<p>这些结果只覆盖11月29–30日单账号、上述版本和专门构造的测试文本，不保证其他账号、客户端、上下文档位、工具或图片输入、未来路由和费率都相同。Pro、Pro+、Ultra可以按各自月Credits参考同一组费率换算，但三档仍沿用同样的账单验证缺口与缓存未知项，不代表逐档确认了实际可用总量。它适合回答「这份 Credits 在什么负载下大约能处理多少 Token」；选模型还要看完成质量、重试次数和完整任务成本，不能仅凭这张表决定谁更值得用。</p></div>
         <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/qoder-cn/"><span>Qoder 国内版</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>比较价格与额度</strong><p>Qoder 国内版 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=qoder-cn">查看价格与额度 →</a></div></div></section></div>
       </article>
     </div>

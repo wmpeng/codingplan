@@ -3,7 +3,8 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/site-analytics.js?v=8c6bcee2ed" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
@@ -29,11 +30,11 @@
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
-<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
-<link rel="stylesheet" href="/styles/tool-page.css?v=11cb1b329b">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=b879702062">
-<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
-<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
+<link rel="stylesheet" href="/styles/tool-page.css?v=3801765a4c">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=6398bb5cc0">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
@@ -90,16 +91,16 @@
 <!-- SITE_NAV_END -->
 <div class="guide-shell">
     <nav class="guide-breadcrumb" aria-label="面包屑"><a href="/">Coding Plan</a><span>/</span><a href="/platforms/">平台介绍</a><span>/</span><span aria-current="page">Cursor</span></nav>
-    <header class="guide-hero">
+    <header class="guide-hero guide-hero--with-scores">
       <div class="guide-hero-copy">
 
         <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/cursor/assets/official-logo.svg" alt="" width="44" height="44" decoding="async"></span><h1>Cursor</h1></div>
-        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact" data-guide-fact="price">含免费档 · $8/月起</span><span class="guide-fact" data-guide-fact="models">19 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="需境外网络或境外支付条件，购买前请确认所在地与结算方式">需境外网络或支付</span></div>
+        <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 4.0 星">★ 4.0</span><span class="guide-fact" data-guide-fact="price">含免费档 · $8/月起</span><span class="guide-fact" data-guide-fact="models">19 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="需境外网络或境外支付条件，购买前请确认所在地与结算方式">需境外网络或支付</span></div>
         <p class="guide-lead">Cursor 将 AI 编程编辑器与本地/云端 Agent 深度集成在同一工作流中。新 X Subscription 按周共享 Grok 与 Composer 额度，Claude、GPT、Gemini 等第三方模型从首个请求起另付费，不包含在订阅月费内。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=cursor">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=cursor">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqcursor">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
         <p class="guide-dates">介绍更新 <time datetime="2026-11-27">2026-11-27</time><span>·</span>套餐与模型记录 <time datetime="2026-11-23">2026-11-23</time></p>
       </div>
-
+      <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 4.0 星">★ 4.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">Super、Ultra 的 Grok 共享周额度分别为 Plus 的 15 倍、50 倍，适合 Grok 用量较大的用户；固定 Token 容量未公开，第三方模型另付费。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">支持 Grok 及多种第三方模型；当前 Grok 综合能力与国际顶尖模型仍有差距，Claude、GPT 等第三方模型须 Premium 及以上并另付费；Composer 2.5 使用旧套餐模型池。</p></li></ul></aside>
     </header>
     <div class="guide-layout">
       <div class="guide-toc-wrap">
@@ -221,7 +222,7 @@
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
-<script src="/scripts/sticky-table-header.js?v=4abe021696"></script>
+<script src="/scripts/sticky-table-header.js?v=f451a13998"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

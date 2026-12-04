@@ -1,7 +1,6 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  filterPlatforms,
   collectModelsForVendor,
   validatePlatformRecords,
   escapeHtml,
@@ -19,7 +18,6 @@ const {
   PLATFORM_PIN_MAX,
   dimensionCopy,
   collectPlansForVendor,
-  DEFAULT_PLATFORM_STATUS_MAX,
 } = require('./platform-catalog.js');
 
 function samplePlatform(overrides = {}) {
@@ -37,37 +35,6 @@ function samplePlatform(overrides = {}) {
     ...overrides,
   };
 }
-
-describe('filterPlatforms', () => {
-  it('filters purchase status cumulatively and defaults to restricted', () => {
-    const platforms = ['open', 'restricted', 'delisted'].map((status) =>
-      samplePlatform({ slug: status, platformStatus: status })
-    );
-    assert.deepEqual(
-      filterPlatforms(platforms).map((p) => p.slug),
-      ['open', 'restricted']
-    );
-    assert.deepEqual(
-      filterPlatforms(platforms, { platformStatusMax: 'open' }).map((p) => p.slug),
-      ['open']
-    );
-    assert.deepEqual(
-      filterPlatforms(platforms, { platformStatusMax: 'delisted' }).map((p) => p.slug),
-      ['open', 'restricted', 'delisted']
-    );
-  });
-  it('keeps pinned platforms across status filtering', () => {
-    const platforms = ['open', 'delisted'].map((status) =>
-      samplePlatform({ slug: status, platformStatus: status })
-    );
-    assert.deepEqual(
-      filterPlatforms(platforms, { platformStatusMax: 'open', pinnedIds: ['delisted'] }).map(
-        (p) => p.slug
-      ),
-      ['open', 'delisted']
-    );
-  });
-});
 
 describe('collectModelsForVendor', () => {
   it('unions active plan models only', () => {

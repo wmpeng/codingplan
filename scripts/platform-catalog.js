@@ -28,6 +28,21 @@
 
   const DIMENSION_KEYS = ['value', 'models', 'stability'];
 
+  function buildPlatformTableLinksHtml(slug, name, action, className) {
+    const url = CatalogUI.sanitizeUrl(action, '');
+    const label = escapeHtml(name);
+    const nameParts = Array.from(String(name ?? ''));
+    const tail = nameParts.splice(-2).join('');
+    const prefix = escapeHtml(nameParts.join('')).replace(/([a-z])([A-Z])/g, '$1<wbr>$2');
+    const linkedName = `${prefix}<span class="platform-table-name-tail">${escapeHtml(tail)}${CatalogUI.externalLinkIcon}</span>`;
+    const title = url
+      ? `<a class="${className}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${linkedName}</a>`
+      : `<strong>${label}</strong>`;
+    const href = getPlatformGuideUrl(slug) || CatalogUI.route('platforms', { platform: slug });
+    const detail = `<a class="ui-icon-button platform-table-detail" href="${escapeHtml(href)}" data-platform-detail="${escapeHtml(slug)}" aria-haspopup="dialog" aria-label="查看 ${label} 平台详情" title="查看平台详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M3 14v7h7"></path></svg></a>`;
+    return `<span class="platform-table-links">${title}${detail}</span>`;
+  }
+
   const PLATFORM_DIMENSION_META = [
     { key: 'value', label: '性价比' },
     { key: 'models', label: '模型' },
@@ -36,7 +51,6 @@
 
   const PLATFORM_STATUSES = ['open', 'restricted', 'delisted'];
   const PLATFORM_STATUS_LABELS = CatalogUI.statusLabels;
-  const DEFAULT_PLATFORM_STATUS_MAX = 'restricted';
 
   const escapeHtml = CatalogUI.escapeHtml;
   const formatInlineMarkdown = CatalogUI.formatInlineMarkdown;
@@ -48,22 +62,8 @@
     return 'open';
   }
 
-  function platformStatusRank(value) {
-    const idx = PLATFORM_STATUSES.indexOf(normalizePlatformStatus(value));
-    return idx < 0 ? 0 : idx;
-  }
-
   function platformStatusLabel(value) {
     return PLATFORM_STATUS_LABELS[normalizePlatformStatus(value)] || PLATFORM_STATUS_LABELS.open;
-  }
-
-  function filterPlatforms(platforms, { platformStatusMax, pinnedIds } = {}) {
-    const pinnedSet = new Set(normalizePinnedIds(pinnedIds));
-    const maxRank = platformStatusRank(platformStatusMax ?? DEFAULT_PLATFORM_STATUS_MAX);
-    return platforms.filter(
-      (platform) =>
-        pinnedSet.has(platform.slug) || platformStatusRank(platform.platformStatus) <= maxRank
-    );
   }
 
   const PLATFORM_PIN_STORAGE_KEY = 'platformCatalogPinnedIds';
@@ -328,8 +328,10 @@
         })
       : '';
 
+    const detailAction =
+      options.interactive === false ? '' : ` tabindex="0" role="button" aria-label="${name} 详情"`;
     return `
-                <article class="platform-card${discontinuedClass}${pinnedClass}${options.featured ? ' is-featured' : ''}" data-platform-id="${escapeHtml(platformId)}" tabindex="0" role="button" aria-label="${name} 详情">
+                <article class="platform-card${discontinuedClass}${pinnedClass}${options.featured ? ' is-featured' : ''}" data-platform-id="${escapeHtml(platformId)}"${detailAction}>
                     <header>
                         <div class="platform-card-heading">
                             ${nameHtml}
@@ -345,7 +347,7 @@
                     ${summary}
                     ${detailSections.join('\n                    ')}
                     ${modelsHtml}
-                    <div class="platform-card-links">${getPlatformGuideUrl(platformId) ? `<a class="platform-guide-link" href="${escapeHtml(getPlatformGuideUrl(platformId))}">查看详细介绍 →</a>` : ''}<button type="button" class="ui-icon-button platform-card-hint" aria-label="展开 ${name} 快速查看" aria-haspopup="dialog">${CatalogUI.expandIcon}</button></div>
+                    <div class="platform-card-links">${getPlatformGuideUrl(platformId) ? `<a class="platform-guide-link" href="${escapeHtml(getPlatformGuideUrl(platformId))}">查看详细介绍 →</a>` : ''}<button type="button" class="ui-icon-button ui-icon-button--soft platform-card-hint" aria-label="展开 ${name} 快速查看" title="快速查看" aria-haspopup="dialog">${CatalogUI.expandIcon}</button></div>
                 </article>
             `;
   }
@@ -400,18 +402,16 @@
     buildPlanModelListHtml,
     getPlatformGuideUrl,
     buildPlatformDetailLinkHtml,
+    buildPlatformTableLinksHtml,
     DIMENSION_KEYS,
     PLATFORM_DIMENSION_META,
     PLATFORM_STATUSES,
     PLATFORM_STATUS_LABELS,
-    DEFAULT_PLATFORM_STATUS_MAX,
     escapeHtml,
     formatInlineMarkdown,
     formatInlineMarkdownPreserveBreaks,
     normalizePlatformStatus,
-    platformStatusRank,
     platformStatusLabel,
-    filterPlatforms,
     PLATFORM_PIN_STORAGE_KEY,
     PLATFORM_PIN_MAX,
     normalizePinnedIds,

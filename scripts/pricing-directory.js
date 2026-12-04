@@ -27,24 +27,26 @@
       : points;
   }
   function tableRows(matched, all, pins, sortRows, sort, sortOptions) {
-    const ids = new Set(matched.map((point) => point.slug)),
-      pinned = new Set(sanitizePins(pins, all));
-    return sortRows(
-      Comparison.cheapestServiceRows(
-        all.filter((point) => ids.has(point.slug) || pinned.has(point.slug)),
-        [...pinned, ...(sortOptions?.retainSlugs || [])]
-      ),
-      sort.key,
-      sort.direction,
-      sortOptions
-    ).sort((a, b) => Number(pinned.has(b.slug)) - Number(pinned.has(a.slug)));
+    const pinned = new Set(sanitizePins(pins, all));
+    const selected = Comparison.preferredServiceRows(matched, sortOptions?.retainSlugs);
+    const ids = new Set(selected.map((point) => point.slug));
+    const rows = [
+      ...selected,
+      ...all.filter((point) => pinned.has(point.slug) && !ids.has(point.slug)),
+    ];
+    return sortRows(rows, sort.key, sort.direction, sortOptions).sort(
+      (a, b) => Number(pinned.has(b.slug)) - Number(pinned.has(a.slug))
+    );
   }
-  function paginate(rows, pins, index, size = 200) {
+
+  function paginate(rows, pins, index, { size = 200, locateSlug } = {}) {
     const pinned = new Set(pins),
       fixed = rows.filter((row) => pinned.has(row.slug));
     const normal = rows.filter((row) => !pinned.has(row.slug));
     const pages = Math.max(1, Math.ceil(normal.length / size));
-    const page = Math.max(0, Math.min(pages - 1, index));
+    const locatedIndex = locateSlug ? normal.findIndex((row) => row.slug === locateSlug) : -1;
+    const targetPage = locatedIndex >= 0 ? Math.floor(locatedIndex / size) : index;
+    const page = Math.max(0, Math.min(pages - 1, targetPage));
     return { page, pages, rows: [...fixed, ...normal.slice(page * size, (page + 1) * size)] };
   }
   return { pinKey, cycleSort, sanitizePins, readPins, writePins, search, tableRows, paginate };

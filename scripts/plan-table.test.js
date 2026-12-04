@@ -1,6 +1,14 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Table = require('./plan-table.js');
+const emptyContext = require('./entity-data.js').buildContext(
+  {
+    schemaVersion: 1,
+    platforms: [{ slug: 'minimax', name: 'MiniMax', action: 'https://example.com/platform' }],
+  },
+  { schemaVersion: 3, plans: [] },
+  { schemaVersion: 1, models: [] }
+);
 
 const plan = {
   slug: 'standard',
@@ -21,7 +29,7 @@ const selection = (row) => ({
   effectiveState: { tokenUnit: 'yi' },
 });
 const cell = (html, key) =>
-  html.match(new RegExp(`<td data-plan-col="${key}">([\\s\\S]*?)<\\/td>`))[1];
+  html.match(new RegExp(`<td(?: class="[^"]*")? data-plan-col="${key}">([\\s\\S]*?)<\\/td>`))[1];
 
 test('无订阅提示保留平台详情、携带平台跳转价格页，合并列并且不产生套餐操作', () => {
   const row = {
@@ -29,19 +37,22 @@ test('无订阅提示保留平台详情、携带平台跳转价格页，合并�
     platformName: 'DeepSeek <API>',
     noSubscription: true,
   };
-  const html = Table.rowsHtml(selection(row), {});
+  const html = Table.rowsHtml(selection(row), emptyContext);
   assert.match(html, /data-plan-platform-only="deepseek-official"/);
   assert.match(html, /data-platform-detail="deepseek-official"/);
   assert.match(html, /DeepSeek &lt;API&gt;/);
-  assert.match(html, /colspan="6"/);
+  assert.match(html, /colspan="7"/);
   assert.match(html, /暂无订阅套餐，点击查看按量付费/);
   assert.match(html, /href="\/pricing\/\?platform=deepseek-official#pricingDetails"/);
   assert.doesNotMatch(html, /data-plan-pin|data-plan-row|data-plan-quota|plan-rating/);
-  assert.match(Table.rowsHtml(selection(row), {}, { showAllColumns: true }), /colspan="13"/);
+  assert.match(
+    Table.rowsHtml(selection(row), emptyContext, { showAllColumns: true }),
+    /colspan="14"/
+  );
 });
 
 test('平台、首月价与套餐分列，前置按钮仍置顶套餐，平台和套餐链接各自保留语义', () => {
-  const html = Table.rowsHtml(selection(plan), {});
+  const html = Table.rowsHtml(selection(plan), emptyContext);
   const platform = cell(html, 'platform'),
     identity = cell(html, 'identity');
   assert.deepEqual(
@@ -53,16 +64,20 @@ test('平台、首月价与套餐分列，前置按钮仍置顶套餐，平台�
   assert.match(platform, /data-plan-pin="standard"/);
   assert.ok(platform.indexOf('data-plan-pin') < platform.indexOf('data-platform-detail'));
   assert.match(platform, /href="\/platforms\/minimax\/" data-platform-detail="minimax"/);
-  assert.match(platform, />MiniMax<\/a>/);
-  assert.doesNotMatch(platform, /target="_blank"/);
+  assert.match(platform.replace(/<[^>]*>/g, ''), /MiniMax/);
+  assert.match(platform, /href="https:\/\/example.com\/platform" target="_blank"/);
+  assert.match(platform, /class="ui-icon-button platform-table-detail"/);
   assert.match(identity, /href="https:\/\/example.com\/buy" target="_blank"/);
   assert.match(identity, /aria-label="开通 MiniMax 标准套餐"/);
   assert.match(identity, />标准套餐 <svg/);
   assert.doesNotMatch(identity, /data-plan-pin|>MiniMax/);
   assert.match(identity, /data-plan-featured-badge/);
   assert.match(cell(html, 'firstMonthPrice'), /¥0/);
-  assert.match(html, /<td colspan="7">/);
-  assert.match(Table.rowsHtml(selection(plan), {}, { showAllColumns: true }), /colspan="14"/);
+  assert.match(html, /<td colspan="8">/);
+  assert.match(
+    Table.rowsHtml(selection(plan), emptyContext, { showAllColumns: true }),
+    /colspan="15"/
+  );
 });
 
 test('下架或缺失开通地址只移除套餐购买链接，平台详情仍可查看', () => {
@@ -70,12 +85,12 @@ test('下架或缺失开通地址只移除套餐购买链接，平台详情仍�
     { ...plan, planStatus: 'delisted' },
     { ...plan, action: '' },
   ]) {
-    const html = Table.rowsHtml(selection(row), {});
+    const html = Table.rowsHtml(selection(row), emptyContext);
     assert.match(cell(html, 'platform'), /data-platform-detail="minimax"/);
     assert.doesNotMatch(cell(html, 'identity'), /<a /);
     assert.match(cell(html, 'identity'), /<strong class="plan-title">标准套餐<\/strong>/);
   }
-  const restricted = Table.rowsHtml(selection({ ...plan, planStatus: 'restricted' }), {});
+  const restricted = Table.rowsHtml(selection({ ...plan, planStatus: 'restricted' }), emptyContext);
   assert.match(cell(restricted, 'identity'), /aria-label="去官网查看 MiniMax 标准套餐"/);
   assert.match(cell(restricted, 'identity'), /data-plan-status="restricted"/);
 });

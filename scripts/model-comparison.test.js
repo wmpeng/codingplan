@@ -488,14 +488,14 @@ test('同价套餐并列原币价格及对应额度，保留各开通入口且�
     assert.match(html, /data-point-ids="\[&quot;pro&quot;,&quot;max&quot;\]"/);
     assert.match(html, /data-preset-member="pro" href="https:\/\/example.com\/pro"/);
     assert.match(html, /data-preset-member="max" href="https:\/\/example.com\/max"/);
-    assert.match(html, /\$20 \/ 首月/);
-    assert.match(html, /\$100 \/ 首月/);
+    assert.match(html, /usage-preset-price">\$20<\/span>/);
+    assert.match(html, /usage-preset-price">\$100<\/span>/);
     assert.doesNotMatch(html, /（约/);
     assert.match(html, /aria-label="Pro：月额度 1亿"/);
     assert.match(html, /aria-label="Max：月额度 未知"/);
     assert.match(html, /共 2 条/);
     assert.match(html, /data-point-id="api" hidden data-preset-extra/);
-    assert.equal((html.match(/class="usage-preset-plan-option"/g) || []).length, 2);
+    assert.equal((html.match(/class="usage-preset-plan-option"/g) || []).length, 3);
   }
 });
 
@@ -534,17 +534,119 @@ test('preset tables add model only for multi groups and preserve single-model qu
   assert.equal(single.includes('按综合单价从低到高'), false);
   assert.equal(single.includes('包含：'), false);
   assert.match(single, /usage-preset-qualifier">\[谷\]/);
-  assert.match(single, /usage-preset-price">\$20 \/ 首月<\/span>/);
+  assert.match(single, /usage-preset-price">\$20<\/span>/);
   assert.doesNotMatch(single, /（约/);
-  assert.match(single, /¥0\.10 \/ M/);
-  assert.match(multi, /平台 \/ 模型 \/ 套餐/);
-  assert.equal(multi.includes('<th scope="col">模型</th>'), false);
+  assert.match(
+    single,
+    /usage-preset-unit-amount">¥0\.10<\/span> <span class="usage-preset-unit-suffix">\/ M/
+  );
+  assert.match(multi, /平台 \/ 套餐 · 月额度/);
+  assert.equal(multi.includes('<th scope="col">模型</th>'), true);
   assert.match(multi, /aria-label="包含模型">GLM-5\.3-Flash/);
   assert.match(multi, /GLM-5\.3-Flash \[谷\]/);
-  assert.match(multi, /usage-preset-price">\$20 \/ 首月<\/span>/);
+  assert.match(multi, /usage-preset-price">\$20<\/span>/);
   assert.doesNotMatch(multi, /（约/);
-  assert.match(multi, /¥10 \/ 亿/);
+  assert.match(
+    multi,
+    /usage-preset-unit-amount">¥10<\/span> <span class="usage-preset-unit-suffix">\/ 亿/
+  );
   assert.match(multi, /10亿/);
+});
+
+test('精选仅常显倍数，同价套餐月价值逐档放入提示且参考档不重复', () => {
+  const base = {
+    platformSlug: 'p',
+    platformName: '平台',
+    modelSlug: 'm',
+    modelName: '模型',
+    billingMode: 'subscription',
+    unitPriceCnyPerM: 2,
+    officialUnitPriceCnyPerM: 8,
+    originalCurrency: 'USD',
+    officialPricingTier: {
+      name: '标准',
+      pricing: { currency: 'USD', inputPerM: 2, outputPerM: 8, cachePerM: 0.2 },
+    },
+  };
+  const points = [
+    {
+      ...base,
+      slug: 'pro',
+      planSlug: 'pro',
+      planName: 'Pro',
+      monthlyFeeCny: 136,
+      monthlyTokenInM: 100,
+      officialMonthlyValue: 200,
+    },
+    {
+      ...base,
+      slug: 'max',
+      planSlug: 'max',
+      planName: 'Max',
+      monthlyFeeCny: 680,
+      monthlyTokenInM: 500,
+      officialMonthlyValue: 1000,
+    },
+  ];
+  for (const kind of ['single', 'multi']) {
+    const html = presetComparisonTableHtml(
+      { id: kind, title: '表', kind, modelSlugs: ['m'] },
+      points,
+      'yi',
+      'all'
+    );
+    const row = html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+    assert.equal((row.match(/<td /g) || []).length, kind === 'multi' ? 3 : 2);
+    assert.equal((row.match(/class="ui-help-button value-multiple-button"/g) || []).length, 1);
+    assert.match(row, /<span>4×<\/span>/);
+    assert.match(row, /Pro：估算月价值 \$200；月额度 1亿/);
+    assert.match(row, /Max：估算月价值 \$1,000；月额度 5亿/);
+    assert.equal((row.match(/模型 · 标准/g) || []).length, 1);
+    assert.match(row, new RegExp(`id="preset-${kind}-value-pro" popover="auto"`));
+    const visible = row.replace(/<span class="ui-help-content"[\s\S]*?<\/span>/g, '');
+    assert.doesNotMatch(visible, /\$200|\$1,000|估算月价值/);
+    assert.match(
+      visible,
+      /usage-preset-unit-amount">¥200<\/span> <span class="usage-preset-unit-suffix">\/ 亿/
+    );
+    assert.match(visible, /Pro：月额度 1亿/);
+    assert.match(visible, /Max：月额度 5亿/);
+  }
+});
+
+test('精选倍数保留按量、未知和零价语义，不编造月价值', () => {
+  const group = { id: 'g', title: '表', kind: 'multi', modelSlugs: ['m'] };
+  const point = {
+    slug: 'p',
+    modelSlug: 'm',
+    modelName: '模型',
+    unitPriceCnyPerM: 2,
+    officialUnitPriceCnyPerM: 8,
+  };
+  const render = (p) =>
+    presetComparisonTableHtml(group, [p], 'M', 'all').match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+  const api = render({ ...point, billingMode: 'payg' });
+  assert.match(api, /<span>4×<\/span>/);
+  assert.match(api, /按量 API，无固定月额度或月价值/);
+  assert.doesNotMatch(api, /估算月价值/);
+  for (const patch of [{ officialUnitPriceCnyPerM: null }, { unitPriceCnyPerM: 0 }]) {
+    const html = render({ ...point, billingMode: 'subscription', ...patch });
+    assert.match(html, /aria-label="价值倍数未知">—/);
+    assert.doesNotMatch(html, /Infinity|NaN|<span>0×/);
+  }
+  const zeroAmount = render({
+    ...point,
+    billingMode: 'subscription',
+    originalCurrency: 'CNY',
+    officialMonthlyValue: 0,
+  });
+  assert.match(zeroAmount, /估算月价值 ¥0；月额度 未知/);
+  const unknownAmount = render({
+    ...point,
+    billingMode: 'subscription',
+    officialMonthlyValue: null,
+  });
+  assert.match(unknownAmount, /估算月价值 未知/);
 });
 
 test('preset model multi-selection keeps the union of rows, tiers and empty states', () => {
@@ -641,8 +743,11 @@ test('preset tables show API rows with explicit unavailable subscription fields'
     'all'
   );
   assert.match(html, /usage-preset-price">按量<\/span>/);
-  assert.match(html, /¥10 \/ 亿/);
-  assert.match(html, /usage-preset-metric-secondary"><span>月额度<\/span><span>—<\/span>/);
+  assert.match(
+    html,
+    /usage-preset-unit-amount">¥10<\/span> <span class="usage-preset-unit-suffix">\/ 亿/
+  );
+  assert.match(html, /usage-preset-quota" aria-label="按量 API：月额度 —">—<\/span>/);
 });
 
 test('comparison table rows format subscription and API semantics', () => {
@@ -755,6 +860,7 @@ test('pricing detail separates platform details from plan purchase while preserv
     modelSlug: 'example-model',
     relationLabel: 'Long Model Preview [Fast / 1M context]',
     actionUrl: 'https://example.com/purchase?a=1&b=2',
+    platformActionUrl: 'https://example.com/platform',
     billingMode: 'subscription',
     monthlyFeeCny: 49.5,
     planStatus: 'restricted',
@@ -778,6 +884,7 @@ test('pricing detail separates platform details from plan purchase while preserv
   );
   assert.match(cells[0], /href="\/platforms\/\?platform=example-platform"/);
   assert.match(cells[0], /Example &amp; Platform/);
+  assert.match(cells[0], /href="https:\/\/example.com\/platform" target="_blank"/);
   assert.doesNotMatch(cells[0], /example\.com\/purchase|>Pro &amp; Team</);
   assert.match(cells[2], /data-comparison-col="price">¥49\.50/);
   assert.match(
@@ -837,16 +944,15 @@ test('token unit conversion keeps amount and unit price mathematically aligned',
 test('unit price precedes all three usage columns and API pricing follows monthly usage', () => {
   const keys = COMPARISON_TABLE_COLUMNS.map((column) => column.key);
   const unitPriceIndex = keys.indexOf('unitPriceCnyPerM');
-  const unitPriceVisualIndex = keys.indexOf('unitPriceVisual');
   const apiPricingIndex = keys.indexOf('apiPricing');
-  assert.equal(unitPriceIndex, unitPriceVisualIndex + 1);
+  assert.equal(keys.includes('unitPriceVisual'), false);
+  assert.equal(unitPriceIndex, keys.indexOf('valueMultiple') + 1);
   assert.equal(keys.includes('officialMonthlyValue'), false);
   assert.equal(keys.indexOf('valueMultiple'), keys.indexOf('model') + 1);
   assert.equal(keys.indexOf('tokenConsumptionRate'), unitPriceIndex + 1);
   assert.equal(keys.indexOf('priceIndexCnyPerM'), keys.indexOf('tokenConsumptionRate') + 1);
   assert.equal(keys.indexOf('fiveHourTokenInM'), keys.indexOf('priceIndexCnyPerM') + 1);
   assert.equal(apiPricingIndex, keys.indexOf('monthlyTokenInM') + 1);
-  assert.equal(COMPARISON_TABLE_COLUMNS[unitPriceVisualIndex].sortable, false);
   assert.ok(unitPriceIndex < keys.indexOf('fiveHourTokenInM'));
   assert.ok(unitPriceIndex < keys.indexOf('weeklyTokenInM'));
   assert.ok(unitPriceIndex < keys.indexOf('monthlyTokenInM'));
@@ -868,7 +974,7 @@ test('monthly values follow multiples as auxiliary amounts in the plan currency,
   for (const [row, expected] of rows.map((row, i) => [row, ['$100', '¥200', '—', '$0'][i]])) {
     const html = Core.comparisonTableRowHtml(row, 'M', { compactIdentity: true });
     if (expected === '—') assert.match(html, /data-comparison-col="valueMultiple">—<\/td>/);
-    else assert.ok(html.includes(`<span class="ui-help-button-suffix">（${expected}）</span>`));
+    else assert.ok(html.includes(`<span class="ui-help-button-suffix">(${expected})</span>`));
     assert.doesNotMatch(html, /data-comparison-col="officialMonthlyValue"/);
     assert.doesNotMatch(
       Core.comparisonTableRowHtml(row, 'M'),
@@ -882,7 +988,7 @@ test('monthly values follow multiples as auxiliary amounts in the plan currency,
   assert.match(Core.comparisonTableHeadHtml('prices', true), /括号内金额 = 月 Token 参考额度/);
 });
 
-test('value multiples sort numerically with unknown and zero-price rows last and only appear in full details', () => {
+test('value multiples sort numerically with unknown and zero-price rows last in full details', () => {
   const Core = require('./model-comparison-core.js');
   const rows = [
     { slug: 'low', officialUnitPriceCnyPerM: 8, unitPriceCnyPerM: 4 },
@@ -974,7 +1080,6 @@ test('shared rendering loads without the pricing runtime and keeps one owner per
   );
   vm.runInContext(runtimeSource, context);
   assert.equal(context.ModelComparisonCore, core);
-  assert.deepEqual(Object.keys(context.ModelComparison), ['mountModelComparisonView']);
   assert.equal(typeof context.ModelComparison.mountModelComparisonView, 'function');
   assert.equal(context.mountModelComparisonView, undefined);
 });

@@ -13,6 +13,27 @@ const schema = Url.sharedSchema(
   Filters.createViewPolicy({ mode: 'full', view: 'pricing' })
 );
 
+test('计费类型与预算上下限往返，旧 API 链接迁移且明确新值优先', () => {
+  for (const billingMode of ['all', 'subscription', 'payg']) {
+    const budgetCny = { min: 0.5, max: 100.5 };
+    const url = Url.update('https://codingplan.fyi/?api=1', schema, {
+      snapshot: true, billingMode, budgetCny,
+    });
+    const restored = Filters.normalizeState(Url.read(schema, url.search));
+    assert.equal(restored.billingMode, billingMode);
+    assert.deepEqual(restored.budgetCny, budgetCny);
+    assert.equal(url.searchParams.has('api'), false);
+    assert.equal(url.searchParams.get('billing'), billingMode === 'all' ? null : billingMode);
+  }
+  assert.equal(Url.read(schema, '?billing=payg').billingMode, 'payg');
+  assert.equal(Url.read(schema, '?filters=1&api=1').billingMode, 'payg');
+  assert.equal(Url.read(schema, '?api=1&billing=subscription').billingMode, 'subscription');
+  assert.equal(Url.read(schema, '?api=1&billing=all').billingMode, 'all');
+  assert.deepEqual(Url.read(schema, '?api=garbage&billing=unknown'), {});
+  const cleared = Url.update('https://codingplan.fyi/?api=1&billing=payg', schema, { billingMode: undefined });
+  assert.equal(cleared.search, '');
+});
+
 test('首页排序只存一个值，旧多选与 order 仅在 URL 入口转换', () => {
   const home = Url.sharedSchema(context, Filters.createViewPolicy({}));
   for (const sort of ['balanced', 'cost', 'volume', 'quality']) {
@@ -74,6 +95,25 @@ test('筛选链接区分不限、空勾选与部分勾选，名单去重且保�
   assert.deepEqual(Url.read(schema, '?models=removed'), {});
 });
 
+test('共享筛选链接忽略退役条件，模型目录继续恢复图片输入', () => {
+  const retired = new URLSearchParams({
+    requestRanges: '{"weekly":{"min":100}}',
+    aaScoreMin: '60',
+    deepSWEScoreMin: '70',
+    imageInput: '1',
+    imageRequired: '1',
+    image: '1',
+    multimodal: '1',
+  });
+  assert.deepEqual(Url.read(schema, `?filters=1&models=none&${retired}`), {
+    snapshot: true,
+    modelSlugs: [],
+  });
+  const modelDirectory = { imageInput: Url.flag('image') };
+  assert.equal(Url.read(modelDirectory, '?image=1').imageInput, true);
+  assert.equal(Url.read(modelDirectory, '?multimodal=1').imageInput, true);
+});
+
 test('预算和原始 M Token 数保留真实零、单侧及小数范围，无效值不生效', () => {
   for (const value of [
     { min: 0, max: null },
@@ -96,8 +136,8 @@ test('只写所属参数，保留套餐关系深链、来源参数和章节锚�
   const url = Url.update(
     input,
     schema,
-    { snapshot: true, platformSlugs: ['zhipu'], modelSlugs: [], apiOnly: false },
-    ['platform', 'model', 'billing']
+    { snapshot: true, platformSlugs: ['zhipu'], modelSlugs: [], billingMode: 'all' },
+    ['platform', 'model']
   );
   assert.equal(url.searchParams.get('platform'), null);
   assert.equal(url.searchParams.get('plan'), 'codex-plus');

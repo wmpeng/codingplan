@@ -290,15 +290,6 @@
     };
   }
 
-  function metadataHtml(groups, benchmark, metadata, priceBasis, excluded) {
-    const members = groups.flatMap((group) => group.members);
-    const label = Scores.definitions[benchmark].short;
-    return (
-      `<span class="price-chart-count">${members.length} 个报价 · ${new Set(members.map((p) => p.modelSlug)).size} 个模型 · ${new Set(members.map((p) => p.platformSlug)).size} 个平台${excluded ? ` · ${excluded} 条缺评分或当前坐标无法绘制` : ''}</span>` +
-      `<span>${esc(label)}${metadata?.version ? ` ${esc(metadata.version)}` : ''} · 订阅${priceBasis === 'monthly' ? '每月' : '首月'}价格折算</span>`
-    );
-  }
-
   function detailHtml(groups, selectedSlug, options) {
     const group = groups.find((item) => item.members.some((point) => point.slug === selectedSlug));
     const point = group?.members.find((item) => item.slug === selectedSlug);
@@ -324,7 +315,6 @@
     buildSeries,
     placeLabels,
     labelLayout,
-    metadataHtml,
     detailHtml,
   };
 });

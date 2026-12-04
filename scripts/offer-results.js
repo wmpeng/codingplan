@@ -15,6 +15,12 @@
   const esc = UI.escapeHtml,
     url = (value) => UI.sanitizeUrl(value, '#');
   const money = (n) => Numbers.monthlyFee(n, '¥', '未知');
+  const budgetLabel = (range) =>
+    range?.min != null && range?.max != null
+      ? `${money(range.min)}–${money(range.max)}`
+      : range?.min != null
+        ? `≥ ${money(range.min)}`
+        : `≤ ${money(range?.max)}`;
   const unitLabel = Numbers.tokenUnit;
   const tokenAmount = Numbers.tokenAmount;
   function initialOffers(candidates) {
@@ -184,7 +190,7 @@
       lastPreference,
       showAll = false;
     host.innerHTML = `<div class="section-heading offer-results-heading"><div><div class="offer-results-title"><h2>推荐的方案</h2></div></div></div><div data-offer-content></div>`;
-    const render = () => {
+    const render = (meta = {}) => {
       const controller = globalThis.CodingPlanHomeFilters;
       if (!controller) return;
       const state = controller.getState();
@@ -203,6 +209,7 @@
         priceBasis,
       });
       lastResult = result;
+      globalThis.CodingPlanAnalytics?.results(state, result.candidates.length, meta);
       const initialIds = new Set(initialOffers(result.candidates).map((item) => item.id));
       const foldedCount = result.candidates.length - initialIds.size;
       for (const item of [...result.candidates, ...result.alternatives]) {
@@ -230,7 +237,7 @@
       } else
         content.innerHTML = result.candidates.length
           ? `<div class="offer-results-grid" data-matching-grid>${result.candidates.map((x) => card(x, state, context.modelGroups)).join('')}</div>${foldedCount > 0 ? '<button type="button" class="tool-button offer-expand" data-expand-offers></button>' : ''}`
-          : `<div class="tool-empty"><h3>暂无同时符合条件的方案</h3><p>${result.modelConflict ? esc(result.modelConflict) : '下面是按所选排序取舍后的备选，原筛选条件保持不变。'}</p><button type="button" class="tool-button" data-reset-results>恢复默认</button></div>${result.alternatives.length ? `<div class="offer-results-grid" data-alternative-grid>${result.alternatives.map((item) => `<section class="offer-alternative"><p class="offer-sacrifice">需要放宽：${esc(item.sacrifices.join('、'))}${item.sacrifices.includes('月预算') ? `（原上限 ${money(state.budgetCny?.max)}，此方案 ${money(item.cost)}／${item.plan.billingMode === 'payg' || item.priceBasis === 'monthly' ? '月' : '首月'}）` : ''}${item.sacrifices.includes('月用量') ? `（原目标 ${quota(globalThis.CodingPlanFilters.targetTokens(state), state.tokenUnit)}／月）` : ''}</p>${card(item, item.relaxedState, context.modelGroups)}</section>`).join('')}</div>` : '<p>保留平台范围和使用方式后，暂时也没有可推荐的备选。可以回到筛选区调整这两项。</p>'}`;
+          : `<div class="tool-empty"><h3>暂无同时符合条件的方案</h3><p>${result.modelConflict ? esc(result.modelConflict) : '下面是按所选排序取舍后的备选，原筛选条件保持不变。'}</p><button type="button" class="tool-button" data-reset-results>恢复默认</button></div>${result.alternatives.length ? `<div class="offer-results-grid" data-alternative-grid>${result.alternatives.map((item) => `<section class="offer-alternative"><p class="offer-sacrifice">需要放宽：${esc(item.sacrifices.join('、'))}${item.sacrifices.includes('月价格') ? `（原范围 ${budgetLabel(state.budgetCny)}，此方案 ${money(item.cost)}／${item.plan.billingMode === 'payg' || item.priceBasis === 'monthly' ? '月' : '首月'}）` : ''}${item.sacrifices.includes('月用量') ? `（原目标 ${quota(globalThis.CodingPlanFilters.targetTokens(state), state.tokenUnit)}／月）` : ''}</p>${card(item, item.relaxedState, context.modelGroups)}</section>`).join('')}</div>` : '<p>保留平台范围和使用方式后，暂时也没有可推荐的备选。可以回到筛选区调整这两项。</p>'}`;
       content
         .querySelectorAll('[data-matching-grid] > [data-offer-id]')
         .forEach((el) => (el.hidden = !showAll && !initialIds.has(el.dataset.offerId)));
@@ -269,7 +276,7 @@
       }
     });
     globalThis.addEventListener('codingplan:filters-changed', (e) => {
-      if (!e.detail.full) render();
+      if (!e.detail.full) render(e.detail);
     });
     render();
   }

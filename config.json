@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "AI Coding Plan 平台评测与对比",
-    "updateDate": "更新日期 2026.12.01 | 全站数据与活动更新",
+    "updateDate": "更新日期 2026.12.04 | 方舟Coding Plan实测用量更新",
     "subtitle": "智谱AI、Kimi、MiniMax、阿里·百炼、字节·方舟、小米·MiMo、OpenCode、Command Code、Codex、Claude Code、Cursor、Qoder、WorkBuddy、TRAE等平台，订阅套餐与按量API对比。<br>涵盖GPT-6.2-Astra / Sol、GPT-6.1-Terra、Claude 5.5系列、MiniMax-M3.1-Flash、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Step-5 / Step-5-Preview、LongCat-2.5-Preview、DeepSeek-V4.1-Flash、GLM-5.4、Qwen4-Max与Hy4-Flash等模型",
     "models": "快速选出当下最适合的平台和使用方式。[加群](https://api.dreamfree.space/c/s/cpfeishulink)参与讨论和获取最新消息",
     "watermarkUrl": "www.codingplan.fyi",
@@ -11,9 +11,6 @@
     }
   },
   "usdToCnyRate": 6.8,
-  "platformCatalog": {
-    "defaultPlatformStatusMax": "restricted"
-  },
   "homepageFilters": {
     "defaults": {
       "platformSlugs": null,
@@ -25,10 +22,6 @@
       "platformStatusMax": "restricted",
       "excludedPlatformStatuses": [],
       "includeDiscontinued": false,
-      "requestRanges": {},
-      "aaScoreMin": null,
-      "deepSWEScoreMin": null,
-      "imageInput": false,
       "sort": "balanced"
     }
   },
@@ -73,6 +66,12 @@
     "本页面数据仅供参考，价格及权益最终以平台官方公布为准，建议在选择套餐前仔细阅读各平台的官方条款和服务协议"
   ],
   "updates": [
+    {
+      "date": "2026.12.04",
+      "items": [
+        "更新字节·方舟Coding Plan的13个模型及服务档实测参考用量，同步Lite与Pro套餐。"
+      ]
+    },
     {
       "date": "2026.12.01",
       "items": [

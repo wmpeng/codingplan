@@ -31,7 +31,7 @@
       "slug": "bytedance-ark",
       "name": "字节·方舟 Coding Plan",
       "rating": 5,
-      "summary": "支持多模型与 Auto 接入；部分模型额度为估算值。",
+      "summary": "支持多模型与Auto接入；提供Token实测参考用量。",
       "detail": "Coding与Agent活动日期和系数不同，不能互套。",
       "dimensions": {
         "value": {
@@ -49,7 +49,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-04",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhou",
       "supportsDomestic": true
     },
@@ -586,12 +586,12 @@
       "platformStatus": "open",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "常规¥59起；Pro含2000通用Credits，19.9元首购已结束；当前符合首次付费资格的个人月付另赠2000 Qwen专属Credits，可按实测扣额估算各模型月Token参考额度，Qwen3.8两款模型有夜间四折。"
+          "score": 3,
+          "reason": "月费 ¥59 起，有赠额和 Qwen3.8 两款模型的夜间四折；月 Token 参考量按实测扣额估算，实际价值随模型和时段变化。"
         },
         "models": {
-          "score": null,
-          "reason": "主客户端与CLI的可选型号有差异；自定义API模型不包含在订阅额度内。"
+          "score": 4,
+          "reason": "覆盖 Qwen、DeepSeek、GLM、Kimi 等国产模型；主客户端与 CLI 的型号权限不同，自定义 API 另付费。"
         },
         "stability": {
           "score": 4,
@@ -612,16 +612,16 @@
       "platformStatus": "open",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "$10起，Lite含1000 Credits/月及限定模型；Pro起提供完整模型名单，Token参考量仍未知。"
+          "score": 3,
+          "reason": "月费 $10 起，首购与续费有条件赠额；各档 Credits 到期不结转，固定 Token 容量仍未知。"
         },
         "models": {
-          "score": null,
-          "reason": "CLI内置和自定义API模型分开，按真实产品线比较。"
+          "score": 4,
+          "reason": "Pro 起提供较完整的多模型名单，Lite 限精选型号；内置模型与自定义 API 分开计费。"
         },
         "stability": {
           "score": null,
-          "reason": "官方客户端服务；稳定性待确认。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "supportsHarnessApi": false,
@@ -638,16 +638,16 @@
       "platformStatus": "open",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "¥99 单月起，可与 CodeBuddy 共享积分；连续包月另有优惠。"
+          "score": 3,
+          "reason": "WorkBuddy 与 CodeBuddy 共享月积分，无独立五小时和周额度限制；连续包月有折扣，赠额活动期限未公布。"
         },
         "models": {
-          "score": null,
-          "reason": "各客户端的可选型号有所不同，同一模型和服务档位的积分费率通用。"
+          "score": 4,
+          "reason": "覆盖 Hy、GLM、Kimi、DeepSeek、MiniMax 等国产模型；各客户端的型号权限不同，同一模型和服务档位使用相同积分费率。"
         },
         "stability": {
           "score": null,
-          "reason": "腾讯官方产品；稳定性待确认。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "supportsHarnessApi": false,
@@ -664,16 +664,16 @@
       "platformStatus": "open",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "Lite/Pro/Pro+/Ultra连续订阅每31天45/89/219/629元；新用户前两档首期39/69元，具体Token额度未知。"
+          "score": 3,
+          "reason": "入门价格适中，连续订阅 Lite 每 31 天 ¥45，新用户首期 ¥39；具体 Token 容量未知，奖励积分须主动领取且有有效期。"
         },
         "models": {
-          "score": null,
-          "reason": "Seed Evolving仅Pro及以上和历史Express可用；GLM-5.4当前仅Pro+及以上开放。BYOK不等于内置支持，各档位可用模型不同。"
+          "score": 4,
+          "reason": "国产模型覆盖较广；Seed Evolving 限 Pro 及以上和历史 Express，GLM-5.4 限 Pro+ 及以上，其他型号依档位和账号开放，自定义 API 另付费。"
         },
         "stability": {
           "score": null,
-          "reason": "字节官方产品；高峰优先为套餐权益，不代表稳定性实测结果。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "supportsHarnessApi": false,
@@ -690,16 +690,16 @@
       "platformStatus": "open",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "新版月费$8/$20/$60/$200，老连续订阅可保价；新套餐月 Token 量按模型价格估算，免费版具体额度未知。"
+          "score": 3,
+          "reason": "新版月费 $8/$20/$60/$200，老连续订阅可保价；月 Token 量按模型价格估算，缓存写入另计。"
         },
         "models": {
-          "score": null,
-          "reason": "新Lite有地区限制，旧档停止新购，按各用户周期迁移；新旧套餐额度不同。"
+          "score": 5,
+          "reason": "覆盖 GPT、Gemini、Grok 等国际模型，选择较丰富；可用名单随地区和档位变化，Lite 另有地区限制。"
         },
         "stability": {
           "score": null,
-          "reason": "字节官方产品；存在地区限制，稳定性待确认。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "supportsHarnessApi": false,
@@ -710,21 +710,21 @@
     {
       "slug": "cursor",
       "name": "Cursor",
-      "rating": 0,
+      "rating": 4,
       "summary": "AI 编程编辑器与 Agent；新 X Subscription 从免费至 $200/月，旧 Pro 系列仅存量保留。",
-      "detail": "新订阅的 Grok 与 Composer 共享周额度，Premium 及以上的第三方模型另付费；编辑器、CLI 和 SDK 接入各有边界。",
+      "detail": "新订阅的 Grok 与 Composer 共享周额度，Premium 及以上的第三方模型另付费；编辑器、CLI 和 SDK 接入各有边界。 Super、Ultra 的 Grok 额度较多，适合 Grok 用量较大的用户；当前 Grok 综合能力与国际顶尖模型仍有差距。",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "新套餐已公布价格与额度倍率，未公布固定 Token 总量；第三方模型不包含在订阅额度中。"
+          "score": 4,
+          "reason": "Super、Ultra 的 Grok 共享周额度分别为 Plus 的 15 倍、50 倍，适合 Grok 用量较大的用户；固定 Token 容量未公开，第三方模型另付费。"
         },
         "models": {
-          "score": null,
-          "reason": "支持 Grok、Claude、GPT、Gemini、Muse Spark；Composer 2.5 使用旧套餐模型池。"
+          "score": 4,
+          "reason": "支持 Grok 及多种第三方模型；当前 Grok 综合能力与国际顶尖模型仍有差距，Claude、GPT 等第三方模型须 Premium 及以上并另付费；Composer 2.5 使用旧套餐模型池。"
         },
         "stability": {
           "score": null,
-          "reason": "官方编辑器与 Agent 服务；稳定性待确认。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",
@@ -880,7 +880,7 @@
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "证据不足"
+          "reason": "首购和符合条件的续费券可降低费用；目前主要提供 MiniMax M2.5，实际 Token 用量与请求负载有关，续费券须手动选择，不能自动按折扣续费。"
         },
         "models": {
           "score": 1,
@@ -906,7 +906,7 @@
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "证据不足"
+          "reason": "Step-5 Preview 高峰时段消耗双倍 Credits；具体 Token 抵扣未知，实际使用成本仍待确认，每日限量开放购买。"
         },
         "models": {
           "score": 1,
@@ -933,7 +933,7 @@
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "证据不足"
+          "reason": "支持两款 Flash 模型，仅限个人在编程辅助工具内使用；Lite 月付和季付名额已售罄，恢复时间未公布。"
         },
         "models": {
           "score": 4,
@@ -958,7 +958,7 @@
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "证据不足"
+          "reason": "主要提供 MiniMax M2.5 和 Qwen3-235B-A22B 两款旧型号；购买是否恢复待确认，实际可用 Token 量与请求负载有关。"
         },
         "models": {
           "score": 1,
@@ -966,7 +966,7 @@
         },
         "stability": {
           "score": 3,
-          "reason": "证据不足"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "restricted",
@@ -1017,7 +1017,7 @@
         },
         "stability": {
           "score": 3,
-          "reason": "证据不足。"
+          "reason": "持续调用及高峰期可用情况仍待确认。"
         }
       },
       "platformStatus": "restricted",
@@ -1108,20 +1108,20 @@
     {
       "slug": "tencent-cloud-hy",
       "name": "腾讯云 · Hy",
-      "rating": 0,
+      "rating": 3,
       "summary": "Hy3、Hy4、Hy4 preview及Hy4 Flash专属订阅，与通用套餐可并存。",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "按当前官方套餐价格及额度评估，具体消耗随模型而异"
+          "score": 3,
+          "reason": "适合明确使用 Hy 的用户，无独立五小时和周总量限制；各档积分与价格基本同比增加，升档主要增加容量。"
         },
         "models": {
-          "score": null,
-          "reason": "支持范围按当期官方套餐名单维护"
+          "score": 3,
+          "reason": "主要提供 Hy3、Hy4、Hy4 preview 和 Hy4 Flash，模型选择集中在 Hy 系列。"
         },
         "stability": {
           "score": null,
-          "reason": "腾讯云基础设施成熟，企业级稳定性有保障。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",
@@ -1133,20 +1133,20 @@
     {
       "slug": "baidu-qianfan-credits",
       "name": "百度千帆 · 积分制",
-      "rating": 0,
+      "rating": 3,
       "summary": "按模型与Token类型抵扣积分，可与Token制区分选购。",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "按当前官方套餐价格及额度评估，具体消耗随模型而异"
+          "score": 3,
+          "reason": "入门活动价格较低，部分档位有条件续费优惠；积分随模型、Token 类型、思考和工具调用消耗，具体 Token 换算未知。"
         },
         "models": {
-          "score": null,
-          "reason": "支持范围按当期官方套餐名单维护"
+          "score": 4,
+          "reason": "覆盖 DeepSeek、GLM 和文心等模型；具体型号与权限以本套餐名单为准。"
         },
         "stability": {
           "score": null,
-          "reason": "百度智能云官方通道，稳定性符合大厂预期。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",
@@ -1158,19 +1158,19 @@
     {
       "slug": "ctyun-token",
       "name": "天翼云 · 积分制",
-      "rating": 0,
+      "rating": 2,
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "按当前官方套餐价格及额度评估，具体消耗随模型而异"
+          "score": 2,
+          "reason": "当前推算使用成本优势较弱；输入、缓存和输出按模型及上下文区间抵扣，短窗口上限未知。"
         },
         "models": {
-          "score": null,
-          "reason": "支持范围按当期官方套餐名单维护"
+          "score": 3,
+          "reason": "覆盖 DeepSeek V4、GLM-5.1/5.2、Kimi K2.6 和 MiniMax M3，当前模型组合更新较有限。"
         },
         "stability": {
           "score": null,
-          "reason": "天翼云当前积分制在售；本项目未做独立长期稳定性测量。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",
@@ -1183,45 +1183,46 @@
     {
       "slug": "jd-cloud-token",
       "name": "京东云 · Token Plan",
-      "rating": 0,
+      "rating": 2,
       "summary": "个人Credits订阅，按模型和输入长度计费，可与Coding Plan同时订阅。",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "当前四档月费69/199/599/999元，积分与完整Token抵扣价可推算额度；新旧产品有不同端点。"
+          "score": 2,
+          "reason": "不支持缓存命中，受五小时、周和月额度共同限制；各档单位积分价格一致，升档主要增加容量。"
         },
         "models": {
-          "score": null,
-          "reason": "GLM5.1/5.2、Kimi2.6、M3、DeepSeek V4正式/预览版"
+          "score": 3,
+          "reason": "覆盖 GLM-5.1/5.2、Kimi K2.6、MiniMax M3 和 DeepSeek V4 等型号，当前模型组合吸引力一般。"
         },
         "stability": {
           "score": null,
-          "reason": "京东云官方运营，证据不足，但推测稳定性尚可。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
       "updatedAt": "2026-10-27",
       "action": "https://api.dreamfree.space/c/s/cpyqjingdongtp",
+      "detail": "适合需要多种国产模型的个人编程用户；不支持缓存命中，受五小时、周和月额度共同限制。",
       "supportsDomestic": true
     },
     {
       "slug": "taotoken-token",
       "name": "淘Token · Token Plan",
-      "rating": 0,
+      "rating": 3,
       "summary": "多模型Credits月订阅，独立/token入口；与双Flash Coding Plan分开抵扣。",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "证据不足"
+          "score": 3,
+          "reason": "多模型共享 Credits，具体 Token 换算未知；额度耗尽或调用未覆盖模型时会扣账户余额，实际使用成本仍待确认。"
         },
         "models": {
-          "score": null,
-          "reason": "九个模型共享Credits；具体Token换算仍未知，未覆盖模型或额度耗尽后会扣账户余额。"
+          "score": 4,
+          "reason": "覆盖 GLM、DeepSeek、Kimi 等多种国产模型；须使用 /token 入口，Coding Plan 与本套餐分开抵扣。"
         },
         "stability": {
           "score": null,
-          "reason": "新平台，证据不足。且看起来像是中专站，并且怀疑有不同供应商，稳定性存疑。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",
@@ -1233,20 +1234,20 @@
     {
       "slug": "chaosuan-token",
       "name": "超算 · Token Plan",
-      "rating": 0,
+      "rating": 3,
       "summary": "19个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "证据不足"
+          "score": 3,
+          "reason": "模型覆盖较广，当前推算价格有竞争力；实际消耗随模型及输入、输出、缓存比例变化，五小时和周额度待确认，仅限个人交互式编程使用。"
         },
         "models": {
-          "score": null,
-          "reason": "当前19个LLM，含Kimi-K3.1-Pro、DeepSeek-V4.1-Flash-1017、GLM-5.3、Qwen3.8及MiniMax。"
+          "score": 4,
+          "reason": "覆盖 Kimi K3.1 Pro、DeepSeek V4.1 Flash 1017、GLM-5.3、Qwen3.8 及 MiniMax 等国产模型。"
         },
         "stability": {
           "score": null,
-          "reason": "证据不足"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",
@@ -1258,20 +1259,20 @@
     {
       "slug": "iflytek-token",
       "name": "讯飞 · Astron Token Plan",
-      "rating": 0,
+      "rating": 2,
       "summary": "面向企业/团队的成员积分订阅；活动已结束，现按常规月价购买。",
       "dimensions": {
         "value": {
-          "score": null,
-          "reason": "常规成员月费200/600/2000元，20k/60k/200k月积分；6–7月限时折扣已结束。"
+          "score": 2,
+          "reason": "成员月费 ¥200 起，三档价格与积分同比增加；日间和夜间消耗不同，短窗口上限未知，普通个人编程用户的起步成本较高。"
         },
         "models": {
-          "score": null,
-          "reason": "已确认Spark-X2.5、GLM-5.2、Kimi-K2.6等13个LLM；DeepSeek-Pro具体版本待确认。"
+          "score": 3,
+          "reason": "已确认型号包括 Spark-X2.5、GLM-5.2、Kimi K2.6 等，当前模型组合偏旧；DeepSeek Pro 的具体版本仍待确认。"
         },
         "stability": {
           "score": null,
-          "reason": "讯飞企业/团队成员订阅；不沿用个人版拥挤程度或旧套餐评分。"
+          "reason": "高峰期排队、限流及持续可用情况仍待确认。"
         }
       },
       "platformStatus": "open",

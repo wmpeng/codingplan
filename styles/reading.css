@@ -165,21 +165,29 @@ body.article-page article.doc .article-platform-card:hover {
   background: var(--bg-primary);
   color: var(--text-primary);
 }
-.article-page .article-platforms-more > summary {
+.article-page :is(.article-platforms-more, .articles-more) > summary {
   width: fit-content;
-  min-height: var(--control-height);
+  min-height: var(--control-compact-height);
   margin-top: 8px;
   color: var(--accent-primary);
-  font-size: 14px;
+  font-size: var(--control-font-size);
+  line-height: var(--control-line-height);
   cursor: pointer;
   align-content: center;
 }
 .article-page .article-platforms-hide,
-.article-page .article-platforms-more[open] .article-platforms-show {
+.article-page .article-platforms-more[open] .article-platforms-show,
+.article-page .articles-more-hide,
+.article-page .articles-more[open] .articles-more-show {
   display: none;
 }
-.article-page .article-platforms-more[open] .article-platforms-hide {
+.article-page .article-platforms-more[open] .article-platforms-hide,
+.article-page .articles-more[open] .articles-more-hide {
   display: inline;
+}
+body.article-page .articles-section:has(> .articles-more[open]) > .articles-list > li:last-child {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
 }
 .article-page .article-next-grid--tool-only {
   grid-template-columns: minmax(0, 1fr);
@@ -230,7 +238,8 @@ body.article-page article.doc .article-reading-card:hover {
   :is(
     .article-platform-card,
     .article-reading-card,
-    .article-platforms-more > summary
+    .article-platforms-more > summary,
+    .articles-more > summary
   ):focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
@@ -565,14 +574,6 @@ body.article-page article.doc :is(h2[id], h3[id]) {
 .articles-search-row input[type='search'] {
   flex: 1 1 240px;
   min-width: 0;
-  min-height: var(--control-height, 36px);
-  padding: 6px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md, 8px);
-  background: var(--bg-primary, #fff);
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 14px;
 }
 .articles-count {
   color: var(--text-tertiary);
@@ -586,15 +587,7 @@ body.article-page article.doc :is(h2[id], h3[id]) {
   gap: 8px;
 }
 .articles-chip {
-  min-height: 32px;
-  padding: 4px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: var(--bg-secondary, #f8fafc);
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
+  --button-color: var(--text-secondary);
 }
 .articles-chip:hover {
   border-color: var(--border-strong);

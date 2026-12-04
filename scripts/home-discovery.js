@@ -1,8 +1,13 @@
 (function () {
   'use strict';
   async function boot() {
-    const C = FeaturedCatalog;
+    const restore = window.CodingPlanToolPage?.capturePreview(
+      document.getElementById('featuredPlatforms'),
+      document.getElementById('featuredComparisons')
+    );
+    if (!restore) return;
     try {
+      const C = FeaturedCatalog;
       const [{ context, config }, preset] = await Promise.all([
         CodingPlanToolPage.load(),
         CodingPlanToolPage.loadPreset(),
@@ -14,7 +19,7 @@
           (plan) => plan.billingMode === 'subscription'
         ),
         grid = document.getElementById('featuredPlatforms');
-      const modelRows = CodingPlanUI.observeModelTagRows(grid);
+      let modelRows;
       let pinned = PlatformCatalog.readPinnedIdsFromStorage(localStorage);
       function platforms() {
         grid.innerHTML = preset.platformSlugs
@@ -32,7 +37,7 @@
             })
           )
           .join('');
-        modelRows.refresh();
+        modelRows?.refresh();
       }
       function pin(slug) {
         pinned = PlatformCatalog.togglePinnedId(pinned, slug);
@@ -41,6 +46,7 @@
         PlatformDetail.syncPinUi();
       }
       platforms();
+      modelRows = CodingPlanUI.observeModelTagRows(grid);
       PlatformDetail.init({
         getPlans: () => plans,
         getEntityContext: () => context,
@@ -65,14 +71,21 @@
       PlatformDetail.bindLinks(document.getElementById('purchaseGuideResults'), context);
       CodingPlanFilterUI.mount({ context, config, featuredPreset: preset });
       window.StaticContent?.ready();
+      document.querySelectorAll('[data-open-guide]').forEach((button) => {
+        button.disabled = false;
+      });
       document.getElementById('homeLoading')?.remove();
       window.dispatchEvent(new Event('codingplan:home-ready'));
     } catch (e) {
+      console.error('Coding Plan 首页加载失败', e);
+      // 接管可能已完成一部分；恢复生成的正文，也移除旧节点上的交互监听。
+      restore();
+      const filters = document.getElementById('homepageUnifiedFiltersMount');
+      filters.hidden = true;
+      filters.inert = true;
+      document.getElementById('purchaseGuideResults').hidden = true;
+      document.getElementById('purchaseGuide').hidden = true;
       window.StaticContent?.fail();
-      const host = document.getElementById('purchaseGuideResults');
-      CodingPlanToolPage.error(host, e);
-      document.getElementById('homeLoading').textContent =
-        '动态内容暂时无法加载，精选摘要仍可浏览。请刷新重试。';
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

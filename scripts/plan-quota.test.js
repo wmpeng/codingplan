@@ -1,11 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Quota = require('./plan-quota');
+const Entity = require('./entity-data');
+const Value = require('./comparison-value');
 const plan = {
   slug: 'p',
   platformSlug: 'platform',
   platformName: '平台',
   name: '套餐',
+  billingMode: 'subscription',
+  monthlyPrice: 100,
+  firstMonthPrice: 50,
+  currency: '¥',
   note: '共享池，窗口限制同时适用。',
 };
 const row = (slug, modelSlug, method, usage, extra = {}) => ({
@@ -20,25 +26,43 @@ const rows = [
     'a-peak',
     'a',
     'calculated',
-    { fiveHourTokenInM: 0, weeklyTokenInM: 'unlimited', monthlyTokenInM: 100 },
+    { fiveHourTokenInM: 0, weeklyTokenInM: 'unlimited', monthlyTokenInM: 100, unitPriceCnyPerM: 2 },
     { timeTier: '峰', note: '模型专属限制 <说明>' }
   ),
   row(
     'a-offpeak',
     'a',
     'calculated',
-    { monthlyTokenInM: 200 },
+    { monthlyTokenInM: 200, unitPriceCnyPerM: 1 },
     { timeTier: '谷', note: '模型专属限制 <说明>' }
   ),
   row('b', 'b', 'unknown', { monthlyTokenInM: 'unknown' }),
 ];
-const context = {
-  relationsByPlanSlug: new Map([['p', rows]]),
-  modelBySlug: new Map([
-    ['a', { slug: 'a', name: '模型 A' }],
-    ['b', { slug: 'b', name: '模型 B' }],
-  ]),
-};
+const context = Entity.buildContext(
+  { schemaVersion: 1, platforms: [{ slug: 'platform', name: '平台' }] },
+  { schemaVersion: 3, plans: [{ ...plan, planModels: rows }] },
+  {
+    schemaVersion: 1,
+    models: [
+      {
+        slug: 'a',
+        name: '模型 A',
+        officialPricing: {
+          defaultTierId: 'standard',
+          tiers: [
+            {
+              id: 'standard',
+              name: '标准',
+              unitPriceCnyPerM: 10,
+              pricing: { currency: '¥', inputPerM: 2, outputPerM: 20, cachePerM: 1 },
+            },
+          ],
+        },
+      },
+      { slug: 'b', name: '模型 B' },
+    ],
+  }
+);
 
 test('明细按上方模型标签的精选优先顺序分组，同模型档位保留原序且不改源顺序', () => {
   const source = [rows[0], rows[2], rows[1]];
@@ -89,8 +113,8 @@ test('明细与摘要按同一模型选择，保留该模型全部档位而不�
   const html = Quota.render(plan, context, { modelSlugs: ['a'], tokenUnit: 'yi' });
   assert.match(html, /模型 A/);
   assert.doesNotMatch(html, /模型 B/);
-  assert.match(html, /<td>1 亿<\/td>/);
-  assert.match(html, /<td>2 亿<\/td>/);
+  assert.match(html, /<td[^>]*>1 亿<\/td>/);
+  assert.match(html, /<td[^>]*>2 亿<\/td>/);
   assert.match(html, /\[峰\]/);
   assert.match(html, /\[谷\]/);
   assert.doesNotMatch(html, /plan-quota-basis/);
@@ -100,14 +124,14 @@ test('明细与摘要按同一模型选择，保留该模型全部档位而不�
 test('零、未知和无限制保持各自语义；不显示口径列和标题旁标注，单位换算不改源', () => {
   const snapshot = JSON.stringify(context.relationsByPlanSlug.get('p'));
   const html = Quota.render(plan, context, { modelSlugs: null, tokenUnit: 'M' });
-  assert.match(html, /<td>0 M<\/td>/);
-  assert.match(html, /<td>不限量<\/td>/);
-  assert.match(html, /<td>未知<\/td>/);
+  assert.match(html, /<td[^>]*>0 M<\/td>/);
+  assert.match(html, /<td[^>]*>不限量<\/td>/);
+  assert.match(html, /<td[^>]*>未知<\/td>/);
   assert.doesNotMatch(html, />口径</);
   assert.doesNotMatch(html, /plan-quota-method/);
   assert.doesNotMatch(html, /plan-quota-basis|扣减估算|待确认/);
-  assert.match(html, /<td>100 M<\/td>/);
-  assert.match(html, /<td>200 M<\/td>/);
+  assert.match(html, /<td[^>]*>100 M<\/td>/);
+  assert.match(html, /<td[^>]*>200 M<\/td>/);
   assert.equal(JSON.stringify(context.relationsByPlanSlug.get('p')), snapshot);
 });
 
@@ -172,7 +196,7 @@ test('未知月额度仍可查看请求额度和限制，全未知短窗口不�
   assert.match(html, /请求额度/);
   assert.match(html, /<strong>0<\/strong>/);
   assert.match(html, /<strong>无限制<\/strong>/);
-  assert.match(html, /<td>未知<\/td>/);
+  assert.match(html, /<td[^>]*>未知<\/td>/);
   assert.doesNotMatch(html, /<th scope="col">5 小时/);
   assert.doesNotMatch(html, /<th scope="col">每周/);
   assert.match(html, /共享池，窗口限制同时适用/);
@@ -192,4 +216,60 @@ test('共享提示只显示一次，相同长说明合并且默认折叠，安�
   assert.match(empty, /暂无所选模型/);
   assert.match(empty, /额度说明与限制/);
   assert.doesNotMatch(empty, /<table/);
+});
+
+test('价值按所选模型各档位形成范围，首月只改变倍数，未知单独保留', () => {
+  const first = Value.summary(plan, context, {}, 7, 'firstMonth');
+  const monthly = Value.summary(plan, context, {}, 7, 'monthly');
+  assert.equal(first.max, 20);
+  assert.equal(monthly.max, 10);
+  assert.match(first.html, /10–20×/);
+  assert.match(monthly.html, /5–10×/);
+  assert.match(first.html, /¥1,000–¥2,000/);
+  assert.match(monthly.html, /¥1,000–¥2,000/);
+  assert.match(first.html, /部分/);
+  assert.doesNotMatch(
+    Value.summary(plan, context, { modelSlugs: ['a'] }, 7, 'firstMonth').html,
+    /部分/
+  );
+  assert.equal(Value.summary(plan, context, { modelSlugs: ['b'] }, 7, 'firstMonth').html, '—');
+  const html = Quota.render(
+    plan,
+    context,
+    { tokenUnit: 'M' },
+    { usdToCnyRate: 7, priceBasis: 'firstMonth' }
+  );
+  assert.match(html, /data-plan-value="a-peak"[\s\S]*?10×[\s\S]*?¥1,000/);
+  assert.match(html, /data-plan-value="b">—<\/td>/);
+  assert.match(html, /data-quota-window="monthlyTokenInM"[^>]*>100 M<\/td><td data-plan-value=/);
+  assert.ok(html.indexOf('>每月</button>') < html.indexOf('<th scope="col">价值</th>'));
+  assert.match(html, /输入 ¥2 · 输出 ¥20 · 缓存 ¥1 \/ 百万 Token/);
+});
+
+test('零元口径不伪造倍数，已知金额和真实零额度保留，全未知显示横线', () => {
+  const data = (firstMonthPrice, monthlyTokenInM) =>
+    Entity.buildContext(
+      { schemaVersion: 1, platforms: context.platforms },
+      {
+        schemaVersion: 3,
+        plans: [
+          {
+            ...plan,
+            firstMonthPrice,
+            planModels: [{ ...rows[0], usage: { ...rows[0].usage, monthlyTokenInM } }],
+          },
+        ],
+      },
+      { schemaVersion: 1, models: context.models }
+    );
+  const free = Value.summary(plan, data(0, 100), {}, 7, 'firstMonth');
+  assert.equal(free.max, null);
+  assert.match(free.html, />—<\/span>/);
+  assert.match(free.html, /¥1,000/);
+  const zeroQuota = Value.summary(plan, data(50, 0), {}, 7, 'firstMonth');
+  assert.equal(zeroQuota.max, 10);
+  assert.match(zeroQuota.html, /¥0/);
+  assert.doesNotMatch(zeroQuota.html, /部分/);
+  const unknown = Value.summary(plan, context, { modelSlugs: ['b'] }, 7, 'firstMonth');
+  assert.deepEqual(unknown, { max: null, html: '—' });
 });

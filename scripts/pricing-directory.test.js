@@ -4,7 +4,7 @@ const D = require('./pricing-directory.js');
 const E = require('./entity-data.js');
 const M = require('./model-comparison-core.js');
 
-test('服务档位取原始综合单价最低行，保留峰谷、上下文、套餐、平台和模型边界', () => {
+test('无额外后缀优先于更便宜的服务档，保留峰谷、上下文、套餐、平台和模型边界', () => {
   const point = {
     platformSlug: 'vendor',
     planSlug: 'plan',
@@ -36,13 +36,14 @@ test('服务档位取原始综合单价最低行，保留峰谷、上下文、�
   ].map((change, index) => ({ ...point, ...change, slug: 'boundary-' + index }));
   const points = [point, contributor, ...boundaries];
   const before = structuredClone(points);
-  assert.deepEqual(M.cheapestServiceRows(points), [contributor, ...boundaries]);
-  assert.equal(M.cheapestServiceRows(points)[0], contributor);
+  assert.deepEqual(M.preferredServiceRows(points), [point, ...boundaries]);
+  assert.equal(M.preferredServiceRows(points)[0], point);
+  assert.deepEqual(M.preferredServiceRows([contributor]), [contributor]);
   assert.deepEqual(points, before);
-  assert.deepEqual(M.cheapestServiceRows(points, ['ordinary']), points);
+  assert.deepEqual(M.preferredServiceRows(points, ['contributor']), points);
 });
 
-test('最低服务档保留真实零，未知不冒充低价，同价优先普通档并稳定选择', () => {
+test('多个无额外后缀候选或完全没有时再取最低价，零和未知保留原义，同价稳定选择', () => {
   const row = (slug, price, serviceTier = 'Fast') => ({
     slug,
     platformSlug: 'v',
@@ -55,26 +56,34 @@ test('最低服务档保留真实零，未知不冒充低价，同价优先普�
   const zero = row('free', 0, 'Free');
   const ordinary = row('ordinary', 0.100000001, null);
   const fast = row('fast', 0.100000002);
-  assert.deepEqual(M.cheapestServiceRows([unknown, fast, ordinary, zero]), [zero]);
-  assert.deepEqual(M.cheapestServiceRows([unknown, fast, ordinary]), [ordinary]);
+  assert.deepEqual(M.preferredServiceRows([unknown, fast, ordinary, zero]), [ordinary]);
+  assert.deepEqual(M.preferredServiceRows([unknown, fast, zero]), [zero]);
+  assert.deepEqual(M.preferredServiceRows([unknown, fast, ordinary]), [ordinary]);
+  assert.deepEqual(M.preferredServiceRows([row('base-high', 2, null), fast, ordinary]), [ordinary]);
+  assert.deepEqual(M.preferredServiceRows([ordinary, row('base-free', 0, null)]).map(p => p.slug), ['base-free']);
+  assert.deepEqual(M.preferredServiceRows([row('base-unknown', null, null), fast]).map(p => p.slug), ['base-unknown']);
+  assert.deepEqual(M.preferredServiceRows([row('default', 1, '默认路由'), row('economy', 0.5, 'Economy')]).map(p => p.slug), ['economy']);
+  assert.deepEqual(M.preferredServiceRows([row('standard-route', 0, '标准路由'), ordinary]), [ordinary]);
   assert.deepEqual(
-    M.cheapestServiceRows([row('fast', 1), row('standard', 1, null)]).map((p) => p.slug),
+    M.preferredServiceRows([row('fast', 1), row('standard', 1, null)]).map((p) => p.slug),
     ['standard']
   );
   assert.deepEqual(
-    M.cheapestServiceRows([row('a', 1), row('b', 1)]).map((p) => p.slug),
+    M.preferredServiceRows([row('a', 1), row('b', 1)]).map((p) => p.slug),
     ['a']
   );
+  assert.deepEqual(M.preferredServiceRows([row('a', 1, null), row('b', 1, null)]).map(p => p.slug), ['a']);
   for (const invalid of [null, undefined, NaN, Infinity, -1, false, '']) {
-    assert.deepEqual(M.cheapestServiceRows([row('invalid', invalid), ordinary]), [ordinary]);
+    assert.deepEqual(M.preferredServiceRows([row('invalid', invalid, null), ordinary]), [ordinary]);
+    assert.deepEqual(M.preferredServiceRows([row('invalid', invalid), fast]), [fast]);
   }
   assert.deepEqual(
-    M.cheapestServiceRows([unknown, row('ordinary', null, null)]).map((p) => p.slug),
+    M.preferredServiceRows([unknown, row('ordinary', null, null)]).map((p) => p.slug),
     ['ordinary']
   );
 });
 
-test('明细在搜索后取最低服务档，置顶和明确定位仍能显示指定原记录', () => {
+test('明细在搜索后优先无额外后缀，置顶和明确定位仍能显示指定原记录', () => {
   const ordinary = {
     slug: 'ordinary',
     platformSlug: 'v',
@@ -100,6 +109,8 @@ test('明细在搜索后取最低服务档，置顶和明确定位仍能显示�
     D.tableRows(matched, points, pins, M.sortComparisonRows, sort, options);
   assert.deepEqual(select(points), [ordinary]);
   assert.deepEqual(select(D.search(points, 'Fast')), [fast]);
+  assert.deepEqual(select(D.search(points, 'Fast'), ['ordinary']), [ordinary, fast]);
+  assert.deepEqual(select(D.search(points, 'Fast'), ['fast']), [fast]);
   assert.deepEqual(select(points, ['fast']), [fast, ordinary]);
   assert.deepEqual(select(points, [], { retainSlugs: ['fast'] }), points);
   assert.deepEqual(select([], [], { retainSlugs: ['fast'] }), []);
@@ -130,8 +141,8 @@ test('只有显式启用的精选表合并服务档，静态价格页与浏览�
   const html = (options) =>
     M.presetComparisonTableHtml(group, [ordinary, fast], 'M', 'all', options);
   assert.match(html(), /共 2 条/);
-  assert.match(html({ cheapestServiceTiers: true }), /共 1 条/);
-  assert.doesNotMatch(html({ cheapestServiceTiers: true }), /data-point-id="fast"/);
+  assert.match(html({ dedupeServiceTiers: true }), /共 1 条/);
+  assert.doesNotMatch(html({ dedupeServiceTiers: true }), /data-point-id="fast"/);
   const fs = require('node:fs'),
     path = require('node:path');
   const read = (name) =>
@@ -153,13 +164,13 @@ test('只有显式启用的精选表合并服务档，静态价格页与浏览�
   });
   assert.deepEqual(
     snapshots.pricingSelection(context, config).matched,
-    M.cheapestServiceRows(matched)
+    M.preferredServiceRows(matched)
   );
   const featured = require('./featured-catalog.js').points(context, config);
   const expected = preset.groups.map(
     (g) =>
       M.groupPresetSubscriptionRows(
-        M.cheapestServiceRows(
+        M.preferredServiceRows(
           M.buildPresetComparisonRows(featured, g, 'featured', preset.platformSlugs)
         )
       ).length
@@ -303,5 +314,13 @@ test('分页只限制明细DOM，完整结果不丢失，置顶在每页保留�
   }
   assert.equal(all.size, rows.length);
   assert.equal(D.paginate(rows, pins, 99).page, 2);
+  const located = D.paginate(rows, pins, 0, { size: 50, locateSlug: '451' });
+  assert.equal(located.page, 9);
+  assert.deepEqual(
+    located.rows.map((row) => row.slug),
+    ['400', '451', '452']
+  );
+  assert.equal(D.paginate(rows, pins, 1, { locateSlug: '400' }).page, 1);
+  assert.equal(D.paginate(rows, pins, 1, { locateSlug: 'missing' }).page, 1);
   assert.deepEqual(D.paginate([], [], 0), { page: 0, pages: 1, rows: [] });
 });

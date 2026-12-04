@@ -20,7 +20,7 @@
     },
     budget: {
       id: 'homeBudgetPicker',
-      label: '月预算',
+      label: '月价格',
       key: 'budgetCny',
       summary: 'data-budget-label',
     },
@@ -75,36 +75,41 @@
     if (part < 0) return (knots.length - 1) * 100;
     return Math.round((part + (value - knots[part]) / (knots[part + 1] - knots[part])) * 100);
   }
-  // Keep a full interval between the last amount and the unlimited endpoint.
-  // Numeric positions retain real zero and over-range direct input.
-  function budgetHelp(subscriptionOnly) {
-    const period = root.EntityData.displayPriceBasis() === 'monthly' ? '每月' : '首月';
-    return subscriptionOnly
-      ? `按套餐${period}费用折合人民币筛选。`
-      : `订阅按${period}费用折合人民币筛选。按量 API 按月用量估算支出，未填用量时不判断预算。`;
-  }
-  const budgetNumericMax = (rangeKnots.budget.length - 1) * 100 + 1;
-  const budgetSliderMax = budgetNumericMax + 100;
-  // Token position 0 clears the threshold; position 1 retains a real zero.
   const tokenSliderMax = (rangeKnots.token.length - 1) * 100 + 1;
+  function buildBudgetPicker(subscriptionOnly) {
+    const fields = ['min', 'max']
+      .map(
+        (bound) =>
+          `<label class="budget-range-field"><span>${bound === 'min' ? '最低价' : '最高价'}</span><span class="budget-range-input"><span aria-hidden="true">¥</span><input type="number" inputmode="decimal" min="0" step="any" data-budget-part="${bound}" aria-label="${bound === 'min' ? '最低' : '最高'}月价格（人民币）" aria-describedby="homeBudgetError" placeholder="不限"></span></label>`
+      )
+      .join('');
+    const handles = ['min', 'max']
+      .map(
+        (bound) =>
+          `<button type="button" class="budget-range-handle" data-budget-handle="${bound}" role="slider" aria-label="${bound === 'min' ? '最低' : '最高'}月价格（人民币）" aria-valuemin="0" aria-valuemax="${bound === 'min' ? 600 : 700}"></button>`
+      )
+      .join('');
+    return `<details class="filter-picker" id="homeBudgetPicker"><summary><span class="range-picker-title">月价格</span><span class="filter-picker-value" data-budget-label></span></summary>
+      <div class="filter-picker-menu budget-menu" role="group" aria-label="每月价格"><div class="budget-range-control">
+        <div class="budget-range-heading"><strong>价格区间</strong><button type="button" class="budget-range-clear" data-budget-clear><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 14 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-7 7H8l-5-5a1 1 0 0 1 0-1ZM7 10l8 8m-3 2h9"/></svg>清除价格</button></div>
+        <div class="budget-range-fields">${fields}</div>
+        <div class="budget-range-slider"><div class="budget-range-track"></div><div class="budget-range-fill"></div>${handles}</div>
+        <div class="budget-range-knots">${[...rangeKnots.budget, null].map((n, i) => `<button type="button" data-budget-knot="${n == null ? 'unlimited' : n}" style="left:${(i / 7) * 100}%" aria-label="${n == null ? '最高价不限' : `设置价格 ${n} 元`}">${n == null ? '∞' : n}</button>`).join('')}</div>
+        ${subscriptionOnly ? '' : '<div class="budget-range-billing"><span>计费方式</span><div class="budget-billing-options" role="group" aria-label="计费方式"><button type="button" data-budget-billing="all">全部</button><button type="button" data-budget-billing="subscription">仅订阅</button><button type="button" data-budget-billing="api">仅按量 API</button></div></div>'}
+        <p class="budget-range-error" id="homeBudgetError" role="status" hidden></p>
+      </div></div></details>`;
+  }
   function buildRangePicker(key, state, subscriptionOnly = false) {
-    const budget = key === 'budget';
-    const sliderMin = budget && subscriptionOnly ? 1 : 0;
+    if (key === 'budget') return buildBudgetPicker(subscriptionOnly);
     const { id, label: title, summary } = pickers[key];
-    const factor = budget ? 1 : root.NumberDisplay.tokenFactor(state.tokenUnit);
-    const unit = budget
-      ? '元'
-      : state.tokenUnit === 'B'
-        ? 'B'
-        : state.tokenUnit === 'M'
-          ? 'M'
-          : '亿';
+    const factor = root.NumberDisplay.tokenFactor(state.tokenUnit);
+    const unit = state.tokenUnit === 'B' ? 'B' : state.tokenUnit === 'M' ? 'M' : '亿';
     return `<details class="filter-picker" id="${id}"><summary><span class="range-picker-title">${title}</span><span class="filter-picker-value" ${summary}></span></summary>
-      <div class="filter-picker-menu budget-menu" role="group" aria-label="${budget ? '每月预算' : '每月 Token 用量'}">
-        <div class="range-picker-value"><label class="filter-inline"><span>${budget ? '不超过' : '至少'}</span><span class="range-picker-number">${budget ? '<span class="range-picker-unit" aria-hidden="true">¥</span>' : ''}<input type="number" inputmode="decimal" min="0" step="any" ${budget ? 'data-budget-part="max"' : 'data-token-part="min"'} aria-label="${budget ? '最高月预算（人民币）' : `最低月 Token 数（${unit}）`}" placeholder="不限">${budget ? '' : `<span class="range-picker-unit" data-token-unit-label aria-hidden="true">${unit}</span>`}</span></label></div>
-        <div class="range-picker-slider"><input type="range" min="${sliderMin}" max="${budget ? budgetSliderMax : tokenSliderMax}" step="1" data-range-picker="${key}" aria-label="${title}滑块" aria-describedby="${id}Help">
-          <div class="range-picker-ticks">${budget ? (subscriptionOnly ? '' : '<button type="button" class="range-picker-mode" data-budget-mode="api" style="--tick-position:0%" aria-label="仅按量 API"><span>仅按量</span></button>') : '<button type="button" class="range-picker-mode" data-range-clear="token" style="--tick-position:0%"><span>不限</span></button>'}${rangeKnots[key].map((n, i) => (n === 0 && !(budget && subscriptionOnly) ? '' : `<button type="button" data-range-knot="${key}" data-knot-value="${n}" style="--tick-position:${((i * 100 + 1 - sliderMin) / ((budget ? budgetSliderMax : tokenSliderMax) - sliderMin)) * 100}%" aria-label="${budget ? '预算上限' : '最低月用量'} ${n / factor} ${unit}"><span>${n / factor}</span></button>`)).join('')}${budget ? '<button type="button" class="range-picker-mode" data-budget-mode="any" data-range-clear="budget" style="--tick-position:100%"><span>不限</span></button>' : ''}</div></div>
-        <p class="filter-help" id="${id}Help"${budget ? ' data-budget-help' : ''}>${budget ? budgetHelp(subscriptionOnly) : subscriptionOnly ? '按所选模型的月额度筛选，额度不相加；额度未明确的套餐不参与匹配。' : '按所选模型的月额度筛选，额度不相加；额度未明确的订阅不参与匹配。按量 API 按填写用量估算费用。'}</p>
+      <div class="filter-picker-menu budget-menu" role="group" aria-label="每月 Token 用量">
+        <div class="range-picker-value"><label class="filter-inline"><span>至少</span><span class="range-picker-number"><input type="number" inputmode="decimal" min="0" step="any" data-token-part="min" aria-label="最低月 Token 数（${unit}）" placeholder="不限"><span class="range-picker-unit" data-token-unit-label aria-hidden="true">${unit}</span></span></label></div>
+        <div class="range-picker-slider"><input type="range" min="0" max="${tokenSliderMax}" step="1" data-range-picker="token" aria-label="${title}滑块" aria-describedby="${id}Help">
+          <div class="range-picker-ticks"><button type="button" class="range-picker-mode" data-range-clear="token" style="--tick-position:0%"><span>不限</span></button>${rangeKnots.token.map((n, i) => (n === 0 ? '' : `<button type="button" data-range-knot="token" data-knot-value="${n}" style="--tick-position:${((i * 100 + 1) / tokenSliderMax) * 100}%" aria-label="最低月用量 ${n / factor} ${unit}"><span>${n / factor}</span></button>`)).join('')}</div></div>
+        <p class="filter-help" id="${id}Help">${subscriptionOnly ? '按所选模型的月额度筛选，额度不相加；额度未明确的套餐不参与匹配。' : '按所选模型的月额度筛选，额度不相加；额度未明确的订阅不参与匹配。按量 API 按填写用量估算费用。'}</p>
       </div></details>`;
   }
 
@@ -138,7 +143,7 @@
         ${model ? `<div class="model-preset-options" role="group" aria-label="精选模型"><div class="model-preset-segments"><button type="button" data-model-preset="featured" data-picker-action="default" aria-label="全部精选模型" aria-pressed="false" disabled>全部精选模型</button><span class="model-preset-divider" aria-hidden="true"></span><button type="button" data-model-preset="sota-models" aria-label="${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'sota-models'))}" aria-pressed="false" disabled>${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'sota-models'))}</button><button type="button" data-model-preset="high-volume-models" aria-label="${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'high-volume-models'))}" aria-pressed="false" disabled>${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'high-volume-models'))}</button></div></div><p class="model-preset-error" data-model-preset-error hidden>精选名单暂时无法加载。<button type="button" data-retry-model-presets>重试</button></p>` : ''}
         ${model ? `<div class="model-shortcut-tools">${imageInputControls(id)}${mainlandModelControls(id)}</div><p class="model-image-input-notice" data-mainland-model-notice role="status" hidden></p>` : `${platformShortcutControls(id)}<p class="model-preset-error" data-platform-preset-error hidden>精选名单暂时无法加载。<button type="button" data-retry-model-presets>重试</button></p>`}
         <div data-picker-options>${options}</div><p class="filter-search-empty" role="status" hidden>没有匹配结果，试试其他关键词。</p>
-        ${model ? `<div class="model-match-setting" data-model-match-setting hidden><label class="model-match-check"><input type="checkbox" data-model-require-all aria-describedby="${id}MatchHelp" aria-controls="${id}MatchConfirm" aria-expanded="false"><span>需要同时包含</span></label><p id="${id}MatchHelp">同一套餐需同时支持全部所选模型，且每个模型都满足用量等条件，可能大幅减少匹配方案。</p><div class="model-match-confirm" id="${id}MatchConfirm" data-model-match-confirm hidden><p data-model-match-impact role="status" aria-live="polite"></p><div><button type="button" data-model-match-action="confirm">确认开启</button><button type="button" data-model-match-action="cancel">取消</button></div></div></div>` : ''}
+        ${model ? `<div class="model-match-setting" data-model-match-setting hidden><label class="model-match-check"><input type="checkbox" data-model-require-all aria-describedby="${id}MatchHelp" aria-controls="${id}MatchConfirm" aria-expanded="false"><span>需要同时包含</span></label><p id="${id}MatchHelp">同一套餐需同时支持全部所选模型，且每个模型都满足用量等条件，可能大幅减少匹配方案。</p><div class="model-match-confirm" id="${id}MatchConfirm" data-model-match-confirm hidden><p data-model-match-impact>开启后，同一套餐必须同时满足全部所选模型，可能没有匹配结果。确认后生效。</p><div><button type="button" data-model-match-action="confirm">确认开启</button><button type="button" data-model-match-action="cancel">取消</button></div></div></div>` : ''}
         <div class="picker-mobile-footer"><button type="button" data-picker-close>完成</button></div>
       </div>
     </details>`;
@@ -198,7 +203,10 @@
             kind === 'status'
               ? value !== '不限'
               : kind === 'budget'
-                ? state().apiOnly || state()[key] != null
+                ? (state().billingMode !== undefined &&
+                    state().billingMode !== 'all' &&
+                    view !== 'plans') ||
+                  state()[key] != null
                 : state()[key] != null;
           return [active, value];
         },
@@ -253,13 +261,10 @@
     platformShortcutControls,
     statusExclusions,
     mainlandLabel,
-    budgetHelp,
     range: {
       knots: rangeKnots,
       value: rangeValue,
       position: rangePosition,
-      budgetNumericMax,
-      budgetSliderMax,
       tokenSliderMax,
     },
   };

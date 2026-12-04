@@ -125,26 +125,15 @@
   gap: 7px 14px;
 }
 .usage-legend-item {
-  display: inline-flex;
-  align-items: center;
+  --button-background: transparent;
+  --button-color: inherit;
+  --button-border-color: transparent;
   gap: 6px;
   max-width: 100%;
   margin: 0;
-  padding: 4px 7px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: left;
-  cursor: pointer;
-  transition:
-    color 0.16s ease,
-    background 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
 }
 .usage-legend-item:hover,
 .usage-legend-item.is-hovered {
@@ -167,21 +156,8 @@
   display: none;
 }
 .usage-legend-toggle {
-  display: inline-flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
   gap: 7px;
-  min-height: 32px;
-  padding: 5px 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 13px;
-  line-height: 1.4;
-  cursor: pointer;
 }
 .usage-legend-toggle:hover {
   background: var(--bg-secondary);
@@ -298,6 +274,12 @@
   font-size: 14px;
   line-height: 1.35;
 }
+.usage-preset-card > header > div {
+  min-width: 0;
+}
+.usage-preset-card > header > .ui-icon-button {
+  flex-shrink: 0;
+}
 .usage-preset-card > header p {
   margin: 3px 0 0;
   color: #8490a1;
@@ -327,19 +309,19 @@
   white-space: normal;
 }
 .usage-preset-table th:first-child {
-  width: 68%;
+  width: 59%;
 }
 .usage-preset-table th:last-child {
-  width: 32%;
+  width: 41%;
   text-align: right;
 }
 .usage-preset-metrics-heading {
-  display: inline-flex;
+  display: block;
   align-items: center;
   max-width: 100%;
   gap: 2px;
   white-space: normal;
-  word-break: keep-all;
+  word-break: normal;
 }
 .usage-preset-table td {
   padding: 10px;
@@ -412,6 +394,11 @@
   text-align: right;
 }
 .usage-preset-metric-primary {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 9px;
   color: #243349;
   font-size: 12px;
   font-weight: 650;
@@ -428,42 +415,115 @@
 }
 /* Keep compact preset geometry together, including the shared visual overrides. */
 .usage-preset-card .usage-preset-table td {
-  padding: 8px 16px;
+  padding: 7px 8px;
   line-height: 1.4;
+  vertical-align: middle;
 }
-.usage-preset-card .usage-preset-secondary-line {
-  margin-top: 2px;
+.usage-preset-card .usage-preset-table th {
+  padding: 9px 8px;
+  font-size: 11px;
 }
-.usage-preset-card .usage-preset-plan-options {
-  column-gap: 12px;
-  row-gap: 2px;
+.usage-preset-card--multi .usage-preset-table th:first-child {
+  width: 52%;
+}
+.usage-preset-card--multi .usage-preset-table th:nth-child(2) {
+  width: 29%;
+}
+.usage-preset-card--multi .usage-preset-table th:last-child {
+  width: 19%;
+}
+.usage-preset-identity-grid {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.75fr) minmax(0, 1.25fr);
+  column-gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.usage-preset-platform {
+  color: var(--entity-color);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.usage-preset-card .usage-preset-platform .usage-platform-link {
+  display: inline;
+  color: var(--entity-color);
+}
+.usage-preset-platform .link-icon {
+  display: inline-block;
+  margin-left: 2px;
+  vertical-align: -1px;
+}
+.usage-preset-package-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
 }
 .usage-preset-plan-option {
-  display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
+  display: block;
   max-width: 100%;
-  gap: 4px;
-  color: inherit;
+  color: #6b7b91;
+  font-size: 10px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
 a.usage-preset-plan-option:hover .usage-preset-plan {
   color: var(--accent-primary);
 }
-.usage-preset-card .usage-preset-quotas {
-  white-space: normal;
-}
-.usage-preset-quota {
+.usage-preset-quota-group {
   display: inline-block;
   white-space: nowrap;
 }
+.usage-preset-quota-arrow {
+  margin: 0 2px;
+  color: #9ba8b9;
+}
+.usage-preset-quota {
+  font-weight: 600;
+  color: #51667c;
+}
 .usage-preset-card .usage-preset-plan {
-  color: var(--text-primary);
-  font-size: 13px;
+  margin-right: 4px;
+  color: #344258;
+  font-size: 10px;
   font-weight: 600;
 }
-.usage-preset-card .usage-preset-primary-line .usage-table-model {
+.usage-preset-card .usage-preset-model {
+  display: block;
+  color: var(--entity-color);
+  font-size: 13px;
   font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.usage-preset-card .usage-preset-metric-primary {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-size: 14px;
+  white-space: normal;
+}
+.usage-preset-unit-price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0 2px;
+  max-width: 100%;
+}
+.usage-preset-unit-amount {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.usage-preset-unit-suffix {
+  color: #748397;
+  font-size: 10px;
+  font-weight: 400;
+  white-space: nowrap;
 }
 .usage-preset-card .preset-model-filters {
   display: flex;
@@ -472,30 +532,14 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   gap: 4px;
   margin-top: 8px;
   color: var(--text-secondary);
-  font-size: 12px;
 }
 .usage-preset-card .preset-model-filters > span {
   flex-shrink: 0;
 }
-/* Center the line box with symmetric padding; glyph metrics belong to the active font. */
 .usage-preset-card .preset-model-filters button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font: inherit;
-  line-height: 1.5;
-  min-height: var(--control-compact-height);
+  --button-color: var(--text-secondary);
   max-width: 100%;
-  padding: 3px 7px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: var(--bg-secondary);
-  color: var(--text-secondary);
   overflow-wrap: anywhere;
-  cursor: pointer;
-  transition:
-    color 0.16s,
-    background 0.16s;
 }
 .usage-preset-card .preset-model-filters button:hover {
   background: var(--bg-tertiary);
@@ -700,15 +744,27 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   font-weight: 650;
 }
 .usage-table-unit-price {
-  color: #0f766e;
+  flex: 0 0 110px;
+  text-align: right;
 }
 .usage-table-unit-price,
 .usage-data-table td[data-comparison-col='priceIndexCnyPerM'] {
   font-weight: 650;
 }
+.usage-table-price,
+.usage-table-price-heading {
+  display: flex;
+  align-items: center;
+}
+.usage-table-price {
+  gap: 20px;
+}
+.usage-table-price-heading {
+  justify-content: flex-start;
+}
 .usage-table-price-visual {
-  min-width: 210px;
-  width: 210px;
+  flex: 1;
+  min-width: 0;
 }
 .usage-price-bar {
   display: flex;
@@ -884,10 +940,6 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   .usage-data-table td {
     padding: 10px 12px;
   }
-  .usage-table-price-visual {
-    min-width: 180px;
-    width: 180px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -901,6 +953,9 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border-light);
   align-items: center;
+}
+.pricing-chart-group .usage-chart-head {
+  border-bottom: 0;
 }
 .usage-chart-head h3 {
   font-size: 16px;
@@ -961,7 +1016,7 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 
 /* 完整价格页：固定列宽避免全量明细随窗口宽度逐格重新测量。 */
 .pricing-directory .usage-data-table {
-  --pricing-platform-width: 180px;
+  --pricing-platform-width: var(--table-platform-width);
   --pricing-price-width: 112px;
   --pricing-plan-width: 150px;
   --pricing-model-width: 210px;
@@ -973,14 +1028,12 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 }
 @media (max-width: 1100px) {
   .pricing-directory .usage-data-table {
-    --pricing-platform-width: 128px;
     --pricing-price-width: 88px;
     --pricing-model-width: 160px;
   }
 }
 @media (max-width: 650px) {
   .pricing-directory .usage-data-table {
-    --pricing-platform-width: 92px;
     --pricing-price-width: 60px;
     --pricing-model-width: 76px;
     --pricing-value-width: 160px;
@@ -1069,7 +1122,7 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 .pricing-directory td[data-comparison-col='valueMultiple'] > .ui-help {
   max-width: 100%;
 }
-.pricing-directory .value-multiple-button {
+:is(.pricing-directory, .usage-preset-card) .value-multiple-button {
   width: auto;
   max-width: 100%;
   min-width: var(--control-compact-height);
@@ -1084,7 +1137,7 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
-.pricing-directory .value-multiple-button > span {
+:is(.pricing-directory, .usage-preset-card) .value-multiple-button > span {
   display: inline;
   width: auto;
   height: auto;
@@ -1097,21 +1150,34 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   margin-left: 4px;
   color: var(--text-secondary);
   font-size: 12px;
+  font-weight: 400;
   white-space: nowrap;
 }
-.pricing-directory .value-multiple-button + .ui-help-content {
+:is(.pricing-directory, .usage-preset-card) .value-multiple-button + .ui-help-content {
   width: max-content;
   white-space: pre-line;
 }
 .pricing-directory .value-multiple-button + .ui-help-content::first-line {
   font-weight: 650;
 }
-.pricing-directory
-  th:is([data-comparison-col='unitPriceCnyPerM'], [data-comparison-col='priceIndexCnyPerM']) {
+.usage-preset-card .value-multiple-button,
+.usage-preset-value-unknown {
+  min-width: 0;
+  min-height: 24px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .usage-preset-card .value-multiple-button {
+    min-height: 32px;
+  }
+}
+.pricing-directory th[data-comparison-col='priceIndexCnyPerM'] {
   width: 130px;
 }
-.pricing-directory th[data-comparison-col='unitPriceVisual'] {
-  width: var(--pricing-visual-width);
+.pricing-directory th[data-comparison-col='unitPriceCnyPerM'] {
+  width: calc(var(--pricing-visual-width) + 130px);
 }
 .pricing-directory th[data-comparison-col='apiPricing'] {
   width: 280px;
@@ -1184,6 +1250,7 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 @media (max-width: 650px) {
   /* 收紧固定区内边距，保留名称的文字宽度与置顶按钮命中区。 */
   .pricing-directory .usage-data-table :is(th, td)[data-comparison-col='vendor'] {
+    --table-pin-inset: 0px;
     padding-inline: 0;
   }
   .pricing-directory .usage-data-table :is(th, td)[data-comparison-col='price'] {
@@ -1219,18 +1286,6 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 .pricing-directory .usage-note-preview:not(.is-expanded) .usage-note-toggle {
   flex-shrink: 0;
   margin-top: 0;
-}
-.price-identity {
-  display: flex;
-  align-items: flex-start;
-  gap: 4px;
-}
-.price-identity > div {
-  min-width: 0;
-  align-self: center;
-}
-.price-identity .ui-icon-button {
-  flex-shrink: 0;
 }
 .price-identity-title {
   display: flex;
@@ -1277,8 +1332,7 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   margin-top: 0;
 }
 .price-pagination button {
-  min-height: var(--control-compact-height);
-  font-size: 12px;
+  white-space: nowrap;
 }
 @media (max-width: 760px) {
   .pricing-directory .usage-chart-head {
@@ -1371,8 +1425,7 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 .price-intelligence-card .usage-chart {
   height: 430px;
 }
-.price-chart-key,
-.price-chart-meta {
+.price-chart-key {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1469,12 +1522,6 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 .price-chart-members select {
   max-width: 100%;
   min-width: 0;
-  padding: 6px 8px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  font: inherit;
 }
 .price-chart-offer-note {
   margin-top: 12px;
@@ -1497,16 +1544,6 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   margin-top: 8px;
   white-space: pre-line;
   overflow-wrap: anywhere;
-}
-.price-chart-method {
-  margin: 13px 0 0;
-  color: var(--text-tertiary);
-  font-size: 11px;
-  line-height: 1.8;
-}
-.price-chart-method a {
-  color: var(--accent-primary);
-  text-underline-offset: 3px;
 }
 .price-chart-overlap {
   margin-top: 8px;
@@ -1554,11 +1591,11 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
   .price-intelligence-card .usage-chart {
     height: 340px;
   }
-  .price-intelligence-card .usage-chart-head {
+  .pricing-chart-group .usage-chart-head {
     display: flex;
     gap: 12px;
   }
-  .pricing-directory .price-intelligence-card .usage-chart-head > div:first-child {
+  .pricing-directory .pricing-chart-group .usage-chart-head > div:first-child {
     flex: 1 1 180px;
   }
   .price-chart-detail {
@@ -1595,8 +1632,4 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 #pricingPage:not(.show-all-columns) [data-comparison-col='weeklyTokenInM'],
 #pricingPage:not(.show-all-columns) [data-comparison-col='apiPricing'] {
   display: none;
-}
-.price-chart-actions button,
-.price-chart-export {
-  min-height: var(--control-compact-height);
 }

@@ -499,11 +499,6 @@ body.tool-page.ultra-wide {
 }
 .tool-result-bar input[type='search'] {
   width: min(320px, 100%);
-  padding: 8px 12px;
-  border: 1px solid var(--border-color);
-  background: white;
-  border-radius: 8px;
-  font: inherit;
 }
 .tool-result-bar .tool-count {
   margin-right: auto;
@@ -577,7 +572,7 @@ body.tool-page.ultra-wide {
 #plansPage .tool-table [data-plan-col='rating'] {
   width: 76px;
 }
-#plansPage .plan-rating {
+:is(#plansPage, #planComparePage) .plan-rating {
   display: inline-flex;
   white-space: nowrap;
   background: var(--bg-tertiary);
@@ -587,7 +582,7 @@ body.tool-page.ultra-wide {
   font-size: 12px;
   font-weight: 600;
 }
-#plansPage .plan-rating[aria-label='待评定'] {
+:is(#plansPage, #planComparePage) .plan-rating[aria-label='待评定'] {
   font-weight: 400;
 }
 #plansPage:not(.show-all-columns) [data-plan-extra] {

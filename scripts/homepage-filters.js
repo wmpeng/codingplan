@@ -5,17 +5,7 @@
   const Controls = root.CodingPlanFilterControls;
   const Popovers = root.CodingPlanFilterPopovers;
   const { statusExclusions } = Controls;
-  const {
-    knots: rangeKnots,
-    value: rangeValue,
-    position: rangePosition,
-    budgetNumericMax,
-    budgetSliderMax,
-  } = Controls.range;
-
-  function setBudget(value, apiOnly = false) {
-    return { apiOnly, budgetCny: value == null ? null : { min: null, max: value } };
-  }
+  const { value: rangeValue, position: rangePosition } = Controls.range;
   function syncNumberInput(input, value) {
     if (document.activeElement === input && input.value !== '' && Number(input.value) === value)
       return;
@@ -55,6 +45,7 @@
       root.CodingPlanDisplaySettings?.getTokenUnit() || 'yi'
     );
     const defaults = Filters.cloneControlState(state);
+    let budgetControl;
     const urlSchema = Url.sharedSchema(context, policy);
     let resetUrl = false;
     let featuredOnly = false;
@@ -153,6 +144,7 @@
       groupsReady && featuredPlatforms().length > 0 && presetSlugs('featured').length > 0;
     function resetFilters(featured = false) {
       if (featured && !canRestoreDefaults()) return false;
+      budgetControl?.resetDraft();
       state = Filters.cloneControlState(defaults);
       if (featuredCatalog) featuredOnly = false;
       if (featured) {
@@ -264,7 +256,7 @@
       else applyInitialPreset();
       if (validPlatform && !platformHub) state.platformSlugs = [platform];
       if (validModel) state.modelSlugs = [model];
-      if (params.get('billing') === 'payg' && !plansPage) state.apiOnly = true;
+      if (!plansPage && saved.billingMode) state.billingMode = saved.billingMode;
     }
     host.innerHTML = Controls.render({ policy, state, context });
     const singleSelects = root.CodingPlanSingleSelect.mountAll(host);
@@ -290,6 +282,9 @@
         ),
       getPlatformShortcutNotice: () => platformShortcutNotice,
       setState: (patch, source = 'guide') => {
+        budgetControl?.resetDraft();
+        if (Object.hasOwn(patch, 'apiOnly') && !Object.hasOwn(patch, 'billingMode'))
+          patch = { ...patch, billingMode: patch.apiOnly ? 'payg' : 'all' };
         state = Filters.cloneControlState({ ...state, ...patch });
         if (!state.modelSlugs || state.modelSlugs.length < 2) state.modelMatch = 'any';
         if (Object.hasOwn(patch, 'modelSlugs')) resetModelList();
@@ -298,6 +293,14 @@
       reset: () => resetFilters(!full),
       restoreDefaults: () => resetFilters(true),
     };
+    budgetControl = root.CodingPlanBudgetRange.mount(host.querySelector('#homeBudgetPicker'), {
+      getState: () => state,
+      onChange: (patch, source) => {
+        Object.assign(state, patch);
+        publish(source);
+      },
+      subscriptionOnly: plansPage,
+    });
     host.filterController = controller;
     if (!full) root.CodingPlanHomeFilters = controller;
     const positionStatusPanel = () => Popovers.positionStatusPanel(host);
@@ -421,17 +424,8 @@
         });
       }
       const factor = root.NumberDisplay.tokenFactor(state.tokenUnit);
-      const budget = host.querySelector('[data-budget-part]'),
-        tokens = host.querySelector('[data-token-part]');
-      if (budget) {
-        syncNumberInput(budget, state.budgetCny?.max);
-        host.querySelector('[data-budget-label]').textContent = state.apiOnly
-          ? `仅按量${state.budgetCny?.max != null ? ` · ≤¥${state.budgetCny.max}` : ''}`
-          : state.budgetCny?.max != null
-            ? `≤ ¥${state.budgetCny.max}`
-            : '不限';
-        budget.placeholder = state.apiOnly ? '金额不限' : '不限';
-      }
+      budgetControl.sync();
+      const tokens = host.querySelector('[data-token-part]');
       if (tokens) {
         syncNumberInput(
           tokens,
@@ -448,60 +442,24 @@
           ? `≥ ${Filters.targetTokens(state) / factor} ${state.tokenUnit === 'B' ? 'B' : state.tokenUnit === 'M' ? 'M' : '亿'}`
           : '不限';
       }
-      host.querySelectorAll('[data-range-picker]').forEach((slider) => {
-        const key = slider.dataset.rangePicker;
-        const value = key === 'budget' ? state.budgetCny?.max : state.monthlyTokenRange?.min;
-        const unit =
-          key === 'budget'
-            ? '元'
-            : state.tokenUnit === 'B'
-              ? 'B'
-              : state.tokenUnit === 'M'
-                ? 'M'
-                : '亿';
-        const displayFactor = key === 'token' ? factor : 1;
-        slider.value =
-          key === 'budget'
-            ? state.apiOnly
-              ? 0
-              : value == null
-                ? budgetSliderMax
-                : rangePosition(key, value) + 1
-            : value == null
-              ? 0
-              : rangePosition(key, value) + 1;
+      host.querySelectorAll('[data-range-picker="token"]').forEach((slider) => {
+        const value = state.monthlyTokenRange?.min;
+        const unit = state.tokenUnit === 'B' ? 'B' : state.tokenUnit === 'M' ? 'M' : '亿';
+        slider.value = value == null ? 0 : rangePosition('token', value) + 1;
         slider.style.setProperty(
           '--range-fill',
           `${((Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min))) * 100}%`
         );
         slider.setAttribute(
           'aria-valuetext',
-          key === 'budget' && state.apiOnly
-            ? `仅按量 API，${value == null ? '金额不限' : `不超过 ${value} 元`}`
-            : value == null
-              ? '不限'
-              : `${key === 'budget' ? '不超过' : '至少'} ${value / displayFactor} ${unit}`
+          value == null ? '不限' : `至少 ${value / factor} ${unit}`
         );
-        host.querySelectorAll(`[data-range-knot="${key}"]`).forEach((button) => {
+        host.querySelectorAll('[data-range-knot="token"]').forEach((button) => {
           const n = Number(button.dataset.knotValue);
-          button.querySelector('span').textContent = n / displayFactor;
-          button.setAttribute(
-            'aria-label',
-            `${key === 'budget' ? '预算上限' : '最低月用量'} ${n / displayFactor} ${unit}`
-          );
-          button.setAttribute(
-            'aria-pressed',
-            String(value === n && !(key === 'budget' && state.apiOnly))
-          );
+          button.querySelector('span').textContent = n / factor;
+          button.setAttribute('aria-label', `最低月用量 ${n / factor} ${unit}`);
+          button.setAttribute('aria-pressed', String(value === n));
         });
-      });
-      host.querySelectorAll('[data-budget-mode]').forEach((button) => {
-        button.setAttribute(
-          'aria-pressed',
-          String(
-            button.dataset.budgetMode === 'api' ? state.apiOnly : !state.apiOnly && !state.budgetCny
-          )
-        );
       });
       host
         .querySelector('[data-range-clear="token"]')
@@ -509,7 +467,6 @@
       positionSelectionPanels();
     }
     function publish(source = 'manual', persist = false) {
-      host.querySelector('[data-budget-help]').textContent = Controls.budgetHelp(plansPage);
       policy.constrain(state);
       if (!['init', 'catalog', 'display'].includes(source)) initialPresetPending = false;
       imageInputNotice = '';
@@ -524,7 +481,7 @@
       }
       if (opts.onChange) opts.onChange(clean, { source, featuredOnly });
       if (persist || !['init', 'catalog', 'display'].includes(source)) {
-        const remove = ['platform', 'model', 'billing', 'order'];
+        const remove = ['platform', 'model', 'order'];
         if (resetUrl && !params.has('plan') && !params.has('relation'))
           Url.clear(urlSchema, remove);
         else
@@ -556,21 +513,10 @@
     }
     host.addEventListener('input', (event) => {
       const el = event.target;
-      if (el.matches('[data-range-picker]')) {
-        const key = el.dataset.rangePicker;
+      if (el.matches('[data-range-picker="token"]')) {
         const position = Number(el.value);
-        if (key === 'budget')
-          Object.assign(
-            state,
-            position === 0
-              ? setBudget(null, true)
-              : position >= budgetNumericMax + 50
-                ? setBudget(null)
-                : setBudget(rangeValue(key, Math.min(position, budgetNumericMax) - 1))
-          );
-        else
-          state.monthlyTokenRange =
-            position === 0 ? null : { min: rangeValue(key, position - 1), max: null };
+        state.monthlyTokenRange =
+          position === 0 ? null : { min: rangeValue('token', position - 1), max: null };
         publish('range');
         return;
       }
@@ -585,13 +531,6 @@
         ].some((x) => !x.hidden);
         positionSelectionPanels();
         return;
-      }
-      if (el.matches('[data-budget-part]')) {
-        if (el.validity.badInput) return;
-        state.apiOnly = false;
-        state.budgetCny =
-          el.value === '' ? null : { min: null, max: Math.max(0, Number(el.value)) };
-        publish();
       }
       if (el.matches('[data-token-part]')) {
         if (el.validity.badInput) return;
@@ -608,7 +547,6 @@
     });
     host.addEventListener('focusout', (event) => {
       const el = event.target;
-      if (el.matches('[data-budget-part]')) el.value = state.budgetCny?.max ?? '';
       if (el.matches('[data-token-part]'))
         el.value =
           state.monthlyTokenRange?.min == null
@@ -635,30 +573,6 @@
           return;
         }
         pendingAll = true;
-        const selected = state.modelSlugs === null ? models.map((m) => m.slug) : state.modelSlugs;
-        const count = (match) => {
-          const offers = Filters.matchingOffers(
-            context,
-            { ...state, modelSlugs: selected, modelMatch: match },
-            {
-              usdToCnyRate: config.usdToCnyRate,
-              platformCatalog: config.platformCatalog,
-              mainlandModels: !platformHub,
-              priceBasis: root.EntityData.displayPriceBasis(),
-            }
-          );
-          if (full)
-            return new Set(
-              offers
-                .filter((offer) => opts.view !== 'plans' || offer.plan.billingMode !== 'payg')
-                .map((offer) => offer.plan.slug)
-            ).size;
-          return offers.length;
-        };
-        const before = count('any'),
-          after = count('all');
-        host.querySelector('[data-model-match-impact]').textContent =
-          `开启后，${full ? '符合条件的套餐' : '匹配方案'}从 ${before} 个变为 ${after} 个。${after === 0 ? '当前没有同时满足条件的套餐。' : ''}确认后生效。`;
         render();
         host.querySelector('[data-model-match-action="confirm"]').focus({ preventScroll: true });
       } else if (el.matches('[data-home-sort]')) {
@@ -746,13 +660,11 @@
               ? null
               : defaults[key];
         if (key === 'modelSlugs') resetModelList();
-      } else if (el.dataset.budgetMode) {
-        Object.assign(state, setBudget(null, el.dataset.budgetMode === 'api'));
       } else if (el.dataset.rangeKnot || el.dataset.rangeClear) {
         const key = el.dataset.rangeKnot || el.dataset.rangeClear;
         const value = el.dataset.rangeClear ? null : Number(el.dataset.knotValue);
-        if (key === 'budget') Object.assign(state, setBudget(value));
-        else state.monthlyTokenRange = value == null ? null : { min: value, max: null };
+        if (key === 'token')
+          state.monthlyTokenRange = value == null ? null : { min: value, max: null };
       } else if (el.hasAttribute('data-clear-status')) {
         state[planStatusOnly ? 'excludedPlanStatuses' : 'excludedPlatformStatuses'] = [];
       } else if (el.dataset.filterAction === 'reset') {
@@ -774,18 +686,6 @@
       publish();
     });
     host.addEventListener('keydown', (event) => {
-      if (event.target.matches('[data-range-picker="budget"]')) {
-        const position = Number(event.target.value);
-        const next = ['ArrowRight', 'ArrowUp'].includes(event.key) && position === budgetNumericMax;
-        const previous =
-          ['ArrowLeft', 'ArrowDown'].includes(event.key) && position === budgetSliderMax;
-        if (next || previous) {
-          event.preventDefault();
-          Object.assign(state, setBudget(next ? null : rangeKnots.budget.at(-1)));
-          publish();
-          return;
-        }
-      }
       if (event.key === 'Escape') {
         const d = event.target.closest('details[open]');
         if (d) {

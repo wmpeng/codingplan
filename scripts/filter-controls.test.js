@@ -88,8 +88,17 @@ test('共享筛选模板保留各页控件范围、状态对象和不可信目�
       assert.equal((html.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1);
     }
     assert.equal(html.includes('id="homePlatformPicker"'), view !== 'platforms');
-    assert.equal(html.includes('data-budget-mode="api"'), view !== 'plans');
+    assert.equal(html.includes('data-budget-billing="api"'), view !== 'plans');
     assert.equal(html.includes('data-platform-domestic'), view === 'platforms');
+    for (const bound of ['min', 'max']) {
+      assert.ok(html.includes(`data-budget-part="${bound}"`));
+      assert.ok(html.includes(`data-budget-handle="${bound}"`));
+    }
+    assert.match(html, /data-budget-clear><svg aria-hidden="true"[^>]*>[\s\S]*?<\/svg>清除价格<\/button>/);
+    assert.doesNotMatch(html, /data-budget-mode|data-budget-help|data-range-picker="budget"/);
+    assert.match(html, /data-range-picker="token"/);
+    assert.match(html, /data-budget-knot="0"/);
+    assert.match(html, /data-budget-knot="unlimited"/);
     assert.equal(html.includes('data-filter-field="mainlandRequired"'), false);
     assert.equal(html.includes('data-filter-field="harnessApiRequired"'), view === 'plans');
     assert.equal(html.includes('data-home-sort'), view === 'home');
@@ -127,18 +136,18 @@ test('目录摘要沿用控件身份、顺序和实时状态，空名单与不�
   let state = {
     platformSlugs: [],
     modelSlugs: null,
-    apiOnly: true,
+    billingMode: 'payg',
     budgetCny: null,
     monthlyTokenRange: null,
   };
   const specs = controls.directoryControls(
     { querySelector: (selector) => elements.get(selector) },
-    'plans',
+    'pricing',
     () => state
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.label),
-    ['平台', '模型', '月预算', '月 Token 数', '状态']
+    ['平台', '模型', '月价格', '月 Token 数', '状态']
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.read(spec.element)[0]),
@@ -149,7 +158,7 @@ test('目录摘要沿用控件身份、顺序和实时状态，空名单与不�
     ...state,
     platformSlugs: null,
     modelSlugs: ['m'],
-    apiOnly: false,
+    billingMode: 'all',
     monthlyTokenRange: { min: 0, max: null },
   };
   summaries.get('homeStatusPicker').textContent = '包含已下架';

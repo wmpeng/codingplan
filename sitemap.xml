@@ -5,6 +5,7 @@
   <url><loc>https://codingplan.fyi/models/</loc></url>
   <url><loc>https://codingplan.fyi/pricing/</loc></url>
   <url><loc>https://codingplan.fyi/plans/</loc></url>
+  <url><loc>https://codingplan.fyi/plans/compare/</loc></url>
   <url><loc>https://codingplan.fyi/updates/</loc></url>
   <url><loc>https://codingplan.fyi/articles/</loc></url>
   <url><loc>https://codingplan.fyi/articles/model_comparisons/20260513/</loc><lastmod>2026-05-14</lastmod></url>
@@ -38,13 +39,14 @@
   <url><loc>https://codingplan.fyi/articles/plan_comparisons/20260824/</loc><lastmod>2026-08-24</lastmod></url>
   <url><loc>https://codingplan.fyi/articles/plan_comparisons/20261026/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://codingplan.fyi/articles/plan_comparisons/latest/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://codingplan.fyi/articles/quota_tests/google-ai/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://codingplan.fyi/articles/quota_tests/qoder-cn/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://codingplan.fyi/articles/quota_tests/workbuddy/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://codingplan.fyi/articles/quota_tests/bytedance-ark/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://codingplan.fyi/articles/quota_tests/google-ai/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://codingplan.fyi/articles/quota_tests/qoder-cn/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://codingplan.fyi/articles/quota_tests/workbuddy/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://codingplan.fyi/platforms/aliyun-bailian-coding/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://codingplan.fyi/platforms/aliyun-bailian/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://codingplan.fyi/platforms/bytedance-ark-agent/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://codingplan.fyi/platforms/bytedance-ark/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://codingplan.fyi/platforms/bytedance-ark-agent/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://codingplan.fyi/platforms/bytedance-ark/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://codingplan.fyi/platforms/claude/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://codingplan.fyi/platforms/codex/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://codingplan.fyi/platforms/command-code/</loc><lastmod>2026-11-27</lastmod></url>

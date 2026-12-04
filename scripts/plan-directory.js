@@ -18,6 +18,7 @@
     ['yearlyPrice', '包年价格'],
     ['modelLabels', '支持模型'],
     ['monthlyToken', '月 Token 参考'],
+    ['value', '价值'],
     ['requestQuota.fiveHours', '5 小时请求'],
     ['requestQuota.weekly', '每周请求'],
     ['requestQuota.monthly', '每月请求'],
@@ -49,7 +50,6 @@
     const filterOptions = {
       context,
       usdToCnyRate: config.usdToCnyRate,
-      platformCatalog: config.platformCatalog,
       priceBasis: options.priceBasis,
     };
     const featured = new Set(
@@ -62,7 +62,7 @@
     const text = String(query).trim().toLocaleLowerCase('zh-CN');
     const matched = options.featuredOnly
       ? plans.filter((plan) => featured.has(plan.slug))
-      : Filters.filterPlans(plans, { ...state, apiOnly: false }, filterOptions).filter((plan) =>
+      : Filters.filterPlans(plans, { ...state, billingMode: 'subscription' }, filterOptions).filter((plan) =>
           `${plan.platformName} ${plan.name} ${plan.slug}`.toLocaleLowerCase('zh-CN').includes(text)
         );
     const matchedIds = new Set(matched.map((plan) => plan.slug));
@@ -95,6 +95,12 @@
     }
     const platformOrder = new Map(platformSlugs.map((slug, index) => [slug, index]));
     const value = (plan) => {
+      if (sort.key === 'value') {
+        if (plan.noSubscription) return null;
+        const Value = globalThis.ComparisonValue || require('./comparison-value.js');
+        return Value.summary(plan, context, effectiveState, config.usdToCnyRate, options.priceBasis)
+          .max;
+      }
       if (sort.key === 'monthlyToken') {
         const values = (plan.monthlyTokenOptions || [])
           .filter(

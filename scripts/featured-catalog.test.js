@@ -14,6 +14,117 @@ const config = read('config'),
 const ctx = E.buildContext(read('platforms'), read('plans'), read('models'));
 ctx.modelGroups = preset.groups;
 
+test('下载图片逐套餐配对费用和额度，保留原币、零、未知与按量状态', () => {
+  const point = {
+    platformSlug: 'test-platform',
+    modelSlug: 'test-model',
+    platformName: '测试平台',
+    modelName: '模型',
+    relationLabel: '模型 [低谷]',
+    billingMode: 'subscription',
+    unitPriceCnyPerM: 0.05,
+    officialUnitPriceCnyPerM: 0.5,
+    originalCurrency: '$',
+    planName: 'Pro',
+    originalMonthlyFee: 20,
+    monthlyTokenInM: 1000,
+  };
+  assert.deepEqual(
+    C.tableExportRows([
+      [
+        point,
+        {
+          ...point,
+          planName: 'Max',
+          originalMonthlyFee: 100,
+          monthlyTokenInM: 5000,
+        },
+      ],
+    ]),
+    [
+      {
+        platformSlug: 'test-platform',
+        modelSlug: 'test-model',
+        platform: '测试平台',
+        model: '模型 [低谷]',
+        unitPrice: '¥5',
+        multiple: '10×',
+        plans: [
+          { name: 'Pro', price: '$20', quota: '10亿' },
+          { name: 'Max', price: '$100', quota: '50亿' },
+        ],
+      },
+    ]
+  );
+  const [zero, unknown, api, monthly] = C.tableExportRows([
+    [{ ...point, originalMonthlyFee: 0, unitPriceCnyPerM: 0, monthlyTokenInM: 0 }],
+    [{ ...point, originalMonthlyFee: null, unitPriceCnyPerM: null, monthlyTokenInM: null }],
+    [{ ...point, billingMode: 'payg', monthlyTokenInM: null }],
+    [{ ...point, priceBasis: 'monthly', regularMonthlyFee: 30 }],
+  ]);
+  assert.equal(zero.unitPrice, '¥0');
+  assert.deepEqual(zero.plans[0], { name: 'Pro', price: '$0', quota: '0亿' });
+  assert.equal(unknown.unitPrice, '—');
+  assert.deepEqual(unknown.plans[0], { name: 'Pro', price: '未知', quota: '未知' });
+  assert.deepEqual(api.plans[0], { name: 'Pro', price: '按量', quota: '—' });
+  assert.equal(monthly.plans[0].price, '$30');
+});
+
+test('两页精选表与下载优先无额外后缀，缺少时才取其他最低价档并保留名称', () => {
+  const group = { id: 'test', title: '模型', kind: 'multi', modelSlugs: ['m'] };
+  const standard = {
+    slug: 'standard',
+    platformSlug: 'p',
+    planSlug: 'plan',
+    modelSlug: 'm',
+    platformName: '平台',
+    planName: '套餐',
+    modelName: '模型',
+    relationLabel: '模型',
+    billingMode: 'subscription',
+    planStatus: 'open',
+    unitPriceCnyPerM: 1,
+    originalCurrency: '$',
+    originalMonthlyFee: 10,
+    monthlyTokenInM: 100,
+  };
+  const economy = {
+    ...standard,
+    slug: 'economy',
+    serviceTier: 'Economy',
+    relationLabel: '模型 [Economy]',
+    unitPriceCnyPerM: 0.5,
+  };
+  const points = [
+    standard,
+    { ...standard, slug: 'fast', serviceTier: 'Fast', unitPriceCnyPerM: 2 },
+    economy,
+    { ...standard, slug: 'peak', timeTier: '峰', relationLabel: '模型 [峰]' },
+    { ...standard, slug: 'valley', timeTier: '谷', relationLabel: '模型 [谷]' },
+    { ...standard, slug: 'long', contextTier: '>200K', relationLabel: '模型 [>200K]' },
+  ];
+  const options = C.presetTableOptions();
+  const groups = M.buildPresetComparisonGroups(points, group, 'all', options);
+  assert.deepEqual(
+    new Set(groups.flat().map((point) => point.slug)),
+    new Set(['standard', 'long', 'peak', 'valley'])
+  );
+  const html = M.presetComparisonTableHtml(group, points, 'yi', 'all', options);
+  assert.match(html, /data-point-id="standard"/);
+  assert.doesNotMatch(html, /data-point-id="(?:economy|fast)"/);
+  assert.deepEqual(
+    new Set(C.tableExportRows(groups).map((row) => row.model)),
+    new Set(['模型', '模型 [>200K]', '模型 [峰]', '模型 [谷]'])
+  );
+  const fallback = M.buildPresetComparisonGroups(
+    points.filter((point) => point !== standard),
+    group,
+    'all',
+    options
+  );
+  assert.ok(C.tableExportRows(fallback).some((row) => row.model === '模型 [Economy]'));
+});
+
 test('精选来源完整、唯一，首页默认选择直接取同一名单', () => {
   C.validate(preset, ctx);
   assert.equal(preset.groups.length, 2);
@@ -62,7 +173,6 @@ test('所有符合条件的套餐和API关系都保留，筛选不能跨套餐�
     });
     const offers = F.matchingOffers(ctx, state, {
       usdToCnyRate: config.usdToCnyRate,
-      platformCatalog: config.platformCatalog,
     });
     const result = G.recommend(ctx, state, config, { allMatching: true });
     const expected = offers.map((o) => o.plan.slug);
@@ -119,7 +229,10 @@ test('未知、零与按量费用分开显示，固定表不吞未知额度或�
   assert.equal(M.buildPresetComparisonRows(points, group, 'all').length, 3);
   const html = M.presetComparisonTableHtml(group, points, 'yi', 'all');
   assert.match(html, /未知/);
-  assert.match(html, /¥0 \/ 亿/);
+  assert.match(
+    html,
+    /usage-preset-unit-amount">¥0<\/span> <span class="usage-preset-unit-suffix">\/ 亿/
+  );
   assert.match(html, /按量/);
   assert.match(M.unitPriceVisualHtml(points[0], 'yi', {}), /usage-price-bar-empty/);
   assert.doesNotMatch(M.unitPriceVisualHtml(points[0], 'yi', {}), /¥0/);

@@ -3,7 +3,8 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a761f4a868"></script>
+<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/site-analytics.js?v=8c6bcee2ed" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=3c0a0de671" defer></script>
 <script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
@@ -25,15 +26,15 @@
   <meta name="twitter:title" content="字节·方舟 Agent Plan：价格、AFP 积分额度与选档指南 - Coding Plan">
   <meta name="twitter:description" content="比较字节·方舟 Agent Plan Small（¥40/月，首两月¥9.9）、Medium（¥200/月，首两月¥49.9）、Large（¥500/月）与 Max（¥1,000/月）价格、AFP 积分抵扣规则与模型活动系数，说明与 Coding Plan 的核心区别。">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/bytedance-ark-agent/","url":"https://codingplan.fyi/platforms/bytedance-ark-agent/","name":"字节·方舟 Agent Plan：价格、AFP 积分额度与选档指南 - Coding Plan","description":"比较字节·方舟 Agent Plan Small（¥40/月，首两月¥9.9）、Medium（¥200/月，首两月¥49.9）、Large（¥500/月）与 Max（¥1,000/月）价格、AFP 积分抵扣规则与模型活动系数，说明与 Coding Plan 的核心区别。","inLanguage":"zh-CN","datePublished":"2026-11-28","dateModified":"2026-11-28","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"字节·方舟 Agent Plan","item":"https://codingplan.fyi/platforms/bytedance-ark-agent/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/bytedance-ark-agent/","url":"https://codingplan.fyi/platforms/bytedance-ark-agent/","name":"字节·方舟 Agent Plan：价格、AFP 积分额度与选档指南 - Coding Plan","description":"比较字节·方舟 Agent Plan Small（¥40/月，首两月¥9.9）、Medium（¥200/月，首两月¥49.9）、Large（¥500/月）与 Max（¥1,000/月）价格、AFP 积分抵扣规则与模型活动系数，说明与 Coding Plan 的核心区别。","inLanguage":"zh-CN","datePublished":"2026-11-28","dateModified":"2026-12-04","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"字节·方舟 Agent Plan","item":"https://codingplan.fyi/platforms/bytedance-ark-agent/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
-<link rel="stylesheet" href="/styles/shared.css?v=fd051b9691">
-<link rel="stylesheet" href="/styles/tool-page.css?v=11cb1b329b">
-<link rel="stylesheet" href="/styles/platform-guide.css?v=b879702062">
-<link rel="stylesheet" href="/styles/design-system.css?v=3a9f279909">
-<link rel="stylesheet" href="/styles/ui-components.css?v=e4cf6a877f">
+<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
+<link rel="stylesheet" href="/styles/tool-page.css?v=3801765a4c">
+<link rel="stylesheet" href="/styles/platform-guide.css?v=6398bb5cc0">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
@@ -97,7 +98,7 @@
         <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">¥40/月起</span><span class="guide-fact" data-guide-fact="models">13 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">火山引擎面向个人 Agent 与多模态工作流推出的 AFP 积分制订阅，提供 Small（¥40/月）至 Max（¥1,000/月）四档，支持豆包、DeepSeek、GLM、Kimi 等模型，抵扣系数公开透明且支持可选超额后付费；与方舟 Coding Plan 相互独立，缓存按普通输入同价扣减。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=bytedance-ark-agent">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=bytedance-ark-agent">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqfangzhout">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-11-28">2026-11-28</time><span>·</span>套餐与模型记录 <time datetime="2026-11-28">2026-11-28</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-12-04">2026-12-04</time><span>·</span>套餐与模型记录 <time datetime="2026-11-28">2026-11-28</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 5.0 星">★ 5.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">开放购买，额度与模型抵扣规则明确。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">火山引擎官方服务，整体稳定。</p></li></ul></aside>
     </header>
@@ -109,7 +110,7 @@
       <main id="guide-content" class="guide-content"><section id="overview" class="guide-section"><h2>定位与适用人群</h2><p>字节·方舟 Agent Plan 是火山引擎面向个人 Agent 工作流推出的 <strong>AFP 积分制</strong>多模型订阅，提供 Small（¥40/月）、Medium（¥200/月）、Large（¥500/月）与 Max（¥1,000/月）四档，开放购买无需抢购，支持国内直连与人民币结算。</p>
 <ul>
 <li><strong>适合优先考虑</strong>：希望所有模型消耗都能按公开 AFP 系数精确核算、需要高于 ¥200/月 档位（Large / Max），或同时需要 Agent 底座、豆包搜索附赠与多模态能力（含生视频）的个人开发者。</li>
-<li><strong>建议先比较</strong>：如果你的核心场景是高缓存命中的纯代码编程，建议先与同厂的 <a href="/platforms/bytedance-ark/">字节·方舟 Coding Plan</a> 对照——Agent Plan 的缓存读取不享折扣，高缓存编程负载下 AFP 消耗往往比预期更快。</li>
+<li><strong>建议先比较</strong>：如果主要在编程工具中使用、预算在¥40–¥200之间，可先对照同厂<a href="/platforms/bytedance-ark/">字节·方舟Coding Plan</a>的实测参考用量。</li>
 <li><strong>订阅前确认</strong>：本页为个人 <strong>Agent Plan</strong>；与 <a href="/platforms/bytedance-ark/">方舟 Coding Plan</a>、方舟通用按量 API 属于三条独立产品线，密钥、端点、额度池与模型活动期限均不可互套。</li>
 </ul>
 </section>
@@ -190,13 +191,13 @@
 </thead>
 <tbody><tr>
 <td>计费与透明度</td>
-<td>公开 <strong>AFP 积分池</strong>（5h / 周 / 月 + 部分日限），模型系数完全透明可精算</td>
-<td>按模型调用量估算，官方未公布固定 Token 配额上限</td>
+<td>公开<strong>AFP积分池</strong>与模型系数，可精算</td>
+<td>提供逐模型实测参考用量，非官方固定Token配额</td>
 </tr>
 <tr>
 <td>缓存扣减口径</td>
 <td><strong>缓存与新增输入同价</strong>，无缓存折扣</td>
-<td>历史基准对应高缓存代码负载，实际以窗口额度为准</td>
+<td>已验证型号的缓存与普通输入倍率基本相同</td>
 </tr>
 <tr>
 <td>档位与上限</td>
@@ -215,11 +216,11 @@
 </tr>
 <tr>
 <td>更适合谁</td>
-<td>需要精算成本、高档位容量或多模态 / Agent 综合能力</td>
-<td>纯编程高缓存工作流，希望在 ¥40–¥200 内省心切换国产模型</td>
+<td>需要精算成本、高档位容量或多模态/Agent综合能力</td>
+<td>希望在¥40–¥200内切换国产编程模型</td>
 </tr>
 </tbody></table>
-</div><p>如果你主要在编程工具里跑高缓存长对话，优先去 <a href="/platforms/bytedance-ark/">字节·方舟 Coding Plan 介绍页</a> 对比 Lite / Pro；需要透明积分账单、更高档位或扩展到非纯代码 Agent 场景时，再选本页的 <strong>Agent Plan</strong>。</p>
+</div><p>主要在编程工具内使用时，可先比较<a href="/platforms/bytedance-ark/">Coding Plan的Lite/Pro</a>；需要透明积分账单、更高档位或多模态能力时，再选本页的<strong>Agent Plan</strong>。</p>
 </section>
 <section id="tools" class="guide-section"><h2>接入方式</h2><ul>
 <li><strong>自有智能体 / 客户端</strong>：面向通用个人 Agent 工作流，不强绑定单一封闭客户端，可在方舟控制台查看支持接入的客户端与 Agent 开发底座。</li>
@@ -243,7 +244,7 @@
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/number-display.js?v=d8c65a6e3a"></script>
-<script src="/scripts/sticky-table-header.js?v=4abe021696"></script>
+<script src="/scripts/sticky-table-header.js?v=f451a13998"></script>
 <script src="/scripts/platform-guide.js?v=c7e2bad9fe"></script>
 <!-- ASSETS_BODY_END -->
 </body>

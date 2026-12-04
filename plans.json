@@ -13,7 +13,7 @@
       "name": "Small",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
-      "rating": 3,
+      "rating": 5,
       "firstMonthPrice": 9.9,
       "monthlyPrice": 40,
       "quarterlyPrice": 116.4,
@@ -327,7 +327,7 @@
       "name": "Medium",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
-      "rating": 3,
+      "rating": 5,
       "firstMonthPrice": 49.9,
       "monthlyPrice": 200,
       "quarterlyPrice": 582,
@@ -664,7 +664,7 @@
       "name": "Large",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
-      "rating": 3,
+      "rating": 4,
       "firstMonthPrice": 500,
       "monthlyPrice": 500,
       "quarterlyPrice": 1455,
@@ -1001,7 +1001,7 @@
       "name": "Max",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
-      "rating": 3,
+      "rating": 4,
       "firstMonthPrice": 1000,
       "monthlyPrice": 1000,
       "quarterlyPrice": 2910,
@@ -1343,7 +1343,7 @@
       "quarterlyPrice": 120,
       "yearlyPrice": 480,
       "benefits": [],
-      "note": "• 受邀首订9.5折原活动期为2026-05-19至11-19，目前是否继续未明确，以结算为准。\n• 精确调用次数未公开，Token参考来自历史测量和推算；模型活动见额度明细。",
+      "note": "• 受邀首订9.5折原活动期为2026-05-19至11-19，目前是否继续未明确，以结算为准。\n• Token用量为实测参考，非官方固定配额。",
       "planStatus": "open",
       "featured": true,
       "planModels": [
@@ -1361,7 +1361,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": "个人实测，关闭深度思考，10 轮正式样本缓存命中率约 94.30%、输出占比约 0.539%；结合精确用量百分比反推三个窗口额度。当前展示按 120K/请求工作负载；多数复测按总 Token 1:1 入账，但实测部分请求会按约 1.5 倍入账，触发条件尚不明确，当前参考额度未计入该不确定加成"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--doubao-seed-2-1-pro",
@@ -1369,7 +1369,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
             "fiveHourTokenInM": 8.0,
             "weeklyTokenInM": 60.0,
@@ -1377,7 +1377,7 @@
             "unitPriceCnyPerM": 0.3333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 2.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--doubao-seed-2-1-lite",
@@ -1385,7 +1385,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
             "fiveHourTokenInM": 40.0,
             "weeklyTokenInM": 300.0,
@@ -1393,7 +1393,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 0.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--doubao-seed-2-0-mini",
@@ -1401,7 +1401,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
             "fiveHourTokenInM": 80.0,
             "weeklyTokenInM": 600.0,
@@ -1409,7 +1409,7 @@
             "unitPriceCnyPerM": 0.03333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 0.25 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--doubao-seed-evolving",
@@ -1417,15 +1417,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 8.0,
-            "weeklyTokenInM": 60.0,
-            "monthlyTokenInM": 120.0,
-            "unitPriceCnyPerM": 0.3333333333333333
+            "fiveHourTokenInM": 10.0,
+            "weeklyTokenInM": 75.0,
+            "monthlyTokenInM": 150.0,
+            "unitPriceCnyPerM": 0.26666666666666666
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 2.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--kimi-k2-8-preview",
@@ -1433,15 +1433,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 4.166666666666667,
-            "weeklyTokenInM": 31.25,
-            "monthlyTokenInM": 62.5,
-            "unitPriceCnyPerM": 0.64
+            "fiveHourTokenInM": 3.6363636363636362,
+            "weeklyTokenInM": 27.272727272727273,
+            "monthlyTokenInM": 54.54545454545455,
+            "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8"
+          "note": "长期优惠，结束时间未公布"
         },
         {
           "slug": "volcengine-coding-lite--kimi-k3",
@@ -1465,15 +1465,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 4.444444444444445,
-            "weeklyTokenInM": 33.33333333333333,
-            "monthlyTokenInM": 66.66666666666666,
-            "unitPriceCnyPerM": 0.6000000000000001
+            "fiveHourTokenInM": 3.6363636363636362,
+            "weeklyTokenInM": 27.272727272727273,
+            "monthlyTokenInM": 54.54545454545455,
+            "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 4.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--glm-5-3-flash",
@@ -1481,7 +1481,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
             "fiveHourTokenInM": 40.0,
             "weeklyTokenInM": 300.0,
@@ -1489,7 +1489,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 0.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--deepseek-v4-pro-0813",
@@ -1497,15 +1497,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 3.6363636363636367,
+            "fiveHourTokenInM": 3.6363636363636362,
             "weeklyTokenInM": 27.272727272727273,
             "monthlyTokenInM": 54.54545454545455,
             "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 5.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-lite--deepseek-v4-1-flash",
@@ -1513,15 +1513,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 26.666666666666664,
-            "weeklyTokenInM": 200.0,
-            "monthlyTokenInM": 400.0,
-            "unitPriceCnyPerM": 0.1
+            "fiveHourTokenInM": 19.047619047619047,
+            "weeklyTokenInM": 142.85714285714286,
+            "monthlyTokenInM": 285.7142857142857,
+            "unitPriceCnyPerM": 0.13999999999999999
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
+          "note": "当前活动截至2027年1月31日23:59:59"
         },
         {
           "slug": "volcengine-coding-lite--deepseek-v4-1-flash--economy",
@@ -1529,15 +1529,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 20.0,
-            "weeklyTokenInM": 150.0,
-            "monthlyTokenInM": 300.0,
-            "unitPriceCnyPerM": 0.13333333333333333
+            "fiveHourTokenInM": 16.666666666666668,
+            "weeklyTokenInM": 125.0,
+            "monthlyTokenInM": 250.0,
+            "unitPriceCnyPerM": 0.16
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，结束时间未公布；当前按同套餐标准版的0.75倍估算"
+          "note": "与标准版权重相同、速度略慢；长期优惠，结束时间未公布"
         },
         {
           "slug": "volcengine-coding-lite--kimi-k3-1-pro",
@@ -1545,15 +1545,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 5.7142857142857135,
-            "weeklyTokenInM": 42.857142857142854,
-            "monthlyTokenInM": 85.71428571428571,
-            "unitPriceCnyPerM": 0.4666666666666667
+            "fiveHourTokenInM": 8.0,
+            "weeklyTokenInM": 60.0,
+            "monthlyTokenInM": 120.0,
+            "unitPriceCnyPerM": 0.3333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。五折活动当前截至2027年1月31日23:59:59，每万 Token 3.5 AFP；活动外为7 AFP，页面未明确时区"
+          "note": "当前活动截至2027年1月31日23:59:59"
         },
         {
           "slug": "volcengine-coding-lite--glm-5-4",
@@ -1561,15 +1561,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "measured",
           "usage": {
-            "fiveHourTokenInM": 5.555555555555555,
-            "weeklyTokenInM": 41.66666666666667,
-            "monthlyTokenInM": 83.33333333333334,
-            "unitPriceCnyPerM": 0.4799999999999999
+            "fiveHourTokenInM": 4.545454545454545,
+            "weeklyTokenInM": 34.090909090909086,
+            "monthlyTokenInM": 68.18181818181817,
+            "unitPriceCnyPerM": 0.5866666666666668
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。2026年11月23日至12月7日23:59:59八折，每万 Token 3.6 AFP；常规4.5，活动页未明确时区"
+          "note": "当前活动截至2026年12月7日23:59:59"
         }
       ]
     },
@@ -1585,7 +1585,7 @@
       "quarterlyPrice": 600,
       "yearlyPrice": 2400,
       "benefits": [],
-      "note": "• 受邀首订9.5折原活动期为2026-05-19至11-19，目前是否继续未明确，以结算为准。\n• 精确调用次数未公开，Token参考来自历史测量和推算；模型活动见额度明细。",
+      "note": "• 受邀首订9.5折原活动期为2026-05-19至11-19，目前是否继续未明确，以结算为准。\n• Token用量按Lite实测结果的5倍换算。",
       "planStatus": "open",
       "featured": true,
       "planModels": [
@@ -1603,7 +1603,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": "个人实测，关闭深度思考，10 轮正式样本缓存命中率约 94.30%、输出占比约 0.539%；结合精确用量百分比反推三个窗口额度。当前展示按 120K/请求工作负载；多数复测按总 Token 1:1 入账，但实测部分请求会按约 1.5 倍入账，触发条件尚不明确，当前参考额度未计入该不确定加成"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--doubao-seed-2-1-pro",
@@ -1619,7 +1619,7 @@
             "unitPriceCnyPerM": 0.3333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 2.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--doubao-seed-2-1-lite",
@@ -1635,7 +1635,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 0.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--doubao-seed-2-0-mini",
@@ -1651,7 +1651,7 @@
             "unitPriceCnyPerM": 0.03333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 0.25 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--doubao-seed-evolving",
@@ -1661,13 +1661,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 40.0,
-            "weeklyTokenInM": 300.0,
-            "monthlyTokenInM": 600.0,
-            "unitPriceCnyPerM": 0.3333333333333333
+            "fiveHourTokenInM": 50.0,
+            "weeklyTokenInM": 375.0,
+            "monthlyTokenInM": 750.0,
+            "unitPriceCnyPerM": 0.26666666666666666
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 2.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--kimi-k2-8-preview",
@@ -1677,13 +1677,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 20.833333333333336,
-            "weeklyTokenInM": 156.25,
-            "monthlyTokenInM": 312.5,
-            "unitPriceCnyPerM": 0.64
+            "fiveHourTokenInM": 18.18181818181818,
+            "weeklyTokenInM": 136.36363636363637,
+            "monthlyTokenInM": 272.72727272727275,
+            "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8"
+          "note": "长期优惠，结束时间未公布"
         },
         {
           "slug": "volcengine-coding-pro--kimi-k3",
@@ -1709,13 +1709,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 22.22222222222222,
-            "weeklyTokenInM": 166.66666666666666,
-            "monthlyTokenInM": 333.3333333333333,
-            "unitPriceCnyPerM": 0.6000000000000001
+            "fiveHourTokenInM": 18.18181818181818,
+            "weeklyTokenInM": 136.36363636363637,
+            "monthlyTokenInM": 272.72727272727275,
+            "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 4.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--glm-5-3-flash",
@@ -1731,7 +1731,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 0.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--deepseek-v4-pro-0813",
@@ -1741,13 +1741,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 18.181818181818183,
+            "fiveHourTokenInM": 18.18181818181818,
             "weeklyTokenInM": 136.36363636363637,
             "monthlyTokenInM": 272.72727272727275,
             "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前系数 5.5 与 2026-08-29 DeepSeek V4 Flash 实测基准推测；工作负载 120K/请求，部分请求约 1.5 倍入账的触发条件仍未知"
+          "note": null
         },
         {
           "slug": "volcengine-coding-pro--deepseek-v4-1-flash",
@@ -1757,13 +1757,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 133.33333333333331,
-            "weeklyTokenInM": 1000.0,
-            "monthlyTokenInM": 2000.0,
-            "unitPriceCnyPerM": 0.1
+            "fiveHourTokenInM": 95.23809523809524,
+            "weeklyTokenInM": 714.2857142857143,
+            "monthlyTokenInM": 1428.5714285714287,
+            "unitPriceCnyPerM": 0.13999999999999999
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
+          "note": "当前活动截至2027年1月31日23:59:59"
         },
         {
           "slug": "volcengine-coding-pro--deepseek-v4-1-flash--economy",
@@ -1773,13 +1773,13 @@
           "serviceTier": "Economy",
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 99.99999999999999,
-            "weeklyTokenInM": 750.0,
-            "monthlyTokenInM": 1500.0,
-            "unitPriceCnyPerM": 0.13333333333333333
+            "fiveHourTokenInM": 83.33333333333334,
+            "weeklyTokenInM": 625.0,
+            "monthlyTokenInM": 1250.0,
+            "unitPriceCnyPerM": 0.16
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，结束时间未公布；当前按同套餐标准版的0.75倍估算"
+          "note": "与标准版权重相同、速度略慢；长期优惠，结束时间未公布"
         },
         {
           "slug": "volcengine-coding-pro--kimi-k3-1-pro",
@@ -1789,13 +1789,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 28.57142857142857,
-            "weeklyTokenInM": 214.28571428571428,
-            "monthlyTokenInM": 428.57142857142856,
-            "unitPriceCnyPerM": 0.4666666666666667
+            "fiveHourTokenInM": 40.0,
+            "weeklyTokenInM": 300.0,
+            "monthlyTokenInM": 600.0,
+            "unitPriceCnyPerM": 0.3333333333333333
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。五折活动当前截至2027年1月31日23:59:59，每万 Token 3.5 AFP；活动外为7 AFP，页面未明确时区"
+          "note": "当前活动截至2027年1月31日23:59:59"
         },
         {
           "slug": "volcengine-coding-pro--glm-5-4",
@@ -1805,13 +1805,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 27.77777777777778,
-            "weeklyTokenInM": 208.33333333333334,
-            "monthlyTokenInM": 416.6666666666667,
-            "unitPriceCnyPerM": 0.48
+            "fiveHourTokenInM": 22.727272727272727,
+            "weeklyTokenInM": 170.45454545454544,
+            "monthlyTokenInM": 340.9090909090909,
+            "unitPriceCnyPerM": 0.5866666666666667
           },
           "pricing": null,
-          "note": "参照 Agent Plan 当前活动与历史实测基准推算，并非官方固定 Token 额度；120K/请求工作负载，部分请求约1.5倍入账的条件仍未知。2026年11月23日至12月7日23:59:59八折，每万 Token 3.6 AFP；常规4.5，活动页未明确时区"
+          "note": "当前活动截至2026年12月7日23:59:59"
         }
       ]
     },
@@ -1821,7 +1821,7 @@
       "name": "按量 API",
       "billingMode": "payg",
       "action": "https://api.dreamfree.space/c/s/cpyqdeepseek",
-      "rating": 0,
+      "rating": 5,
       "firstMonthPrice": "不适用",
       "monthlyPrice": "不适用",
       "quarterlyPrice": "不适用",
@@ -9464,7 +9464,7 @@
       "name": "免费个人版",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpgoogleai",
-      "rating": 0,
+      "rating": 4,
       "firstMonthPrice": 0,
       "monthlyPrice": 0,
       "quarterlyPrice": 0,
@@ -9569,7 +9569,7 @@
       "billingMode": "subscription",
       "featured": true,
       "action": "https://api.dreamfree.space/c/s/cpgoogleai",
-      "rating": 0,
+      "rating": 5,
       "firstMonthPrice": 19.99,
       "monthlyPrice": 19.99,
       "quarterlyPrice": 59.97,
@@ -9829,7 +9829,7 @@
       "billingMode": "subscription",
       "featured": true,
       "action": "https://api.dreamfree.space/c/s/cpgoogleai",
-      "rating": 0,
+      "rating": 4,
       "firstMonthPrice": 99.99,
       "monthlyPrice": 99.99,
       "quarterlyPrice": 299.97,
@@ -10063,7 +10063,7 @@
       "billingMode": "subscription",
       "featured": true,
       "action": "https://api.dreamfree.space/c/s/cpgoogleai",
-      "rating": 0,
+      "rating": 5,
       "firstMonthPrice": 199.99,
       "monthlyPrice": 199.99,
       "quarterlyPrice": 599.97,
@@ -27157,7 +27157,7 @@
       "name": "按量 API",
       "billingMode": "payg",
       "action": "https://api.dreamfree.space/c/s/cpyqgongji",
-      "rating": 0,
+      "rating": 4,
       "firstMonthPrice": "不适用",
       "monthlyPrice": "不适用",
       "quarterlyPrice": "不适用",
@@ -46586,7 +46586,7 @@
       "name": "Free（X Subscription）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 0,
       "currency": "$",
       "quarterlyPrice": 0,
@@ -46607,7 +46607,7 @@
       "name": "Plus（X Subscription）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 8,
       "currency": "$",
       "quarterlyPrice": 24,
@@ -46713,7 +46713,7 @@
       "name": "Premium（X Subscription）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 30,
       "currency": "$",
       "quarterlyPrice": 90,
@@ -47492,7 +47492,7 @@
       "name": "Super（X Subscription）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 100,
       "currency": "$",
       "quarterlyPrice": 300,
@@ -47504,7 +47504,7 @@
         "第三方模型可用，按 API 标价另付费",
         "高峰期优先模型接入"
       ],
-      "note": "• Cursor、Grok与X相关AI产品共享周额度，固定Token和请求总量未公开。\n• Claude、GPT等第三方模型从首个请求起另收费，可设支出上限；Grok API也独立收费。\n• 售价未含适用税费，迁移优惠以账户为准；新Ultra与旧Cursor Ultra额度不同。",
+      "note": "• Cursor、Grok与X相关AI产品共享周额度，固定Token和请求总量未公开。\n• Claude、GPT等第三方模型从首个请求起另收费，可设支出上限；Grok API也独立收费。\n• 售价未含适用税费，迁移优惠以账户为准；新Ultra与旧Cursor Ultra额度不同。\n• Grok 额度为 Plus 的 15 倍，适合 Grok 用量较大的用户；当前 Grok 综合能力与国际顶尖模型仍有差距。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -48272,7 +48272,7 @@
       "name": "Ultra（X Subscription）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 200,
       "currency": "$",
       "quarterlyPrice": 600,
@@ -48284,7 +48284,7 @@
         "第三方模型可用，按 API 标价另付费",
         "更早获得产品与模型"
       ],
-      "note": "• Cursor、Grok与X相关AI产品共享周额度，固定Token和请求总量未公开。\n• Claude、GPT等第三方模型从首个请求起另收费，可设支出上限；Grok API也独立收费。\n• 售价未含适用税费，迁移优惠以账户为准；新Ultra与旧Cursor Ultra额度不同。",
+      "note": "• Cursor、Grok与X相关AI产品共享周额度，固定Token和请求总量未公开。\n• Claude、GPT等第三方模型从首个请求起另收费，可设支出上限；Grok API也独立收费。\n• 售价未含适用税费，迁移优惠以账户为准；新Ultra与旧Cursor Ultra额度不同。\n• Grok 额度为 Plus 的 50 倍，适合 Grok 用量较大的用户；当前 Grok 综合能力与国际顶尖模型仍有差距。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -49052,7 +49052,7 @@
       "name": "Pro（老套餐）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 20,
       "currency": "$",
       "quarterlyPrice": 60,
@@ -49809,7 +49809,7 @@
       "name": "Pro+（老套餐）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 60,
       "currency": "$",
       "quarterlyPrice": 180,
@@ -50566,7 +50566,7 @@
       "name": "Ultra（老套餐）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": 200,
       "currency": "$",
       "quarterlyPrice": 600,
@@ -51323,7 +51323,7 @@
       "name": "Start（印度老套餐）",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
-      "rating": 0,
+      "rating": 4,
       "monthlyPrice": "不适用",
       "currency": "₹",
       "quarterlyPrice": "不适用",
@@ -57115,7 +57115,7 @@
       "name": "Lite",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqtengxunt",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 28,
       "monthlyPrice": 28,
       "quarterlyPrice": 84,
@@ -57251,7 +57251,7 @@
       "name": "Standard",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqtengxunt",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 78,
       "monthlyPrice": 78,
       "quarterlyPrice": 234,
@@ -57387,7 +57387,7 @@
       "name": "Pro",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqtengxunt",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 238,
       "monthlyPrice": 238,
       "quarterlyPrice": 714,
@@ -57523,7 +57523,7 @@
       "name": "Max",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqtengxunt",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 468,
       "monthlyPrice": 468,
       "quarterlyPrice": 1404,
@@ -57659,7 +57659,7 @@
       "name": "Mini",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqqianfan",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 4.9,
       "monthlyPrice": 9.9,
       "quarterlyPrice": 27.6,
@@ -57822,7 +57822,7 @@
       "name": "Lite",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqqianfan",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 19.9,
       "monthlyPrice": 39,
       "quarterlyPrice": 110.4,
@@ -57985,7 +57985,7 @@
       "name": "Standard",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqqianfan",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 49.9,
       "monthlyPrice": 100,
       "quarterlyPrice": 300,
@@ -58148,7 +58148,7 @@
       "name": "Pro",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqqianfan",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 99.9,
       "monthlyPrice": 200,
       "quarterlyPrice": 552,
@@ -58311,7 +58311,7 @@
       "name": "Max",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqqianfan",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 299.9,
       "monthlyPrice": 600,
       "quarterlyPrice": 1656,
@@ -58474,7 +58474,7 @@
       "name": "3000积分",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqctyun",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 29,
       "monthlyPrice": 29,
       "quarterlyPrice": 87,
@@ -58676,7 +58676,7 @@
       "name": "10000积分",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqctyun",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 89,
       "monthlyPrice": 89,
       "quarterlyPrice": 267,
@@ -58878,7 +58878,7 @@
       "name": "25000积分",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqctyun",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 199,
       "monthlyPrice": 199,
       "quarterlyPrice": 597,
@@ -59080,7 +59080,7 @@
       "name": "50000积分",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqctyun",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 399,
       "monthlyPrice": 399,
       "quarterlyPrice": 1197,
@@ -59282,7 +59282,7 @@
       "name": "100000积分",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqctyun",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 699,
       "monthlyPrice": 699,
       "quarterlyPrice": 2097,
@@ -59484,7 +59484,7 @@
       "name": "Lite",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqjingdongtp",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 69,
       "monthlyPrice": 69,
       "quarterlyPrice": 207,
@@ -60040,7 +60040,7 @@
       "name": "Standard",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqjingdongtp",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 199,
       "monthlyPrice": 199,
       "quarterlyPrice": 597,
@@ -60596,7 +60596,7 @@
       "name": "Pro",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqjingdongtp",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 599,
       "monthlyPrice": 599,
       "quarterlyPrice": 1797,
@@ -61152,7 +61152,7 @@
       "name": "Max",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqjingdongtp",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 999,
       "monthlyPrice": 999,
       "quarterlyPrice": 2997,
@@ -61708,7 +61708,7 @@
       "name": "Lite",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqtaotoken",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 59,
       "monthlyPrice": 59,
       "quarterlyPrice": 177,
@@ -61845,7 +61845,7 @@
       "name": "Pro",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqtaotoken",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 149,
       "monthlyPrice": 149,
       "quarterlyPrice": 447,
@@ -61982,7 +61982,7 @@
       "name": "基础版",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqchaosuantp",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 30,
       "monthlyPrice": 30,
       "quarterlyPrice": 90,
@@ -62426,7 +62426,7 @@
       "name": "标准版",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqchaosuantp",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 130,
       "monthlyPrice": 130,
       "quarterlyPrice": 390,
@@ -62870,7 +62870,7 @@
       "name": "高级版",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqchaosuantp",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 310,
       "monthlyPrice": 310,
       "quarterlyPrice": 930,
@@ -63314,7 +63314,7 @@
       "name": "旗舰版",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqchaosuantp",
-      "rating": 0,
+      "rating": 3,
       "firstMonthPrice": 899,
       "monthlyPrice": 899,
       "quarterlyPrice": 2697,
@@ -63759,7 +63759,7 @@
       "name": "标准成员",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 200,
       "monthlyPrice": 200,
       "quarterlyPrice": 600,
@@ -64359,7 +64359,7 @@
       "name": "高级成员",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 600,
       "monthlyPrice": 600,
       "quarterlyPrice": 1800,
@@ -64959,7 +64959,7 @@
       "name": "尊享成员",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
-      "rating": 0,
+      "rating": 2,
       "firstMonthPrice": 2000,
       "monthlyPrice": 2000,
       "quarterlyPrice": 6000,
