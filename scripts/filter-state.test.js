@@ -542,8 +542,34 @@ test('公开套餐不保留标签字段，默认筛选不再限制套餐名单',
   assert.ok(plans.every((plan) => !Object.hasOwn(plan, 'tags')));
   const config = require('../config.json');
   const state = Filters.createDefaultState(config);
-  assert.equal(Object.hasOwn(state, 'planSlugs'), false);
+  assert.deepEqual(state.planSlugs, []);
   assert.equal(Object.hasOwn(state, 'planTags'), false);
+});
+
+test('整个平台与具体套餐取并集，套餐单选经过重复克隆不扩成全平台', () => {
+  const plans = [
+    { slug: 'a-small', platformSlug: 'a', billingMode: 'subscription', monthlyPrice: 10 },
+    { slug: 'a-large', platformSlug: 'a', billingMode: 'subscription', monthlyPrice: 20 },
+    { slug: 'b-small', platformSlug: 'b', billingMode: 'subscription', monthlyPrice: 30 },
+  ];
+  const state = Filters.cloneState(Filters.cloneState({ platformSlugs: [], planSlugs: ['a-small'] }));
+  assert.deepEqual(state.platformSlugs, []);
+  assert.deepEqual(Filters.filterPlans(plans, state).map((plan) => plan.slug), ['a-small']);
+  const mixed = { platformSlugs: ['b'], planSlugs: ['a-small'] };
+  assert.deepEqual(Filters.filterPlans(plans, mixed).map((plan) => plan.slug), ['a-small', 'b-small']);
+  assert.deepEqual(Filters.filterPlans(plans, { ...mixed, budgetCny: { max: 15 } }, { priceBasis: 'monthly' }).map((p) => p.slug), ['a-small']);
+  const { fixtureContext } = require('./test-fixtures.cjs');
+  const context = fixtureContext(
+    { schemaVersion: 1, platforms: [{ slug: 'a' }, { slug: 'b' }] }, { plans },
+    { schemaVersion: 1, models: [{ slug: 'm' }] },
+    { planModels: plans.map((plan) => ({ slug: plan.slug + '-m', planSlug: plan.slug, modelSlug: 'm', usage: { monthlyTokenInM: 100 } })) }
+  );
+  const points = context.planModels;
+  assert.deepEqual(Filters.filterPoints(points, mixed, { context }).map((p) => p.slug), ['a-small-m', 'b-small-m']);
+  for (const view of ['home', 'plans', 'platforms']) {
+    const policy = Filters.createViewPolicy(view === 'home' ? {} : { mode: 'full', view });
+    assert.deepEqual(policy.constrain(Filters.cloneState(mixed)).planSlugs, []);
+  }
 });
 
 test('单侧范围在多次规范化后仍保持开放，未知值不转换成零', () => {

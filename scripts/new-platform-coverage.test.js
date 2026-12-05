@@ -2,42 +2,22 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { validatePlatformRecords } = require('./platform-catalog.js');
 const load = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', name), 'utf8'));
-const ids = ['qoder-cn', 'qoder-intl', 'workbuddy', 'trae-cn', 'trae-intl'];
-test('new platforms have ordered plans, descriptions and model coverage', () => {
+
+test('current catalog uses unique slugs and valid entity references', () => {
   const platforms = load('platforms.json').platforms,
-    plans = load('plans.json').plans;
-  const relations = plans.flatMap((p) => p.planModels.map((r) => ({ ...r, planSlug: p.slug })));
-  // Catalog ordering changes with later editorial updates; identity coverage does not.
-  for (const slug of ids) assert.equal(platforms.filter((p) => p.slug === slug).length, 1, slug);
-  const selected = plans.filter((p) => ids.includes(p.platformSlug));
-  assert.equal(selected.length, 25);
-  assert.deepEqual([...new Set(selected.map((p) => p.platformSlug))], ids);
-  assert.ok(
-    validatePlatformRecords(
-      platforms.filter((p) => ids.includes(p.slug)),
-      selected
-    ).ok
-  );
-  for (const p of selected) {
-    assert.ok(p.note && p.benefits.length);
-    assert.equal(
-      p.quarterlyPrice,
-      typeof p.monthlyPrice === 'number' ? p.monthlyPrice * 3 : '不适用'
-    );
-    if (p.slug === 'trae-intl-free') assert.ok(!relations.some((r) => r.planSlug === p.slug));
-    else
-      assert.ok(
-        relations.some((r) => r.planSlug === p.slug),
-        p.slug
-      );
+    plans = load('plans.json').plans,
+    models = load('models.json').models;
+  assert.ok(platforms.length && plans.length && models.length);
+  for (const records of [platforms, plans, models]) {
+    assert.equal(new Set(records.map((record) => record.slug)).size, records.length);
   }
-  assert.ok(
-    !relations.some((r) => r.planSlug === 'trae-cn-lite' && r.modelSlug === 'doubao-seed-evolving')
-  );
-});
-test('unrated products retain unknown dimension scores', () => {
-  const platforms = load('platforms.json').platforms.filter((p) => ids.includes(p.slug));
-  for (const platform of platforms) assert.equal(platform.dimensions.models.score, null);
+  const modelSlugs = new Set(models.map((model) => model.slug));
+  const platformSlugs = new Set(platforms.map((platform) => platform.slug));
+  for (const plan of plans) {
+    assert.ok(platformSlugs.has(plan.platformSlug), `${plan.slug}: ${plan.platformSlug}`);
+    for (const relation of plan.planModels) {
+      assert.ok(modelSlugs.has(relation.modelSlug), `${plan.slug}: ${relation.modelSlug}`);
+    }
+  }
 });

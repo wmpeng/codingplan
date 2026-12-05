@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/plan_comparisons/20261026/#article", "url": "https://codingplan.fyi/articles/plan_comparisons/20261026/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/plan_comparisons/20261026/"}, "headline": "2026年10月 AI Coding Plan 与 API 平台对比：MiniMax M Plan、Kimi新会员、OpenCode Go Plus怎么选", "description": "比较12个平台的订阅与按量API，梳理MiniMax M Plan、Kimi新会员、OpenCode Go Plus等变化，分清模型权限、额度窗口、参考成本与购买限制，按任务和预算选择方案。", "inLanguage": "zh-CN", "datePublished": "2026-10-26", "dateModified": "2026-10-26", "image": "https://codingplan.fyi/articles/plan_comparisons/20261026/assets/plan-changes-20261026.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -196,7 +196,7 @@
 <p>订阅名称里有“API Key”，也不代表可以拿去跑任意后端。方舟、百炼、MiMo的个人订阅都有工具或交互场景限制；做自己的应用程序、服务器批处理，应选择允许该用途的按量服务。</p>
 <p>积分、AFP、美元使用额度和 Credits 都不是原始 Token。同一份额度换模型、换上下文、提高输出占比，能跑的任务数可能差很多；多个模型的可用量通常也不能相加。</p>
 <h3 id="_1">主流套餐全局概览</h3>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>平台与方案</th>
@@ -309,10 +309,10 @@
 </table></div>
 <p>首期折扣与续费价分开比较。年付虽然可以降低平均成本，但需要一次付完整周期；不要把年付页面显示的“每月”均价当成可随时取消的月付价格。</p>
 <h2 id="_2">二、平台与套餐逐一对比</h2>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="2026年10月AI编程套餐六项变化" src="/articles/plan_comparisons/20261026/assets/plan-changes-20261026.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1800" height="1490" alt="2026年10月AI编程套餐六项变化" src="/articles/plan_comparisons/20261026/assets/plan-changes-20261026.png" /></figure>
 <p><em>制作与数据整理：<a href="/" rel="noopener noreferrer">Coding Plan</a>。按2026年10月26日规则绘制；活动、权限和额度条件见各平台说明。</em></p>
 <p>星级综合考虑模型、成本、限制与使用路径，属于选型评价，不是统一实测的模型名次。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
 <thead>
 <tr>
 <th>平台</th>
@@ -429,7 +429,7 @@
 <strong>计费方式</strong>：<a href="/platforms/zhipu/" rel="noopener noreferrer">智谱积分订阅</a>，受五小时与每周限制。</p>
 <p><strong>核心特点</strong>是旗舰GLM与相对低消耗的Flash共用积分。当前支持GLM-5.3、GLM-5.3-Flash；历史型号有自动切换安排，不能仅凭旧模型名判断实际服务。旗舰模型适合重难点代码任务，但同样的积分用Flash能跑更多Token，不能把Flash的容量当成GLM-5.3容量。<a href="https://docs.bigmodel.cn/cn/coding-plan/overview" rel="noopener noreferrer">官方套餐规则</a>公开了积分和峰谷系数。</p>
 <p>以下只按GLM-5.3计算，区间为全峰时至全谷时，月参考按周额度×4：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>套餐</th>
@@ -472,7 +472,7 @@
 <strong>购买状态与门槛</strong>：Go和Go Plus均有订阅流程，只适用于单成员工作区；部分模型另有地区与隐私设置条件，支付方式看当前结算页。<br />
 <strong>计费方式</strong>：<a href="/platforms/opencode/" rel="noopener noreferrer">OpenCode Go系列</a>是订阅，Zen是按量入口。</p>
 <p><strong>核心特点</strong>是同一入口使用多家模型。升到40美元Go Plus后，GLM-5.3增加8倍月美元额度，但MiMo Flash、DeepSeek Flash只增加2倍；如果日常主要跑后两类模型，升档的单位用量成本反而会上升。GLM-5.3重度用户更有理由考虑Go Plus，多模型轻度用户则可以先留在Go。<a href="https://opencode.ai/v2/docs/console/go/" rel="noopener noreferrer">官方Go规则</a>按模型列出价格与额度。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>套餐</th>
@@ -496,7 +496,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>模型</th>
@@ -678,7 +678,7 @@
 <strong>计费方式</strong>：Coding参考量含历史测量与外推；Agent采用AFP抵扣。</p>
 <p><strong>核心特点</strong>是<a href="/platforms/bytedance-ark/" rel="noopener noreferrer">字节方舟</a>的国内多模型接入，但两条线的额度不能互套。<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh" rel="noopener noreferrer">Coding概览</a>已列出K3.1 Pro、DeepSeek V4.1 Flash与Economy；同名模型在Coding和Agent中的消耗依据不同。</p>
 <p><strong>Coding Plan</strong>：活动截至11月8日，合资格前两月享活动价，之后恢复常规价；新购、续费、升配共享两月资格，需看结算状态。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>套餐</th>
@@ -707,7 +707,7 @@
 </table></div>
 <p>这一参考来自2026年8月29日的DeepSeek V4 Flash 0731样本，不能直接当成K3.1 Pro或GLM-5.3额度。GLM-5.3在Lite/Pro的参考月量约66.7/333.3M，属于倍率外推；K3.1 Pro虽有活动说明，精确Coding Token池仍不强行填写。</p>
 <p><strong><a href="https://api.dreamfree.space/c/s/cpyqfangzhout/20261026" rel="noopener noreferrer">Agent Plan</a></strong>：AFP规则公开，适合需要多模态、Harness及更明确扣减方式的用户。文本模型仍受五小时、周、月限额约束。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>套餐</th>
@@ -759,7 +759,7 @@
 <strong>计费方式</strong>：按模型扣次的请求制订阅。</p>
 <p><strong>核心特点</strong>是请求窗口直观。当前参考扣次中，GLM-5.1/5.2每次扣6次，Kimi-K2.6扣5次，DeepSeek相关Flash型号扣3次，MiniMax-M2.7及GLM-5.3-Flash扣2次，Qwen3.8-27B扣0.5次；独立1017也按3次扣减。套餐原生请求池可参照<a href="https://www.compshare.cn/docs/modelverse/package_plan/package" rel="noopener noreferrer">官方说明</a>。</p>
 <p>下列Token按Flash1017每次扣3次、每请求120K Token估算；请求变短时，真实Token总量会同步下降。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>套餐</th>
@@ -822,7 +822,7 @@
 <strong>购买状态与门槛</strong>：官方API按量开放，没有订阅套餐。<br />
 <strong>计费方式</strong>：<a href="/platforms/deepseek-official/" rel="noopener noreferrer">DeepSeek API</a>按输入、缓存、输出Token及独立工具调用计费。</p>
 <p><strong>核心特点</strong>是按需支付与缓存成本清楚。当前<code>deepseek-flash</code>对应DeepSeek-V4.1-Flash-1017，Pro为0813版；旧Flash及Vision Exp名称仍可调用，但请求由当前1017提供服务并按Flash计费，不能据旧名称认定还在跑旧模型。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" rel="noopener noreferrer">官方价目</a>如下。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>模型/时段</th>
@@ -873,7 +873,7 @@
 <strong>购买状态与门槛</strong>：当前精确模型页与调用说明可读，按账户余额调用。<br />
 <strong>计费方式</strong>：按量API，没有固定订阅月费。</p>
 <p><strong>核心特点</strong>是可明确选择<code>deepseek/deepseek-v4.1-flash-1017</code>。不能继续按8月的“只剩预览版”理解整个服务；同时，独立新入口存在，也不证明旧预览入口自动切到了它。<a href="https://maas.suanli.cn/models/deepseek%252Fdeepseek-v4.1-flash-1017" rel="noopener noreferrer">当前模型页</a>价格如下。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>模型</th>
@@ -901,7 +901,7 @@
 <strong>购买状态与门槛</strong>：公开个人订阅，使用套餐专属Key及允许的工具。<br />
 <strong>计费方式</strong>：月Credits，无独立五小时和周总量限制。</p>
 <p><strong>核心特点</strong>是文本模型系数明确。当前两款文本LLM是V2.6 Pro、V2.6 Flash；V2.5/Pro已在10月21日下线，其他托管商仍提供旧版本不代表官方订阅也保留。价格和系数可查<a href="https://mimo.mi.com/docs/zh-CN/tokenplan/Token%20Plan/subscription" rel="noopener noreferrer">官方个人版文档</a>。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
 <thead>
 <tr>
 <th>套餐</th>
@@ -1029,7 +1029,7 @@
 <strong>计费方式</strong>：<a href="/platforms/codex/" rel="noopener noreferrer">ChatGPT / Codex订阅</a>内共享用量，购买Credits与API Key另行计费。</p>
 <p><strong>核心特点</strong>是原生工程Agent体验。付费方案覆盖GPT-6.1 Sol等模型，适合代码库阅读、修改、终端协作与持续任务。经常跨文件修改、联动终端的用户，可以把它与Claude Code、Kimi、GLM一起列入首轮项目试用。</p>
 <p><a href="https://learn.chatgpt.com/docs/pricing" rel="noopener noreferrer">官方定价</a>已列出以下个人计划。Token参考统一选择GPT-6.1 Sol Standard，采用经验参考池与95%缓存、0.5%输出假设，按周×4估算。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>套餐</th>
@@ -1095,7 +1095,7 @@
 <strong>计费方式</strong>：<a href="/platforms/claude/" rel="noopener noreferrer">Claude与Code</a>共享订阅用量，受五小时与周限制。</p>
 <p><strong>核心特点</strong>是原生代码库工作流与Claude模型组合。当前可比较Opus、Sonnet、Haiku等模型，但套餐“5x”“20x”指相对Pro的五小时会话用量，不能同时当作周容量倍数。<a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan" rel="noopener noreferrer">Max规则</a>明确另有共享周上限。</p>
 <p>下列参考选择Opus 5.5，采用9月29日交互式CLI社区实验参数和指定缓存写入条件，Pro及Max 5x仍有跨套餐外推。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>套餐</th>
@@ -1131,7 +1131,7 @@
 <strong>不足</strong>：五小时与周双限制，历史Token参考对使用条件敏感；附赠API与订阅主额度用途不同。<br />
 <strong>适用人群</strong>：已经验证Claude适合自己的代码库任务，愿意按真实项目耗量选择Pro或Max的开发者。</p>
 <h2 id="_3">三、用量能比较，但先区分数字来自哪里</h2>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="各平台额度窗口与估算口径对照" src="/articles/plan_comparisons/20261026/assets/usage-windows-20261026.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1800" height="1780" alt="各平台额度窗口与估算口径对照" src="/articles/plan_comparisons/20261026/assets/usage-windows-20261026.png" /></figure>
 <p><em>制作与数据整理：<a href="/" rel="noopener noreferrer">Coding Plan</a>。原生配额、直接实测和经验估算分开呈现；各模型与时段的共享额度不能相加。</em></p>
 <p>有直接测量依据的五小时Token样本如下。没有同类实测或官方月Token数据的套餐不列入此表；积分、美元与Credits换算出的参考值不放进“实测”列。</p>
 <div class="doc-table-wrap" tabindex="0"><table>

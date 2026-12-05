@@ -739,6 +739,9 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 .usage-data-table .numeric {
   font-variant-numeric: tabular-nums;
 }
+.pricing-directory .usage-data-table .numeric {
+  text-align: right;
+}
 .usage-table-model {
   color: #253247;
   font-weight: 650;
@@ -978,9 +981,6 @@ a.usage-preset-plan-option:hover .usage-preset-plan {
 
 .usage-color-legend {
   padding: 4px 0;
-}
-.usage-view .usage-data-table .numeric {
-  text-align: right;
 }
 .usage-chart-head .usage-table-count {
   white-space: normal;

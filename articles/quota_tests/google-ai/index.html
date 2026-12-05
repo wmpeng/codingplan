@@ -13,26 +13,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</title>
-  <meta name="description" content="基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。" />
+  <meta name="description" content="保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。" />
   <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/google-ai/">
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Coding Plan" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/google-ai/" />
   <meta property="og:title" content="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算" />
-  <meta property="og:description" content="基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。" />
+  <meta property="og:description" content="保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。" />
   <meta property="article:published_time" content="2026-12-02" />
-  <meta property="article:modified_time" content="2026-12-04" />
+  <meta property="article:modified_time" content="2026-12-05" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算" />
-  <meta name="twitter:description" content="基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/#article", "url": "https://codingplan.fyi/articles/quota_tests/google-ai/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/"}, "headline": "Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算", "description": "基于11月25日24笔Pro请求，列出Antigravity三款Gemini的分项扣减与Pro／Ultra五小时参考量；Ultra按5倍、20倍容量假设推算。保留周窗口推算、整批预测不符及35分钟余额跳变的限制。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-04"}</script>
+  <meta name="twitter:description" content="保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/#article", "url": "https://codingplan.fyi/articles/quota_tests/google-ai/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/"}, "headline": "Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算", "description": "保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-05"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -94,24 +94,42 @@
     <div class="doc-layout">
       <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#proultra-token">Pro／Ultra 的五小时额度，各模型能处理多少 Token</a><ul>
+<li><a href="#proultra-geminitoken">Pro／Ultra 的五小时参考量：三款Gemini能处理多少Token</a><ul>
 <li><a href="#pro">Pro周额度：另列窗口推算</a></li>
 </ul>
 </li>
-<li><a href="#_1">分项扣减与换算公式</a></li>
-<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
-<li><a href="#_3">系数怎样得到，能验证到哪一步</a></li>
-<li><a href="#24-token">24笔请求的 Token 与即时扣减</a></li>
-<li><a href="#35">整批预测与35分钟后的净下降</a></li>
-<li><a href="#_4">拟合实际使用的同步样本与区间</a></li>
-<li><a href="#_5">全部额度回读</a></li>
+<li><a href="#_1">分项扣减与换算公式</a><ul>
+<li><a href="#api">与当前官方API定价对照</a></li>
+<li><a href="#_2">参考量的计算方法</a></li>
 </ul>
 </li>
-<li><a href="#_6">实验中的发现与限制</a><ul>
+<li><a href="#claude-sonnet-55-opus-55125">Claude Sonnet 5.5 / Opus 5.5：12月5日小量实测</a><ul>
+<li><a href="#claudetoken">Claude的逐笔Token与扣减</a></li>
+<li><a href="#_3">缓存创建费用为何仍保留未知</a></li>
+<li><a href="#claude">Claude全部双入口余额读数</a></li>
+<li><a href="#opus">Opus追加一笔核实：缓存部分失效后的结果</a></li>
+</ul>
+</li>
+<li><a href="#125">12月5日复测与本轮原始计量</a><ul>
+<li><a href="#21token">21笔请求的逐次Token计数</a></li>
+<li><a href="#carbon">Carbon专项：固定时间验证的全部结果</a></li>
+<li><a href="#a">A批：全部余额读取</a></li>
+<li><a href="#b">B批：全部双入口余额读取</a></li>
+</ul>
+</li>
+<li><a href="#1125">11月25日历史实验与原始数据</a><ul>
+<li><a href="#_4">系数怎样得到，能验证到哪一步</a></li>
+<li><a href="#24-token">24笔请求的 Token 与即时扣减</a></li>
+<li><a href="#35">整批预测与35分钟后的净下降</a></li>
+<li><a href="#_5">拟合实际使用的同步样本与区间</a></li>
+<li><a href="#_6">全部额度回读</a></li>
+</ul>
+</li>
+<li><a href="#_7">实验中的发现与限制</a><ul>
 <li><a href="#35_1">余额反复跳变，等35分钟也没有消失</a></li>
-<li><a href="#_7">看得见的回答很短，思考仍可能占主要输出</a></li>
+<li><a href="#_8">看得见的回答很短，思考仍可能占主要输出</a></li>
 <li><a href="#token">缓存可以大幅改变可用 Token 数，却不是每次续问都保证命中</a></li>
-<li><a href="#_8">结果适合估量级，不适合承诺完整窗口容量</a></li>
+<li><a href="#_9">结果适合估量级，不适合承诺完整窗口容量</a></li>
 </ul>
 </li>
 </ul>
@@ -123,34 +141,54 @@
         <h1>Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</h1>
         <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#proultra-token">Pro／Ultra 的五小时额度，各模型能处理多少 Token</a><ul>
+<li><a href="#proultra-geminitoken">Pro／Ultra 的五小时参考量：三款Gemini能处理多少Token</a><ul>
 <li><a href="#pro">Pro周额度：另列窗口推算</a></li>
 </ul>
 </li>
-<li><a href="#_1">分项扣减与换算公式</a></li>
-<li><a href="#_2">测试方法与最终采用的原始数据</a><ul>
-<li><a href="#_3">系数怎样得到，能验证到哪一步</a></li>
-<li><a href="#24-token">24笔请求的 Token 与即时扣减</a></li>
-<li><a href="#35">整批预测与35分钟后的净下降</a></li>
-<li><a href="#_4">拟合实际使用的同步样本与区间</a></li>
-<li><a href="#_5">全部额度回读</a></li>
+<li><a href="#_1">分项扣减与换算公式</a><ul>
+<li><a href="#api">与当前官方API定价对照</a></li>
+<li><a href="#_2">参考量的计算方法</a></li>
 </ul>
 </li>
-<li><a href="#_6">实验中的发现与限制</a><ul>
+<li><a href="#claude-sonnet-55-opus-55125">Claude Sonnet 5.5 / Opus 5.5：12月5日小量实测</a><ul>
+<li><a href="#claudetoken">Claude的逐笔Token与扣减</a></li>
+<li><a href="#_3">缓存创建费用为何仍保留未知</a></li>
+<li><a href="#claude">Claude全部双入口余额读数</a></li>
+<li><a href="#opus">Opus追加一笔核实：缓存部分失效后的结果</a></li>
+</ul>
+</li>
+<li><a href="#125">12月5日复测与本轮原始计量</a><ul>
+<li><a href="#21token">21笔请求的逐次Token计数</a></li>
+<li><a href="#carbon">Carbon专项：固定时间验证的全部结果</a></li>
+<li><a href="#a">A批：全部余额读取</a></li>
+<li><a href="#b">B批：全部双入口余额读取</a></li>
+</ul>
+</li>
+<li><a href="#1125">11月25日历史实验与原始数据</a><ul>
+<li><a href="#_4">系数怎样得到，能验证到哪一步</a></li>
+<li><a href="#24-token">24笔请求的 Token 与即时扣减</a></li>
+<li><a href="#35">整批预测与35分钟后的净下降</a></li>
+<li><a href="#_5">拟合实际使用的同步样本与区间</a></li>
+<li><a href="#_6">全部额度回读</a></li>
+</ul>
+</li>
+<li><a href="#_7">实验中的发现与限制</a><ul>
 <li><a href="#35_1">余额反复跳变，等35分钟也没有消失</a></li>
-<li><a href="#_7">看得见的回答很短，思考仍可能占主要输出</a></li>
+<li><a href="#_8">看得见的回答很短，思考仍可能占主要输出</a></li>
 <li><a href="#token">缓存可以大幅改变可用 Token 数，却不是每次续问都保证命中</a></li>
-<li><a href="#_8">结果适合估量级，不适合承诺完整窗口容量</a></li>
+<li><a href="#_9">结果适合估量级，不适合承诺完整窗口容量</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav></details>
-        <div class="article-body"><p>2026年11月25日，我们用同一个 Google AI Pro 账号，通过 Antigravity 命令行工具（CLI）测了 Neon High、Carbon Medium 和 Hydrogen Low，共24笔请求。本文关心的是：输入、缓存和输出分别怎样消耗额度，以及这些扣减能换算成多少 Token。前面同时列出Pro、Ultra 5×与Ultra 20×的参考量，后文保留Pro原始测量；Ultra沿用Pro的5倍、20倍容量假设换算，没有直接实测。</p>
-<p><strong>能找到接近固定比例的扣减片段，但账户余额并不总按这套比例变化。</strong> 三组实验结束后都继续回读约35分钟，仍出现余额来回跳变，整批净下降也与公式不符。下面的 Token 数量因此是短区间扣减换算的参考值，不是耗尽完整窗口测出的容量。</p>
-<h2 id="proultra-token">Pro／Ultra 的五小时额度，各模型能处理多少 Token</h2>
+        <div class="article-body"><p>2026年12月5日，我们在同一个已登录的 Google AI Pro 账号上复测 Neon High、Carbon Medium 和 Hydrogen Low，共21笔请求；同日再以极短提示测Sonnet 5.5 Low四笔、Opus 5.5 Low四笔，其中Opus最后一笔单独补测。加上11月25日的24笔，本文共保留54笔成功生成的计量数据。</p>
+<p><strong>当前基础扣减参考关系是 Hydrogen∶Neon∶Carbon ≈ 1∶2∶8。</strong> Neon与Hydrogen的对照样本维持原基准，Carbon在普通输入、缓存和较长输出负载中复现了此前约两倍的扣减，现约为Neon的4倍、Hydrogen的8倍。这里比较相同Token数与相同输入输出配比，不代表完成同一任务一定消耗这个倍数。</p>
+<p>Claude的小量对照显示，<strong>相同Token组成下Opus约消耗Sonnet两倍，五小时扣减约为周的两倍</strong>。写入计数缺失，仍不能独立还原完整费率，后文公开原7笔与追加1笔的全部计量和余额读数。</p>
+<p><strong>Gemini余额仍会持平、跳变和回退，Carbon固定时间验证没有全部通过。</strong> 下面的Token数量由基础边际扣减外推，是参考量；没有耗尽完整窗口，也没有确认整窗可用量稳定减半。前置表采用12月5日更新后的Gemini基准，后文分别公开本轮21笔Gemini、8笔Claude及11月25日24笔原始计量。Ultra沿用Pro的5倍、20倍容量假设，没有直接实测。</p>
+<h2 id="proultra-geminitoken">Pro／Ultra 的五小时参考量：三款Gemini能处理多少Token</h2>
 <p>统一采用：输入占总 Token 的99.5%，其中95%命中缓存；输出占总 Token 的0.5%，包含思考。以五小时满额100%全部用于单一模型估算：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>模型／思考档位</th>
@@ -168,9 +206,9 @@
 </tr>
 <tr>
 <td>Gemini 4 Carbon（Medium）</td>
-<td style="text-align: right;">41.0</td>
-<td style="text-align: right;">204.9</td>
-<td style="text-align: right;">819.6</td>
+<td style="text-align: right;">20.5</td>
+<td style="text-align: right;">102.4</td>
+<td style="text-align: right;">409.8</td>
 </tr>
 <tr>
 <td>Gemini 4 Hydrogen（Low）</td>
@@ -181,11 +219,11 @@
 </tbody>
 </table></div>
 <p>单位为<strong>百万总Token</strong>。Pro列由本账号短区间扣减换算；Ultra两列额外假设同一模型、思考档位和负载下，五小时容量分别为Pro的5倍、20倍，按未舍入值计算后取一位小数。<strong>三列都不是耗尽整窗后测得的容量；Ultra的套餐倍率也没有在本轮得到验证。</strong> 这里的倍率只用于表内三款Gemini，不自动套给Claude等其他额度池。</p>
-<p><strong>95%缓存是比较条件，不是这24笔请求的平均缓存命中率。</strong> 这里的大头是反复读取的上下文，不能理解为能生成同样多的代码。缓存更少、输出更多时，可用总量都会下降。</p>
+<p><strong>95%缓存是比较条件，不是这些实测请求的平均缓存命中率。</strong> 这里的大头是反复读取的上下文，不能理解为能生成同样多的代码。缓存更少、输出更多时，可用总量都会下降。</p>
 <p>这三个模型使用同一份 Gemini 额度，每行都假设整份额度只用该模型，不能相加。余额同时有五小时和周两道限制：五小时还有剩余，也可能先碰到周限额；周额度充足，也不能一次突破五小时限制。</p>
 <h3 id="pro">Pro周额度：另列窗口推算</h3>
 <p>下表沿用同一负载，将Pro周额度按五小时容量的4倍推算。套餐之间的倍率与周／五小时之间的倍率是两件事，不能只凭其中一个推出另一个。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
 <thead>
 <tr>
 <th>模型</th>
@@ -199,7 +237,7 @@
 </tr>
 <tr>
 <td>Carbon</td>
-<td style="text-align: right;">163.9</td>
+<td style="text-align: right;">82.0</td>
 </tr>
 <tr>
 <td>Hydrogen</td>
@@ -211,7 +249,7 @@
 <p>套餐与使用条件可结合<a href="/platforms/google-ai/" rel="noopener noreferrer">Google AI / Antigravity 平台介绍</a>查看。</p>
 <h2 id="_1">分项扣减与换算公式</h2>
 <p>这里直接用<strong>每百万 Token 占五小时额度多少个百分点</strong>表示。余额从80%降到79%，就是下降1个百分点；不是把剩余80%再乘1%。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>模型</th>
@@ -229,9 +267,9 @@
 </tr>
 <tr>
 <td>Carbon</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">100</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">200</td>
 </tr>
 <tr>
 <td>Hydrogen</td>
@@ -243,6 +281,41 @@
 </table></div>
 <p>普通输入不包含缓存命中的输入。总输出已经包含思考，不能再把思考 Token 加一次。这是本账号短区间观测得到的近似系数，<strong>不是官方公布的固定费率，也不是可花费的美元余额</strong>。</p>
 <p>三款模型的相对权重都约为普通输入∶缓存读取∶总输出 = 1∶0.05∶5。同样数量的输出约占普通输入5倍的额度，缓存读取约为普通输入的二十分之一。</p>
+<p>换成“普通输入∶输出∶缓存读取”的顺序就是<strong>1∶5∶0.05</strong>。缓存指命中的读取量；本轮没有测得额外缓存写入费率。</p>
+<h3 id="api">与当前官方API定价对照</h3>
+<p>2026年12月5日的Gemini Developer API Standard付费文本价格如下，单位为美元／百万Token。输出包含思考，仅比较三项Token价格，不含工具等额外费用。<a href="https://aistudio.google.com/docs/pricing" rel="noopener noreferrer">官方价格页</a></p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">输出（含思考）</th>
+<th style="text-align: right;">缓存读取</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hydrogen</td>
+<td style="text-align: right;">$1.50</td>
+<td style="text-align: right;">$7.50</td>
+<td style="text-align: right;">$0.075</td>
+</tr>
+<tr>
+<td>Neon</td>
+<td style="text-align: right;">$3.00</td>
+<td style="text-align: right;">$15.00</td>
+<td style="text-align: right;">$0.15</td>
+</tr>
+<tr>
+<td>Carbon</td>
+<td style="text-align: right;">$4.00</td>
+<td style="text-align: right;">$20.00</td>
+<td style="text-align: right;">$0.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>官方API三项内部比例也都是1∶5∶0.05，但跨模型的价格倍率是Hydrogen∶Neon∶Carbon = 1∶2∶约2.67；Antigravity基础扣减参考则是1∶2∶8。也就是说，Carbon的API价约为Neon的1.33倍，Antigravity扣减却约为4倍。API价格与订阅共享池的扣减倍率需要分别比较，订阅也不是可直接调用的API余额。</p>
+<h3 id="_2">参考量的计算方法</h3>
 <p>设三项系数为 A、B、C，单次请求对应的 Token 数为 I、K、O：</p>
 <pre><code class="language-text">五小时扣减（百分点）=（I × A + K × B + O × C）÷ 1,000,000
 周扣减参考值（百分点）= 五小时扣减 ÷ 4
@@ -252,17 +325,642 @@
 五小时参考总量（百万 Token）= 100 ÷ 每百万总 Token 占用
 </code></pre>
 <p>周预测采用4倍容量假设；Ultra 同周期容量按5倍、20倍估算时，扣减百分点分别除以5、20。不能据此保证任意一次即时余额都与预测一致。</p>
-<h2 id="_2">测试方法与最终采用的原始数据</h2>
-<p>测试使用已登录的个人 Pro 订阅和官方 Antigravity CLI，提示只含专门构造的文本。分别改变输入长度、重复前缀、同会话续问、可见输出和思考量，固定本组模型及思考档位。每组生成完成后才开始下一组模型；停止生成后继续读取额度约35分钟。</p>
+<h2 id="claude-sonnet-55-opus-55125">Claude Sonnet 5.5 / Opus 5.5：12月5日小量实测</h2>
+<p><strong>同Token组成对照，Opus约消耗Sonnet的两倍；五小时扣减约为周的两倍。</strong> 两款首笔均为12,710个非缓存读取输入、8,891个缓存读取、6个输出Token，Sonnet扣五小时1.303285个百分点，Opus扣2.606648，约2.00006倍。这里只比较指定Low档的Token计量，不代表完成同一任务的总用量一定翻倍。</p>
+<p>考虑Claude池较小，每款只新建一个会话，后续续聊；提示仅31～116字符，最长要求六句短文，没有填充长输入。原7笔阶段Sonnet完成4笔、Opus完成3笔，共154,429 Token，其中非缓存读取输入28,274、缓存读取125,836、输出319，思考计数均为0。达到预设Token缓冲停止线后，当时没有再发最后一笔计划中的Opus缓存续问；随后单独追加的一笔核实在下节列出。</p>
+<p>原7笔合计扣五小时约5.061781、周约2.530885个百分点，剩余约94.938219%／97.469115%。停止生成后继续回读约7分钟，两路读数保持一致，没有出现本轮Gemini实验中那种明显回退。样本量足以区分约2倍与1倍：最小一笔也约扣0.142个百分点，明显高于0.00002个百分点的数值容差。</p>
+<h3 id="claudetoken">Claude的逐笔Token与扣减</h3>
+<p><strong>非缓存读取输入可能包含新缓存创建量，不能直接视作全部普通输入。</strong> 客户端没有返回写入计数；兼容记录中的写入0不是已测得0，本轮按未知处理。输出已含思考；同会话CLI累计量先取差，再与本地逐次计数核对。</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 7">
+<thead>
+<tr>
+<th>模型／样本</th>
+<th style="text-align: right;">非缓存读输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出含思考</th>
+<th style="text-align: right;">其中思考</th>
+<th style="text-align: right;">五小时实测</th>
+<th style="text-align: right;">周实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonnet Low／C01</td>
+<td style="text-align: right;">12,710</td>
+<td style="text-align: right;">8,891</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.303285360</td>
+<td style="text-align: right;">0.651639700</td>
+</tr>
+<tr>
+<td>Sonnet Low／C02</td>
+<td style="text-align: right;">583</td>
+<td style="text-align: right;">21,317</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.141948462</td>
+<td style="text-align: right;">0.070977211</td>
+</tr>
+<tr>
+<td>Sonnet Low／C03</td>
+<td style="text-align: right;">522</td>
+<td style="text-align: right;">21,699</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.195777416</td>
+<td style="text-align: right;">0.097882748</td>
+</tr>
+<tr>
+<td>Sonnet Low／C04</td>
+<td style="text-align: right;">646</td>
+<td style="text-align: right;">22,020</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.151056051</td>
+<td style="text-align: right;">0.075531006</td>
+</tr>
+<tr>
+<td>Opus Low／C05</td>
+<td style="text-align: right;">12,710</td>
+<td style="text-align: right;">8,891</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.606648207</td>
+<td style="text-align: right;">1.303327084</td>
+</tr>
+<tr>
+<td>Opus Low／C06</td>
+<td style="text-align: right;">581</td>
+<td style="text-align: right;">21,319</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.283509493</td>
+<td style="text-align: right;">0.141757727</td>
+</tr>
+<tr>
+<td>Opus Low／C07</td>
+<td style="text-align: right;">522</td>
+<td style="text-align: right;">21,699</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.379556417</td>
+<td style="text-align: right;">0.189769268</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_3">缓存创建费用为何仍保留未知</h3>
+<p>官方API价（美元／百万Token）如下，输出包含思考。这是用于对照的API价格，不是本轮已经独立测出的Antigravity四项费率。<a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener noreferrer">Anthropic官方价格</a></p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出</th>
+<th style="text-align: right;">5分钟缓存写入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonnet 5.5</td>
+<td style="text-align: right;">$2</td>
+<td style="text-align: right;">$0.10</td>
+<td style="text-align: right;">$10</td>
+<td style="text-align: right;">$2.50</td>
+</tr>
+<tr>
+<td>Opus 5.5</td>
+<td style="text-align: right;">$4</td>
+<td style="text-align: right;">$0.20</td>
+<td style="text-align: right;">$20</td>
+<td style="text-align: right;">$5</td>
+</tr>
+</tbody>
+</table></div>
+<p>普通输入∶输出∶缓存读取的API价格比例都是1∶5∶0.05，5分钟创建价为普通输入的1.25倍。写入量缺失时，不能把总差额都解释成额度缩水，也不能将可能已含创建的输入再按完整写入价重复加算。</p>
+<p>另作条件检验：如果下一笔缓存读取完整保留上一笔前缀，那么两笔缓存读取的增长量可用作上一笔新创建量的估计；普通输入取“非缓存读输入减去这个估计量”。在此假设下，按官方5分钟创建价及原有2.5美元等值／五小时、5／周基准预测，以下五笔两窗残差均小于0.00002个百分点。</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
+<thead>
+<tr>
+<th>模型与样本</th>
+<th style="text-align: right;">条件估计新创建Token</th>
+<th style="text-align: right;">五小时条件预测</th>
+<th style="text-align: right;">五小时实测</th>
+<th style="text-align: right;">周条件预测</th>
+<th style="text-align: right;">周实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonnet／C01</td>
+<td style="text-align: right;">12,426</td>
+<td style="text-align: right;">1.303284000</td>
+<td style="text-align: right;">1.303285360</td>
+<td style="text-align: right;">0.651642000</td>
+<td style="text-align: right;">0.651639700</td>
+</tr>
+<tr>
+<td>Sonnet／C02</td>
+<td style="text-align: right;">382</td>
+<td style="text-align: right;">0.141948000</td>
+<td style="text-align: right;">0.141948462</td>
+<td style="text-align: right;">0.070974000</td>
+<td style="text-align: right;">0.070977211</td>
+</tr>
+<tr>
+<td>Sonnet／C03</td>
+<td style="text-align: right;">321</td>
+<td style="text-align: right;">0.195776000</td>
+<td style="text-align: right;">0.195777416</td>
+<td style="text-align: right;">0.097888000</td>
+<td style="text-align: right;">0.097882748</td>
+</tr>
+<tr>
+<td>Opus／C05</td>
+<td style="text-align: right;">12,428</td>
+<td style="text-align: right;">2.606648000</td>
+<td style="text-align: right;">2.606648207</td>
+<td style="text-align: right;">1.303324000</td>
+<td style="text-align: right;">1.303327084</td>
+</tr>
+<tr>
+<td>Opus／C06</td>
+<td style="text-align: right;">380</td>
+<td style="text-align: right;">0.283512000</td>
+<td style="text-align: right;">0.283509493</td>
+<td style="text-align: right;">0.141756000</td>
+<td style="text-align: right;">0.141757727</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这只是依赖前缀保留假设的相容性检验，不是服务商直接回传的写入测量。</strong> 真实TTL、写入量与完整分项费率仍未独立验证；原7笔阶段两款模型各自末笔没有下一条读取作为对照，未补造创建量。随后追加的一笔Opus读取前缀已变化，也不能用于补齐上一笔创建量。网站原有2.5／5美元等值参考暂保持，继续保留“未计额外缓存写入费用”的限制；没有耗尽窗口，也未测试Ultra、Medium或High档。</p>
+<h3 id="claude">Claude全部双入口余额读数</h3>
+<p>时间为2026年12月5日香港时间（UTC+8），四列均为剩余百分比，可横向滚动和复制；每笔返回后按0／45秒启动读取，下面保留实际返回时刻。已完成请求数不代表服务端已结算数量。两款共用Claude池，不与Gemini池相加。</p>
+<pre><code class="language-text">读数,时间,已完成Claude请求,桌面五小时百分比,桌面周百分比,CLI五小时百分比,CLI周百分比
+CQ01,21:17:43.913022,0,100,100,100,100
+CQ02,21:18:05.992882,0,100,100,100,100
+CQ03,21:18:12.328904,0,100,100,100,100
+CQ04,21:18:18.594543,0,100,100,100,100
+CQ05,21:18:32.530982,1,98.69671500,99.3483600,98.696714639663700,99.3483603000640900
+CQ06,21:19:17.305451,1,98.69671500,99.3483600,98.696714639663700,99.3483603000640900
+CQ07,21:19:24.741046,1,98.69671500,99.3483600,98.696714639663700,99.3483603000640900
+CQ08,21:19:37.846394,2,98.55476600,99.27738300,98.554766178131100,99.2773830890655500
+CQ09,21:20:23.086640,2,98.55476600,99.27738300,98.554766178131100,99.2773830890655500
+CQ10,21:20:29.597100,2,98.55476600,99.27738300,98.554766178131100,99.2773830890655500
+CQ11,21:20:43.731485,3,98.3589900,99.179500,98.3589887619018600,99.179500341415400
+CQ12,21:21:28.467418,3,98.3589900,99.179500,98.3589887619018600,99.179500341415400
+CQ13,21:21:34.944254,3,98.3589900,99.179500,98.3589887619018600,99.179500341415400
+CQ14,21:21:48.458745,4,98.2079300,99.1039700,98.2079327106475800,99.1039693355560300
+CQ15,21:22:33.211187,4,98.2079300,99.1039700,98.2079327106475800,99.1039693355560300
+CQ16,21:22:39.805767,4,98.2079300,99.1039700,98.2079327106475800,99.1039693355560300
+CQ17,21:22:45.398493,4,98.2079300,99.1039700,98.2079327106475800,99.1039693355560300
+CQ18,21:22:58.071535,5,95.60128500,97.8006400,95.6012845039367700,97.8006422519683800
+CQ19,21:23:42.515270,5,95.60128500,97.8006400,95.6012845039367700,97.8006422519683800
+CQ20,21:23:49.173297,5,95.60128500,97.8006400,95.6012845039367700,97.8006422519683800
+CQ21,21:24:01.840745,6,95.31777500,97.65888500,95.3177750110626200,97.6588845252990700
+CQ22,21:24:46.507243,6,95.31777500,97.65888500,95.3177750110626200,97.6588845252990700
+CQ23,21:24:53.149414,6,95.31777500,97.65888500,95.3177750110626200,97.6588845252990700
+CQ24,21:25:07.217909,7,94.9382200,97.46911500,94.9382185935974100,97.4691152572631800
+CQ25,21:25:52.922580,7,94.9382200,97.46911500,94.9382185935974100,97.4691152572631800
+CQ26,21:25:58.888867,7,94.9382200,97.46911500,94.9382185935974100,97.4691152572631800
+CQ27,21:28:15.081373,7,94.9382200,97.46911500,94.9382185935974100,97.4691152572631800
+CQ28,21:31:46.587470,7,94.9382200,97.46911500,94.9382185935974100,97.4691152572631800
+</code></pre>
+<p>初始满额时重置时间尚未启动，CLI为1970年占位值、桌面为空；首笔启动窗口后，五小时重置为香港时间12月6日02:18:24，周重置为12月12日21:18:24，之后未改变。最后一笔结束后约7分钟仍读到相同余额。这只是短时间回读，不保证长期最终结算。</p>
+<h3 id="opus">Opus追加一笔核实：缓存部分失效后的结果</h3>
+<p>原7笔停止后，同日香港时间22:01:45另补一笔Opus 5.5 Low核实，仍续用原Opus会话，只要求返回GREEN，没有重跑前面七笔。至此Claude共8笔（Sonnet 4、Opus 4）。这笔提示仅32字符，但模型自带上下文仍计费，共22,696 Token。</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 7">
+<thead>
+<tr>
+<th>模型／样本</th>
+<th style="text-align: right;">非缓存读输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出含思考</th>
+<th style="text-align: right;">其中思考</th>
+<th style="text-align: right;">五小时实测</th>
+<th style="text-align: right;">周实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opus Low／C08</td>
+<td style="text-align: right;">13,799</td>
+<td style="text-align: right;">8,891</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.827686071</td>
+<td style="text-align: right;">1.413846016</td>
+</tr>
+</tbody>
+</table></div>
+<p>距离上一笔约37分钟，缓存读取从上一笔21,699降为8,891 Token，说明复用原会话并不保证完整前缀仍命中；这不能反推出精确缓存TTL。读取量没有继续增长，因此不再用两笔读取之差推算上一笔写入。写入字段仍缺失，兼容记录中的0继续按未知处理。</p>
+<p><strong>这笔与现有Opus参考相容，未发现需要再把Opus扣减参考翻倍的证据。</strong> 它不是新的Sonnet／Opus直接对照，相同Token组成下约2倍的依据仍是前面的首笔配对。虽然两款现在各有4笔，但缓存命中情况不同，不能直接用两组总扣减之比判断模型倍率。</p>
+<p>为避免把未知写入当0，先作范围核对：沿用原Pro的2.5美元等值／五小时、5／周及Opus普通输入／读取／输出／5分钟创建价4／0.2／20／5美元每百万Token的假设，将新创建量允许在0至13,799之间变化。五小时预测范围为2.283768～2.835728个百分点，周为1.141884～1.417864；实测均在范围内。同一假设下若整套扣减再翻倍，五小时范围会变成4.567536～5.671456，明显高于实测。这只是指定计费假设下的核对，不能替代实际写入账单。</p>
+<p>再沿用原7笔中三条续问条件推算都得到的201个普通输入Token，将本笔其余13,598个非缓存读输入暂按新创建处理，得到下表。这个点预测是事后采用旧样本假设复算，没有用本笔扣减反求写入，也不是预先登记的独立费率验证。</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>窗口</th>
+<th style="text-align: right;">条件预测（百分点）</th>
+<th style="text-align: right;">实测（百分点）</th>
+<th style="text-align: right;">实测减预测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五小时</td>
+<td style="text-align: right;">2.827688000</td>
+<td style="text-align: right;">2.827686071</td>
+<td style="text-align: right;">-0.000001929</td>
+</tr>
+<tr>
+<td>周</td>
+<td style="text-align: right;">1.413844000</td>
+<td style="text-align: right;">1.413846016</td>
+<td style="text-align: right;">0.000002016</td>
+</tr>
+</tbody>
+</table></div>
+<p>残差均小于0.00002个百分点的数值容差。保留接口完整小数不等于这些位数都具有测量精度；缺失写入量与TTL仍是主要限制。原7笔加本次补测合计扣五小时约7.889467、周约3.944731个百分点，剩余约92.110533%／96.055269%。返回后约130秒的两入口读数仍一致，重置时间与原实验相同。</p>
+<p>以下为这次追加核实的全部余额读数，时间为12月5日香港时间；四列保留接口小数换算后的剩余百分比，已完成数仅指本次补测。</p>
+<pre><code class="language-text">读数,时间,已完成补测请求,桌面五小时百分比,桌面周百分比,CLI五小时百分比,CLI周百分比
+OQ01,22:01:18.992706,0,94.9382200,97.46911500,94.9382185935974100,97.4691152572631800
+OQ02,22:01:38.187589,0,94.9382200,97.46911500,94.9382185935974100,97.4691152572631800
+OQ03,22:01:53.451973,1,92.1105300,96.0552700,92.1105325222015400,96.0552692413330100
+OQ04,22:02:37.375456,1,92.1105300,96.0552700,92.1105325222015400,96.0552692413330100
+OQ05,22:03:55.107917,1,92.1105300,96.0552700,92.1105325222015400,96.0552692413330100
+</code></pre>
+<h2 id="125">12月5日复测与本轮原始计量</h2>
+<p>本轮新增21笔成功请求：第一批三模型检查14笔，第二批Carbon专项7笔。共316,794 Token，其中普通输入185,748、缓存读取129,200、含思考输出1,846（思考588、可见响应1,258）。以下只公开这三个目标模型的计量；原始账号、会话和调用标识均不公开。</p>
+<p>第一批沿用CLI 1.5.25，在空目录中串行发送合成提示，并逐次强刷桌面额度。第二批先登记旧式与两倍式预测，前3笔尝试标定，后2笔留作验证；每笔返回后按0、15、45秒启动双入口回读。最后缓存验证未正常对应扣减，又独立追加短答与缓存续问两笔。实际采样时刻如下，不把“45秒目标”当作准确的返回时间。</p>
+<p><strong>普通输入、缓存、较长输出都复现过两倍扣减，但固定采样主检验未全部通过。</strong> 第二批按两路固定末次读数直接拟合，出现负系数，已拒绝使用；事后枚举区间能为7笔各找到两倍吻合片段，这些区间有筛选偏向与相关性，不能充作7笔独立成功验证。全部持平、回升与入口分歧均保留在下面的读数中。</p>
+<p>第二批最小的旧式与两倍式之差为0.057515个五小时百分点，约为0.00002容差的2,876倍。保留JSON返回的完整小数并用十进制运算，足以区分两种假设；余额旧值、延迟与修正不能靠增加小数位消除。</p>
+<p>第一批末笔后空闲回读约3分20秒；第二批末笔后约4分41秒。两批都没有耗尽窗口，也没有把短时间不变认定为最终结算。第二批整批预测（五小时／周百分点）为旧式1.323599／0.33089975、两倍式2.647198／0.6617995；末次CLI净降2.5627672672／0.8650243282，桌面净降2.084420／0.796771，均不能完整对账。</p>
+<h3 id="21token">21笔请求的逐次Token计数</h3>
+<p>A为三模型检查批次，B为Carbon专项；时间均为2026年12月5日香港时间（UTC+8）。输出已含思考，思考与可见响应是其分项。所有样本的缓存写入字段为0，缓存写入价仍未知。CLI续问累计量先取差，再与本地逐次计数交叉核对。</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 7">
+<thead>
+<tr>
+<th>模型／样本</th>
+<th>开始 → 结束</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出含思考</th>
+<th style="text-align: right;">其中思考</th>
+<th style="text-align: right;">可见响应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01／Neon (High)</td>
+<td>19:24:56.712957 → 19:25:01.985786</td>
+<td style="text-align: right;">13,842</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>A02／Neon (High)</td>
+<td>19:25:09.961651 → 19:25:13.472293</td>
+<td style="text-align: right;">15,524</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>A03／Neon (High)</td>
+<td>19:25:20.731893 → 19:25:24.091347</td>
+<td style="text-align: right;">2,085</td>
+<td style="text-align: right;">13,687</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>A04／Carbon (Medium)</td>
+<td>19:25:30.224339 → 19:25:36.087414</td>
+<td style="text-align: right;">13,837</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>A05／Carbon (Medium)</td>
+<td>19:25:43.485404 → 19:25:47.696863</td>
+<td style="text-align: right;">15,511</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>A06／Carbon (Medium)</td>
+<td>19:25:55.229968 → 19:25:59.773178</td>
+<td style="text-align: right;">2,300</td>
+<td style="text-align: right;">13,462</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>A07／Neon (High)</td>
+<td>19:27:45.959301 → 19:27:49.792943</td>
+<td style="text-align: right;">13,836</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>A08／Neon (High)</td>
+<td>19:27:56.535568 → 19:28:00.614519</td>
+<td style="text-align: right;">2,296</td>
+<td style="text-align: right;">11,779</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>A09／Carbon (Medium)</td>
+<td>19:28:06.918056 → 19:28:11.041073</td>
+<td style="text-align: right;">13,833</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>A10／Carbon (Medium)</td>
+<td>19:28:17.264468 → 19:28:21.195315</td>
+<td style="text-align: right;">2,262</td>
+<td style="text-align: right;">11,784</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>A11／Carbon (Medium)</td>
+<td>19:29:25.275345 → 19:29:28.366643</td>
+<td style="text-align: right;">13,835</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>A12／Carbon (Medium)</td>
+<td>19:29:34.334033 → 19:29:46.822711</td>
+<td style="text-align: right;">2,284</td>
+<td style="text-align: right;">11,786</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>A13／Hydrogen (Low)</td>
+<td>19:32:22.712471 → 19:32:24.700344</td>
+<td style="text-align: right;">14,552</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>A14／Hydrogen (Low)</td>
+<td>19:32:32.008686 → 19:32:34.404873</td>
+<td style="text-align: right;">2,291</td>
+<td style="text-align: right;">12,503</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>B01／Carbon (Medium)</td>
+<td>20:17:35.176968 → 20:17:39.079235</td>
+<td style="text-align: right;">13,831</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>B02／Carbon (Medium)</td>
+<td>20:18:42.320302 → 20:18:45.364716</td>
+<td style="text-align: right;">2,262</td>
+<td style="text-align: right;">11,782</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>B03／Carbon (Medium)</td>
+<td>20:19:47.425813 → 20:20:29.929986</td>
+<td style="text-align: right;">2,282</td>
+<td style="text-align: right;">11,995</td>
+<td style="text-align: right;">1,112</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,112</td>
+</tr>
+<tr>
+<td>B04／Carbon (Medium)</td>
+<td>20:21:31.988678 → 20:21:36.328738</td>
+<td style="text-align: right;">20,696</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>B05／Carbon (Medium)</td>
+<td>20:22:38.711756 → 20:22:41.882667</td>
+<td style="text-align: right;">2,303</td>
+<td style="text-align: right;">18,647</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>B06／Carbon (Medium)</td>
+<td>20:25:11.633968 → 20:25:15.123527</td>
+<td style="text-align: right;">13,824</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>B07／Carbon (Medium)</td>
+<td>20:26:18.366824 → 20:26:22.007087</td>
+<td style="text-align: right;">2,262</td>
+<td style="text-align: right;">11,775</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="carbon">Carbon专项：固定时间验证的全部结果</h3>
+<p>旧式仍指11月25日的20／1／100，当前参考候选为其两倍。两列实测分别取同一入口的请求前与固定末次回读之差；单位为五小时额度百分点。负值表示余额回升。B04、B05是原定留出验证，B06、B07是后续追加；后续匹配区间不覆盖这些失败读数。</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
+<thead>
+<tr>
+<th>模型与样本</th>
+<th style="text-align: right;">五小时旧式</th>
+<th style="text-align: right;">两倍预测</th>
+<th style="text-align: right;">CLI固定实测</th>
+<th style="text-align: right;">桌面固定实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carbon B01</td>
+<td style="text-align: right;">0.277120000</td>
+<td style="text-align: right;">0.554240000</td>
+<td style="text-align: right;">1.305860281</td>
+<td style="text-align: right;">0.554240000</td>
+</tr>
+<tr>
+<td>Carbon B02</td>
+<td style="text-align: right;">0.057522000</td>
+<td style="text-align: right;">0.115044000</td>
+<td style="text-align: right;">-0.305861235</td>
+<td style="text-align: right;">0.115040000</td>
+</tr>
+<tr>
+<td>Carbon B03</td>
+<td style="text-align: right;">0.168835000</td>
+<td style="text-align: right;">0.337670000</td>
+<td style="text-align: right;">0.337666273</td>
+<td style="text-align: right;">-0.420900000</td>
+</tr>
+<tr>
+<td>Carbon B04</td>
+<td style="text-align: right;">0.418020000</td>
+<td style="text-align: right;">0.836040000</td>
+<td style="text-align: right;">0.836038589</td>
+<td style="text-align: right;">0.836040000</td>
+</tr>
+<tr>
+<td>Carbon B05</td>
+<td style="text-align: right;">0.067607000</td>
+<td style="text-align: right;">0.135214000</td>
+<td style="text-align: right;">-0.024569035</td>
+<td style="text-align: right;">0.000000000</td>
+</tr>
+<tr>
+<td>Carbon B06</td>
+<td style="text-align: right;">0.276980000</td>
+<td style="text-align: right;">0.553960000</td>
+<td style="text-align: right;">0.611704588</td>
+<td style="text-align: right;">1.000000000</td>
+</tr>
+<tr>
+<td>Carbon B07</td>
+<td style="text-align: right;">0.057515000</td>
+<td style="text-align: right;">0.115030000</td>
+<td style="text-align: right;">0.000000000</td>
+<td style="text-align: right;">0.000000000</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a">A批：全部余额读取</h3>
+<p>五小时和周两列都是剩余百分比，不是已用量；CLI单独查询与桌面强刷分开列出。完成请求数按当时已结束的A批调用计算，不代表余额接口已结算这些调用。下列逗号分隔原文可复制并横向滚动，保留完整数值用于复算；小数位多不代表服务端有相同精度。</p>
+<pre><code class="language-text">读数,时间,入口,已完成A批请求,五小时剩余百分比,周剩余百分比
+AQ01,19:24:50.632075,桌面强刷,0,56.5435400,76.37452500
+AQ02,19:24:52.197776,桌面强刷,0,56.5435400,76.37452500
+AQ03,19:25:03.969114,桌面强刷,1,55.5435400,76.37452500
+AQ04,19:25:05.330626,桌面强刷,1,55.5435400,76.37452500
+AQ05,19:25:15.170719,桌面强刷,2,55.5435400,76.37452500
+AQ06,19:25:16.695648,桌面强刷,2,55.5435400,76.37452500
+AQ07,19:25:25.367869,桌面强刷,3,55.5435400,76.37452500
+AQ08,19:25:26.407498,桌面强刷,3,55.5435400,76.37452500
+AQ09,19:25:37.867142,桌面强刷,4,55.5435400,76.37452500
+AQ10,19:25:39.274183,桌面强刷,4,55.5435400,76.37452500
+AQ11,19:25:49.206702,桌面强刷,5,54.5435400,75.37452600
+AQ12,19:25:50.604485,桌面强刷,5,54.5435400,75.37452600
+AQ13,19:26:01.076937,桌面强刷,6,54.4180200,75.34314400
+AQ14,19:26:02.465760,桌面强刷,6,54.4180200,75.34314400
+AQ15,19:26:08.622230,桌面强刷,6,54.4180200,75.34314400
+AQ16,19:26:09.619695,桌面强刷,6,54.4180200,75.34314400
+AQ17,19:26:41.173969,CLI查询,6,54.4180214405059800,75.3431439399719200
+AQ18,19:26:41.643570,桌面强刷,6,54.4180200,75.34314400
+AQ19,19:27:41.429929,桌面强刷,6,54.4180200,75.34314400
+AQ20,19:27:51.330266,桌面强刷,7,54.2782600,75.30820400
+AQ21,19:27:52.539304,桌面强刷,7,54.2782600,75.30820400
+AQ22,19:28:02.061067,桌面强刷,8,54.24831500,75.3007200
+AQ23,19:28:03.006823,桌面强刷,8,54.24831500,75.3007200
+AQ24,19:28:12.133624,桌面强刷,9,53.857700,75.677400
+AQ25,19:28:13.495252,桌面强刷,9,53.857700,75.677400
+AQ26,19:28:22.458099,桌面强刷,10,53.857700,75.677400
+AQ27,19:28:32.384262,桌面强刷,10,53.857700,75.677400
+AQ28,19:29:21.285432,桌面强刷,10,53.857700,75.677400
+AQ29,19:29:29.401864,桌面强刷,11,53.298900,75.537700
+AQ30,19:29:30.619201,桌面强刷,11,53.298900,75.537700
+AQ31,19:29:48.409329,桌面强刷,12,53.298900,75.537700
+AQ32,19:30:19.569788,桌面强刷,12,53.298900,75.537700
+AQ33,19:31:18.836055,桌面强刷,12,53.298900,75.537700
+AQ34,19:32:18.559332,桌面强刷,12,53.298900,75.537700
+AQ35,19:32:26.012621,桌面强刷,13,53.2253700,75.5193200
+AQ36,19:32:27.848220,桌面强刷,13,53.2253700,75.5193200
+AQ37,19:32:35.761435,桌面强刷,14,53.2102400,75.5155300
+AQ38,19:34:45.902820,桌面强刷,14,53.2102400,75.5155300
+AQ39,19:35:53.990919,CLI查询,14,53.2102406024932900,75.5155324935913100
+AQ40,19:35:54.473759,桌面强刷,14,53.2102400,75.5155300
+</code></pre>
+<h3 id="b">B批：全部双入口余额读取</h3>
+<p>每组先强刷桌面端，再查询CLI，返回有短时间差。四列均为剩余百分比，保持各自返回精度；不能把一条入口的开始值与另一条入口的结束值相减。已完成请求数只统计B批。</p>
+<pre><code class="language-text">读数,时间,已完成B批请求,桌面五小时百分比,桌面周百分比,CLI五小时百分比,CLI周百分比
+BQ01,20:17:01.395145,0,52.4586200,75.10329500,53.2102406024932900,75.5155324935913100
+BQ02,20:17:23.951283,0,52.4586200,75.10329500,53.2102406024932900,75.5155324935913100
+BQ03,20:17:30.735854,0,52.4586200,75.10329500,53.2102406024932900,75.5155324935913100
+BQ04,20:17:46.570612,1,51.9043800,74.9647300,52.210241556167600,75.5155324935913100
+BQ05,20:18:02.071989,1,51.9043800,74.9647300,52.210241556167600,75.5155324935913100
+BQ06,20:18:31.270277,1,51.9043800,74.9647300,51.9043803215026900,74.964731931686400
+BQ07,20:18:37.788918,1,51.9043800,74.9647300,51.9043803215026900,74.964731931686400
+BQ08,20:18:52.208276,2,51.7893400,74.9359700,51.789337396621700,74.9359726905822800
+BQ09,20:19:07.155134,2,51.7893400,74.9359700,52.210241556167600,75.5155324935913100
+BQ10,20:19:37.183183,2,51.7893400,74.9359700,52.210241556167600,75.5155324935913100
+BQ11,20:19:43.534915,2,51.7893400,74.9359700,51.789337396621700,74.9359726905822800
+BQ12,20:20:36.868489,3,52.2102400,75.5155300,51.2918889522552500,74.7859477996826200
+BQ13,20:20:51.861115,3,52.2102400,75.5155300,51.4516711235046400,74.8515605926513700
+BQ14,20:21:22.117688,3,52.2102400,75.5155300,51.4516711235046400,74.8515605926513700
+BQ15,20:21:28.094131,3,52.2102400,75.5155300,52.210241556167600,75.5155324935913100
+BQ16,20:21:42.833793,4,51.374200,75.3065300,51.4516711235046400,74.8515605926513700
+BQ17,20:21:57.573638,4,51.374200,75.3065300,51.3742029666900600,75.306528806686400
+BQ18,20:22:27.894553,4,51.374200,75.3065300,51.3742029666900600,75.306528806686400
+BQ19,20:22:34.352910,4,51.374200,75.3065300,51.2918889522552500,74.7859477996826200
+BQ20,20:22:48.603969,5,51.374200,75.3065300,51.3164579868316700,74.8177587985992400
+BQ21,20:23:02.926570,5,51.374200,75.3065300,51.3164579868316700,74.8177587985992400
+BQ22,20:23:33.657303,5,51.374200,75.3065300,51.3164579868316700,74.8177587985992400
+BQ23,20:24:40.906303,5,51.374200,75.3065300,51.3164579868316700,74.8177587985992400
+BQ24,20:25:01.788808,5,51.374200,75.3065300,51.3164579868316700,74.8177587985992400
+BQ25,20:25:07.884607,5,51.374200,75.3065300,51.3742029666900600,75.306528806686400
+BQ26,20:25:21.514636,6,50.374200,74.30652400,50.7624983787536600,74.6792674064636200
+BQ27,20:25:37.174133,6,50.374200,74.30652400,50.374197959899900,74.3065237998962400
+BQ28,20:26:06.628293,6,50.374200,74.30652400,50.7624983787536600,74.6792674064636200
+BQ29,20:26:14.068560,6,50.374200,74.30652400,50.374197959899900,74.3065237998962400
+BQ30,20:26:28.619553,7,50.374200,74.30652400,50.6474733352661100,74.650508165359500
+BQ31,20:26:44.901959,7,50.374200,74.30652400,50.6474733352661100,74.650508165359500
+BQ32,20:27:12.765371,7,50.374200,74.30652400,50.374197959899900,74.3065237998962400
+BQ33,20:29:35.471640,7,50.374200,74.30652400,50.374197959899900,74.3065237998962400
+BQ34,20:31:03.382598,7,50.374200,74.30652400,50.6474733352661100,74.650508165359500
+</code></pre>
+<p>两批所有读数的五小时重置时间均为12月5日20:37:29，周重置时间均为12月8日22:08:34；这些跳变没有伴随窗口重置。客户端新增调用数与公开的21笔逐次计数一致，期间没有观测到本机桌面端并发生成；不能据此排除其他设备或服务端历史修正。</p>
+<h2 id="1125">11月25日历史实验与原始数据</h2>
+<p>以下保留2026年11月25日的原实验，使用已登录的个人 Pro 订阅和官方 Antigravity CLI，提示只含专门构造的文本。分别改变输入长度、重复前缀、同会话续问、可见输出和思考量，固定本组模型及思考档位。每组生成完成后才开始下一组模型；停止生成后继续读取额度约35分钟。<strong>本节Carbon的历史预测仍按当时20／1／100的系数复算，不用12月5日的40／2／200重写旧结果。</strong> Neon与Hydrogen的历史系数分别为10／0.5／50和5／0.25／25。</p>
 <p>Neon 测 High、Carbon 测 Medium、Hydrogen 测 Low，<strong>没有在同一个模型上做跨思考强度对照</strong>。不同档位仍可能产生不同数量的思考 Token。</p>
 <p>请求的 Token 分项与本地逐次用量记录交叉核对；同会话续问返回累计用量时，先取增量。Neon 的额度读取使用强制刷新；Carbon、Hydrogen 每次新启动 CLI 读取 <code>/usage</code>，这个入口没有强制刷新的选项。读取方式不同，是比较这些读数时需要保留的条件。</p>
-<h3 id="_3">系数怎样得到，能验证到哪一步</h3>
+<h3 id="_4">系数怎样得到，能验证到哪一步</h3>
 <p>Neon 首笔短答用于确定尺度，其余9笔沿用同一公式作预测。其中6笔的五小时预测接近即时扣减，另3笔出现额外跳变或持平。随后按「五小时扣减大于0，且与周扣减的4倍相差小于0.00005个百分点」事后选出7个同步片段拟合，三项系数接近10、0.5、50。</p>
 <p>Carbon、Hydrogen 则先保留全部读数，再寻找五小时与周扣减约4倍的区间，尝试三项正系数，比较哪些组合能解释更多不同的 Token 组成。拟合结果分别接近20／1／100和5／0.25／25。<strong>这些区间相互重叠，筛选又用到了4倍关系，不能把它们算成独立请求或独立验证，更不能用筛选后的吻合证明整批都正确结算。</strong></p>
 <p>因此，下面保留全部24笔请求、100次成功额度读取和2次读取失败，包括负扣减、零扣减及不符合公式的样本。</p>
 <h3 id="24-token">24笔请求的 Token 与即时扣减</h3>
 <p>编号是本文的短编号。Token 三列相加为总 Token；「总输出」含思考，另在文字里列出必要的思考对照。所有请求的缓存写入字段均为0，不能据此确认缓存写入免费。</p>
-<p>两列「实测」取该请求前后额度余额的差，单位为百分点；负数表示读到的余额反而上升，并不是已经确认平台给该请求返还了额度。「预测」按上表系数计算，周预测再除以4。</p>
+<p>两列「实测」取该请求前后额度余额的差，单位为百分点；负数表示读到的余额反而上升，并不是已经确认平台给该请求返还了额度。「预测」按本节11月25日历史系数计算，周预测再除以4。</p>
 <p><strong>Neon High</strong></p>
 <div class="doc-table-wrap" tabindex="0"><table>
 <thead>
@@ -557,7 +1255,7 @@
 <p>N-03的即时扣减大于预测，N-05、N-08持平；Carbon 和 Hydrogen 也有余额回升、周与五小时不同步的情况。表内都没有按「异常」删除。</p>
 <h3 id="35">整批预测与35分钟后的净下降</h3>
 <p>以下净下降以每组最早基线到最后一次回读计算，<strong>不是逐笔即时差值相加</strong>。中间多次回读本身也在跳变；选最后一次并不代表它已是最终结算。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>模型</th>
@@ -592,7 +1290,7 @@
 </tbody>
 </table></div>
 <p>单位为百分点。Neon、Carbon 两组最后读到的净下降都大于公式合计；Hydrogen 的五小时净下降小于预测、周净下降却更大。原因尚未确定，不能把整批差额都归为本轮24笔请求的固定额外费用，也不能挑一个更吻合的读数替代其余记录。</p>
-<h3 id="_4">拟合实际使用的同步样本与区间</h3>
+<h3 id="_5">拟合实际使用的同步样本与区间</h3>
 <p>以下把区间两端对应到后面的回读编号，扣减单位为百分点。它们不是额外发出的请求，也不是独立留出的验证集。区间所含 Token 取两端之间已完成请求的增量，原始 Token 见前面的请求表。</p>
 <p><strong>Neon High</strong></p>
 <div class="doc-table-wrap" tabindex="0"><table>
@@ -868,7 +1566,7 @@
 </tbody>
 </table></div>
 <p>Carbon 的16个区间、Hydrogen 的10个区间有重复使用同一请求的情况，数量不能当成独立样本数；它们各自仍只有7笔控制请求。Neon 也只有上表对应的7笔同步请求参加拟合，另外3笔的异常和整批净变化仍是结论的一部分。</p>
-<h3 id="_5">全部额度回读</h3>
+<h3 id="_6">全部额度回读</h3>
 <p>以下保留所有成功与失败的读取时点，时间为北京时间（UTC+8），显示到秒，余额按原始小数换算为百分数并保留9位小数。请求前的预读、正式前读和请求后读取分别列出；连续重复也保留。</p>
 <p>Neon 本组五小时重置时间始终为11月25日17:11:24；Carbon、Hydrogen 两组为当日23:38:23。三组周重置时间均为12月1日10:46:26。这些是测试时读到的重置时间，不代表所有账号都有相同日程。各组内部的跳变没有伴随重置时间变化。</p>
 <p><strong>Neon High：全部额度读取</strong></p>
@@ -1627,22 +2325,22 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="_6">实验中的发现与限制</h2>
+<h2 id="_7">实验中的发现与限制</h2>
 <h3 id="35_1">余额反复跳变，等35分钟也没有消失</h3>
 <p>Neon 在停止生成后，五小时／周余额主要在97.233870%／68.748400%与97.554654%／69.078600%两组值之间切换；约10、21、27分钟读到较高的一组，之后又回到较低的一组。最后一次仍不等于公式预测的整批消耗。</p>
 <p>Carbon 在空闲期间主要切换于96.437615156%／66.424781084%和96.631258726%／66.973191500%；Hydrogen 则在96.128910780%／66.847604513%和96.238982677%／66.375118494%之间变化。Hydrogen 后一组的五小时余额更高、周余额却更低，也不能用一次统一返还解释。</p>
 <p>这些现象说明，仅等到读数连续几次不变，还不足以认定最终结算完成。实验没有查明跳变来自服务端结算、读取缓存还是其他机制，不据此另拟一套固定扣减规则。</p>
-<h3 id="_7">看得见的回答很短，思考仍可能占主要输出</h3>
+<h3 id="_8">看得见的回答很短，思考仍可能占主要输出</h3>
 <p>N-10的总输出为9556 Token，其中9550是思考，只有6个可见响应 Token。按输出权重5计算，五小时预测为0.618700个百分点，与即时读到的0.618694接近；如果只数屏幕上的回答，会严重低估这笔用量。</p>
 <p>C-06也有8089个总输出，其中8080为思考；H-06有2897个总输出，其中2888为思考。不过这两笔的即时余额都受跳变干扰，不能把每笔读数都当作思考扣费的独立验证。Neon 的同步片段将思考与可见响应分开拟合时，两者系数均接近每百万50个百分点，支持本次测量中把它们计入同一输出项。</p>
 <h3 id="token">缓存可以大幅改变可用 Token 数，却不是每次续问都保证命中</h3>
 <p>N-07有28,960个缓存读取 Token、2304个普通输入和28个总输出，五小时预测约0.038920个百分点，实际读到0.038922。按本次系数，同量缓存读取只占普通输入约5%的额度。</p>
 <p>但第一张表的95%命中率仍是人为统一条件。新开会话、上下文变化、工具调用和输出长度都可能改变实际组成；高缓存下累积出更多 Token，也不能单独证明完成了更多任务。</p>
-<h3 id="_8">结果适合估量级，不适合承诺完整窗口容量</h3>
-<p>本文只覆盖11月25日、单一 Pro 账号、三个指定型号及各自一个思考档位的24笔合成文本请求。没有耗尽完整五小时或周额度，没有直接测试 Ultra，也没有验证其他账号、其他入口和后续规则是否相同。免费档和其他未测模型不从这三款推定额度。</p>
+<h3 id="_9">结果适合估量级，不适合承诺完整窗口容量</h3>
+<p>本文覆盖11月25日的24笔与12月5日的30笔，均为单一 Pro 账号的合成文本请求，涵盖三款Gemini各自一个思考档及Sonnet／Opus 5.5 Low。没有耗尽完整五小时或周额度，没有直接测试 Ultra，也没有验证其他账号或其他思考档位是否相同。免费档和其他未测模型不从这些样本推定额度。</p>
 <p>周容量4倍的参考同时保留支持片段与不稳定反例；Ultra 的5倍、20倍则是额外外推。不同模型使用同一额度池，混用时还要把各模型的加权消耗放在一起考虑。</p>
 <p>因此，Pro与Ultra用户都可以用前表比较同条件下的模型消耗量级，但Ultra结果比Pro多一层套餐倍率假设。扩大套餐覆盖范围，不代表结算跳变已经解决，也不能将Pro观察到的缓存折扣直接称为Ultra实测结论。</p>
-<p>所有样本的缓存写入字段均为零，所以缓存写入系数未知。图片、多模态输入、工具带来的完整任务消耗也不在这次测量范围内。选模型仍要结合回答质量、重试和完成任务所需的总用量，不能只看一张高缓存 Token 表。</p></div>
+<p>历史兼容计数中的缓存写入0不等于已测得零写入；本轮Claude明确缺少写入计数，写入系数仍未独立验证。图片、多模态输入、工具带来的完整任务消耗也不在这次测量范围内。选模型仍要结合回答质量、重试和完成任务所需的总用量，不能只看一张高缓存 Token 表。</p></div>
         <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/google-ai/"><span>Google AI / Gemini / Antigravity</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>Google AI / Gemini / Antigravity 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=google-ai">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/news/20261127_gemini_models_subscriptions/">Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？<span aria-hidden="true"> →</span></a><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
       </article>
     </div>

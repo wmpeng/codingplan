@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/model_comparisons/latest/#article", "url": "https://codingplan.fyi/articles/model_comparisons/latest/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/model_comparisons/latest/"}, "headline": "2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选", "description": "对比28款主流模型的综合、编程、长程Agent、前端与知识表现，结合Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4及GLM-5.4的能力、接入与费用边界，按任务选择主力。", "inLanguage": "zh-CN", "datePublished": "2026-11-25", "dateModified": "2026-11-27", "image": "https://codingplan.fyi/articles/model_comparisons/20261125/assets/aa-intelligence.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -152,7 +152,7 @@
 <p>11 月迎来下半年最密集换代，但各家优化重心彻底分化：<strong>Fable 5.2</strong> 擅长复杂知识与超长程 Agent，最高档任务费却是 Astra 的 6.6 倍且单步代码偏弱；<strong>Gemini 4 Neon</strong> 最全能但非前端榜首；<strong>DeepSeek 1017</strong> 修代码逼近海外主力，无搜索问答却容易胡编。再按“总榜第一一把切”必然多花钱或用错场景，下文按总表、综合/代际、编程、知识、厂商与成本拆解，文末给直接落地的组合。</p>
 <h2 id="28">一、格局总览：28 款主流模型四维速查表</h2>
 <p>27 款按 <strong>AA v5.0.2</strong> 显示整数分降序排列（同分不判强弱），AA 未收录的 <strong>GLM-5.4</strong> 置末尾；4 款旧代见第二章代际表。“—”表示未收录，输入模态仅列已核实项。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 7">
 <thead>
 <tr>
 <th>模型</th>
@@ -428,7 +428,7 @@
 - <strong>Fable 5.2 约束</strong>：自适应思考不可关、禁强制工具调用（报 400）、默认 30 天数据保留（未授权不适用 Legacy ZDR）；Mythos 5.2 仅面向验证机构。</p>
 <h2 id="_1">二、旗舰对决与代际真相</h2>
 <p>AA v5.0.2 等权测知识、编程、科学与推理（<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" rel="noopener noreferrer">方法</a>），<strong>Fable 5.2</strong>（65）领跑；偏工程设计的 <strong>LiveBench 2.0</strong> 由 <strong>Gemini 4 Neon</strong>（87.4）夺冠。三强分工明确：<strong>Fable 5.2</strong> 专攻复杂知识与超长程；<strong>Neon</strong> 最全能、原生全模态且任务费 6.44 美元；<strong>GPT-6.2 Astra</strong> 最偏纯代码工程（4.00 美元），长程偏弱。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="AA Intelligence Index v5.0.2，2026年11月25日读取，27款有成绩候选模型按整数分降序" src="/articles/model_comparisons/20261125/assets/aa-intelligence.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2000" height="1919" alt="AA Intelligence Index v5.0.2，2026年11月25日读取，27款有成绩候选模型按整数分降序" src="/articles/model_comparisons/20261125/assets/aa-intelligence.png" /></figure>
 <p>图源：<a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener noreferrer">AA 模型榜</a>（v5.0.2，11/25 重绘；GLM-5.4 未收录；斜纹示无公开 API）。</p>
 <p><strong>不必死磕 <code>max</code></strong>：据 <a href="https://artificialanalysis.ai/models/comparisons" rel="noopener noreferrer">AA 对比</a>，<strong>Fable 5.2</strong> 降到默认档 <code>high</code> 仍 62 分，费用从 26.54 降至 <strong>9.08 美元</strong>（-66%）；<strong>Astra</strong> 降到 <code>xhigh</code> 同为 62 分、费降至 <strong>2.52 美元</strong>，且 Terminal-Bench 4.1 与 FrontierCode-AA 2.0 反超 <code>max</code>。</p>
 <p><strong>同版 LiveBench（11/06）代际实情</strong>：</p>
@@ -486,21 +486,21 @@
 <p>来源：<a href="https://livebench.ai/" rel="noopener noreferrer">LiveBench 2.0</a>（11/06）。Fable 5.1 切 5.2 前需测单步改代码；旧 Astra、Kimi K3 升级最稳。</p>
 <h2 id="agent">三、代码修复、长程 Agent 与前端成品</h2>
 <h3 id="bug-vs">修 Bug vs 跑长程</h3>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="LiveBench 2.0 Coding 与 Long Agentic 分项对比，22款模型按 Long Agentic 降序" src="/articles/model_comparisons/20261125/assets/livebench-coding-agentic.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2000" height="1700" alt="LiveBench 2.0 Coding 与 Long Agentic 分项对比，22款模型按 Long Agentic 降序" src="/articles/model_comparisons/20261125/assets/livebench-coding-agentic.png" /></figure>
 <p>图源：<a href="https://livebench.ai/" rel="noopener noreferrer">LiveBench 2.0</a>（11/06，11/26 核对重绘；6 款缺项）。</p>
 <p><strong>长程 80+ 仅 Fable 5.2（82.9）和 Neon（82.6）</strong>，甩开 Opus 5.5 近 10 分；<strong>Terra</strong>、<strong>DeepSeek 1017</strong> 代码强但长程暴跌，适拆细+单测验收；<strong>国产最大差距在长程</strong>，最高 <strong>Qwen4-Max</strong>（46.6）仍略逊 Haiku 5.5（47.9）。其余亮点：<strong>Browser</strong> 看 Neon（95.6）、Terra（93.1）、Astra（93.0），低价档 Qwen4（80.7）/MiniMax（80.6）突出；<strong>Data Analysis</strong> Carbon（86.5）居首，Sonnet（59.5）/Haiku（53.1）偏弱；<strong>Reasoning</strong> Argon（95.1）第一，Qwen4（92.2）平 Opus 5.5。<a href="https://deepswe.datacurve.ai/" rel="noopener noreferrer">DeepSWE</a> 停在 9/22，不搬运。</p>
 <h3 id="kingbench-4glm-54">KingBench 4：GLM-5.4 首批工程实测</h3>
 <p><a href="https://x.com/aicodeking/status/2124731584490111224" rel="noopener noreferrer">AICodeKing 11/23 的 KingBench 4 实测</a>中，<strong>GLM-5.4 Max（代号 <code>GLM X Preview</code>）得 33.2/60，排第 7/19</strong>，介于 Astra（33.6）与 Sol 6.1（33.0）之间。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="KingBench 4 个人早期工程实测：19款模型汇总成绩，含完整测试条件脚注" src="/articles/model_comparisons/20261125/assets/kingbench4-aicodeking.webp" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1200" height="984" alt="KingBench 4 个人早期工程实测：19款模型汇总成绩，含完整测试条件脚注" src="/articles/model_comparisons/20261125/assets/kingbench4-aicodeking.webp" /></figure>
 <p>图源：<a href="https://x.com/aicodeking/status/2124731584490111224" rel="noopener noreferrer">AICodeKing 原帖</a>（2026-11-23，strict-v2，6 任务满分 60，无赞助；图中 Qwen 4 Max 为 Preview）。</p>
 <p>须连同脚注读：GLM-5.4 任务 01/02 用澄清提示词重跑，<strong>同提示词总分 31.8</strong>；01/02/03/05 由 Neon 评、04/06 自评，各模型条件未完全统一。第 7 名仅对应此图，不与 AA/LB 换算，但为 GLM 套餐用户提供了实测参考。</p>
 <h3 id="claude-qwen4-max">前端网页开发：Claude 双雄领跑，Qwen4-Max 进前十</h3>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Arena WebDev Overall 27款候选模型得分与95%置信区间" src="/articles/model_comparisons/20261125/assets/arena-webdev.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2000" height="1919" alt="Arena WebDev Overall 27款候选模型得分与95%置信区间" src="/articles/model_comparisons/20261125/assets/arena-webdev.png" /></figure>
 <p>图源：<a href="https://arena.ai/leaderboard/code/webdev" rel="noopener noreferrer">Arena WebDev Overall</a>（11/23 全榜，11/26 展开 163 条人工排名重绘，不含 AutoEval；GLM-5.4 未上榜）。</p>
 <p>按 95% 置信区间分三档（分数与区间见上图）：<strong>第一档</strong> Fable 5.2 与 Opus 5.5 区间重叠，Opus 5.5 单价减半、P50 费更低（8.99 vs 11.78 美元），纯前端性价比远胜；<strong>第二档</strong> Sonnet 5.5、Carbon、Neon、Astra、Sol 与 <strong>Qwen4-Max（#9）</strong> 共处 1737–1784 宽带，Qwen4-Max 已具海外主力级前端实力，但 P50 费 4.18 美元偏高；<strong>低价原型档</strong>看 Kimi Pro、DeepSeek 1017、Hy4 与 MiMo-V2.6-Flash（P50 仅 0.05 美元）。</p>
 <h2 id="_2">四、知识可靠性与幻觉陷阱</h2>
 <p><a href="https://artificialanalysis.ai/evaluations/omniscience" rel="noopener noreferrer">AA-Omniscience v1.1</a>（3000 题）按<strong>答对加分、答错倒扣、弃答不扣</strong>计净分，负分即胡编多于答对。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="AA-Omniscience v1.1 知识准确率与知识净分对照，22款模型按知识净分降序" src="/articles/model_comparisons/20261125/assets/knowledge-reliability.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2000" height="1705" alt="AA-Omniscience v1.1 知识准确率与知识净分对照，22款模型按知识净分降序" src="/articles/model_comparisons/20261125/assets/knowledge-reliability.png" /></figure>
 <p>图源：<a href="https://artificialanalysis.ai/evaluations/omniscience" rel="noopener noreferrer">AA-Omniscience v1.1</a>（11/25 复算一致；原站“幻觉率”分母为非正确回答，上图直出全题准确率与净分）。</p>
 <ul>
 <li><strong>懂得多 ≠ 不会就闭嘴</strong>：<strong>Fable 5.2</strong> 靠 79.1% 准确率第一；<strong>Gemini 4 Neon/Carbon/Hydrogen</strong> 准确率低于 Astra/Opus，但非正确题胡猜仅 8.5%–14.4%，净分大幅反超。</li>
@@ -520,10 +520,10 @@
 </ul>
 <h2 id="_4">六、成本与真实账单边界</h2>
 <p>单价低不等于账单低，思考啰嗦会成倍放大 token。同快照 AA 任务费对比：<strong>Fable max / Astra max ≈ 6.64 倍</strong>（26.54 vs 4.00 美元），<strong>Sol max ≈ Astra 的 25.3%</strong>（1.01 美元），<strong>DeepSeek 1017 ≈ Sol 的 59.4%</strong>（0.60 美元）。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="AA v5.0.2 加权任务费用（对数轴）与综合分并列对比，26款有费用模型按费用升序" src="/articles/model_comparisons/20261125/assets/aa-cost-quality.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2000" height="1891" alt="AA v5.0.2 加权任务费用（对数轴）与综合分并列对比，26款有费用模型按费用升序" src="/articles/model_comparisons/20261125/assets/aa-cost-quality.png" /></figure>
 <p>图源：<a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener noreferrer">AA 模型榜</a>（v5.0.2，11/25 重绘；左轴对数刻度；Wonder Full 与 GLM-5.4 缺费）。</p>
 <p>官网实时 API 价目（<strong>输入 / 缓存命中 / 输出</strong>，每百万 tokens，原币种不折算，11/25–26 核对）：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>模型</th>

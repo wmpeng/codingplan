@@ -13,6 +13,27 @@ const schema = Url.sharedSchema(
   Filters.createViewPolicy({ mode: 'full', view: 'pricing' })
 );
 
+test('价格页平台与套餐混选链接往返，复数套餐参数不占用单个套餐定位参数', () => {
+  const selectionContext = { ...context, plans: [{ slug: 'plus' }, { slug: 'pro' }] };
+  const pricing = Url.sharedSchema(selectionContext, Filters.createViewPolicy({ mode: 'full', view: 'pricing' }));
+  for (const platformSlugs of [[], ['zhipu']]) {
+    const url = Url.update('https://codingplan.fyi/pricing/?plan=pro#pricingDetails', pricing, {
+      snapshot: true, platformSlugs, planSlugs: ['plus'],
+    });
+    const restored = Filters.cloneState(Url.read(pricing, url.search));
+    assert.deepEqual(restored.platformSlugs, platformSlugs);
+    assert.deepEqual(restored.planSlugs, ['plus']);
+    assert.equal(url.searchParams.get('plan'), 'pro');
+    assert.equal(url.hash, '#pricingDetails');
+  }
+  assert.deepEqual(Url.read(pricing, '?plans=missing'), {});
+  assert.deepEqual(Url.read(pricing, '?plans=plus,missing,plus').planSlugs, ['plus']);
+  assert.equal(Url.update('https://codingplan.fyi/', pricing, { planSlugs: [] }).search, '');
+  for (const view of ['plans', 'platforms']) {
+    assert.deepEqual(Url.read(Url.sharedSchema(selectionContext, Filters.createViewPolicy({ mode:'full', view })), '?plans=plus'), {});
+  }
+});
+
 test('计费类型与预算上下限往返，旧 API 链接迁移且明确新值优先', () => {
   for (const billingMode of ['all', 'subscription', 'payg']) {
     const budgetCny = { min: 0.5, max: 100.5 };

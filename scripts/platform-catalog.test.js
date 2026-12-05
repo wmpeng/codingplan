@@ -182,6 +182,19 @@ describe('buildPlatformCardHtml', () => {
     assert.ok(html.includes('>5<span class="dim-score-unit">分</span>'));
   });
 
+  it('accepts unknown dimension scores and renders them without a numeric score', () => {
+    const platform = samplePlatform();
+    platform.dimensions.models = { score: null, reason: '模型覆盖尚待评定' };
+    assert.deepEqual(validatePlatformRecords([platform], []), { ok: true, errors: [] });
+
+    const html = buildPlatformCardHtml(platform, []);
+    const models = html.match(/<li data-dim="models">([\s\S]*?)<\/li>/)[1];
+    assert.match(models, /<span class="dim-score">—<\/span>/);
+    assert.match(models, /模型覆盖尚待评定/);
+    assert.doesNotMatch(models, /dim-score-unit/);
+    assert.equal(platform.dimensions.models.score, null);
+  });
+
   it('card html uses short reason not detail', () => {
     const html = buildPlatformCardHtml(
       samplePlatform({

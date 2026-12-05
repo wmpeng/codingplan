@@ -124,21 +124,34 @@
   function platformShortcutControls(id, labels = {}, notice = '') {
     return `<div class="platform-shortcut-tools model-image-input-tools"><button type="button" class="model-image-input-select" data-platform-shortcut="mainland">${escapeHtml(labels.mainland || `全部${mainlandLabel}平台`)}</button><span class="platform-shortcut-help"><button type="button" class="model-image-input-info" data-platform-help aria-label="中国大陆可用说明" aria-expanded="false" aria-controls="${id}Help" aria-describedby="${id}Help"><span aria-hidden="true">?</span></button><span class="model-image-input-tooltip" id="${id}Help" role="tooltip" hidden>选择已确认无需境外网络、且有境内支付途径的平台；未确认的不计入。工具账号与安装可能另有要求，购买状态请另行查看。<br>已选中不符合的平台时，仅保留其中符合的；否则选择全部符合的平台。之后仍可手动增减。</span></span></div><p class="model-image-input-notice" data-platform-shortcut-notice role="status" ${notice ? '' : 'hidden'}>${escapeHtml(notice)}</p>`;
   }
-  function buildPicker({ id, label, key, summary, items, state, groups, context }) {
+  function buildPicker({
+    id,
+    label,
+    key,
+    summary,
+    items,
+    state,
+    groups,
+    context,
+    platformPlans = false,
+  }) {
     const model = key === 'modelSlugs';
     const rawSelected = valuesFor(state, key);
     const selected = rawSelected === null ? items.map((item) => item.slug) : rawSelected || [];
     const countText = pickerSummary(key, state, context);
-    const options = items
-      .map((item) => {
-        const value = String(item.slug);
-        return `<label data-filter-option data-search-text="${escapeHtml(optionLabel(item, key))}"><input type="checkbox" value="${escapeHtml(value)}" ${selected.includes(value) ? 'checked' : ''}><span>${escapeHtml(optionLabel(item, key))}</span></label>`;
-      })
-      .join('');
-    return `<details class="filter-picker" data-picker="${escapeHtml(key)}" id="${escapeHtml(id)}">
+    const options = platformPlans
+      ? root.CodingPlanPlatformPlanPicker.optionsHtml(context)
+      : items
+          .map((item) => {
+            const value = String(item.slug);
+            return `<label data-filter-option data-search-text="${escapeHtml(optionLabel(item, key))}"><input type="checkbox" value="${escapeHtml(value)}" ${selected.includes(value) ? 'checked' : ''}><span>${escapeHtml(optionLabel(item, key))}</span></label>`;
+          })
+          .join('');
+    const searchLabel = platformPlans ? '平台或套餐' : label;
+    return `<details class="filter-picker${platformPlans ? ' platform-plan-picker' : ''}" data-picker="${escapeHtml(key)}" id="${escapeHtml(id)}">
       <summary><span>${escapeHtml(label)}</span><span class="filter-picker-count filter-picker-value" ${summary}>${escapeHtml(countText)}</span>${model ? '<span class="model-match-warning" data-model-match-warning hidden>需要同时包含</span>' : ''}</summary>
       <div class="filter-picker-menu" role="group" aria-label="选择${escapeHtml(label)}">
-        <input type="search" data-picker-search placeholder="搜索${escapeHtml(label)}" aria-label="搜索${escapeHtml(label)}">
+        <input type="search" data-picker-search placeholder="搜索${escapeHtml(searchLabel)}" aria-label="搜索${escapeHtml(searchLabel)}">
         <div class="filter-picker-tools"><button type="button" data-picker-action="clear">清空</button><button type="button" data-picker-action="all">全选</button>${model ? '' : '<button type="button" data-picker-action="default" disabled>精选平台</button>'}<span class="picker-selection-count" role="status" aria-live="polite" aria-atomic="true">已选 <strong ${model ? 'data-model-selected-count' : 'data-platform-selected-count'}>${selected.length}</strong><span class="picker-count-divider"> / </span>共 ${items.length}</span></div>
         ${model ? `<div class="model-preset-options" role="group" aria-label="精选模型"><div class="model-preset-segments"><button type="button" data-model-preset="featured" data-picker-action="default" aria-label="全部精选模型" aria-pressed="false" disabled>全部精选模型</button><span class="model-preset-divider" aria-hidden="true"></span><button type="button" data-model-preset="sota-models" aria-label="${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'sota-models'))}" aria-pressed="false" disabled>${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'sota-models'))}</button><button type="button" data-model-preset="high-volume-models" aria-label="${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'high-volume-models'))}" aria-pressed="false" disabled>${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'high-volume-models'))}</button></div></div><p class="model-preset-error" data-model-preset-error hidden>精选名单暂时无法加载。<button type="button" data-retry-model-presets>重试</button></p>` : ''}
         ${model ? `<div class="model-shortcut-tools">${imageInputControls(id)}${mainlandModelControls(id)}</div><p class="model-image-input-notice" data-mainland-model-notice role="status" hidden></p>` : `${platformShortcutControls(id)}<p class="model-preset-error" data-platform-preset-error hidden>精选名单暂时无法加载。<button type="button" data-retry-model-presets>重试</button></p>`}
@@ -174,7 +187,7 @@
     return `<section class="filter-state-bar surface-panel${full ? '' : ' home-filter-panel'}${platformHub ? ' platform-hub-filters' : plansPage ? ' plan-featured-filters' : pricing ? ' pricing-featured-filters' : ''}" aria-label="统一筛选">
       ${featuredCatalog ? `<div class="platform-filter-row"><fieldset class="platform-filter-fields" data-featured-filter-fields ${platformHub ? 'data-platform-filter-fields' : plansPage ? 'data-plan-filter-fields' : 'data-pricing-filter-fields'}><legend class="sr-only">${platformHub ? '平台' : plansPage ? '套餐' : '价格与额度'}筛选条件</legend>` : ''}
       <div class="filter-state-grid">
-      ${platformHub ? '' : buildPicker({ ...pickers.platform, items: platforms, state, context })}
+      ${platformHub ? '' : buildPicker({ ...pickers.platform, label: pricing ? '平台与套餐' : pickers.platform.label, items: platforms, state, context, platformPlans: pricing })}
       ${buildPicker({ ...pickers.model, items: models, state, groups: context.modelGroups, context })}
       ${buildRangePicker('budget', state, plansPage)}${buildRangePicker('token', state, plansPage)}
       ${buildStatusPicker(purchaseTool, planStatusOnly)}
@@ -193,7 +206,9 @@
       if (element) controls.push({ element, label, read, paused: true, ...options });
     }
     for (const [kind, descriptor] of Object.entries(pickers)) {
-      const { id, label, key, summary } = descriptor;
+      const { id, key, summary } = descriptor;
+      const platformPlans = view === 'pricing' && kind === 'platform';
+      const label = platformPlans ? '平台与套餐' : descriptor.label;
       add(
         '#' + id,
         label,
@@ -208,7 +223,7 @@
                     view !== 'plans') ||
                   state()[key] != null
                 : state()[key] != null;
-          return [active, value];
+          return [active, platformPlans ? '' : value];
         },
         { picker: true }
       );

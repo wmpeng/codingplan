@@ -27,9 +27,8 @@
     }
     rows.sort(
       (a, b) =>
-        Number(b.dataset.due === 'true') - Number(a.dataset.due === 'true') ||
-        (a.dataset.effectiveDate || '9999').localeCompare(b.dataset.effectiveDate || '9999') ||
-        a.id.localeCompare(b.id)
+        (b.dataset.effectiveDate || '').localeCompare(a.dataset.effectiveDate || '') ||
+        Number(a.dataset.changeOrder) - Number(b.dataset.changeOrder)
     );
     rows.forEach((row) => list.append(row));
     if (archive) {

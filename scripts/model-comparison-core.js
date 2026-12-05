@@ -49,7 +49,7 @@
     { key: 'plan', label: '套餐', sortable: false },
     { key: 'price', label: '首月价格' },
     { key: 'model', label: '模型' },
-    { key: 'valueMultiple', label: '价值' },
+    { key: 'valueMultiple', label: '月价值' },
     { key: 'unitPriceCnyPerM', label: '综合单价' },
     { key: 'tokenConsumptionRate', label: 'token消耗率' },
     { key: 'priceIndexCnyPerM', label: '价格指数' },

@@ -135,16 +135,16 @@
       "slug": "minimax",
       "name": "MiniMax",
       "rating": 5,
-      "summary": "新M Plan包含MiniMax Code与订阅API Key；旧Token Plan保留自动续费权益。",
-      "detail": "M3.1 Flash官方固定Token配额未公开；提供社区样本和加权扣减假设推算的五小时、周及四周参考额度。",
+      "summary": "M Plan四档支持M4与M3.1 Flash；M4仅受周限额，Scale全模型无五小时限额。",
+      "detail": "Go/Explore/Build/Scale为49/119/469/1299元每月，额度相对Go为1/3/12/33；付费档含MiniMax Code及订阅API Key，跨工具与模态共享周额度。M4精确Token用量未知，Flash参考量为社区估算。",
       "dimensions": {
         "value": {
           "score": 5,
-          "reason": "基础月费较低，原Token Plan历史额度较充足；新M3.1精确额度未公开。"
+          "reason": "Go月费49元，四档按相对用量扩容；M4精确额度未知，Flash参考量为社区估算。"
         },
         "models": {
           "score": 4,
-          "reason": "M3.1 Flash精确Token额度未公开，按五小时与七天窗口选择档位。"
+          "reason": "支持M4与M3.1 Flash；M4仅周限额，Scale所有模型无五小时限额。"
         },
         "stability": {
           "score": 5,
@@ -153,7 +153,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqminimax",
       "supportsDomestic": true
     },
@@ -179,7 +179,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqopencode",
       "supportsDomestic": true
     },
@@ -258,7 +258,7 @@
       "platformStatus": "open",
       "action": "https://api.dreamfree.space/c/s/cpgoogleai",
       "supportsHarnessApi": null,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-05",
       "supportsDomestic": false
     },
     {
@@ -283,7 +283,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpcommandcode",
       "supportsDomestic": true
     },
@@ -421,8 +421,8 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "detail": "Pro/Max 云端月额度与本地免费模型相互独立。",
-      "updatedAt": "2026-11-23",
+      "detail": "Pro/Max个人订阅与Team团队订阅按月分配美元Credits；Team为early access，额度全团队共享，本地免费模型独立。",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqollama",
       "supportsDomestic": true
     },
@@ -431,7 +431,7 @@
       "name": "阿里·百炼 Token Plan",
       "rating": 4,
       "summary": "百炼Token Plan现为四档Credits订阅，与旧Coding Plan产品分开。",
-      "detail": "精确模型积分抵扣未全部公开，不能用按量API人民币价替代。",
+      "detail": "模型参考量部分按API报价估算Credits，不能视作官方已公开的实际抵扣系数。",
       "dimensions": {
         "value": {
           "score": 4,
@@ -448,7 +448,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqbailiant",
       "supportsDomestic": true
     },
@@ -562,7 +562,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqtengxunt",
       "supportsDomestic": true
     },
@@ -815,24 +815,24 @@
       "slug": "iflytek",
       "name": "讯飞·星火",
       "rating": 3,
-      "summary": "个人版分高效版与速通版；当前价格和完整模型支持范围待确认。",
+      "summary": "个人Coding Plan分高效版与速通版，当前均需加入等候名单。",
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "个人版历史月价为 199/699 元，当前价格与完整权益待确认；企业 Astron 为成员积分订阅。"
+          "reason": "高效版199元/月、538元/季；速通版999元/月、2997元/季，当前需等候购买。"
         },
         "models": {
           "score": 4,
-          "reason": "个人版当前完整模型支持范围待确认。"
+          "reason": "高效版提供GLM、Kimi、千问等模型；速通版名单较少，部分DeepSeek调用名的日期版本尚未明确。"
         },
         "stability": {
           "score": 3,
-          "reason": "高效版（199元）拥挤，速通版（699元）套餐高峰期拥挤，整体可用性一般。"
+          "reason": "当前需加入等候名单；历史使用存在高峰期拥挤，当前持续可用性仍待确认。"
         }
       },
-      "platformStatus": "open",
+      "platformStatus": "restricted",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
       "supportsDomestic": true
     },
@@ -1126,7 +1126,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-18",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqtengxunt",
       "supportsDomestic": true
     },
@@ -1268,7 +1268,7 @@
         },
         "models": {
           "score": 3,
-          "reason": "已确认型号包括 Spark-X2.5、GLM-5.2、Kimi K2.6 等，当前模型组合偏旧；DeepSeek Pro 的具体版本仍待确认。"
+          "reason": "支持Spark-X2.6、GLM-5.2、Kimi-K2.6等13款模型；旧Spark-X2.5及无日期DeepSeek Pro调用名已下线。"
         },
         "stability": {
           "score": null,
@@ -1277,7 +1277,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-05",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
       "supportsDomestic": true
     }

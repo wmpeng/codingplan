@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20260803_gpt56_price/#article", "url": "https://codingplan.fyi/articles/news/20260803_gpt56_price/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20260803_gpt56_price/"}, "headline": "GPT-5.6 Luna 降价 80%、Terra 降价 20%：选 Luna 还是 DeepSeek V4 Flash？", "description": "本次核心更新： * Luna API 标准价降 80%，输入 $0.20 / 输出 $1.20（约 ¥1.4 / ¥8.4，每百万 tokens） * Terra API 标准价降 20%，输入 $2.00 / 输出 $12.00（约 ¥14 / ¥84） * Sol 标准价不变；新增 Fast mode，最高 2.5", "inLanguage": "zh-CN", "datePublished": "2026-07-30", "dateModified": "2026-07-30", "image": "https://codingplan.fyi/articles/news/20260803_gpt56_price/assets/gpt56-price-cost-pareto.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -138,7 +138,7 @@
 <p>2026 年 7 月 30 日，OpenAI 下调了 GPT-5.6 Luna 和 Terra 的 API 价格。Luna 输入/输出降到原来的 20%，Terra 降到原来的 80%；Sol 标准价没有变动，但同日引入了 Fast mode。下文按降幅、受益场景、成本和耗时选型三部分展开。</p>
 <h2 id="_1">一、这次降了多少</h2>
 <p>降价前后对比（每百万 tokens，标准模式）：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>模型</th>
@@ -169,7 +169,7 @@
 </tbody>
 </table></div>
 <p>折算人民币（1 USD ≈ 7 CNY）：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 3">
 <thead>
 <tr>
 <th>模型</th>
@@ -211,7 +211,7 @@
 <h2 id="_3">三、怎么选模型和思考深度</h2>
 <p>下面两张图来自 Artificial Analysis，分别从成本和耗时看 GPT-5.6 Sol、Terra、Luna 在各思考深度下的分布。</p>
 <h3 id="_4">如果你更关心成本或者额度</h3>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Artificial Analysis：GPT-5.6 Sol / Terra / Luna 各思考深度 Intelligence vs. Cost per Task" src="/articles/news/20260803_gpt56_price/assets/gpt56-price-cost-pareto.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1262" height="618" alt="Artificial Analysis：GPT-5.6 Sol / Terra / Luna 各思考深度 Intelligence vs. Cost per Task" src="/articles/news/20260803_gpt56_price/assets/gpt56-price-cost-pareto.png" /></figure>
 <p class="img-source">图片来源：<a href="https://artificialanalysis.ai/?models=gpt-5-6-sol%2Cgpt-5-6-terra%2Cgpt-5-6-luna%2Cgpt-5-6-luna-high%2Cgpt-5-6-luna-xhigh%2Cgpt-5-6-luna-medium%2Cgpt-5-6-terra-high%2Cgpt-5-6-terra-xhigh%2Cgpt-5-6-terra-medium%2Cgpt-5-6-terra%2Cgpt-5-6-sol-xhigh%2Cgpt-5-6-sol-high%2Cgpt-5-6-sol-medium%2Cgpt-5-6-luna-low%2Cgpt-5-6-terra-low#intelligence-comparison-tabs" rel="noopener noreferrer">Artificial Analysis</a></p>
 <p>横轴是每任务成本，纵轴是智能水平。Sol、Terra、Luna 三档各有 low / medium / high / xhigh / max 等思考深度变体，点位从左下的 Luna-low 一直拉到右上的 Sol-max。图上有 Pareto line：线上的点，在该价位仍值得看；被线压住的点，通常有更省或更强的替代。</p>
 <p>只看「花多少钱换多少智能」，Luna 是这轮最大赢家：成本线上从 low 到 max 覆盖最完整。Terra 多数点位和 Sol 挤在一起；Sol 要到 medium 以上，才真正值得和前两档一起比。</p>
@@ -223,7 +223,7 @@
 </ul>
 <p>预算有限、想多跑任务时，别一上来就盯 Sol；先把 Luna 用满，顶不住再往 Terra 高思考深度和 Sol 高思考深度走。</p>
 <h3 id="_5">如果你更关心速度</h3>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Artificial Analysis：GPT-5.6 Sol / Terra / Luna 各思考深度 Intelligence vs. Time per Task" src="/articles/news/20260803_gpt56_price/assets/gpt56-price-time-pareto.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1267" height="587" alt="Artificial Analysis：GPT-5.6 Sol / Terra / Luna 各思考深度 Intelligence vs. Time per Task" src="/articles/news/20260803_gpt56_price/assets/gpt56-price-time-pareto.png" /></figure>
 <p class="img-source">图片来源：<a href="https://artificialanalysis.ai/?models=gpt-5-6-sol%2Cgpt-5-6-terra%2Cgpt-5-6-luna%2Cgpt-5-6-luna-high%2Cgpt-5-6-luna-xhigh%2Cgpt-5-6-luna-medium%2Cgpt-5-6-terra-high%2Cgpt-5-6-terra-xhigh%2Cgpt-5-6-terra-medium%2Cgpt-5-6-terra%2Cgpt-5-6-sol-xhigh%2Cgpt-5-6-sol-high%2Cgpt-5-6-sol-medium%2Cgpt-5-6-luna-low%2Cgpt-5-6-terra-low&amp;intelligence-comparison=intelligence-vs-time-per-task#intelligence-comparison-tabs" rel="noopener noreferrer">Artificial Analysis</a></p>
 <p>换成耗时维度：思考深度越高通常越慢。更稳的做法是用更强模型配浅思考深度，少用弱模型硬堆高思考深度。</p>
 <p>选型顺序反过来：</p>

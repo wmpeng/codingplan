@@ -679,6 +679,7 @@
       body.innerHTML = renderOpenBody(platform);
       overlay.hidden = false;
       overlay.classList.add('is-open');
+      body.scrollTop = 0;
 
       openPlatformId = platform.slug || null;
       openPlatformName = platform.name || null;

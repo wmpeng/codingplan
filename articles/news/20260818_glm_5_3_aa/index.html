@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20260818_glm_5_3_aa/#article", "url": "https://codingplan.fyi/articles/news/20260818_glm_5_3_aa/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20260818_glm_5_3_aa/"}, "headline": "GLM-5.3 在 AA 14 模型对比中综合第 5，Agentic 第 2：双榜成绩出炉", "description": "Artificial Analysis 于 8 月 18 日收录 GLM-5.3（max）评测：综合智能 60 分、在这份 14 模型对比集内第 5，Agentic 59 分第 2；第三方 DeepSWE 榜单 69%±3% 并列第一梯队；API 已开放，输入 ¥8、输出 ¥28（每百万 tokens）。", "inLanguage": "zh-CN", "datePublished": "2026-08-23", "dateModified": "2026-08-23", "image": "https://codingplan.fyi/articles/news/20260818_glm_5_3_aa/assets/deepswe-leaderboard-1.jpeg"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -135,11 +135,11 @@
 <h2 id="deepswe-693">一、先回看 DeepSWE：第三方榜 69%±3%，并列第一梯队</h2>
 <p>在上一篇 <a href="/articles/news/20260814_glm_5_3/" rel="noopener noreferrer">《GLM-5.3 发布》</a> 里已经梳理过官方跑分：提升几乎全部来自后训练，最突出的是长程软件工程任务。官方口径里，DeepSWE v1.1 从 GLM-5.2 的 46.2 提升到 66.9，Terminal Bench 3.0 从 4.6 提升到 28.3，Agents' Last Exam（CLI）从 23.8 提升到 28.5。</p>
 <p>第三方榜单 DeepSWE（<a href="https://deepswe.datacurve.ai/" rel="noopener noreferrer">deepswe.datacurve.ai</a>）用统一环境重新跑了一遍：113 个任务、覆盖 91 个仓库、5 种语言，所有模型都跑在 mini-swe-agent 上，保证执行环境一致。榜单收录 25 个模型配置，截图展示其中 18 个；下面列出与本文相关的 11 个配置。对应 v1.1，更新于 8 月 20 日：</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="DeepSWE 实时榜单：GLM-5.3 与 Kimi K3 同处 69% 第一梯队" src="/articles/news/20260818_glm_5_3_aa/assets/deepswe-leaderboard-1.jpeg" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1996" height="1429" alt="DeepSWE 实时榜单：GLM-5.3 与 Kimi K3 同处 69% 第一梯队" src="/articles/news/20260818_glm_5_3_aa/assets/deepswe-leaderboard-1.jpeg" /></figure>
 <p class="img-source">图片来源：<a href="https://deepswe.datacurve.ai/" rel="noopener noreferrer">DeepSWE 实时榜单</a></p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="DeepSWE 榜单明细：GLM-5.3 69%±3%、平均成本约 ¥28（$3.99）" src="/articles/news/20260818_glm_5_3_aa/assets/deepswe-leaderboard-2.jpeg" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1927" height="1648" alt="DeepSWE 榜单明细：GLM-5.3 69%±3%、平均成本约 ¥28（$3.99）" src="/articles/news/20260818_glm_5_3_aa/assets/deepswe-leaderboard-2.jpeg" /></figure>
 <p class="img-source">图片来源：<a href="https://deepswe.datacurve.ai/" rel="noopener noreferrer">DeepSWE 实时榜单</a></p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
 <thead>
 <tr>
 <th>模型</th>
@@ -198,7 +198,7 @@
 <p>DeepSWE 这类基准考的不是「生成一段代码」，而是持续定位问题、修改、运行、再验证的完整闭环。长任务里，前面几十步都做对、最后一步改错，整条轨迹就会失败；GLM-5.3 的后训练路线正是围绕这类长程执行稳定性加码。AA 的 Agentic Index 测的是同一方向：工具使用、规划与复杂任务执行。66.9、69%±3% 与 59 分属不同基准、不同评分体系，不能直接比较数值。</p>
 <h2 id="60-5">二、综合智能榜：整数分 60，在这份对比集内第 5</h2>
 <p>AA 的 Intelligence Index v4.1.1 由 9 项评测加权得出，覆盖编程、数学、科学、长上下文等能力，包括 GDPval-AA v2、τ³-Banking、Terminal-Bench v2.1、SciCode、Humanity's Last Exam、GPQA Diamond 等。8 月 22 日截图的 14 个模型里，GLM-5.3 显示为 60 分：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
 <thead>
 <tr>
 <th>模型</th>
@@ -264,13 +264,13 @@
 </tr>
 </tbody>
 </table></div>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Artificial Analysis Intelligence Index v4.1.1：GLM-5.3 显示 60 分，14 模型对比集内第 5" src="/articles/news/20260818_glm_5_3_aa/assets/aa-intelligence-index.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="4640" height="1952" alt="Artificial Analysis Intelligence Index v4.1.1：GLM-5.3 显示 60 分，14 模型对比集内第 5" src="/articles/news/20260818_glm_5_3_aa/assets/aa-intelligence-index.png" /></figure>
 <p class="img-source">图片来源：<a href="https://artificialanalysis.ai/?models=muse-spark-1-2%2Cminimax-m3%2Cgpt-5-6-luna%2Cdeepseek-v4-pro%2Cqwen3-8-2-4t-a95b%2Cqwen3-8-27b%2Cgemini-3-7-flash%2Cclaude-opus-5%2Cgpt-5-6-terra%2Cgrok-4-6%2Cglm-5-3%2Cgpt-5-6-sol%2Ckimi-k3%2Cdeepseek-v4-flash#intelligence-tabs" rel="noopener noreferrer">Artificial Analysis · Intelligence Index</a></p>
 <p>Kimi K3 与 GLM-5.3 同为 60 分，Kimi K3 第 4、GLM-5.3 第 5。再往上是 Grok 4.6 和 GPT-5.6 Sol（均显示 61）、Claude Opus 5（63）。往下看，Qwen3.8 2.4T A95B 为 58，DeepSeek V4 Pro 0813 为 53。</p>
 <p>在这份对比集内，国产模型里 GLM-5.3 紧贴 Kimi K3，明显高于 Qwen3.8 2.4T A95B 和 DeepSeek V4 Pro；整体落后于 Claude Opus 5、GPT-5.6 Sol、Grok 4.6 三款第一梯队。</p>
 <h2 id="agentic-index-59-2">三、Agentic Index：整数分 59，在这份对比集内第 2</h2>
 <p>Agentic Index 把工具使用、规划、自主执行和复杂工作任务相关的评测（GDPval-AA v2、τ³-Banking 等）加权成单一分数，和综合智能榜不是同一把尺子。GLM-5.3 显示 59 分：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
 <thead>
 <tr>
 <th>模型</th>
@@ -336,7 +336,7 @@
 </tr>
 </tbody>
 </table></div>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Artificial Analysis Agentic Index：GLM-5.3 显示 59 分，14 模型对比集内第 2" src="/articles/news/20260818_glm_5_3_aa/assets/aa-agentic-index.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="4640" height="1888" alt="Artificial Analysis Agentic Index：GLM-5.3 显示 59 分，14 模型对比集内第 2" src="/articles/news/20260818_glm_5_3_aa/assets/aa-agentic-index.png" /></figure>
 <p class="img-source">图片来源：<a href="https://artificialanalysis.ai/?models=muse-spark-1-2%2Cminimax-m3%2Cgpt-5-6-luna%2Cdeepseek-v4-pro%2Cqwen3-8-2-4t-a95b%2Cqwen3-8-27b%2Cgemini-3-7-flash%2Cclaude-opus-5%2Cgpt-5-6-terra%2Cgrok-4-6%2Cglm-5-3%2Cgpt-5-6-sol%2Ckimi-k3%2Cdeepseek-v4-flash&amp;intelligence=agentic-index#intelligence-tabs" rel="noopener noreferrer">Artificial Analysis · Agentic Index</a></p>
 <p>Claude Opus 5、GLM-5.3、Grok 4.6 都显示 59 分，Claude Opus 5 第 1、GLM-5.3 第 2、Grok 4.6 第 3。GLM-5.3 明显高于 Kimi K3（54）和 DeepSeek V4 Pro 0813（50）；其中 Kimi K3 在 Agentic 榜上的位置比综合榜更靠后。这类任务通常要求模型自己读仓库、跑命令、看报错再修正，评估方式与 Coding Agent 的实际使用更接近。</p>
 <p>这与 DeepSWE 的提升方向一致：长程执行和 agentic 能力是 GLM-5.3 相对最突出的部分。对依赖工具调用、终端操作和长任务自动化的场景，这个位置比综合榜更有参考价值。Agentic 59 分不表示比综合 60 分差，两套指数考察范围不同，不能直接比大小。</p>

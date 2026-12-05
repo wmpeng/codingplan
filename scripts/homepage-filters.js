@@ -45,7 +45,7 @@
       root.CodingPlanDisplaySettings?.getTokenUnit() || 'yi'
     );
     const defaults = Filters.cloneControlState(state);
-    let budgetControl;
+    let budgetControl, platformPlanPicker;
     const urlSchema = Url.sharedSchema(context, policy);
     let resetUrl = false;
     let featuredOnly = false;
@@ -61,21 +61,30 @@
       platformShortcutNotice = '';
     const platformCandidates = () =>
       platforms.filter(Filters.isMainlandPlatform).map((platform) => platform.slug);
+    const selectedPlatforms = () =>
+      state.platformSlugs === null
+        ? platforms.map((platform) => platform.slug)
+        : [
+            ...new Set([
+              ...state.platformSlugs,
+              ...state.planSlugs
+                .map((slug) => context.planBySlug.get(slug)?.platformSlug)
+                .filter(Boolean),
+            ]),
+          ];
     function platformShortcutAction(kind) {
       const eligible = platformCandidates(kind);
-      const selected =
-        state.platformSlugs === null
-          ? platforms.map((platform) => platform.slug)
-          : state.platformSlugs;
+      const selected = selectedPlatforms();
       const retain = selected.some((slug) => !eligible.includes(slug));
       return {
         label: `${retain ? '仅保留' : '全部'}${platformShortcutKinds[kind].label}平台`,
         slugs: retain ? selected.filter((slug) => eligible.includes(slug)) : eligible,
+        retain,
       };
     }
     function selectPlatformShortcut(kind, source = 'manual') {
       if (!Object.hasOwn(platformShortcutKinds, kind)) return false;
-      const { slugs } = platformShortcutAction(kind);
+      const { slugs, retain } = platformShortcutAction(kind);
       if (!slugs.length) {
         platformShortcutNotice = platformCandidates(kind).length
           ? '当前勾选没有符合项，已保留原选择。'
@@ -84,7 +93,15 @@
         render();
         return false;
       }
-      state.platformSlugs = slugs;
+      if (pricing && retain) {
+        state.platformSlugs = (state.platformSlugs || []).filter((slug) => slugs.includes(slug));
+        state.planSlugs = state.planSlugs.filter((slug) =>
+          slugs.includes(context.planBySlug.get(slug)?.platformSlug)
+        );
+      } else {
+        state.platformSlugs = slugs;
+        state.planSlugs = [];
+      }
       publish(source);
       return true;
     }
@@ -176,7 +193,10 @@
       const featured = key === 'modelSlugs' ? presetSlugs('featured') : featuredPlatforms();
       const positions = new Map(items.map((item, index) => [item.slug, index]));
       const featuredPositions = new Map(featured.map((slug, index) => [slug, index]));
-      const selected = state[key],
+      const selected =
+          pricing && key === 'platformSlugs' && state.platformSlugs !== null
+            ? selectedPlatforms()
+            : state[key],
         selectedPositions = new Map(
           (selected?.length < items.length ? selected : []).map((slug, index) => [slug, index])
         );
@@ -218,9 +238,11 @@
     const model = params.get('model');
     const validPlatform = platforms.some((x) => x.slug === platform);
     const validModel = models.some((x) => x.slug === model);
+    const saved = Url.read(urlSchema);
     const explicitSelection =
       validPlatform ||
       validModel ||
+      (pricing && saved.planSlugs?.length > 0) ||
       (pricing &&
         (context.planBySlug.has(params.get('plan')) ||
           context.planModels.some((row) => row.slug === params.get('relation'))));
@@ -231,7 +253,6 @@
       initialPresetPending = false;
       return true;
     }
-    const saved = Url.read(urlSchema);
     if (saved.snapshot) {
       initialPresetPending = false;
       const {
@@ -256,6 +277,10 @@
       else applyInitialPreset();
       if (validPlatform && !platformHub) state.platformSlugs = [platform];
       if (validModel) state.modelSlugs = [model];
+      if (pricing && saved.planSlugs?.length) {
+        state.planSlugs = saved.planSlugs;
+        state.platformSlugs = validPlatform ? [platform] : [];
+      }
       if (!plansPage && saved.billingMode) state.billingMode = saved.billingMode;
     }
     host.innerHTML = Controls.render({ policy, state, context });
@@ -285,6 +310,8 @@
         budgetControl?.resetDraft();
         if (Object.hasOwn(patch, 'apiOnly') && !Object.hasOwn(patch, 'billingMode'))
           patch = { ...patch, billingMode: patch.apiOnly ? 'payg' : 'all' };
+        if (Object.hasOwn(patch, 'platformSlugs') && !Object.hasOwn(patch, 'planSlugs'))
+          patch = { ...patch, planSlugs: [] };
         state = Filters.cloneControlState({ ...state, ...patch });
         if (!state.modelSlugs || state.modelSlugs.length < 2) state.modelMatch = 'any';
         if (Object.hasOwn(patch, 'modelSlugs')) resetModelList();
@@ -302,6 +329,15 @@
       subscriptionOnly: plansPage,
     });
     host.filterController = controller;
+    if (pricing)
+      platformPlanPicker = root.CodingPlanPlatformPlanPicker.mount(
+        host.querySelector('[data-picker="platformSlugs"]'),
+        {
+          context,
+          getState: () => state,
+          onChange: (patch) => controller.setState(patch),
+        }
+      );
     if (!full) root.CodingPlanHomeFilters = controller;
     const positionStatusPanel = () => Popovers.positionStatusPanel(host);
     const positionSelectionPanels = () => Popovers.positionSelectionPanels(host);
@@ -464,6 +500,7 @@
       host
         .querySelector('[data-range-clear="token"]')
         ?.setAttribute('aria-pressed', String(!state.monthlyTokenRange));
+      platformPlanPicker?.sync();
       positionSelectionPanels();
     }
     function publish(source = 'manual', persist = false) {
@@ -647,12 +684,14 @@
           const slugs = featuredPlatforms();
           if (!slugs.length) return;
           state.platformSlugs = slugs;
+          state.planSlugs = [];
           publish();
           return;
         }
         if (key === 'modelSlugs') {
           state.modelMatch = 'any';
         }
+        if (key === 'platformSlugs') state.planSlugs = [];
         state[key] =
           el.dataset.pickerAction === 'clear'
             ? []
@@ -709,6 +748,7 @@
     });
     function selectAllIfCleared(key) {
       if (!Array.isArray(state[key]) || state[key].length) return;
+      if (key === 'platformSlugs' && state.planSlugs.length) return;
       state[key] = null;
       // Only normalize the checklist; keep display state and persist the selection.
       publish('display', true);

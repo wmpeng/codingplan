@@ -11,6 +11,7 @@
 
   const DEFAULTS = Object.freeze({
     platformSlugs: null,
+    planSlugs: [],
     modelSlugs: null,
     modelMatch: 'any',
     budgetCny: null,
@@ -84,17 +85,23 @@
           }
         : DEFAULTS;
     const platformStatusMax = normalizeStatus(input.platformStatusMax);
+    const planSlugs = arrayOrNull(input.planSlugs) || [];
+    const platformSelection =
+      input.platformSlugs === undefined ? base.platformSlugs : input.platformSlugs;
     return {
-      platformSlugs: entitySelection(
-        input.platformSlugs === undefined ? base.platformSlugs : input.platformSlugs
-      ),
+      platformSlugs: planSlugs.length
+        ? arrayOrNull(platformSelection)
+        : entitySelection(platformSelection),
+      planSlugs,
       // Empty model picks mean unrestricted, while preserving the cleared checklist.
       modelSlugs: arrayOrNull(input.modelSlugs === undefined ? base.modelSlugs : input.modelSlugs),
       modelMatch: input.modelMatch === 'all' ? 'all' : 'any',
       // Migrate old saved inputs at the boundary; all consumers use one billing choice.
       billingMode: ['all', 'subscription', 'payg'].includes(input.billingMode)
         ? input.billingMode
-        : input.apiOnly === true ? 'payg' : 'all',
+        : input.apiOnly === true
+          ? 'payg'
+          : 'all',
       harnessApiRequired: input.harnessApiRequired === true,
       usageEntry: ['codex', 'claude-code', 'third-party', 'program'].includes(input.usageEntry)
         ? input.usageEntry
@@ -135,7 +142,7 @@
   }
 
   // Controls distinguish a cleared checklist from select-all. Published business
-  // state keeps its existing normalization: either platform selection is unrestricted.
+  // state treats a cleared platform list as unrestricted unless individual plans remain.
   function cloneControlState(state) {
     const copy = normalizeState(state);
     if (Array.isArray(state?.platformSlugs) && !state.platformSlugs.length) copy.platformSlugs = [];
@@ -170,6 +177,7 @@
     const purchaseTool = full;
     function constrain(state) {
       state.planStatusOnly = planStatusOnly;
+      if (!pricing) state.planSlugs = [];
       if (planStatusOnly) {
         state.platformStatusMax = 'delisted';
         state.excludedPlatformStatuses = [];
@@ -379,7 +387,7 @@
     return (plans || []).filter((plan) => {
       if (current.billingMode !== 'all' && plan.billingMode !== current.billingMode) return false;
       if (!planStatusMatches(plan, current)) return false;
-      if (!selectedMatch(plan.platformSlug, current.platformSlugs)) return false;
+      if (!planSelectionMatches(plan, current)) return false;
       if (
         !modelMatch(plan.supportedModels || plan.modelSlugs, current.modelSlugs, current.modelMatch)
       )
@@ -473,6 +481,15 @@
     return harness;
   }
 
+  // Whole platforms and individual plans form one selection, then other conditions apply.
+  function planSelectionMatches(plan, state) {
+    return (
+      state.platformSlugs === null ||
+      state.platformSlugs.includes(plan.platformSlug) ||
+      state.planSlugs.includes(plan.slug)
+    );
+  }
+
   function matchingOffers(context, state, options) {
     const s = normalizeState(state),
       opts = options || {};
@@ -481,7 +498,7 @@
       const platform = context.platformBySlug.get(plan.platformSlug);
       if (!platform) continue;
       if (!planStatusMatches(plan, s)) continue;
-      if (!selectedMatch(platform.slug, s.platformSlugs)) continue;
+      if (!planSelectionMatches(plan, s)) continue;
       if (!s.planStatusOnly && !platformStatusMatches(platform, s)) continue;
       if (s.mainlandRequired && !isMainlandPlatform(platform)) continue;
       const supportsHarnessApi = EntityData.resolveHarnessApi(platform, plan);

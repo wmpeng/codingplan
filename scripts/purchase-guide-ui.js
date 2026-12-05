@@ -41,7 +41,7 @@
     entry: '你准备从哪里使用？',
     models: '倾向于什么模型？',
     access: '境内使用要求',
-    budget: '每个月最多打算花多少？',
+    budget: '月预算是多少？',
     usage: '你每个月大概用多少？',
     priority: '你希望怎么排序？',
   };
@@ -167,11 +167,11 @@
       return (
         buttons('budgetMode', [
           ['free', '先看免费方案'],
-          ['limit', '每月预算上限'],
+          ['limit', '月预算上限'],
           ['any', '不确定'],
         ]) +
         (answers.budgetMode === 'limit'
-          ? number('budget', '每月不超过', answers.budget, '元') +
+          ? number('budget', '预算不超过', answers.budget, '元') +
             `<div class="guide-options">${[50, 100, 200, 500].map((value) => `<button type="button" data-budget="${value}">${value} 元</button>`).join('')}${cost !== null ? `<button type="button" data-budget="${cost}">按原套餐${period}：${N.monthlyFee(cost, '¥')}</button>` : ''}</div><p class="guide-note">订阅按${period}费用判断；按量 API 按月用量估算。</p>`
           : '')
       );
@@ -253,7 +253,7 @@
     if (step === 'models' && answers.modelKind === 'family' && !answers.family)
       return '请选择模型系列。';
     if (step === 'budget' && answers.budgetMode === 'limit' && answers.budget == null)
-      return '请填写每月预算上限。';
+      return '请填写月预算上限。';
     if (step === 'usage' && answers.usageMode === 'known' && answers.tokens == null)
       return '请填写月用量，或选择暂时不确定。';
     return '';

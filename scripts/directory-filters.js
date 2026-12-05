@@ -410,7 +410,7 @@
       entries.forEach((entry) => {
         const [active, value] = entry.spec.read(entry.control);
         entry.el.dataset.active = String(!!active);
-        const title = entry.label + '：' + value;
+        const title = value ? entry.label + '：' + value : entry.label;
         entry.trigger.title = title;
         entry.trigger.setAttribute('aria-label', title);
         if (!entry.isPicker)

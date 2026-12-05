@@ -317,51 +317,59 @@ body .platform-card:focus-visible .platform-card-hint {
 .platform-detail-dialog {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
   width: min(100%, 720px);
   max-width: calc(100vw - 32px);
   max-height: 85vh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   box-sizing: border-box;
   background: var(--bg-secondary, #fffbf5);
   border: 1px solid rgba(23, 32, 51, 0.12);
   border-radius: var(--radius-xl, 20px);
   box-shadow: 0 28px 64px rgba(23, 32, 51, 0.22);
-  padding: 28px 28px 24px;
   outline: none;
   transform: translateY(8px) scale(0.985);
   transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#platformDetailBody {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 28px;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(23, 32, 51, 0.28) transparent;
 }
 
-.platform-detail-dialog::-webkit-scrollbar {
+#platformDetailBody::-webkit-scrollbar {
   width: 8px;
 }
 
-.platform-detail-dialog::-webkit-scrollbar-track {
+#platformDetailBody::-webkit-scrollbar-track {
   background: transparent;
   margin: 14px 0;
 }
 
-.platform-detail-dialog::-webkit-scrollbar-thumb {
+#platformDetailBody::-webkit-scrollbar-thumb {
   background-color: rgba(23, 32, 51, 0.22);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
-.platform-detail-dialog::-webkit-scrollbar-thumb:hover {
+#platformDetailBody::-webkit-scrollbar-thumb:hover {
   background-color: rgba(23, 32, 51, 0.38);
 }
 
-.platform-detail-dialog::-webkit-scrollbar-button {
+#platformDetailBody::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
 
-.platform-detail-dialog::-webkit-scrollbar-corner {
+#platformDetailBody::-webkit-scrollbar-corner {
   background: transparent;
 }
 
@@ -371,6 +379,7 @@ body .platform-card:focus-visible .platform-card-hint {
 
 .platform-detail-dialog .platform-detail-close {
   position: absolute;
+  z-index: 2;
   top: 14px;
   right: 14px;
 }
@@ -888,6 +897,8 @@ body .platform-card:focus-visible .platform-card-hint {
   .platform-detail-dialog {
     width: calc(100vw - 24px);
     max-height: calc(100dvh - 24px);
+  }
+  #platformDetailBody {
     padding: 20px;
   }
   .platform-detail-dim-grid {
@@ -930,8 +941,6 @@ body .platform-card:focus-visible .platform-card-hint {
 .platform-detail-dialog {
   background: #fff;
   border-radius: 12px;
-  padding: 28px;
-  overscroll-behavior: contain;
 }
 .platform-detail-title {
   font-weight: 650;
@@ -957,9 +966,6 @@ body .platform-card:focus-visible .platform-card-hint {
   line-height: 1.8;
 }
 @media (max-width: 480px) {
-  .platform-detail-dialog {
-    padding: 20px;
-  }
   .platform-card > header {
     align-items: flex-start;
   }

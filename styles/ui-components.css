@@ -287,6 +287,18 @@ body .ui-icon-button svg {
   height: 16px;
   pointer-events: none;
 }
+/* Keep empty messages within the scroll viewport, rather than the full table width. */
+body td.table-empty-cell {
+  padding: 0;
+}
+.table-empty-message {
+  position: sticky;
+  left: 0;
+  width: var(--table-viewport-width, 100%);
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+}
 /* Table names open the platform; the separate small corners open its details. */
 :is(#plansPage, #pricingPage) {
   --table-platform-width: 200px;

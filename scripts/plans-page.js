@@ -127,7 +127,7 @@
                 quotaContent,
                 showAllColumns: host.classList.contains('show-all-columns'),
               })
-            : `<tr><td data-plan-empty colspan="${host.classList.contains('show-all-columns') ? 15 : 8}"><div class="tool-empty">${featuredOnly ? '暂无符合精选范围的套餐，可关闭“显示精选”查看其他套餐。' : '没有匹配套餐，试着清空搜索或减少筛选条件。'}</div></td></tr>`;
+            : `<tr><td class="table-empty-cell" data-plan-empty colspan="${host.classList.contains('show-all-columns') ? 15 : 8}"><div class="tool-empty table-empty-message">${featuredOnly ? '暂无符合精选范围的套餐，可关闭“显示精选”查看其他套餐。' : '没有匹配套餐，试着清空搜索或减少筛选条件。'}</div></td></tr>`;
           root.StaticContent?.ready(host);
           UI.syncNotePreviews(host);
           modelRows.refresh();

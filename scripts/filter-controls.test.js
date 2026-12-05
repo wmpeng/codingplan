@@ -14,6 +14,7 @@ function loadControls(document = { querySelector: () => null }) {
     document,
     PurchaseGuide: require('./purchase-guide.js'),
   });
+  vm.runInContext(fs.readFileSync(require.resolve('./platform-plan-picker'), 'utf8'), sandbox);
   vm.runInContext(fs.readFileSync(require.resolve('./filter-controls'), 'utf8'), sandbox);
   return sandbox.CodingPlanFilterControls;
 }
@@ -147,7 +148,7 @@ test('目录摘要沿用控件身份、顺序和实时状态，空名单与不�
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.label),
-    ['平台', '模型', '月价格', '月 Token 数', '状态']
+    ['平台与套餐', '模型', '月价格', '月 Token 数', '状态']
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.read(spec.element)[0]),

@@ -29,10 +29,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/#article", "url": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/"}, "headline": "字节方舟 Coding Plan 额度实测：各模型扣量与 Lite／Pro 用量换算", "description": "基于Lite的13个模型入口、52次请求，列出方舟Coding Plan的Lite／Pro五小时、周、月参考用量；Pro按Lite的5倍推算。公开分项扣量和逐笔数据，保留缓存未知与未逐档复测的限制。", "inLanguage": "zh-CN", "datePublished": "2026-12-04", "dateModified": "2026-12-04"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -147,7 +147,7 @@
 <p>上面的数量对应Lite。按<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh" rel="noopener noreferrer">官方套餐说明</a>，Pro为Lite的5倍用量；下面同时列出两档参考量，方便按自己的套餐查看。<strong>Lite基于本次实测折算，Pro按5倍推算，没有逐项复测Pro。</strong></p>
 <h2 id="litepro-token">Lite／Pro各模型能用多少 Token</h2>
 <p>下表单位为<strong>百万总 Token</strong>，包含普通输入、缓存读取和输出，不是能生成的代码量。主实验每次约7K—10K输入，短输入长输出轮约1.6K总 Token；表格采用与实测接近的简洁倍率折算，没有把整个额度池实际耗尽。Pro的五小时、周、月分别按Lite对应窗口的5倍换算，使用未舍入值计算后再取两位小数。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 7">
 <thead>
 <tr>
 <th>模型／入口</th>
@@ -285,7 +285,7 @@
 <h2 id="_1">普通输入、缓存与输出怎样扣量</h2>
 <p>为方便比较，下面把DeepSeek V4 Flash的扣量定为1。<strong>倍率越大，相同 Token 占用的额度越多。</strong> 这是本账户实验反推的相对扣量，不是官方AFP积分，也不是普通方舟按量API单价。</p>
 <p>输出列包含原生输出字段中已经计入的思考 Token。本次把“输出与思考同价”作为拟合前提，没有再拆成第四项独立测量；也没有把思考重复加到总输出上。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>模型／入口</th>
@@ -882,7 +882,7 @@ Pro同一窗口参考量 ≈ Lite同一窗口未舍入参考量 × 5
 <p>这与普通按量API“缓存价更便宜”的经验要分开看。也不能反过来推断“既然同价，平台一定没有做缓存”：缓存计数字段为0，仅说明这次没有报告命中，不能揭示全部底层实现。</p>
 <h3 id="_8">有些模型与此前参考用量差得不少</h3>
 <p>此前不少参考量是用DeepSeek基准，参照Agent Plan的模型系数换算。这次实测发现7个入口存在差异。下表仍是Lite每月参考总量，单位为百万Token；“变化”表示与原估算相比能处理的总量差异。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>模型／入口</th>

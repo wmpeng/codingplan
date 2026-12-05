@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/model_comparisons/20260513/#article", "url": "https://codingplan.fyi/articles/model_comparisons/20260513/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/model_comparisons/20260513/"}, "headline": "国产大模型核心能力评测：智谱、DeepSeek、MiniMax、Kimi、千问 Qwen、小米 MiMo", "description": "基于独立评测机构Artificial Analysis发布的最新AI模型基准测试结果，本文围绕Agentic智能指数与Coding Agent指数两大核心维度展开横向对比。这两项指标与日常代码开发需求和OpenClaw、Harness等通用Agent场景高度契合： * Agentic能力直接决定模型自主规划复杂任务、调", "inLanguage": "zh-CN", "datePublished": "2026-05-14", "dateModified": "2026-05-14", "image": "https://codingplan.fyi/articles/model_comparisons/20260513/assets/agentic-index.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -146,14 +146,14 @@
 <p>从测试数据来看，国产头部大模型已全面跻身全球第一梯队，与OpenAI、Anthropic等海外厂商的顶尖产品差距显著缩小，且在性价比、国内生态适配性方面具备独特优势。</p>
 <h2 id="_1">一、整体格局：国产第一梯队全面对标海外顶尖水平</h2>
 <h3 id="1-agenticagent">1. Agentic智能指数（通用Agent核心指标）</h3>
-<p><img loading="lazy" decoding="async" alt="Artificial Analysis Agentic Index：GDPval-AA 与 τ²-Bench Telecom 等综合表现（分数越高越好）。" src="/articles/model_comparisons/20260513/assets/agentic-index.png" />
+<p><img loading="lazy" decoding="async" width="1024" height="380" alt="Artificial Analysis Agentic Index：GDPval-AA 与 τ²-Bench Telecom 等综合表现（分数越高越好）。" src="/articles/model_comparisons/20260513/assets/agentic-index.png" />
 <a href="https://artificialanalysis.ai/?intelligence=agentic-index&amp;models=gpt-5-5%2Cgpt-5-5-pro%2Cmuse-spark%2Cgemini-3-1-pro-preview%2Cgemini-3-flash-reasoning%2Cclaude-opus-4-7%2Cclaude-sonnet-4-6-adaptive%2Cdeepseek-v4-flash%2Cdeepseek-v4-pro%2Cgrok-4-3%2Cminimax-m2-7%2Ckimi-k2-6%2Cmimo-v2-5-pro%2Cglm-5-1%2Cqwen3-6-max%2Cqwen3-6-plus%2Cgpt-5-4%2Cdeepseek-v3-2-reasoning#intelligence-tabs" rel="noopener noreferrer">Artificial Analysis Agentic指数</a></p>
 <p>该指数综合GDPval-AA真实世界任务执行能力与τ²-Bench Telecom工具调用能力两大基准，量化评估模型自主完成多步骤复杂任务的表现，是衡量OpenClaw自动化运营潜力的核心标准。
 - 全球头部阵营：GPT-5.5（74分）、Claude Opus 4.7（71分）占据前二
 - 国产第一梯队（65分及以上）：<strong>MiMo-V2.5-Pro、DeepSeek V4 Pro (Max)、GLM-5.1</strong> 以67分并列全球第四，<strong>Kimi K2.6（66分）、Qwen3.6 Max Preview（65分）</strong> 紧随其后，与GPT-5.4的差距仅为1-3分。超过 Claude Sonnect 4.6。
 - 国产第二梯队：Qwen3.6 Plus（62分）、MiniMax-M2.7（61分）、DeepSeek V4 Flash (Max)（61分）。与Claude Sonnect 4.6基本持平。</p>
 <h3 id="2-coding-agent">2. Coding Agent指数（代码核心指标）</h3>
-<p><img loading="lazy" decoding="async" alt="Artificial Analysis Coding Agent Index：SWE-Bench-Pro-Hard-AA、Terminal-Bench v2、SWE-Atlas-QnA 等综合 pass@1（分数越高越好）。" src="/articles/model_comparisons/20260513/assets/coding-agent-index.png" />
+<p><img loading="lazy" decoding="async" width="1024" height="373" alt="Artificial Analysis Coding Agent Index：SWE-Bench-Pro-Hard-AA、Terminal-Bench v2、SWE-Atlas-QnA 等综合 pass@1（分数越高越好）。" src="/articles/model_comparisons/20260513/assets/coding-agent-index.png" />
 <a href="https://artificialanalysis.ai/agents/coding-agents?coding-agents-performance-chart=index&amp;agents=claude-code-opus-4-7-medium%2Cclaude-code-sonnet-4-6-medium%2Cclaude-code-deepseek-v4-pro-high%2Cclaude-code-glm-5-1%2Cclaude-code-kimi-k2-6%2Ccodex-gpt-5-5-medium%2Ccursor-cli-opus-4-7-medium%2Ccursor-cli-composer-2%2Ccursor-cli-gpt-5-5-medium%2Cgemini-cli-gemini-3-1-pro-high%2Cclaude-code-opus-4-6-medium%2Ccodex-gpt-5-4-medium%2Ccursor-cli-gpt-5-4-medium" rel="noopener noreferrer">Artificial Analysis Coding Agent指数</a></p>
 <p>该指数整合SWE-Bench-Pro-Hard-AA代码生成修复、Terminal-Bench v2终端工具使用、SWE-Atlas-QnA代码库理解三大测试维度，全面评估模型端到端完成软件工程任务的能力。
 - 全球头部阵营：Cursor CLI Opus 4.7（61分）、Codex GPT-5.5（60分）、Claude Code Opus 4.7（60分）位列前三

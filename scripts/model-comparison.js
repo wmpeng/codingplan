@@ -651,7 +651,7 @@
                 })
               )
               .join('')
-          : `<tr><td class="usage-table-empty" colspan="${comparisonTableColumns(Boolean(Directory)).length}">当前筛选下没有可展示的数据；请在上方调整条件，或点击“${Directory ? '恢复默认' : '重置筛选'}”。</td></tr>`;
+          : `<tr><td class="table-empty-cell" colspan="${comparisonTableColumns(Boolean(Directory)).length}"><div class="usage-table-empty table-empty-message">当前筛选下没有可展示的数据；请在上方调整条件，或点击“${Directory ? '恢复默认' : '重置筛选'}”。</div></td></tr>`;
         UI.syncNotePreviews(body);
         if (Directory) {
           const priceHeaderBtn = container.querySelector(

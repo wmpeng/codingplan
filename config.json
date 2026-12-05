@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "AI Coding Plan 平台评测与对比",
-    "updateDate": "更新日期 2026.12.04 | 方舟Coding Plan实测用量更新",
+    "updateDate": "更新日期 2026.12.05 | 平台套餐、模型与活动更新",
     "subtitle": "智谱AI、Kimi、MiniMax、阿里·百炼、字节·方舟、小米·MiMo、OpenCode、Command Code、Codex、Claude Code、Cursor、Qoder、WorkBuddy、TRAE等平台，订阅套餐与按量API对比。<br>涵盖GPT-6.2-Astra / Sol、GPT-6.1-Terra、Claude 5.5系列、MiniMax-M3.1-Flash、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Step-5 / Step-5-Preview、LongCat-2.5-Preview、DeepSeek-V4.1-Flash、GLM-5.4、Qwen4-Max与Hy4-Flash等模型",
     "models": "快速选出当下最适合的平台和使用方式。[加群](https://api.dreamfree.space/c/s/cpfeishulink)参与讨论和获取最新消息",
     "watermarkUrl": "www.codingplan.fyi",
@@ -66,6 +66,17 @@
     "本页面数据仅供参考，价格及权益最终以平台官方公布为准，建议在选择套餐前仔细阅读各平台的官方条款和服务协议"
   ],
   "updates": [
+    {
+      "date": "2026.12.05",
+      "items": [
+        "新增MiniMax M4、Qwen4 35B-A3B、Ergo 1.0及SubQ Savant 1.4，更新四项模型评分和Token消耗参考。",
+        "MiniMax新增Scale档并更新M4周窗口规则；补充OpenCode、Command Code、Ollama及百炼的新模型和套餐。",
+        "更新腾讯12月指定模型积分折扣、正式Step 5和M4支持；同步优惠到期、模型下线预告及相关介绍。",
+        "GPT-5.6 Sol原厂参考价更新为当前标准价；未确认的活动延期与实际下线状态继续保留限制说明。",
+        "补充讯飞个人套餐现价、季付与等候名单，团队Token Plan更新Spark-X2.6；百炼补充季年付优惠及数据授权边界。",
+        "更新Antigravity的Carbon参考额度，补充三模型扣减比例、12月复测原始数据与余额回退说明。"
+      ]
+    },
     {
       "date": "2026.12.04",
       "items": [

@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20260615_kimi_k27_code/#article", "url": "https://codingplan.fyi/articles/news/20260615_kimi_k27_code/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20260615_kimi_k27_code/"}, "headline": "Kimi K2.7 Code 发布并开源：编程专项大升级，高速版今日上线", "description": "月之暗面发布开源 Kimi K2.7 Code，Kimi Code 默认升舱，6 月 15 日高速版上线；相对 K2.6 token 消耗约减 30%，API 不涨价。", "inLanguage": "zh-CN", "datePublished": "2026-06-15", "dateModified": "2026-06-15", "image": "https://codingplan.fyi/articles/news/20260615_kimi_k27_code/assets/20260615_kimi_k27_code_benchmark.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -265,7 +265,7 @@
 <p>同时，官方强调在长程任务中<strong>大幅改善过度思考</strong>，平均 <strong>token 消耗减少约 30%</strong>（主要来自 thinking-token 的下降）——这对 Claude Code、OpenClaw 等长会话 Agent 的直接意义是：<strong>同样任务可能更省额度、更少等待</strong>。</p>
 <h3 id="2-opus-48-gpt-55">2. 绝对分数：接近 Opus 4.8，仍落后 GPT-5.5</h3>
 <p>Hugging Face Model Card 公布的绝对分如下（Thinking 模式，temperature=1.0，top_p=0.95）。下图与下表数据一致，图注标注 <strong>Internal Benchmark</strong>——其中多项为 Kimi 自研或厂商参与设计的基准，<strong>不能</strong>直接等同于 SWE-bench Verified 等行业通用榜。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Kimi K2.7 Code 官方 benchmark 对比（K2.7 Code / K2.6 / GPT-5.5 / Opus 4.8）" src="/articles/news/20260615_kimi_k27_code/assets/20260615_kimi_k27_code_benchmark.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1418" height="795" alt="Kimi K2.7 Code 官方 benchmark 对比（K2.7 Code / K2.6 / GPT-5.5 / Opus 4.8）" src="/articles/news/20260615_kimi_k27_code/assets/20260615_kimi_k27_code_benchmark.png" /></figure>
 <div class="doc-table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -451,7 +451,7 @@
 <p>对 <strong>交互密集、补全频繁</strong> 的场景，2× 价换 6× 速往往划算；对 <strong>长程 Agent 一次性跑完</strong> 的任务，仍应优先看 <strong>总 token</strong> 而非峰值速度。</p>
 <h3 id="2-kimi-code">2. Kimi Code 会员套餐</h3>
 <p>Kimi Code 权益包含在 <strong>Kimi 会员</strong>中，<strong>不限购</strong>，额度每 <strong>7 天</strong>刷新，另有 <strong>5 小时</strong>滚动频控。默认模型已升级为 <strong>K2.7 Code</strong>；手动关闭 Thinking 时 API 报错，Kimi Code 会回退 <strong>K2.6</strong>。</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>套餐</th>

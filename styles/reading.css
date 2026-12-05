@@ -58,12 +58,42 @@
   text-align: left;
   vertical-align: top;
 }
+/* Simple model/platform/plan comparisons keep their names visible while scrolling. */
+.article-page article.doc table.doc-comparison-table {
+  table-layout: fixed;
+  min-width: calc(120px + (var(--article-table-columns) - 1) * 108px);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.article-page article.doc .doc-comparison-table :is(th, td) {
+  border-width: 0 1px 1px 0;
+}
+.article-page article.doc .doc-comparison-table tr:first-child > * {
+  border-top-width: 1px;
+}
+.article-page article.doc .doc-comparison-table tbody tr:first-child > * {
+  border-top-width: 0;
+}
+.article-page article.doc .doc-comparison-table th {
+  overflow-wrap: normal;
+}
+.article-page article.doc .doc-comparison-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 120px;
+  border-left-width: 1px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--border-color);
+}
+.article-page article.doc .doc-comparison-table thead tr > :first-child {
+  background: #f3f6fa;
+}
 .article-page .doc-figure {
   margin-inline: 0;
 }
 .article-page article.doc img {
   display: block;
-  width: auto;
   max-width: 100%;
   height: auto;
   margin-inline: auto;

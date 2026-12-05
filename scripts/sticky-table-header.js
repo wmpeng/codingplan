@@ -90,6 +90,7 @@
       const top = baseTop + gap;
       const area = scroll.getBoundingClientRect(),
         tableBox = table.getBoundingClientRect();
+      scroll.style.setProperty('--table-viewport-width', `${scroll.clientWidth}px`);
       const scrollStyle = getComputedStyle(scroll);
       const border = parseFloat(scrollStyle.borderTopWidth) || 0;
       overlay.style.borderWidth = border + 'px';

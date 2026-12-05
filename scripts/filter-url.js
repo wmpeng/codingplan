@@ -150,6 +150,8 @@
       featuredOnly: flag('featured'),
     };
     if (!policy.platformHub) schema.platformSlugs = selection('platforms', context.platforms);
+    if (policy.pricing)
+      schema.planSlugs = { ...selection('plans', context.plans || []), fallback: [] };
     return schema;
   }
   // Flush trailing slider updates before reload, leaving the page, or copying a URL.

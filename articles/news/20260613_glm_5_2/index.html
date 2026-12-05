@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20260613_glm_5_2/#article", "url": "https://codingplan.fyi/articles/news/20260613_glm_5_2/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20260613_glm_5_2/"}, "headline": "GLM-5.2 全量开放 Coding Plan：1M 上下文登场，Code V3 私有评测跃居第三", "description": "GLM-5.2 面向 GLM Coding Plan 全量开放，1M 上下文，Code V3 私有评测综合第三；下周 MIT 开源与 API。", "inLanguage": "zh-CN", "datePublished": "2026-06-13", "dateModified": "2026-06-13", "image": "https://codingplan.fyi/articles/news/20260613_glm_5_2/assets/2026_165850_llm2014.github.io.jpeg"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -185,7 +185,7 @@
 <h2 id="code-v3">二、Code V3 私有评测：官方榜单空缺下的参考坐标</h2>
 <h3 id="1">1. 榜单来源</h3>
 <p>智谱尚未发布 GLM-5.2 官方 benchmark 时，可参考维护者 <strong>toyama nao</strong>（llm2014）的 <a href="https://llm2014.github.io/llm_benchmark/#category=code_v3&amp;dataset=code_v3%7C2026-06%7C0" rel="noopener noreferrer"><strong>LLM Benchmark Code V3</strong></a>——个人私有题库、Agent 实装向，维护者亦提醒「不可盲信任何评测」。GLM-5.2 以 <strong><code>GLM-5.2(max)</code> + Claude Code</strong> 入榜；下图为 <strong>2026-06 月榜</strong>截图，下文结合 CSV 与维护者解读展开。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="LLM Benchmark Code V3 2026-06 月榜" src="/articles/news/20260613_glm_5_2/assets/2026_165850_llm2014.github.io.jpeg" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1387" height="958" alt="LLM Benchmark Code V3 2026-06 月榜" src="/articles/news/20260613_glm_5_2/assets/2026_165850_llm2014.github.io.jpeg" /></figure>
 <h3 id="2-glm-52max">2. 综合排序：GLM-5.2(max) 暂列总榜第三</h3>
 <p>按该 CSV 当前行序（维护者按综合表现排序），<strong>GLM-5.2(max) 位列第 3</strong>，仅次于 <strong>GPT-5.5 (high)</strong> 与 <strong>Claude Opus 4.8 (high)</strong>，领先于 <strong>GPT-5.4 (high)</strong>、<strong>Claude Opus 4.6</strong> 等主流闭源模型。在<strong>国产 / 可经由 Coding Plan 使用的模型</strong>中，GLM-5.2 为<strong>本轮 Code V3 最高分</strong>；同榜 <strong>GLM-5.1</strong> 排在第 9 位，<strong>DeepSeek V4 Pro (max)</strong>、<strong>MiniMax-M3</strong> 等亦在榜，但综合位次低于 GLM-5.2。</p>
 <p><strong>需再次强调</strong>：这是<strong>单一维护者、私有题目、小样本</strong>的 Agent 实装测试，<strong>不能</strong>等价为 SWE-bench Verified / Terminal-Bench 官方结果；但在智谱尚未发布 GLM-5.2 官方 benchmark 的窗口期，它是目前<strong>可核对原始 CSV、可复现查询路径</strong>的重要参考。</p>
@@ -238,7 +238,7 @@
 <h3 id="4-opus-48">4. 与 Opus 4.8：持平还是略输？</h3>
 <p>按 CSV 行序，<strong>GLM-5.2(max) 总榜第 3</strong>，仅次于 GPT-5.5 与 Claude Opus 4.8。维护者认为：在公开 5 工程中，GLM-5.2 的可用性<strong>可与 Opus 4.8 持平</strong>；Mac、Rust 等小众场景略弱，但仍能<strong>不经深度人工干预</strong>完成项目。</p>
 <p>读表时需注意 <strong>Opus 4.8 的 Skip</strong>：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
 <thead>
 <tr>
 <th>模型</th>
@@ -282,7 +282,7 @@
 <li><strong>GLM-5.1</strong> 与 <strong>DeepSeek</strong> 在该隐藏题上<strong>无法完成</strong></li>
 </ul>
 <p>在公开 CSV 的国产横向对比中：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
 <thead>
 <tr>
 <th>模型</th>
@@ -366,7 +366,7 @@
 </table></div>
 <p>「全量开放模型」≠ Coding Plan <strong>不限购</strong>——新用户仍需按平台规则抢购套餐。</p>
 <h2 id="glm-coding-planglm-52">四、GLM Coding Plan：价格未变，GLM-5.2 直接纳入</h2>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
 <th>套餐</th>

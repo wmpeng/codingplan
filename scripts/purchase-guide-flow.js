@@ -135,7 +135,7 @@
       a.budgetMode === 'limit' &&
       (a.budget == null || !Number.isFinite(a.budget) || a.budget < 0)
     )
-      errors.push('请填写每月预算上限。');
+      errors.push('请填写月预算上限。');
     return {
       errors,
       state: F.normalizeState({

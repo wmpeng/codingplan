@@ -242,7 +242,7 @@ test('价值按所选模型各档位形成范围，首月只改变倍数，未�
   assert.match(html, /data-plan-value="a-peak"[\s\S]*?10×[\s\S]*?¥1,000/);
   assert.match(html, /data-plan-value="b">—<\/td>/);
   assert.match(html, /data-quota-window="monthlyTokenInM"[^>]*>100 M<\/td><td data-plan-value=/);
-  assert.ok(html.indexOf('>每月</button>') < html.indexOf('<th scope="col">价值</th>'));
+  assert.ok(html.indexOf('>每月</button>') < html.indexOf('<th scope="col">月价值</th>'));
   assert.match(html, /输入 ¥2 · 输出 ¥20 · 缓存 ¥1 \/ 百万 Token/);
 });
 

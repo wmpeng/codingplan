@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20261124_glm_5_4/#article", "url": "https://codingplan.fyi/articles/news/20261124_glm_5_4/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20261124_glm_5_4/"}, "headline": "GLM-5.4 发布：循环架构、视觉编程与更充裕的 Coding Plan 额度", "description": "11 月 23 日，智谱正式发布旗舰模型 GLM-5.4。按 Z.ai 官方发布页与国内模型文档的规格，这是智谱首款采用 Loop Transformer（循环 Transformer）架构的旗舰模型，补齐视频、图像、文本、文件多模态输入（输出仍为文本），提供 1M 上下文与 128K 最大输出。", "inLanguage": "zh-CN", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "image": "https://codingplan.fyi/articles/news/20261124_glm_5_4/assets/glm54-loop-architecture.png"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -143,10 +143,10 @@
 <li><strong>KV（键值）缓存共享加局部滑窗</strong>：第二轮直接复用第一轮生成的全局稀疏 KV 缓存（Top-k = 2048），只在第二轮额外维护 128 token 的局部滑窗 KV，省去复制整段长上下文的显存开销。</li>
 <li><strong>稀疏索引复用</strong>：第二轮跳过独立的索引计算（不再运行 Indexer），沿用第一轮选出的稀疏注意力索引，减少额外计算负担。不过第二轮主干前向计算本身依然存在，并不等于推理零成本。</li>
 </ul>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="GLM-5.4 Loop Transformer 架构示意" src="/articles/news/20261124_glm_5_4/assets/glm54-loop-architecture.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1280" height="960" alt="GLM-5.4 Loop Transformer 架构示意" src="/articles/news/20261124_glm_5_4/assets/glm54-loop-architecture.png" /></figure>
 <p class="img-source">图片来源：<a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方发布页</a>。图中标示 Prelude（L1–26）、共享权重执行两轮的 Loop（L27–54，复用全局稀疏 KV 与 Top-k 索引并配合 128 token 滑窗）及 Coda（L55–78）。</p>
 <p>为了验证循环结构本身的收益，官方公布了一组<strong>同参数量 30B 模型的消融实验</strong>：在 200K 长文本有监督微调（SFT）后开启思考模式，循环版本的整体训练计算量约增加 10%，五项测试成绩全部提升，同时平均输出长度出现不同程度缩短——AIME25 从 19.17 升至 30.42（输出缩短 2%），GPQA-Diamond 从 47.58 升至 56.26（-11.7%），AA-LCR 从 40.33 升至 47.67（-9.7%），MMLU-Pro 从 71.65 升至 75.05（-14.9%），IFBench 从 50.20 升至 53.47（-13.0%）。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="30B 同参数模型引入 Loop 结构的消融实验对比" src="/articles/news/20261124_glm_5_4/assets/glm54-30b-ablation.png" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1789" height="729" alt="30B 同参数模型引入 Loop 结构的消融实验对比" src="/articles/news/20261124_glm_5_4/assets/glm54-30b-ablation.png" /></figure>
 <p class="img-source">图片来源：<a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方发布页</a>。本图为 30B 同参数模型的结构消融实验（200K 长文本 SFT 后开启思考），用于说明循环架构的设计依据，并非 GLM-5.4 旗舰模型实测跑分，也不是 5.4 对 5.3 的受控对照。</p>
 <p>这组数字需要看清边界。30B 消融验证的是“同参数下多算一轮能提分，且减少部分冗长输出”，但不能直接外推成“旗舰 GLM-5.4 在真实编码任务里比 GLM-5.3 省 10%–14% 的 token”。<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4" rel="noopener noreferrer">国内模型文档</a>还提到一项覆盖 200 个真实编程场景的内部体验评测，由于未公开完整题库、对照模型名单和明细分数，目前只适合作为厂商侧参考。</p>
 <h2 id="_1">二、从看截图改代码，到视频、游戏与机械建模</h2>
@@ -161,10 +161,10 @@
 <h2 id="_2">三、首批实测：更愿意自查，也会想得很久</h2>
 <p>截至 11 月 24 日，<a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener noreferrer">Artificial Analysis 模型榜</a>的可见列表中，已列出 GLM-5.3 Max 与 GLM-5.3-Flash，尚未见到 GLM-5.4。</p>
 <p>一份信息较完整的首日实测来自开发者 AICodeKing（<a href="https://x.com/aicodeking/status/2124731584490111224" rel="noopener noreferrer">X 原帖</a>及 <a href="https://www.youtube.com/watch?v=AnTx-vALNH4" rel="noopener noreferrer">YouTube 评测视频</a>）。在看分数前，先把这份个人早期测试的前提讲清楚：作者获官方提前体验资格、自述无赞助，在自建的 <strong>KingBench 4（strict-v2，满分 60 分）</strong> 上测了 6 个长程工程任务。原图底部脚注标明，GLM-5.4 Max 的任务 01 与 02 使用了澄清后的提示词重跑（同提示词总分为 <strong>31.8</strong>）；任务 01/02/03/05 由 Gemini 4 Neon 评分，04/06 由 GLM-5.4 自身评分；其余模型结果来自作者既有榜单（其中 GPT-6.2 Sol 经 Neon 重评，原分为 36.0）。因此，这组数字能反映模型在复杂工程题上的行为特点和大致区间，但不能当成严格同提示词、同裁判的客观排位，也不宜在权重尚未发布时就称其为“开源第一”。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="KingBench 4 早期实测总分对比（含测试条件脚注）" src="/articles/news/20261124_glm_5_4/assets/kingbench4-aicodeking.webp" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1200" height="984" alt="KingBench 4 早期实测总分对比（含测试条件脚注）" src="/articles/news/20261124_glm_5_4/assets/kingbench4-aicodeking.webp" /></figure>
 <p class="img-source">图片来源：<a href="https://x.com/aicodeking/status/2124731584490111224" rel="noopener noreferrer">AICodeKing 原帖</a>。个人早期测试，并非官方或独立机构统一评测；底部脚注注明了澄清提示词重跑、部分任务自评及既有榜单合并口径。</p>
 <p>从原图的 19 个模型中抽取 8 个代表模型按汇总分排序（图中 GLM-5.4 带有早期代号 <code>GLM X Preview</code>），可以看到它在这份个人榜单中的大致位置：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
 <thead>
 <tr>
 <th>模型（原图标注）</th>
@@ -250,7 +250,7 @@
 </table></div>
 <p>购买页默认展示的是连续包季 8 折折月价（94.4 / 430.4 / 862.4 元），另有连续包年 7 折折月价（82.6 / 376.6 / 754.6 元），折月价并非单月独立购买价。5 小时积分按消耗后 5 小时动态刷新，周积分自套餐下单时起每 7 天刷新；套餐升级会刷新额度，普通续费不会额外刷新，积分耗尽后只能等待恢复，不会自动扣按量余额。</p>
 <p>真正带来“更耐用”体感的，是<a href="https://docs.bigmodel.cn/cn/coding-plan/overview" rel="noopener noreferrer">国内 Coding Plan 概览</a>里更新后的模型抵扣系数（单位为<strong>每万 token 的积分系数</strong>，不是人民币按量 API 单价）：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
 <th>模型</th>
@@ -286,7 +286,7 @@
 <li>GLM-5.4 高峰积分 = <code>(40000 × 4.6 + 960000 × 1.1 + 3000 × 16) ÷ 10000</code> = <strong>128.8</strong>。</li>
 </ul>
 <p>将同一组 token 数代入三款模型：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 3">
 <thead>
 <tr>
 <th>模型</th>

@@ -33,10 +33,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20261024_kimi_k3_1_pro/#article", "url": "https://codingplan.fyi/articles/news/20261024_kimi_k3_1_pro/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20261024_kimi_k3_1_pro/"}, "headline": "Kimi K3.1 Pro 正式发布：编程与 3D 能力升级，Highspeed 同步上线", "description": "Kimi K3.1 Pro 与 Highspeed 同步上线，升级长程编程、3D 建模和金融文档能力。对照官方基准、AA 与 LiveBench，了解能力差异、API 价格、缓存和会员使用范围。", "inLanguage": "zh-CN", "datePublished": "2026-10-24", "dateModified": "2026-10-24", "image": "https://codingplan.fyi/articles/news/20261024_kimi_k3_1_pro/assets/kimi-k31-pro-benchmarks.webp"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
-<link rel="stylesheet" href="/styles/shared.css?v=f1f56a0e28">
-<link rel="stylesheet" href="/styles/reading.css?v=9043331b57">
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
 <link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
-<link rel="stylesheet" href="/styles/ui-components.css?v=73768d737d">
+<link rel="stylesheet" href="/styles/ui-components.css?v=7c0d1c6b35">
 <link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -171,12 +171,12 @@
 <p>来源：<a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" rel="noopener noreferrer">Kimi 官方基准总览及脚注</a>。Kimi 在这两项中使用 Claude Code 执行框架；普通 Terminal-Bench 的其他模型成绩取自各自公告或官方榜单的较高值，Science 的其他成绩来自对应榜单。它们是厂商汇总结果，不能视为全部模型在同一环境中的独立复测。</p>
 <p><strong>K3.1 Pro 在 Terminal-Bench 4.0 接近 Opus 5.5，但在 Science 0.1 上仍有明显差距。</strong> 真实选型需要区分日常工程任务、科学计算和复杂研究，不能用一项领先概括全部编程能力。</p>
 <p>在 Kimi 自研的 <strong>Code Bench 3.0 Long-horizon</strong> 中，K3.1 Pro 为 <strong>61.2%</strong>，K3 为 <strong>55.95%</strong>。这项测试侧重多步执行、工具调用和端到端工程任务；内部成绩适合观察厂商报告的代际变化。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Kimi K3.1 Pro 官方基准测试总览" src="/articles/news/20261024_kimi_k3_1_pro/assets/kimi-k31-pro-benchmarks.webp" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2194" height="2982" alt="Kimi K3.1 Pro 官方基准测试总览" src="/articles/news/20261024_kimi_k3_1_pro/assets/kimi-k31-pro-benchmarks.webp" /></figure>
 <p class="img-source">图片来源：<a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" rel="noopener noreferrer">Kimi 官方发布页</a>。图中各模型按最高思考强度比较，具体执行框架、成绩引用来源及回退等说明见原文脚注。</p>
 <h2 id="aa-livebench">二、独立评测：AA 与 LiveBench 的表现</h2>
 <h3 id="aa-55">AA：综合指数 55 分</h3>
 <p>截至 <strong>10 月 24 日</strong>，Artificial Analysis（AA）已给出 K3.1 Pro 的独立结果。以下八个模型页面均采用 <strong>Intelligence Index v4.3.2</strong>，按页面展示的整数分数排列：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
 <thead>
 <tr>
 <th>模型（AA 测试配置）</th>
@@ -223,7 +223,7 @@
 <p>AA 页面测得普通版输出速度为 <strong>77.1 token/秒</strong>。这为等待时间提供了一个外部参照，但不代表自己的请求一定达到该速度，也不能将它直接乘以官方倍率，作为 Highspeed 的独立测速结果。</p>
 <h3 id="livebench-20-767-k3">LiveBench 2.0：总分 76.7，编程较 K3 提升</h3>
 <p><a href="https://livebench.ai/#/" rel="noopener noreferrer">LiveBench 2.0</a>覆盖长程 Agent、编程、浏览器操作、研究、文档设计，以及短题形式的推理和数据分析。以下采用 <strong>2026 年 10 月 14 日发布的评测版本</strong>，榜单标注最近更新为 <strong>10 月 23 日</strong>，列出同一组八个模型的总分与四个分项：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
 <thead>
 <tr>
 <th>模型</th>
@@ -308,14 +308,14 @@
 <p>3D 是这次更新比较直观的应用方向。按照<a href="https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart" rel="noopener noreferrer">官方模型介绍</a>，模型可以通过编写和运行 Blender、CAD 等工具的脚本，处理几何、材质和场景，再将资产接入网页或游戏引擎。</p>
 <p>在 Kimi 公布的 <strong>BenchCAD 使用工具测试</strong>中，K3.1 Pro 得分 <strong>92.7%</strong>。该测试通过生成 CAD 代码重建多视角图像中的物体，考察空间理解与建模；成绩对应官方抽取的 1,000 个样本及特定工具框架，不能直接当作任意工业设计任务的成功率。</p>
 <p>Kimi 网页和 App 同步提供 <strong>3D Make</strong>：支持在线预览、编辑模型，并下载用于 3D 打印，或导出视频、实况照片。做交互原型、小游戏和产品展示时，可以先从一个可验收的小资产开始。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Kimi 3D Make 功能界面与模型模板示意" src="/articles/news/20261024_kimi_k3_1_pro/assets/kimi-3d-make.webp" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2400" height="1349" alt="Kimi 3D Make 功能界面与模型模板示意" src="/articles/news/20261024_kimi_k3_1_pro/assets/kimi-3d-make.webp" /></figure>
 <p class="img-source">图片来源：<a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" rel="noopener noreferrer">Kimi 官方发布页</a>。此图展示 3D Make 功能与模板；界面中的模型标签沿用官方示意，不代表当前会话已选择 K3.1 Pro。</p>
 <p>金融场景主要涉及文档检索、跨文件核对、多步计算与表格工作。在官方公布的结果中，<strong>OfficeQA Pro v2 为 64.4，Frontier Finance 为 58.6</strong>。两项分别侧重财务文档分析和完整投资工作流，成绩也说明优势会随任务变化：K3.1 Pro 在这张 OfficeQA 对照图中最高，Frontier Finance 则低于 Fable 5.1。</p>
-<figure class="doc-figure"><img loading="lazy" decoding="async" alt="Kimi K3.1 Pro 官方金融工作流基准对比" src="/articles/news/20261024_kimi_k3_1_pro/assets/kimi-k31-pro-finance.webp" /></figure>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="2400" height="702" alt="Kimi K3.1 Pro 官方金融工作流基准对比" src="/articles/news/20261024_kimi_k3_1_pro/assets/kimi-k31-pro-finance.webp" /></figure>
 <p class="img-source">图片来源：<a href="https://www.kimi.com/en/blog/kimi-k3-1-pro" rel="noopener noreferrer">Kimi 官方发布页</a>。厂商公布的成绩与比较条件，不等同于实际投资收益或日常任务保证。</p>
 <h2 id="k3">四、普通版比 K3 便宜，高速版并非每一项都翻倍</h2>
 <p><a href="https://platform.kimi.com/docs/pricing/chat" rel="noopener noreferrer">Kimi 人民币定价页</a>与<a href="https://platform.kimi.com/" rel="noopener noreferrer">开放平台首页</a>列出的价格如下，单位均为 <strong>元 / 百万 token</strong>：</p>
-<div class="doc-table-wrap" tabindex="0"><table>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
 <thead>
 <tr>
 <th>模型</th>

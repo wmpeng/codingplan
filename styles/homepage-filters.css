@@ -1,4 +1,79 @@
 /* 筛选组件的基础外观、布局与状态统一在本文件维护。 */
+.platform-plan-picker [data-picker-count],
+.platform-plan-picker .picker-selection-count {
+  display: none;
+}
+.platform-plan-group {
+  margin-bottom: 6px;
+}
+.platform-plan-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.platform-plan-heading label {
+  flex: 1;
+  min-width: 0;
+}
+body .platform-plan-picker .platform-plan-toggle {
+  flex: none;
+  width: var(--control-height, 40px);
+  height: var(--control-height, 40px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.platform-plan-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.platform-plan-toggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.platform-plan-children {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0 10px 24px;
+}
+body .platform-plan-picker .platform-plan-children label {
+  min-height: var(--control-plan-option-height);
+  height: auto;
+  padding: 6px 10px;
+}
+body .platform-plan-picker .platform-plan-children label:has(input:checked),
+body .platform-plan-picker label.is-partial {
+  background: #f2f4f6;
+  color: var(--text-primary);
+}
+body .platform-plan-picker .platform-plan-children label:hover {
+  background: #e9edf1;
+}
+.platform-plan-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.platform-plan-copy > :first-child {
+  overflow-wrap: anywhere;
+}
+.platform-plan-price {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.platform-plan-group[hidden],
+.platform-plan-children[hidden],
+.platform-plan-toggle[hidden],
+body .platform-plan-picker label[hidden] {
+  display: none;
+}
 .tool-page .filter-state-bar {
   position: sticky;
   top: 8px;

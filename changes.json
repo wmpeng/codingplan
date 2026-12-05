@@ -2966,22 +2966,22 @@
     },
     {
       "slug": "aliyun-token-first-subscription-discount-end-20261130",
-      "title": "阿里Token Plan新用户售价优惠结束",
+      "title": "阿里Token Plan新用户优惠结束时间待定",
       "officialStatus": "announced",
       "effectiveTime": {
-        "type": "date",
-        "date": "2026-12-01"
+        "type": "unknown",
+        "description": "当前结算继续提供优惠，新的结束时间未公布。"
       },
       "changes": [
         {
           "type": "price",
-          "label": "阿里Token Plan新用户售价优惠结束",
+          "label": "新用户优惠继续提供",
           "before": "从未购买个人版账号的Lite / Essential限时新用户价19.5 / 39.5元每月。",
-          "after": "新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期后以官方届时公布的规则为准。"
+          "after": "Lite / Essential新用户月付优惠仍为19.5 / 39.5元；结束日期及续费优惠期限未公布，以结算资格为准。"
         }
       ],
-      "summary": "新用户价有效期至2026年11月30日23:59:59（UTC+8）；常规价39 / 79元每月，到期后以官方届时公布的规则为准。",
-      "archiveOn": null,
+      "summary": "Lite / Essential新用户月付优惠仍为19.5 / 39.5元；结束日期及续费优惠期限未公布，以结算资格为准。",
+      "archiveOn": "2027-02-09",
       "targets": [
         {
           "type": "plan",
@@ -2999,6 +2999,12 @@
       "sources": [
         {
           "url": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview"
+        },
+        {
+          "url": "https://bailian.console.aliyun.com/cn-beijing/subscription/overview"
+        },
+        {
+          "url": "https://common-buy.aliyun.com/token-plan/personal?plan=lite"
         }
       ],
       "relatedChanges": []
@@ -3791,6 +3797,9 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
+        },
+        {
+          "url": "https://console.volcengine.com/ark/region:cn-beijing/subscription/coding-plan"
         }
       ],
       "relatedChanges": [
@@ -4464,8 +4473,8 @@
     },
     {
       "slug": "iflytek-token-spark-x25-retirement-20261124",
-      "title": "讯飞星辰 Spark-X2.5 预告下线",
-      "officialStatus": "announced",
+      "title": "讯飞Token Plan已下线Spark-X2.5",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-24",
@@ -4476,11 +4485,11 @@
           "type": "model_support",
           "label": "讯飞星辰 Spark-X2.5 预告下线",
           "before": "目前保留相关模型服务。",
-          "after": "Spark-X2.5（spark-x2.5）计划于11月24日10:00下线，实际生效待确认。"
+          "after": "Token Plan已移除Spark-X2.5（spark-x2.5），当前提供Spark-X2.6（spark-x2.6）。"
         }
       ],
       "announcedOn": "2026-10-29",
-      "summary": "讯飞星辰 MaaS 公告 Spark-X2.5 计划于2026年11月24日10:00（北京时间）下线；Token Plan 已收录该型号，实际生效待确认。",
+      "summary": "Token Plan已移除Spark-X2.5（spark-x2.5），当前提供Spark-X2.6（spark-x2.6）。",
       "archiveOn": null,
       "targets": [
         {
@@ -4488,42 +4497,42 @@
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--spark-x2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2.5"
+          "label": "Spark-X2.5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--spark-x2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2.5"
+          "label": "Spark-X2.5（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--spark-x2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2.5"
+          "label": "Spark-X2.5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--spark-x2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2.5"
+          "label": "Spark-X2.5（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--spark-x2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2.5"
+          "label": "Spark-X2.5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--spark-x2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2.5"
+          "label": "Spark-X2.5（谷）"
         }
       ],
       "sources": [
@@ -4532,6 +4541,9 @@
         },
         {
           "url": "https://maas.xfyun.cn/modelSquare"
+        },
+        {
+          "url": "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.2%20Tokenplan.html"
         }
       ],
       "relatedChanges": []
@@ -4610,13 +4622,16 @@
       "sources": [
         {
           "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.6%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.2%20Tokenplan.html"
         }
       ],
       "relatedChanges": []
     },
     {
       "slug": "iflytek-deepseek-v4-pro-alias-retirement-20261124",
-      "title": "讯飞星辰 DeepSeek V4 Pro 调用名预告下线",
+      "title": "讯飞个人Coding Plan的DeepSeek Pro调用名下线待确认",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -4628,22 +4643,17 @@
           "type": "model_support",
           "label": "讯飞星辰 DeepSeek V4 Pro 调用名预告下线",
           "before": "目前保留相关模型服务。",
-          "after": "调用名 xopdeepseekv4pro 计划于11月24日10:00下线；该调用名的精确版本与现有0813关系是否相同尚未确认。"
+          "after": "个人Coding Plan订购页及手册仍列DeepSeek-V4-Pro；与0813版本对应关系及实际停服尚未确认。"
         }
       ],
       "announcedOn": "2026-10-29",
-      "summary": "讯飞星辰 MaaS 公告调用名 xopdeepseekv4pro 计划于2026年11月24日10:00（北京时间）下线；具体模型版本与套餐内现有入口的对应关系待确认。",
+      "summary": "个人Coding Plan订购页及手册仍列DeepSeek-V4-Pro；与0813版本对应关系及实际停服尚未确认。",
       "archiveOn": null,
       "targets": [
         {
           "type": "platform",
           "platformSlug": "iflytek",
           "label": "讯飞·星火"
-        },
-        {
-          "type": "platform",
-          "platformSlug": "iflytek-token",
-          "label": "讯飞 · Astron Token Plan"
         }
       ],
       "sources": [
@@ -4652,9 +4662,14 @@
         },
         {
           "url": "https://maas.xfyun.cn/modelSquare"
+        },
+        {
+          "url": "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.1%20Codingplan.html"
         }
       ],
-      "relatedChanges": []
+      "relatedChanges": [
+        "iflytek-token-deepseek-v4-pro-alias-retired-20261124"
+      ]
     },
     {
       "slug": "google-ai-legacy-models-retirement-20261130",
@@ -5083,7 +5098,7 @@
     },
     {
       "slug": "tencent-k31-pro-discount-end-20261215",
-      "title": "腾讯Kimi K3.1 Pro九折结束",
+      "title": "腾讯 Kimi K3.1 Pro 六五折将结束",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -5094,11 +5109,11 @@
         {
           "type": "price",
           "label": "腾讯Kimi K3.1 Pro九折结束",
-          "before": "每百万Token输入/缓存/输出234/23.4/1224积分。",
-          "after": "2026年12月15日12:00（北京时间）九折结束，恢复260/26/1360积分每百万Token；缓存写入5分钟/1小时恢复260/520积分每百万Token。"
+          "before": "2026年12月4日00:00至12月15日12:00（北京时间）六五折，输入/缓存读取/输出169/16.9/884积分每百万Token，缓存写入另计。",
+          "after": "结束后恢复输入/缓存读取/输出260/26/1360积分每百万Token，5分钟/1小时缓存写入260/520积分每百万Token。"
         }
       ],
-      "summary": "2026年12月15日12:00（北京时间）九折结束，恢复260/26/1360积分每百万Token；缓存写入5分钟/1小时恢复260/520积分每百万Token。",
+      "summary": "腾讯通用Token Plan的Kimi K3.1 Pro自12月4日00:00至12月15日12:00（北京时间）六五折；输入/缓存读取/输出169/16.9/884积分每百万Token，活动结束恢复260/26/1360，缓存写入另计。",
       "archiveOn": null,
       "targets": [
         {
@@ -5837,23 +5852,22 @@
     {
       "slug": "openai-api-gpt56-sol-promo-end-20261201",
       "title": "OpenAI API GPT-5.6 Sol 优惠价结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
-        "type": "date",
-        "date": "2026-12-01",
-        "description": "官方仅说明活动截至11月30日，具体时刻、时区及后续费率未公布。"
+        "type": "unknown",
+        "description": "12月5日确认原厂已采用新价，实际切换日期、时刻及其时区未公布。"
       },
       "changes": [
         {
           "type": "price",
           "label": "原厂API促销费率",
           "before": "当前标准短上下文输入／缓存读取／输出为 $4／$0.40／$20 每百万 Token；写入和长上下文按对应档位收费。",
-          "after": "优惠标明截至2026年11月30日，之后的费率未公布，须以原厂届时报价为准。"
+          "after": "当前标准短上下文输入/缓存读取/输出为$5/$0.50/$30每百万Token；>272K输入为$10/$1/$45，缓存写入另计。实际切换时刻未公布。"
         }
       ],
       "audience": "仅适用于 OpenAI 原厂 API 的 GPT-5.6 Sol 模型费率；其他平台及订阅套餐独立定价。",
-      "summary": "OpenAI API 的 GPT-5.6 Sol 优惠价标明截至11月30日；后续费率、切换时刻和时区尚未公布。",
-      "archiveOn": null,
+      "summary": "OpenAI API 的 GPT-5.6 Sol 当前标准短上下文输入/缓存读取/输出为$5/$0.50/$30每百万Token；>272K输入为$10/$1/$45，缓存写入另计。具体切换时刻未公布。",
+      "archiveOn": "2027-02-28",
       "targets": [
         {
           "type": "model",
@@ -6266,6 +6280,404 @@
         }
       ],
       "relatedChanges": []
+    },
+    {
+      "slug": "tencent-december-model-discounts-end-20261215",
+      "title": "腾讯12月指定模型积分优惠将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-15",
+        "description": "12:00（北京时间）。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "指定模型积分抵扣",
+          "before": "2026年12月4日00:00至12月15日12:00（北京时间），标准DeepSeek Flash 1017三折、Pro 0813七折；Hy4五折、Hy4 Flash八八折；GLM5.3四折、5.3Flash六五折、5.4八折；Step5五五折；KimiK3六折、K2.7Code八折、M3.1Flash九折。",
+          "after": "活动结束后指定模型恢复刊例积分价；套餐月积分池不变。"
+        }
+      ],
+      "audience": "通用Token Plan指定模型；Hy Token Plan仅Hy4及Hy4 Flash。Kimi K3.1 Pro单独记录；原厂直供DeepSeek不参加标准路由折扣。",
+      "summary": "腾讯通用Token Plan自12月4日00:00至12月15日12:00（北京时间）对指定模型提供3至9折积分优惠，Hy Token Plan的Hy4五折、Hy4 Flash八八折。原厂直供DeepSeek不套用标准路由折扣；套餐月积分池不变。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "label": "腾讯云 · Lite"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "label": "腾讯云 · Standard"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "label": "腾讯云 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "label": "腾讯云 · Max"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-lite",
+          "label": "腾讯云 · Hy · Lite"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-standard",
+          "label": "腾讯云 · Hy · Standard"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-pro",
+          "label": "腾讯云 · Hy · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-max",
+          "label": "腾讯云 · Hy · Max"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "minimax-code-offpeak-end-undated",
+      "title": "MiniMax Code闲时半价结束时间未公布",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "即日起，结束时间另行公告。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "闲时订阅额度扣减",
+          "before": "每日23:00至次日09:00（UTC+8）按正常0.5倍消耗。",
+          "after": "结束后以官方届时规则为准，当前未公布结束日期。"
+        }
+      ],
+      "audience": "仅MiniMax Code内的M Plan和Token Plan订阅用户，当前订阅支持的语言模型；仅订阅额度，外部工具API和积分包不参加。",
+      "summary": "MiniMax Code内的订阅用户每日23:00至次日09:00（UTC+8）使用当前套餐语言模型，订阅额度按0.5倍扣除；外部工具API与积分包不参加，结束日期未公布。",
+      "archiveOn": "2027-03-05",
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "minimax",
+          "planSlug": "minimax-mplan-go",
+          "label": "MiniMax · M Plan Go"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "minimax",
+          "planSlug": "minimax-mplan-explore",
+          "label": "MiniMax · M Plan Explore"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "minimax",
+          "planSlug": "minimax-mplan-build",
+          "label": "MiniMax · M Plan Build"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "minimax",
+          "planSlug": "minimax-mplan-scale",
+          "label": "MiniMax · M Plan Scale"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://platform.minimax.cn/docs/m-plan/off-peak-offer"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-direct-deepseek-retirement-20261210",
+      "title": "腾讯旧DeepSeek原厂直供入口计划下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-10",
+        "description": "具体时刻与时区未公布。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "模型支持",
+          "before": "当前资料仍列相关入口。",
+          "after": "计划下线，实际状态须到期确认。"
+        }
+      ],
+      "audience": "腾讯通用Token Plan的旧DeepSeek V4 Flash/Pro原厂直供入口计划2026年12月10日下线；标准路由和Flash 1017原厂直供独立，具体时刻未公布。",
+      "summary": "腾讯通用Token Plan的旧DeepSeek V4 Flash/Pro原厂直供入口计划2026年12月10日下线；标准路由和Flash 1017原厂直供独立，具体时刻未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-flash-0731",
+          "label": "腾讯云 · Lite · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-pro-0813",
+          "label": "腾讯云 · Lite · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-flash-0731",
+          "label": "腾讯云 · Standard · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-pro-0813",
+          "label": "腾讯云 · Standard · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-flash-0731",
+          "label": "腾讯云 · Pro · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-pro-0813",
+          "label": "腾讯云 · Pro · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-flash-0731",
+          "label": "腾讯云 · Max · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-pro-0813",
+          "label": "腾讯云 · Max · DeepSeek-V4-Pro-0813"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/130060"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-kimi-k27-code-retirement-20270107",
+      "title": "腾讯Kimi K2.7 Code计划下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-07",
+        "description": "具体时刻与时区未公布。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "模型支持",
+          "before": "当前资料仍列相关入口。",
+          "after": "计划下线，实际状态须到期确认。"
+        }
+      ],
+      "audience": "腾讯通用Token Plan的Kimi K2.7 Code计划2027年1月7日下线，具体时刻未公布；其他平台独立安排。",
+      "summary": "腾讯通用Token Plan的Kimi K2.7 Code计划2027年1月7日下线，具体时刻未公布；其他平台独立安排。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--kimi-k2-7-code",
+          "label": "腾讯云 · Lite · Kimi-K2.7-Code"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--kimi-k2-7-code",
+          "label": "腾讯云 · Standard · Kimi-K2.7-Code"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--kimi-k2-7-code",
+          "label": "腾讯云 · Pro · Kimi-K2.7-Code"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--kimi-k2-7-code",
+          "label": "腾讯云 · Max · Kimi-K2.7-Code"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/130060"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-hy3-retirement-20261230",
+      "title": "腾讯Hy3计划下线",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-30",
+        "description": "具体时刻与时区未公布。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "模型支持",
+          "before": "当前资料仍列相关入口。",
+          "after": "计划下线，实际状态须到期确认。"
+        }
+      ],
+      "audience": "腾讯Hy Token Plan的Hy3计划2026年12月30日下线，具体时刻未公布；Hy4系列独立。",
+      "summary": "腾讯Hy Token Plan的Hy3计划2026年12月30日下线，具体时刻未公布；Hy4系列独立。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-lite",
+          "planModelSlug": "tencent-cloud-hy-lite--hy3--fixed",
+          "label": "腾讯云 · Hy · Lite · Hy3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-lite",
+          "planModelSlug": "tencent-cloud-hy-lite--hy3--default",
+          "label": "腾讯云 · Hy · Lite · Hy3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-standard",
+          "planModelSlug": "tencent-cloud-hy-standard--hy3--fixed",
+          "label": "腾讯云 · Hy · Standard · Hy3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-standard",
+          "planModelSlug": "tencent-cloud-hy-standard--hy3--default",
+          "label": "腾讯云 · Hy · Standard · Hy3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-pro",
+          "planModelSlug": "tencent-cloud-hy-pro--hy3--fixed",
+          "label": "腾讯云 · Hy · Pro · Hy3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-pro",
+          "planModelSlug": "tencent-cloud-hy-pro--hy3--default",
+          "label": "腾讯云 · Hy · Pro · Hy3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-max",
+          "planModelSlug": "tencent-cloud-hy-max--hy3--fixed",
+          "label": "腾讯云 · Hy · Max · Hy3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-max",
+          "planModelSlug": "tencent-cloud-hy-max--hy3--default",
+          "label": "腾讯云 · Hy · Max · Hy3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/130060"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-token-deepseek-v4-pro-alias-retired-20261124",
+      "title": "讯飞Token Plan已下线DeepSeek Pro旧调用名",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-11-24",
+        "description": "北京时间10:00。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Token Plan旧调用名下线",
+          "before": "原预告xopdeepseekv4pro于11月24日下线。",
+          "after": "Token Plan已下线xopdeepseekv4pro；不代表DeepSeek-V4-Pro-0813在其他入口下线。"
+        }
+      ],
+      "announcedOn": "2026-10-29",
+      "summary": "Token Plan已下线xopdeepseekv4pro；不代表DeepSeek-V4-Pro-0813在其他入口下线。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "platform",
+          "platformSlug": "iflytek-token",
+          "label": "讯飞 · Astron Token Plan"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.4%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261124%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare"
+        },
+        {
+          "url": "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.1%20Codingplan.html"
+        }
+      ],
+      "relatedChanges": [
+        "iflytek-deepseek-v4-pro-alias-retirement-20261124"
+      ]
     }
   ]
 }

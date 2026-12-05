@@ -96,7 +96,7 @@
                 : '恢复默认顺序';
             return `<th scope="col" aria-sort="${active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}"><button type="button" class="table-sort-button${active ? ' is-active-sort' : ''}" data-plan-quota-sort="${key}" aria-label="${label}额度：${action}">${label}</button></th>`;
           })
-          .join('')}<th scope="col">价值</th></tr></thead><tbody>${body}</tbody></table></div>`
+          .join('')}<th scope="col">月价值</th></tr></thead><tbody>${body}</tbody></table></div>`
       : '<p class="plan-quota-empty">暂无所选模型的 Token 额度明细。</p>';
     const explanation = [
       plan.note ? `<p>${UI.formatInlineMarkdown(plan.note)}</p>` : '',
