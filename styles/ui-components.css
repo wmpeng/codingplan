@@ -955,3 +955,17 @@ body
   display: flex;
   align-items: center;
 }
+/* Native momentum scrolling also stops at popup boundaries. JS covers non-scrollable areas. */
+:is(
+  .filter-picker-menu,
+  #settingsPanel,
+  .ui-help-content,
+  .model-image-input-tooltip,
+  .site-section-nav,
+  #communityDialog,
+  .platform-detail-dialog,
+  .pc-picker-dialog
+),
+.filter-picker-menu [data-picker-options] {
+  overscroll-behavior: contain;
+}

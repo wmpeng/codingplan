@@ -175,6 +175,7 @@
         const previous = openEntry;
         openEntry = null;
         previous.menu.hidden = true;
+        root.CodingPlanScroll.setOpen(previous.menu, false);
         previous.trigger.setAttribute('aria-expanded', 'false');
         if (returnFocus || previous.menu.contains(document.activeElement))
           previous.trigger.focus({ preventScroll: true });
@@ -219,6 +220,7 @@
       entry.menu.hidden = false;
       entry.trigger.setAttribute('aria-expanded', 'true');
       positionMenu(entry);
+      root.CodingPlanScroll.setOpen(entry.menu, true);
       if (entry === searchEntry) search.focus({ preventScroll: true });
     }
     searchButton.addEventListener('click', () => showMenu(searchEntry, openEntry !== searchEntry));

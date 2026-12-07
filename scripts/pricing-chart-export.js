@@ -80,6 +80,7 @@
         axis.splitLine = { show: true, lineStyle: { color: '#e5ebf3', type: 'dashed' } };
         axis.splitNumber = 6;
       }
+      root.ModelPriceChart.configurePriceAxis(option.xAxis[0], option.series, plotWidth);
       preparePoints(scatter, root.ModelPriceChart.labelLayout(chart), usage);
       const zone = option.series.find((series) => series.id === 'usage-attractive-zone');
       if (zone) {

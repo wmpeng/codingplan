@@ -15,6 +15,8 @@
         "gemini-4-neon",
         "gpt-6-astra",
         "gpt-6-1-sol",
+        "gpt-6-2-astra",
+        "gpt-6-2-sol",
         "kimi-k3-1-pro",
         "minimax-m4",
         "glm-5-4"
@@ -40,10 +42,10 @@
   "platformSlugs": [
     "bytedance-ark-agent",
     "bytedance-ark",
-    "deepseek-official",
-    "kimi",
     "zhipu",
     "minimax",
+    "kimi",
+    "deepseek-official",
     "opencode",
     "codex",
     "claude",

@@ -611,6 +611,9 @@
               query: mountOptions.search.value,
               featuredOnly: state.featuredOnly,
               resultType: 'quotes',
+              searchMatches: state.featuredOnly
+                ? null
+                : (query) => Directory.search(points, query).length > 0,
             }
           );
           if (tableRenderKey === renderKey) {
@@ -751,6 +754,7 @@
         Object.assign(option.xAxis.axisLabel, { hideOverlap: true, fontSize: compact ? 10 : 12 });
         Object.assign(option.yAxis.axisLabel, { hideOverlap: true, fontSize: compact ? 10 : 12 });
         option.yAxis.nameGap = compact ? 44 : usage ? 55 : 45;
+        PriceChart.configurePriceAxis(option.xAxis, option.series, chart.getWidth());
         // Both scatter charts use actual label bounds, including hidden labels
         // that appear on hover. Keep names inside the canvas without moving data.
         const priceLabelLayout = usage ? null : PriceChart.labelLayout(chart);

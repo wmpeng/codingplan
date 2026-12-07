@@ -40,8 +40,18 @@
     return state[key] === null ? null : Array.isArray(state[key]) ? state[key] : [];
   }
 
-  function pickerSummary(key, state, context) {
+  function pickerSummary(key, state, context, { platformPlans = false } = {}) {
     const selected = valuesFor(state, key);
+    if (platformPlans && key === 'platformSlugs') {
+      const platforms = new Set(
+        selected === null ? context.platforms.map((p) => p.slug) : selected
+      );
+      const plans = new Set(state.planSlugs || []);
+      const planCount = (context.plans || []).filter(
+        (plan) => plans.has(plan.slug) && !platforms.has(plan.platformSlug)
+      ).length;
+      return `${platforms.size}·${planCount}`;
+    }
     if (selected === null) return '全部';
     if (!selected.length) return '不限';
     const model = key === 'modelSlugs';
@@ -56,6 +66,13 @@
       featured.every((slug) => selected.includes(slug))
     )
       return '精选';
+    if (model) {
+      for (const [id, label] of [['sota-models', '头部'], ['high-volume-models', '甜品']]) {
+        const slugs = root.CodingPlanUI.modelPresetSlugs(context.modelGroups, id, context.models);
+        if (slugs.length === selected.length && slugs.every((slug) => selected.includes(slug)))
+          return label;
+      }
+    }
     return `${selected.length} 项`;
   }
 
@@ -138,7 +155,7 @@
     const model = key === 'modelSlugs';
     const rawSelected = valuesFor(state, key);
     const selected = rawSelected === null ? items.map((item) => item.slug) : rawSelected || [];
-    const countText = pickerSummary(key, state, context);
+    const countText = pickerSummary(key, state, context, { platformPlans });
     const options = platformPlans
       ? root.CodingPlanPlatformPlanPicker.optionsHtml(context)
       : items
@@ -149,7 +166,7 @@
           .join('');
     const searchLabel = platformPlans ? '平台或套餐' : label;
     return `<details class="filter-picker${platformPlans ? ' platform-plan-picker' : ''}" data-picker="${escapeHtml(key)}" id="${escapeHtml(id)}">
-      <summary><span>${escapeHtml(label)}</span><span class="filter-picker-count filter-picker-value" ${summary}>${escapeHtml(countText)}</span>${model ? '<span class="model-match-warning" data-model-match-warning hidden>需要同时包含</span>' : ''}</summary>
+      <summary><span>${escapeHtml(label)}</span><span class="filter-picker-count filter-picker-value" ${platformPlans ? 'title="整个平台数·单独套餐数" ' : ''}${summary}>${escapeHtml(countText)}</span>${model ? '<span class="model-match-warning" data-model-match-warning hidden>需要同时包含</span>' : ''}</summary>
       <div class="filter-picker-menu" role="group" aria-label="选择${escapeHtml(label)}">
         <input type="search" data-picker-search placeholder="搜索${escapeHtml(searchLabel)}" aria-label="搜索${escapeHtml(searchLabel)}">
         <div class="filter-picker-tools"><button type="button" data-picker-action="clear">清空</button><button type="button" data-picker-action="all">全选</button>${model ? '' : '<button type="button" data-picker-action="default" disabled>精选平台</button>'}<span class="picker-selection-count" role="status" aria-live="polite" aria-atomic="true">已选 <strong ${model ? 'data-model-selected-count' : 'data-platform-selected-count'}>${selected.length}</strong><span class="picker-count-divider"> / </span>共 ${items.length}</span></div>
@@ -187,7 +204,7 @@
     return `<section class="filter-state-bar surface-panel${full ? '' : ' home-filter-panel'}${platformHub ? ' platform-hub-filters' : plansPage ? ' plan-featured-filters' : pricing ? ' pricing-featured-filters' : ''}" aria-label="统一筛选">
       ${featuredCatalog ? `<div class="platform-filter-row"><fieldset class="platform-filter-fields" data-featured-filter-fields ${platformHub ? 'data-platform-filter-fields' : plansPage ? 'data-plan-filter-fields' : 'data-pricing-filter-fields'}><legend class="sr-only">${platformHub ? '平台' : plansPage ? '套餐' : '价格与额度'}筛选条件</legend>` : ''}
       <div class="filter-state-grid">
-      ${platformHub ? '' : buildPicker({ ...pickers.platform, label: pricing ? '平台与套餐' : pickers.platform.label, items: platforms, state, context, platformPlans: pricing })}
+      ${platformHub ? '' : buildPicker({ ...pickers.platform, label: pricing ? '平台和套餐' : pickers.platform.label, items: platforms, state, context, platformPlans: pricing })}
       ${buildPicker({ ...pickers.model, items: models, state, groups: context.modelGroups, context })}
       ${buildRangePicker('budget', state, plansPage)}${buildRangePicker('token', state, plansPage)}
       ${buildStatusPicker(purchaseTool, planStatusOnly)}
@@ -208,7 +225,7 @@
     for (const [kind, descriptor] of Object.entries(pickers)) {
       const { id, key, summary } = descriptor;
       const platformPlans = view === 'pricing' && kind === 'platform';
-      const label = platformPlans ? '平台与套餐' : descriptor.label;
+      const label = platformPlans ? '平台和套餐' : descriptor.label;
       add(
         '#' + id,
         label,
@@ -223,7 +240,7 @@
                     view !== 'plans') ||
                   state()[key] != null
                 : state()[key] != null;
-          return [active, platformPlans ? '' : value];
+          return [active, platformPlans ? value.replace('·', ' 个平台，') + ' 个单独套餐' : value];
         },
         { picker: true }
       );

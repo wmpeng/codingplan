@@ -42,10 +42,10 @@
 |---|---|---|---|---|
 | [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
 | [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与Auto接入；提供Token实测参考用量。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
-| [DeepSeek](https://api.dreamfree.space/c/s/cpyqdeepseek) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。 | [详细介绍](https://codingplan.fyi/platforms/deepseek-official/) |
-| [Kimi](https://api.dreamfree.space/c/s/cpyqkimi) | 可以购买 | ⭐️⭐️⭐️⭐️ | 当前Go/Plus/Pro/Max/Ultra订阅；Plus起支持Coding，旧四档仅老用户续费。 | [详细介绍](https://codingplan.fyi/platforms/kimi/) |
 | [智谱AI](https://api.dreamfree.space/c/s/cpyqzhipu) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 涨价后新套餐无需抢购。 | [详细介绍](https://codingplan.fyi/platforms/zhipu/) |
 | [MiniMax](https://api.dreamfree.space/c/s/cpyqminimax) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | M Plan四档支持M4与M3.1 Flash；M4仅受周限额，Scale全模型无五小时限额。 | [详细介绍](https://codingplan.fyi/platforms/minimax/) |
+| [Kimi](https://api.dreamfree.space/c/s/cpyqkimi) | 可以购买 | ⭐️⭐️⭐️⭐️ | 当前Go/Plus/Pro/Max/Ultra订阅；Plus起支持Coding，旧四档仅老用户续费。 | [详细介绍](https://codingplan.fyi/platforms/kimi/) |
+| [DeepSeek](https://api.dreamfree.space/c/s/cpyqdeepseek) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。 | [详细介绍](https://codingplan.fyi/platforms/deepseek-official/) |
 | [OpenCode](https://api.dreamfree.space/c/s/cpyqopencode) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | Go、Go Plus 与 Go Teams 多模型订阅，各型号额度不同；免费及 Contributor 型号有额外条件。 | [详细介绍](https://codingplan.fyi/platforms/opencode/) |
 | [Codex](https://api.dreamfree.space/c/s/cpyqchatgpt) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | Codex 官方 Plus / Pro 支持 GPT-6.2 Astra / Sol；Pro $200 可用 Sol Ultrafast，$500 可用两款。 | [详细介绍](https://codingplan.fyi/platforms/codex/) |
 | [Claude](https://api.dreamfree.space/c/s/cpyqclaudeup) | 可以购买 | ⭐️⭐️⭐️⭐️ | Claude Code 官方 Pro / Max / Ultra 订阅；已验证 Ultra 无五小时限制，Token 容量为估算。 | [详细介绍](https://codingplan.fyi/platforms/claude/) |
@@ -128,6 +128,36 @@
 | [TRAE 国际版 · Ultra](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $200/首月 | - | - | 819.59M | ¥1.6594/M |
 
 还有 15 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
+
+### GPT-6.2-Astra
+
+| 平台 / 套餐 | 档位 | 计费 | 5小时 | 每周 | 每月 | 综合单价 |
+|---|---|---|---:|---:|---:|---:|
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 384.58M | 384.58M | 1,538.33M | ¥0.442/M |
+| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/首月 | 769.16M | 769.16M | 3,076.65M | ¥0.442/M |
+| [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/首月 | - | - | 185.94M | ¥3.657/M |
+| [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/首月 | - | - | 65.08M | ¥4.075/M |
+| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/首月 | 30.73M | 61.47M | 102.45M | ¥6.6375/M |
+| [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $200/首月 | 61.47M | 122.94M | 204.9M | ¥6.6375/M |
+| [TRAE 国际版 · Pro](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $20/首月 | - | - | 20.49M | ¥6.6375/M |
+| [TRAE 国际版 · Ultra](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $200/首月 | - | - | 204.9M | ¥6.6375/M |
+
+还有 15 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
+
+### GPT-6.2-Sol
+
+| 平台 / 套餐 | 档位 | 计费 | 5小时 | 每周 | 每月 | 综合单价 |
+|---|---|---|---:|---:|---:|---:|
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 2,255.61M | 2,255.61M | 9,022.44M | ¥0.0754/M |
+| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/首月 | 4,511.22M | 4,511.22M | 18,044.87M | ¥0.0754/M |
+| [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/首月 | - | - | 743.77M | ¥0.9143/M |
+| [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/首月 | - | - | 260.32M | ¥1.0187/M |
+| [Command Code · Pro](https://api.dreamfree.space/c/s/cpcommandcode) | - | $20/首月 | 16.39M | 40.98M | 81.96M | ¥1.6594/M |
+| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/首月 | 122.94M | 245.88M | 409.79M | ¥1.6594/M |
+| [TRAE 国际版 · Pro](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $20/首月 | - | - | 81.96M | ¥1.6594/M |
+| [TRAE 国际版 · Ultra](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $200/首月 | - | - | 819.59M | ¥1.6594/M |
+
+还有 17 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
 
 ### Kimi-K3.1-Pro
 
@@ -279,10 +309,10 @@
 |---|---|---|---|---|
 | [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
 | [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与Auto接入；提供Token实测参考用量。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
-| [DeepSeek](https://api.dreamfree.space/c/s/cpyqdeepseek) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。 | [详细介绍](https://codingplan.fyi/platforms/deepseek-official/) |
-| [Kimi](https://api.dreamfree.space/c/s/cpyqkimi) | 可以购买 | ⭐️⭐️⭐️⭐️ | 当前Go/Plus/Pro/Max/Ultra订阅；Plus起支持Coding，旧四档仅老用户续费。 | [详细介绍](https://codingplan.fyi/platforms/kimi/) |
 | [智谱AI](https://api.dreamfree.space/c/s/cpyqzhipu) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 涨价后新套餐无需抢购。 | [详细介绍](https://codingplan.fyi/platforms/zhipu/) |
 | [MiniMax](https://api.dreamfree.space/c/s/cpyqminimax) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | M Plan四档支持M4与M3.1 Flash；M4仅受周限额，Scale全模型无五小时限额。 | [详细介绍](https://codingplan.fyi/platforms/minimax/) |
+| [Kimi](https://api.dreamfree.space/c/s/cpyqkimi) | 可以购买 | ⭐️⭐️⭐️⭐️ | 当前Go/Plus/Pro/Max/Ultra订阅；Plus起支持Coding，旧四档仅老用户续费。 | [详细介绍](https://codingplan.fyi/platforms/kimi/) |
+| [DeepSeek](https://api.dreamfree.space/c/s/cpyqdeepseek) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。 | [详细介绍](https://codingplan.fyi/platforms/deepseek-official/) |
 | [OpenCode](https://api.dreamfree.space/c/s/cpyqopencode) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | Go、Go Plus 与 Go Teams 多模型订阅，各型号额度不同；免费及 Contributor 型号有额外条件。 | [详细介绍](https://codingplan.fyi/platforms/opencode/) |
 | [Codex](https://api.dreamfree.space/c/s/cpyqchatgpt) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | Codex 官方 Plus / Pro 支持 GPT-6.2 Astra / Sol；Pro $200 可用 Sol Ultrafast，$500 可用两款。 | [详细介绍](https://codingplan.fyi/platforms/codex/) |
 | [Claude](https://api.dreamfree.space/c/s/cpyqclaudeup) | 可以购买 | ⭐️⭐️⭐️⭐️ | Claude Code 官方 Pro / Max / Ultra 订阅；已验证 Ultra 无五小时限制，Token 容量为估算。 | [详细介绍](https://codingplan.fyi/platforms/claude/) |
@@ -331,12 +361,12 @@
 |---|---:|---|---|
 | 字节·方舟 Agent Plan | 4 | ¥40–¥1,000/月 | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1017、Kimi-K2.8-Preview、等 13 个 |
 | 字节·方舟 Coding Plan | 2 | ¥40–¥200/月 | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1017、Kimi-K2.8-Preview、等 13 个 |
-| DeepSeek | 1 | 按量 API | DeepSeek-V4.1-Flash-1017、DeepSeek-V4-Pro-0813 |
-| Kimi | 5 | ¥49–¥1,399/月 | Kimi-K3.1-Pro、Kimi-K2.8-Preview、Kimi-K2.7-Code-HighSpeed、Kimi-K3 |
 | 智谱AI | 3 | ¥118–¥1,078/月 | GLM-5.4、GLM-5.3-Flash、GLM-5.3 |
 | MiniMax | 5 | ¥0–¥1,299/月 | MiniMax-M4、MiniMax-M3.1-Flash |
+| Kimi | 5 | ¥49–¥1,399/月 | Kimi-K3.1-Pro、Kimi-K2.8-Preview、Kimi-K2.7-Code-HighSpeed、Kimi-K3 |
+| DeepSeek | 1 | 按量 API | DeepSeek-V4.1-Flash-1017、DeepSeek-V4-Pro-0813 |
 | OpenCode | 3 | $10–$40/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、等 31 个 |
-| Codex | 6 | $0–$500/月 | GPT-6-Astra、GPT-6.1-Sol、GPT-6.1-Terra、GPT-5.6-Luna、等 10 个 |
+| Codex | 6 | $0–$500/月 | GPT-6-Astra、GPT-6.1-Sol、GPT-6.2-Astra、GPT-6.2-Sol、等 10 个 |
 | Claude | 3 | $20–$200/月 | Claude Opus 5.5、Claude Sonnet 5.5、Claude Fable 5、Claude Fable 5.1、等 15 个 |
 | Antigravity | 4 | $0–$199.99/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、Claude Sonnet 5.5、等 10 个 |
 | Command Code | 5 | $1–$200/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、GPT-6-Astra、等 106 个 |
@@ -353,7 +383,7 @@
 | Qoder 国际版 | 4 | $10–$200/月 | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1017、Kimi-K2.8-Preview、等 14 个 |
 | WorkBuddy / CodeBuddy | 4 | ¥0–¥700/月 | Kimi-K3.1-Pro、GLM-5.4、Kimi-K2.8-Preview、MiniMax-M3.1-Flash、等 23 个 |
 | TRAE 国内版 | 4 | ¥45–¥629/月 | Kimi-K3.1-Pro、GLM-5.4、MiniMax-M3.1-Flash、GLM-5.3-Flash、等 20 个 |
-| TRAE 国际版 | 5 | $0–$200/月 | GPT-6-Astra、GPT-6.1-Sol、GPT-6.1-Terra、DeepSeek-V4-Flash-0731、等 30 个 |
+| TRAE 国际版 | 5 | $0–$200/月 | GPT-6-Astra、GPT-6.1-Sol、GPT-6.2-Astra、GPT-6.2-Sol、等 30 个 |
 | Cursor | 5 | $0–$200/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、Claude Sonnet 5.5、等 19 个 |
 | 阿里·百炼 Coding Plan | 1 | ¥200/月 | GLM-5、Kimi-K2.5、MiniMax-M2.5、Qwen-3.5-Plus、等 6 个 |
 | GitHub | 5 | $0–$100/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、GPT-6-Astra、等 32 个 |

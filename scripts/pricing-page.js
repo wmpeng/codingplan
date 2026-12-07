@@ -109,6 +109,7 @@
       }
       host.__usageSyncUrl();
       document.querySelector('[data-load-status]').remove();
+      root.CodingPlanAnalytics?.toolStatus('ready');
     } catch (error) {
       host.__usageCleanup?.();
       restore();

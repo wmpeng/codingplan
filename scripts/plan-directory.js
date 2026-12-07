@@ -36,6 +36,18 @@
   function priceValue(plan, key) {
     return plan[key];
   }
+  function matchesText(plan, text) {
+    return `${plan.platformName} ${plan.name} ${plan.slug}`
+      .toLocaleLowerCase('zh-CN')
+      .includes(text);
+  }
+  function normalizeSearch(query) {
+    return String(query).trim().toLocaleLowerCase('zh-CN');
+  }
+  function hasSearchMatch(plans, query) {
+    const text = normalizeSearch(query);
+    return plans.some((plan) => matchesText(plan, text));
+  }
   function select(plans, state, options = {}) {
     const {
       context,
@@ -59,11 +71,11 @@
     );
     const effectiveState = options.featuredOnly ? featuredState : state;
     const pinned = new Set(sanitizePins(options.pins, plans));
-    const text = String(query).trim().toLocaleLowerCase('zh-CN');
+    const text = normalizeSearch(query);
     const matched = options.featuredOnly
       ? plans.filter((plan) => featured.has(plan.slug))
-      : Filters.filterPlans(plans, { ...state, billingMode: 'subscription' }, filterOptions).filter((plan) =>
-          `${plan.platformName} ${plan.name} ${plan.slug}`.toLocaleLowerCase('zh-CN').includes(text)
+      : Filters.filterPlans(plans, { ...state, billingMode: 'subscription' }, filterOptions).filter(
+          (plan) => matchesText(plan, text)
         );
     const matchedIds = new Set(matched.map((plan) => plan.slug));
     const visible = plans.filter((plan) => matchedIds.has(plan.slug) || pinned.has(plan.slug));
@@ -184,6 +196,7 @@
     writePins,
     cycleSort,
     priceValue,
+    hasSearchMatch,
     select,
     countLabel,
   };

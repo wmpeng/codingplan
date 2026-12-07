@@ -96,6 +96,7 @@
     function open(on) {
       if (panel.hidden === !on) return;
       panel.hidden = !on;
+      CodingPlanScroll.setOpen(panel, on);
       button.classList.toggle('active', on);
       button.setAttribute('aria-expanded', String(on));
     }

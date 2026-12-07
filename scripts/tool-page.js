@@ -110,6 +110,7 @@
     error(document.querySelector('[data-load-status]'), new Error('静态内容脚本加载失败'), {
       message: '加载失败，当前显示默认内容。',
     });
+    root.CodingPlanAnalytics?.toolStatus('fallback');
     return null;
   }
   root.CodingPlanToolPage = {

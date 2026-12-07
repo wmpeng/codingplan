@@ -106,6 +106,7 @@
             source: meta.source,
             query: search.value,
             featuredOnly,
+            searchMatches: featuredOnly ? null : (query) => Directory.hasSearchMatch(allPlans, query),
           });
           if (compare) {
             compare.querySelector('[data-plan-compare-label]').textContent = pins.length
@@ -242,6 +243,7 @@
         root.CodingPlanToolPage.mountSearch(search, count);
         syncSort();
         root.CodingPlanToolPage.mountDirectoryFilters('plans', search, count);
+        root.CodingPlanAnalytics?.toolStatus('ready');
       })
       .catch((error) => root.CodingPlanToolPage.error(host, error, { preserveContent: true }));
   }

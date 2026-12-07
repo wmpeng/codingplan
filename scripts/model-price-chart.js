@@ -11,6 +11,34 @@
   'use strict';
   const esc = UI.escapeHtml;
 
+  function configurePriceAxis(axis, series, width) {
+    if (axis.type !== 'log') return;
+    const values = [axis.min, axis.max, ...series
+      .filter((item) => item.type === 'scatter')
+      .flatMap((item) => item.data.map((point) => point.value[0]))]
+      .filter((value) => Number.isFinite(value) && value > 0);
+    const ticks = [];
+    const dense = width >= 800;
+    if (values.length) {
+      // Cover automatic decade padding; ECharts clips ticks to the actual extent.
+      const first = Math.floor(Math.log10(Math.min(...values))) - 1;
+      const last = Math.ceil(Math.log10(Math.max(...values))) + 1;
+      for (let power = first; power <= last; power++)
+        for (const factor of dense ? [1, 2, 5] : [1])
+          ticks.push(Number((factor * 10 ** power).toPrecision(12)));
+    }
+    axis.axisLabel = { ...axis.axisLabel, customValues: ticks };
+    axis.axisTick = { ...axis.axisTick, customValues: ticks };
+    const lineStyle = axis.splitLine.lineStyle;
+    const major = Array.isArray(lineStyle.color) ? lineStyle.color[0] : lineStyle.color;
+    axis.splitLine = {
+      ...axis.splitLine,
+      customValues: ticks,
+      // Both price axes have decade bounds, so the first visible line is major.
+      lineStyle: { ...lineStyle, color: dense ? [major, '#f1f4f8', '#f1f4f8'] : major },
+    };
+  }
+
   // Group exact coordinates across billing modes and keep every underlying
   // offer; no jitter, rounding or model-name rewriting.
   function groupPoints(points, benchmark) {
@@ -309,6 +337,7 @@
   }
 
   return {
+    configurePriceAxis,
     groupPoints,
     paretoFrontier,
     cheapestModelLabels,

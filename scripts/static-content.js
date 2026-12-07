@@ -65,6 +65,7 @@
   }
   function fail(host = doc) {
     const status = doc.querySelector('[data-load-status]');
+    const affected = nodes(host);
     if (status) {
       status.setAttribute('role', 'alert');
       status.querySelector('span').textContent = '加载失败，当前显示默认内容。';
@@ -72,7 +73,7 @@
       retry.hidden = false;
       retry.onclick = () => root.location.reload();
     }
-    for (const node of nodes(host)) {
+    for (const node of affected) {
       if (node.hasAttribute('data-static-fallback')) continue;
       node.setAttribute('data-static-fallback', '');
       if (status) continue;
@@ -83,6 +84,7 @@
       fallbackNotes.set(node, note);
       node.before(note);
     }
+    if (status || affected.length) root.CodingPlanAnalytics?.toolStatus('fallback');
   }
   root.StaticContent = { ready, fail, capture };
   // 文字已在 HTML 中，先按实际宽度收起备注，不等待 JSON；隐藏的个人条件结果留待接管。

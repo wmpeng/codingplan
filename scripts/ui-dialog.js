@@ -2,7 +2,6 @@
 (() => {
   'use strict';
   const stack = [];
-  let previousOverflow;
   const backgrounds = new Map();
   const visible = (element) =>
     !!element.getClientRects().length && !element.closest('[hidden],[inert]');
@@ -28,10 +27,7 @@
       trigger: options.trigger || document.activeElement,
       onClose: options.onClose,
     };
-    if (!stack.length) {
-      previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-    }
+    const releaseScroll = CodingPlanScroll.lock(dialog);
     stack.push(entry);
     synchronize();
     entry.release = (restoreFocus = true) => {
@@ -40,7 +36,7 @@
       const wasTop = index === stack.length - 1;
       stack.splice(index, 1);
       synchronize();
-      if (!stack.length) document.body.style.overflow = previousOverflow;
+      releaseScroll();
       if (restoreFocus && wasTop && entry.trigger?.isConnected && visible(entry.trigger))
         entry.trigger.focus({ preventScroll: true });
     };

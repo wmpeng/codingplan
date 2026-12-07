@@ -67,6 +67,26 @@ test('实体摘要按精选集合识别，保留全部、空选和自定义计�
   assert.match(customHtml, /<summary><span>模型<\/span><span[^>]*data-picker-count>1 项<\/span>/);
 });
 
+test('价格页摘要分开统计整平台与单独套餐，避免父项重复计数且不改其他页', () => {
+  const controls = loadControls();
+  const context = {
+    platforms: [{ slug: 'p1' }, { slug: 'p2' }],
+    plans: [
+      { slug: 'a', platformSlug: 'p1' },
+      { slug: 'b', platformSlug: 'p2' },
+    ],
+  };
+  const summary = (platformSlugs, planSlugs) =>
+    controls.pickerSummary('platformSlugs', { platformSlugs, planSlugs }, context, {
+      platformPlans: true,
+    });
+  assert.equal(summary(['p1'], ['a', 'b']), '1·1');
+  assert.equal(summary([], ['b']), '0·1');
+  assert.equal(summary([], []), '0·0');
+  assert.equal(summary(null, ['a', 'b']), '2·0');
+  assert.equal(controls.pickerSummary('platformSlugs', { platformSlugs: null }, context), '全部');
+});
+
 test('共享筛选模板保留各页控件范围、状态对象和不可信目录名称转义', () => {
   const controls = loadControls();
   const context = {
@@ -95,7 +115,10 @@ test('共享筛选模板保留各页控件范围、状态对象和不可信目�
       assert.ok(html.includes(`data-budget-part="${bound}"`));
       assert.ok(html.includes(`data-budget-handle="${bound}"`));
     }
-    assert.match(html, /data-budget-clear><svg aria-hidden="true"[^>]*>[\s\S]*?<\/svg>清除价格<\/button>/);
+    assert.match(
+      html,
+      /data-budget-clear><svg aria-hidden="true"[^>]*>[\s\S]*?<\/svg>清除价格<\/button>/
+    );
     assert.doesNotMatch(html, /data-budget-mode|data-budget-help|data-range-picker="budget"/);
     assert.match(html, /data-range-picker="token"/);
     assert.match(html, /data-budget-knot="0"/);
@@ -148,7 +171,7 @@ test('目录摘要沿用控件身份、顺序和实时状态，空名单与不�
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.label),
-    ['平台与套餐', '模型', '月价格', '月 Token 数', '状态']
+    ['平台和套餐', '模型', '月价格', '月 Token 数', '状态']
   );
   assert.deepEqual(
     Array.from(specs, (spec) => spec.read(spec.element)[0]),

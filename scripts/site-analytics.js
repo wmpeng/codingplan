@@ -6,6 +6,8 @@
     'pin_toggle',
     'image_export',
     'plan_compare',
+    'guide_entry',
+    'tool_status',
   ]);
   function track(name, properties = {}) {
     try {
@@ -29,6 +31,48 @@
       if (element.closest(selector)) return name;
     return 'page';
   }
+  const recorded = new Map();
+  function trackOnce(name, key, properties) {
+    const id = name + ':' + key;
+    if (recorded.has(id)) return;
+    recorded.set(id, { name, properties });
+    track(name, properties);
+  }
+  function guideDestination(link) {
+    if (!link.closest('.guide-actions')) return '';
+    const url = new URL(link.href, root.location.href);
+    if (url.origin !== root.location.origin) return '';
+    return (
+      {
+        '/pricing': 'pricing',
+        '/plans': 'plans',
+        '/plans/compare': 'plan_compare',
+      }[url.pathname.replace(/\/$/, '')] || ''
+    );
+  }
+  function guideEntry(destination, action) {
+    trackOnce('guide_entry', destination + ':' + action, { destination, action });
+  }
+  function observeGuideEntries() {
+    if (!root.IntersectionObserver || !root.location.pathname.startsWith('/platforms/')) return;
+    const observer = new root.IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.intersectionRatio < 0.5) continue;
+          observer.unobserve(entry.target);
+          guideEntry(guideDestination(entry.target), 'impression');
+        }
+      },
+      { threshold: 0.5 }
+    );
+    for (const link of root.document.querySelectorAll('.guide-actions a[href]'))
+      if (guideDestination(link)) observer.observe(link);
+  }
+  function toolStatus(status) {
+    const pathname = root.location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+    if (['ready', 'fallback'].includes(status) && ['', '/pricing', '/plans'].includes(pathname))
+      trackOnce('tool_status', status, { status });
+  }
   function click(event) {
     const target = event.target?.closest?.('a,button');
     if (!target || event.defaultPrevented) return;
@@ -46,6 +90,11 @@
       return;
     }
     if (event.button > 1 || target.tagName !== 'A') return;
+    const destination = guideDestination(target);
+    if (destination) {
+      guideEntry(destination, 'click');
+      return;
+    }
     const url = new URL(target.href, root.location.href);
     // 站内购买/官网入口统一使用短链；普通资料引用不计入。
     if (url.origin !== 'https://api.dreamfree.space' || !url.pathname.startsWith('/c/s/')) return;
@@ -102,21 +151,22 @@
     );
     const first = !previous;
     previous = current;
+    const outcome = { count, query: options.query, searchMatches: options.searchMatches };
     if (
       !first &&
       (!differences.length || ['init', 'catalog', 'display'].includes(options.source))
     ) {
-      if (pending) pending.count = count;
+      if (pending) pending = outcome;
       return;
     }
     differences.forEach((key) => {
       if (!first) changed.add(key);
     });
     root.clearTimeout(timer);
-    pending = { count };
+    pending = outcome;
     timer = root.setTimeout(() => {
       const budget = state.budgetCny?.max;
-      track('filter_results', {
+      const properties = {
         source: first
           ? root.location.search
             ? 'url'
@@ -144,13 +194,33 @@
           : '',
         model_count: state.modelSlugs?.length || 0,
         usage_entry: state.usageEntry || 'all',
-        has_search: !!options.query,
-      });
+        has_search: !!pending.query,
+      };
+      if (
+        properties.source === 'manual' &&
+        pending.count === 0 &&
+        pending.query?.trim() &&
+        pending.searchMatches
+      ) {
+        try {
+          properties.search_zero_reason = pending.searchMatches(pending.query)
+            ? 'filtered_out'
+            : 'no_text_match';
+        } catch {}
+      }
+      track('filter_results', properties);
       changed.clear();
       pending = null;
     }, 500);
   }
-  root.CodingPlanAnalytics = { track, results };
+  root.CodingPlanAnalytics = {
+    track,
+    results,
+    toolStatus,
+    startupEvents: () => recorded.values(),
+  };
+  if (root.document?.querySelector('[data-static-fallback]')) toolStatus('fallback');
+  observeGuideEntries();
   for (const type of ['click', 'auxclick'])
     root.document?.addEventListener(
       type,

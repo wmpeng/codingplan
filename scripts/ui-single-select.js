@@ -147,6 +147,7 @@
         destroyed = true;
         close();
         events.abort();
+        root.CodingPlanScroll.setOpen(menu, false);
         picker.remove();
         fallback.hidden = fallbackHidden;
         mounted.delete(select);

@@ -1,5 +1,4 @@
 /* 筛选组件的基础外观、布局与状态统一在本文件维护。 */
-.platform-plan-picker [data-picker-count],
 .platform-plan-picker .picker-selection-count {
   display: none;
 }

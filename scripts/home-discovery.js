@@ -75,6 +75,7 @@
         button.disabled = false;
       });
       document.getElementById('homeLoading')?.remove();
+      window.CodingPlanAnalytics?.toolStatus('ready');
       window.dispatchEvent(new Event('codingplan:home-ready'));
     } catch (e) {
       console.error('Coding Plan 首页加载失败', e);

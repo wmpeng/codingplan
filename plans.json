@@ -1816,969 +1816,6 @@
       ]
     },
     {
-      "slug": "deepseek-official-api",
-      "platformSlug": "deepseek-official",
-      "name": "按量 API",
-      "billingMode": "payg",
-      "action": "https://api.dreamfree.space/c/s/cpyqdeepseek",
-      "rating": 5,
-      "firstMonthPrice": "不适用",
-      "monthlyPrice": "不适用",
-      "quarterlyPrice": "不适用",
-      "yearlyPrice": "不适用",
-      "currency": "¥",
-      "benefits": [],
-      "note": "独立 Search API 与 Fetch API 各按每 1000 次成功请求 5 元计费；失败、空结果与超时不计费。自2026年11月18日12:00（北京时间）起，模型内触发的服务端搜索与网页抓取免工具调用费，工具结果仍按模型上下文 Token 计费。",
-      "planStatus": "open",
-      "planModels": [
-        {
-          "slug": "deepseek-official-api--deepseek-v4-1-flash-1017--gu",
-          "modelSlug": "deepseek-v4-1-flash-1017",
-          "timeTier": "谷",
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 0.08865500000000005
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 1.0,
-            "cachePerM": 0.02,
-            "outputPerM": 4.0,
-            "inputCnyPerM": 1.0,
-            "cacheCnyPerM": 0.02,
-            "outputCnyPerM": 4.0
-          },
-          "note": "API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。空闲按表列价，为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
-        },
-        {
-          "slug": "deepseek-official-api--deepseek-v4-1-flash-1017--feng",
-          "modelSlug": "deepseek-v4-1-flash-1017",
-          "timeTier": "峰",
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 0.1773100000000001
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 2.0,
-            "cachePerM": 0.04,
-            "outputPerM": 8.0,
-            "inputCnyPerM": 2.0,
-            "cacheCnyPerM": 0.04,
-            "outputCnyPerM": 8.0
-          },
-          "note": "API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。高峰按表列价。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
-        },
-        {
-          "slug": "deepseek-official-api--deepseek-v4-pro-0813--gu",
-          "modelSlug": "deepseek-v4-pro-0813",
-          "timeTier": "谷",
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 0.43316250000000023
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 4.5,
-            "cachePerM": 0.15,
-            "outputPerM": 13.5,
-            "inputCnyPerM": 4.5,
-            "cacheCnyPerM": 0.15,
-            "outputCnyPerM": 13.5
-          },
-          "note": "官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。空闲时段价格为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
-        },
-        {
-          "slug": "deepseek-official-api--deepseek-v4-pro-0813--feng",
-          "modelSlug": "deepseek-v4-pro-0813",
-          "timeTier": "峰",
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 0.8663250000000005
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 9.0,
-            "cachePerM": 0.3,
-            "outputPerM": 27.0,
-            "inputCnyPerM": 9.0,
-            "cacheCnyPerM": 0.3,
-            "outputCnyPerM": 27.0
-          },
-          "note": "官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。高峰为北京时间周一至周五 09:00–12:00、14:00–18:00。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-moderato",
-      "platformSlug": "kimi",
-      "name": "Moderato（老套餐）",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 99,
-      "monthlyPrice": 99,
-      "quarterlyPrice": 297,
-      "yearlyPrice": 948,
-      "benefits": [],
-      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
-      "planStatus": "delisted",
-      "featured": false,
-      "planModels": [
-        {
-          "slug": "kimi-moderato--kimi-k3-1-pro",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "k3.1-pro，本档最高 256K 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度，Token 参考额度未知"
-        },
-        {
-          "slug": "kimi-moderato--kimi-k3--ctx-256k",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "measured",
-          "usage": {
-            "fiveHourTokenInM": 4.2,
-            "weeklyTokenInM": 21.0,
-            "monthlyTokenInM": 84.0,
-            "unitPriceCnyPerM": 1.1785714285714286
-          },
-          "pricing": null,
-          "note": "社区反馈收集，缓存命中率约 92%；五小时按周额度的 1/5 换算；数据可能存在偏差，欢迎反馈；仅适用于老套餐的历史社区参考值"
-        },
-        {
-          "slug": "kimi-moderato--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-allegretto",
-      "platformSlug": "kimi",
-      "name": "Allegretto（老套餐）",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 199,
-      "monthlyPrice": 199,
-      "quarterlyPrice": 597,
-      "yearlyPrice": 1908,
-      "benefits": [
-        "免费Kimi-Claw"
-      ],
-      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
-      "planStatus": "delisted",
-      "featured": false,
-      "planModels": [
-        {
-          "slug": "kimi-allegretto--kimi-k3-1-pro",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 36.79519381178428,
-            "weeklyTokenInM": 183.97596905892144,
-            "monthlyTokenInM": "unknown"
-          },
-          "quota": {
-            "fiveHours": 3508771.929824561,
-            "weekly": 17543859.649122804,
-            "monthly": "unknown",
-            "unit": "Token"
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 1000000.0,
-            "cachePerM": 6491.228070175438,
-            "outputPerM": 7894736.842105263,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 1×、缓存读取 0.006491×、输出 7.89×；该模型适用额度：5小时 3,508,772 Token、每周 17,543,860 Token、每月 未知；是否共享及能否叠加以套餐说明为准；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。2026-10-25 老 Allegretto 社区拟合参考；缓存扣减采用样本上限作保守估算，五小时／周窗口按 1∶5，未量化共享月池。抵扣量为未缓存输入等价 Token，参考额度随缓存率和输出占比变化，并非官方固定配额"
-        },
-        {
-          "slug": "kimi-allegretto--kimi-k3-1-pro--service-highspeed",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "高速",
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 18.39759690589214,
-            "weeklyTokenInM": 91.98798452946072,
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
-        },
-        {
-          "slug": "kimi-allegretto--kimi-k3",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "measured",
-          "usage": {
-            "fiveHourTokenInM": 30.0,
-            "weeklyTokenInM": 150.0,
-            "monthlyTokenInM": 600.0,
-            "unitPriceCnyPerM": 0.33166666666666667
-          },
-          "pricing": null,
-          "note": "社区反馈收集，缓存命中率约 95.9%；五小时按周额度的 1/5 换算；数据可能存在偏差，欢迎反馈；仅适用于老套餐的历史社区参考值"
-        },
-        {
-          "slug": "kimi-allegretto--kimi-k3--ctx-256k",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 45.0,
-            "weeklyTokenInM": 225.0,
-            "monthlyTokenInM": 900.0,
-            "unitPriceCnyPerM": 0.22111111111111112
-          },
-          "pricing": null,
-          "note": "按同套餐 Kimi-K3 的 1.5 倍保守折算；官方宣传约 2 倍，但社区测算差异较大，该比例并非直接实测结果；仅适用于老套餐的历史社区参考值"
-        },
-        {
-          "slug": "kimi-allegretto--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
-        },
-        {
-          "slug": "kimi-allegretto--kimi-k2-7-code-highspeed",
-          "modelSlug": "kimi-k2-7-code-highspeed",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "256K 上下文；官方称约 6 倍速、3 倍消耗；Token 额度未知"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-allegro",
-      "platformSlug": "kimi",
-      "name": "Allegro（老套餐）",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 699,
-      "monthlyPrice": 699,
-      "quarterlyPrice": 2097,
-      "yearlyPrice": 6708,
-      "benefits": [
-        "免费Kimi-Claw"
-      ],
-      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
-      "planStatus": "delisted",
-      "featured": false,
-      "planModels": [
-        {
-          "slug": "kimi-allegro--kimi-k3-1-pro",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 112.88333876631432,
-            "weeklyTokenInM": 564.4166938315717,
-            "monthlyTokenInM": "unknown"
-          },
-          "quota": {
-            "fiveHours": 10683760.683760684,
-            "weekly": 53418803.41880342,
-            "monthly": "unknown",
-            "unit": "Token"
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 1000000.0,
-            "cachePerM": 5053.418803418804,
-            "outputPerM": 8023504.273504272,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 1×、缓存读取 0.005053×、输出 8.02×；该模型适用额度：5小时 10,683,761 Token、每周 53,418,803 Token、每月 未知；是否共享及能否叠加以套餐说明为准；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。2026-10-25 老 Allegro 社区拟合参考；五小时／周窗口按 1∶5，未量化共享月池。抵扣量为未缓存输入等价 Token，参考额度随缓存率和输出占比变化，并非官方固定配额"
-        },
-        {
-          "slug": "kimi-allegro--kimi-k3-1-pro--service-highspeed",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "高速",
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 56.44166938315716,
-            "weeklyTokenInM": 282.20834691578585,
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
-        },
-        {
-          "slug": "kimi-allegro--kimi-k3",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "measured",
-          "usage": {
-            "fiveHourTokenInM": 80.0,
-            "weeklyTokenInM": 400.0,
-            "monthlyTokenInM": 1600.0,
-            "unitPriceCnyPerM": 0.436875
-          },
-          "pricing": null,
-          "note": "社区反馈收集，缓存命中率约 95%；五小时按周额度的 1/5 换算；数据可能存在偏差，欢迎反馈；仅适用于老套餐的历史社区参考值"
-        },
-        {
-          "slug": "kimi-allegro--kimi-k3--ctx-256k",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 120.0,
-            "weeklyTokenInM": 600.0,
-            "monthlyTokenInM": 2400.0,
-            "unitPriceCnyPerM": 0.29125
-          },
-          "pricing": null,
-          "note": "按同套餐 Kimi-K3 的 1.5 倍保守折算；官方宣传约 2 倍，但社区测算差异较大，该比例并非直接实测结果；仅适用于老套餐的历史社区参考值"
-        },
-        {
-          "slug": "kimi-allegro--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
-        },
-        {
-          "slug": "kimi-allegro--kimi-k2-7-code-highspeed",
-          "modelSlug": "kimi-k2-7-code-highspeed",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "256K 上下文；官方称约 6 倍速、3 倍消耗；Token 额度未知"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-coding-plan-andante",
-      "platformSlug": "kimi",
-      "name": "Andante（老套餐）",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 49,
-      "monthlyPrice": 49,
-      "quarterlyPrice": 147,
-      "yearlyPrice": 468,
-      "benefits": [],
-      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
-      "planStatus": "delisted",
-      "featured": false,
-      "planModels": [
-        {
-          "slug": "kimi-coding-plan-andante--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-go-2026",
-      "platformSlug": "kimi",
-      "name": "Go",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 49,
-      "monthlyPrice": 49,
-      "quarterlyPrice": 147,
-      "yearlyPrice": 468,
-      "benefits": [],
-      "note": "• 新套餐取消周限额，保留五小时滚动频率窗口及月总额度。\n• Go 不含编程额度。",
-      "planStatus": "open",
-      "supportsHarnessApi": false,
-      "featured": false,
-      "planModels": []
-    },
-    {
-      "slug": "kimi-plus-2026",
-      "platformSlug": "kimi",
-      "name": "Plus",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 99,
-      "monthlyPrice": 99,
-      "quarterlyPrice": 297,
-      "yearlyPrice": 948,
-      "benefits": [],
-      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
-      "planStatus": "open",
-      "supportsHarnessApi": true,
-      "featured": true,
-      "quota": {
-        "fiveHours": 120657.55195928755,
-        "weekly": "unlimited",
-        "monthly": 3016438.7989821886,
-        "unit": "Token"
-      },
-      "planModels": [
-        {
-          "slug": "kimi-plus-2026--kimi-k3-1-pro",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 1.527634197990492,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 38.1908549497623,
-            "unitPriceCnyPerM": 2.5922436177516412
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 850000.0,
-            "cachePerM": 5100.0,
-            "outputPerM": 6375000.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 0.85×、缓存读取 0.005100×、输出 6.38×；套餐共享额度：5小时 120,658 Token、每周 不限量、每月 3,016,439 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，本档最高 256K 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
-        },
-        {
-          "slug": "kimi-plus-2026--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 3.9682967882911324,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 99.2074197072783,
-            "unitPriceCnyPerM": 0.99790923191138
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 300000.0,
-            "cachePerM": 1500.0,
-            "outputPerM": 2812500.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 120,658 Token、每周 不限量、每月 3,016,439 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
-        },
-        {
-          "slug": "kimi-plus-2026--kimi-k3",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 1.2984890682919183,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 32.46222670729796,
-            "unitPriceCnyPerM": 3.04969837382546
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 1000000.0,
-            "cachePerM": 6000.0,
-            "outputPerM": 7500000.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 120,658 Token、每周 不限量、每月 3,016,439 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，Plus 最高 256K 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
-        },
-        {
-          "slug": "kimi-plus-2026--kimi-k3--ctx-256k",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 2.5969781365838367,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 64.92445341459592,
-            "unitPriceCnyPerM": 1.52484918691273
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-pro-2026",
-      "platformSlug": "kimi",
-      "name": "Pro",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 199,
-      "monthlyPrice": 199,
-      "quarterlyPrice": 597,
-      "yearlyPrice": 1908,
-      "benefits": [
-        "专属Kimi Claw"
-      ],
-      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
-      "planStatus": "open",
-      "supportsHarnessApi": true,
-      "featured": true,
-      "quota": {
-        "fiveHours": 603287.7597964377,
-        "weekly": "unlimited",
-        "monthly": 15082193.994910942,
-        "unit": "Token"
-      },
-      "planModels": [
-        {
-          "slug": "kimi-pro-2026--kimi-k3-1-pro",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 7.63817098995246,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 190.95427474881149,
-            "unitPriceCnyPerM": 1.0421343028940941
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
-        },
-        {
-          "slug": "kimi-pro-2026--kimi-k3-1-pro--service-highspeed",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "高速",
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 3.81908549497623,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 95.47713737440574,
-            "unitPriceCnyPerM": 2.0842686057881883
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
-        },
-        {
-          "slug": "kimi-pro-2026--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 19.841483941455664,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 496.03709853639157,
-            "unitPriceCnyPerM": 0.40117967101083757
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 300000.0,
-            "cachePerM": 1500.0,
-            "outputPerM": 2812500.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 603,288 Token、每周 不限量、每月 15,082,194 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
-        },
-        {
-          "slug": "kimi-pro-2026--kimi-k3",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 6.492445341459591,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 162.3111335364898,
-            "unitPriceCnyPerM": 1.226040356345993
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 1000000.0,
-            "cachePerM": 6000.0,
-            "outputPerM": 7500000.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 603,288 Token、每周 不限量、每月 15,082,194 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，最高 1M 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
-        },
-        {
-          "slug": "kimi-pro-2026--kimi-k3--ctx-256k",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 12.984890682919183,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 324.6222670729796,
-            "unitPriceCnyPerM": 0.6130201781729965
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
-        },
-        {
-          "slug": "kimi-pro-2026--kimi-k2-7-code-highspeed",
-          "modelSlug": "kimi-k2-7-code-highspeed",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 3.3069139902426103,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 82.67284975606526,
-            "unitPriceCnyPerM": 2.4070780260650255
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。该模型不适用 K2.8 Preview 五折优惠，参考额度沿用原估算；输入／输出／缓存消耗暂按活动期 K2.8 Preview 的 6 倍估算，此跨版本比例不是官方公布的倍率"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-max-2026",
-      "platformSlug": "kimi",
-      "name": "Max",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 699,
-      "monthlyPrice": 699,
-      "quarterlyPrice": 2097,
-      "yearlyPrice": 6708,
-      "benefits": [
-        "专属Kimi Claw"
-      ],
-      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
-      "planStatus": "open",
-      "supportsHarnessApi": true,
-      "featured": true,
-      "quota": {
-        "fiveHours": 1930520.8313486008,
-        "weekly": "unlimited",
-        "monthly": 48263020.78371502,
-        "unit": "Token"
-      },
-      "planModels": [
-        {
-          "slug": "kimi-max-2026--kimi-k3-1-pro",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 24.44214716784787,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 611.0536791961968,
-            "unitPriceCnyPerM": 1.1439256873790387
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
-        },
-        {
-          "slug": "kimi-max-2026--kimi-k3-1-pro--service-highspeed",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "高速",
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 12.221073583923936,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 305.5268395980984,
-            "unitPriceCnyPerM": 2.2878513747580773
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
-        },
-        {
-          "slug": "kimi-max-2026--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 63.49274861265812,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 1587.3187153164529,
-            "unitPriceCnyPerM": 0.4403652481730143
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 300000.0,
-            "cachePerM": 1500.0,
-            "outputPerM": 2812500.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 1,930,521 Token、每周 不限量、每月 48,263,021 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
-        },
-        {
-          "slug": "kimi-max-2026--kimi-k3",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 20.775825092670694,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 519.3956273167673,
-            "unitPriceCnyPerM": 1.3457949263282807
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 1000000.0,
-            "cachePerM": 6000.0,
-            "outputPerM": 7500000.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 1,930,521 Token、每周 不限量、每月 48,263,021 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，最高 1M 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
-        },
-        {
-          "slug": "kimi-max-2026--kimi-k3--ctx-256k",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 41.55165018534139,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 1038.7912546335347,
-            "unitPriceCnyPerM": 0.6728974631641403
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
-        },
-        {
-          "slug": "kimi-max-2026--kimi-k2-7-code-highspeed",
-          "modelSlug": "kimi-k2-7-code-highspeed",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 10.582124768776353,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 264.5531192194088,
-            "unitPriceCnyPerM": 2.642191489038086
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。该模型不适用 K2.8 Preview 五折优惠，参考额度沿用原估算；输入／输出／缓存消耗暂按活动期 K2.8 Preview 的 6 倍估算，此跨版本比例不是官方公布的倍率"
-        }
-      ]
-    },
-    {
-      "slug": "kimi-ultra-2026",
-      "platformSlug": "kimi",
-      "name": "Ultra",
-      "billingMode": "subscription",
-      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
-      "rating": 4,
-      "firstMonthPrice": 1399,
-      "monthlyPrice": 1399,
-      "quarterlyPrice": 4197,
-      "yearlyPrice": 13428,
-      "benefits": [
-        "专属Kimi Claw"
-      ],
-      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
-      "planStatus": "open",
-      "supportsHarnessApi": true,
-      "featured": true,
-      "quota": {
-        "fiveHours": 3861041.6626972016,
-        "weekly": "unlimited",
-        "monthly": 96526041.56743003,
-        "unit": "Token"
-      },
-      "planModels": [
-        {
-          "slug": "kimi-ultra-2026--kimi-k3-1-pro",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 48.88429433569574,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 1222.1073583923935,
-            "unitPriceCnyPerM": 1.1447439460967634
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
-        },
-        {
-          "slug": "kimi-ultra-2026--kimi-k3-1-pro--service-highspeed",
-          "modelSlug": "kimi-k3-1-pro",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "高速",
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 24.44214716784787,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 611.0536791961968,
-            "unitPriceCnyPerM": 2.289487892193527
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
-        },
-        {
-          "slug": "kimi-ultra-2026--kimi-k2-8-preview",
-          "modelSlug": "kimi-k2-8-preview",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 126.98549722531624,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 3174.6374306329058,
-            "unitPriceCnyPerM": 0.4406802447739964
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 300000.0,
-            "cachePerM": 1500.0,
-            "outputPerM": 2812500.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 3,861,042 Token、每周 不限量、每月 96,526,042 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
-        },
-        {
-          "slug": "kimi-ultra-2026--kimi-k3",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 41.55165018534139,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 1038.7912546335347,
-            "unitPriceCnyPerM": 1.3467575836432508
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 1000000.0,
-            "cachePerM": 6000.0,
-            "outputPerM": 7500000.0,
-            "unit": "Token"
-          },
-          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 3,861,042 Token、每周 不限量、每月 96,526,042 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，最高 1M 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
-        },
-        {
-          "slug": "kimi-ultra-2026--kimi-k3--ctx-256k",
-          "modelSlug": "kimi-k3",
-          "timeTier": null,
-          "contextTier": "≤256K",
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 83.10330037068277,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 2077.5825092670693,
-            "unitPriceCnyPerM": 0.6733787918216254
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
-        },
-        {
-          "slug": "kimi-ultra-2026--kimi-k2-7-code-highspeed",
-          "modelSlug": "kimi-k2-7-code-highspeed",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "multiplied",
-          "usage": {
-            "fiveHourTokenInM": 21.164249537552706,
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 529.1062384388176,
-            "unitPriceCnyPerM": 2.6440814686439786
-          },
-          "pricing": null,
-          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。该模型不适用 K2.8 Preview 五折优惠，参考额度沿用原估算；输入／输出／缓存消耗暂按活动期 K2.8 Preview 的 6 倍估算，此跨版本比例不是官方公布的倍率"
-        }
-      ]
-    },
-    {
       "slug": "zhipu-token-lite",
       "platformSlug": "zhipu",
       "name": "新Lite",
@@ -3701,6 +2738,969 @@
           },
           "pricing": null,
           "note": null
+        }
+      ]
+    },
+    {
+      "slug": "kimi-moderato",
+      "platformSlug": "kimi",
+      "name": "Moderato（老套餐）",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 99,
+      "monthlyPrice": 99,
+      "quarterlyPrice": 297,
+      "yearlyPrice": 948,
+      "benefits": [],
+      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
+      "planStatus": "delisted",
+      "featured": false,
+      "planModels": [
+        {
+          "slug": "kimi-moderato--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.1-pro，本档最高 256K 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度，Token 参考额度未知"
+        },
+        {
+          "slug": "kimi-moderato--kimi-k3--ctx-256k",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "measured",
+          "usage": {
+            "fiveHourTokenInM": 4.2,
+            "weeklyTokenInM": 21.0,
+            "monthlyTokenInM": 84.0,
+            "unitPriceCnyPerM": 1.1785714285714286
+          },
+          "pricing": null,
+          "note": "社区反馈收集，缓存命中率约 92%；五小时按周额度的 1/5 换算；数据可能存在偏差，欢迎反馈；仅适用于老套餐的历史社区参考值"
+        },
+        {
+          "slug": "kimi-moderato--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
+        }
+      ]
+    },
+    {
+      "slug": "kimi-allegretto",
+      "platformSlug": "kimi",
+      "name": "Allegretto（老套餐）",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 199,
+      "monthlyPrice": 199,
+      "quarterlyPrice": 597,
+      "yearlyPrice": 1908,
+      "benefits": [
+        "免费Kimi-Claw"
+      ],
+      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
+      "planStatus": "delisted",
+      "featured": false,
+      "planModels": [
+        {
+          "slug": "kimi-allegretto--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 36.79519381178428,
+            "weeklyTokenInM": 183.97596905892144,
+            "monthlyTokenInM": "unknown"
+          },
+          "quota": {
+            "fiveHours": 3508771.929824561,
+            "weekly": 17543859.649122804,
+            "monthly": "unknown",
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1000000.0,
+            "cachePerM": 6491.228070175438,
+            "outputPerM": 7894736.842105263,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1×、缓存读取 0.006491×、输出 7.89×；该模型适用额度：5小时 3,508,772 Token、每周 17,543,860 Token、每月 未知；是否共享及能否叠加以套餐说明为准；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。2026-10-25 老 Allegretto 社区拟合参考；缓存扣减采用样本上限作保守估算，五小时／周窗口按 1∶5，未量化共享月池。抵扣量为未缓存输入等价 Token，参考额度随缓存率和输出占比变化，并非官方固定配额"
+        },
+        {
+          "slug": "kimi-allegretto--kimi-k3-1-pro--service-highspeed",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 18.39759690589214,
+            "weeklyTokenInM": 91.98798452946072,
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
+        },
+        {
+          "slug": "kimi-allegretto--kimi-k3",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "measured",
+          "usage": {
+            "fiveHourTokenInM": 30.0,
+            "weeklyTokenInM": 150.0,
+            "monthlyTokenInM": 600.0,
+            "unitPriceCnyPerM": 0.33166666666666667
+          },
+          "pricing": null,
+          "note": "社区反馈收集，缓存命中率约 95.9%；五小时按周额度的 1/5 换算；数据可能存在偏差，欢迎反馈；仅适用于老套餐的历史社区参考值"
+        },
+        {
+          "slug": "kimi-allegretto--kimi-k3--ctx-256k",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 45.0,
+            "weeklyTokenInM": 225.0,
+            "monthlyTokenInM": 900.0,
+            "unitPriceCnyPerM": 0.22111111111111112
+          },
+          "pricing": null,
+          "note": "按同套餐 Kimi-K3 的 1.5 倍保守折算；官方宣传约 2 倍，但社区测算差异较大，该比例并非直接实测结果；仅适用于老套餐的历史社区参考值"
+        },
+        {
+          "slug": "kimi-allegretto--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
+        },
+        {
+          "slug": "kimi-allegretto--kimi-k2-7-code-highspeed",
+          "modelSlug": "kimi-k2-7-code-highspeed",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "256K 上下文；官方称约 6 倍速、3 倍消耗；Token 额度未知"
+        }
+      ]
+    },
+    {
+      "slug": "kimi-allegro",
+      "platformSlug": "kimi",
+      "name": "Allegro（老套餐）",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 699,
+      "monthlyPrice": 699,
+      "quarterlyPrice": 2097,
+      "yearlyPrice": 6708,
+      "benefits": [
+        "免费Kimi-Claw"
+      ],
+      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
+      "planStatus": "delisted",
+      "featured": false,
+      "planModels": [
+        {
+          "slug": "kimi-allegro--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 112.88333876631432,
+            "weeklyTokenInM": 564.4166938315717,
+            "monthlyTokenInM": "unknown"
+          },
+          "quota": {
+            "fiveHours": 10683760.683760684,
+            "weekly": 53418803.41880342,
+            "monthly": "unknown",
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1000000.0,
+            "cachePerM": 5053.418803418804,
+            "outputPerM": 8023504.273504272,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1×、缓存读取 0.005053×、输出 8.02×；该模型适用额度：5小时 10,683,761 Token、每周 53,418,803 Token、每月 未知；是否共享及能否叠加以套餐说明为准；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。2026-10-25 老 Allegro 社区拟合参考；五小时／周窗口按 1∶5，未量化共享月池。抵扣量为未缓存输入等价 Token，参考额度随缓存率和输出占比变化，并非官方固定配额"
+        },
+        {
+          "slug": "kimi-allegro--kimi-k3-1-pro--service-highspeed",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 56.44166938315716,
+            "weeklyTokenInM": 282.20834691578585,
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
+        },
+        {
+          "slug": "kimi-allegro--kimi-k3",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "measured",
+          "usage": {
+            "fiveHourTokenInM": 80.0,
+            "weeklyTokenInM": 400.0,
+            "monthlyTokenInM": 1600.0,
+            "unitPriceCnyPerM": 0.436875
+          },
+          "pricing": null,
+          "note": "社区反馈收集，缓存命中率约 95%；五小时按周额度的 1/5 换算；数据可能存在偏差，欢迎反馈；仅适用于老套餐的历史社区参考值"
+        },
+        {
+          "slug": "kimi-allegro--kimi-k3--ctx-256k",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 120.0,
+            "weeklyTokenInM": 600.0,
+            "monthlyTokenInM": 2400.0,
+            "unitPriceCnyPerM": 0.29125
+          },
+          "pricing": null,
+          "note": "按同套餐 Kimi-K3 的 1.5 倍保守折算；官方宣传约 2 倍，但社区测算差异较大，该比例并非直接实测结果；仅适用于老套餐的历史社区参考值"
+        },
+        {
+          "slug": "kimi-allegro--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
+        },
+        {
+          "slug": "kimi-allegro--kimi-k2-7-code-highspeed",
+          "modelSlug": "kimi-k2-7-code-highspeed",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "256K 上下文；官方称约 6 倍速、3 倍消耗；Token 额度未知"
+        }
+      ]
+    },
+    {
+      "slug": "kimi-coding-plan-andante",
+      "platformSlug": "kimi",
+      "name": "Andante（老套餐）",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 49,
+      "monthlyPrice": 49,
+      "quarterlyPrice": 147,
+      "yearlyPrice": 468,
+      "benefits": [],
+      "note": "• 新版上线前购买的老套餐可继续使用及续订；保留五小时、周窗口和月总额度。\n• 原社区 Token 数仅供老套餐参考。",
+      "planStatus": "delisted",
+      "featured": false,
+      "planModels": [
+        {
+          "slug": "kimi-coding-plan-andante--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知。 当前该模型享额度消耗五折，活动起止日期未公布；绝对 Token 额度仍未知"
+        }
+      ]
+    },
+    {
+      "slug": "kimi-go-2026",
+      "platformSlug": "kimi",
+      "name": "Go",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 49,
+      "monthlyPrice": 49,
+      "quarterlyPrice": 147,
+      "yearlyPrice": 468,
+      "benefits": [],
+      "note": "• 新套餐取消周限额，保留五小时滚动频率窗口及月总额度。\n• Go 不含编程额度。",
+      "planStatus": "open",
+      "supportsHarnessApi": false,
+      "featured": false,
+      "planModels": []
+    },
+    {
+      "slug": "kimi-plus-2026",
+      "platformSlug": "kimi",
+      "name": "Plus",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 99,
+      "monthlyPrice": 99,
+      "quarterlyPrice": 297,
+      "yearlyPrice": 948,
+      "benefits": [],
+      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
+      "planStatus": "open",
+      "supportsHarnessApi": true,
+      "featured": true,
+      "quota": {
+        "fiveHours": 120657.55195928755,
+        "weekly": "unlimited",
+        "monthly": 3016438.7989821886,
+        "unit": "Token"
+      },
+      "planModels": [
+        {
+          "slug": "kimi-plus-2026--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 1.527634197990492,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 38.1908549497623,
+            "unitPriceCnyPerM": 2.5922436177516412
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 850000.0,
+            "cachePerM": 5100.0,
+            "outputPerM": 6375000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 0.85×、缓存读取 0.005100×、输出 6.38×；套餐共享额度：5小时 120,658 Token、每周 不限量、每月 3,016,439 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，本档最高 256K 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
+        },
+        {
+          "slug": "kimi-plus-2026--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 3.9682967882911324,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 99.2074197072783,
+            "unitPriceCnyPerM": 0.99790923191138
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 300000.0,
+            "cachePerM": 1500.0,
+            "outputPerM": 2812500.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 120,658 Token、每周 不限量、每月 3,016,439 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
+        },
+        {
+          "slug": "kimi-plus-2026--kimi-k3",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 1.2984890682919183,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 32.46222670729796,
+            "unitPriceCnyPerM": 3.04969837382546
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1000000.0,
+            "cachePerM": 6000.0,
+            "outputPerM": 7500000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 120,658 Token、每周 不限量、每月 3,016,439 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，Plus 最高 256K 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
+        },
+        {
+          "slug": "kimi-plus-2026--kimi-k3--ctx-256k",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 2.5969781365838367,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 64.92445341459592,
+            "unitPriceCnyPerM": 1.52484918691273
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
+        }
+      ]
+    },
+    {
+      "slug": "kimi-pro-2026",
+      "platformSlug": "kimi",
+      "name": "Pro",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 199,
+      "monthlyPrice": 199,
+      "quarterlyPrice": 597,
+      "yearlyPrice": 1908,
+      "benefits": [
+        "专属Kimi Claw"
+      ],
+      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
+      "planStatus": "open",
+      "supportsHarnessApi": true,
+      "featured": true,
+      "quota": {
+        "fiveHours": 603287.7597964377,
+        "weekly": "unlimited",
+        "monthly": 15082193.994910942,
+        "unit": "Token"
+      },
+      "planModels": [
+        {
+          "slug": "kimi-pro-2026--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 7.63817098995246,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 190.95427474881149,
+            "unitPriceCnyPerM": 1.0421343028940941
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
+        },
+        {
+          "slug": "kimi-pro-2026--kimi-k3-1-pro--service-highspeed",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 3.81908549497623,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 95.47713737440574,
+            "unitPriceCnyPerM": 2.0842686057881883
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
+        },
+        {
+          "slug": "kimi-pro-2026--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 19.841483941455664,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 496.03709853639157,
+            "unitPriceCnyPerM": 0.40117967101083757
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 300000.0,
+            "cachePerM": 1500.0,
+            "outputPerM": 2812500.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 603,288 Token、每周 不限量、每月 15,082,194 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
+        },
+        {
+          "slug": "kimi-pro-2026--kimi-k3",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 6.492445341459591,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 162.3111335364898,
+            "unitPriceCnyPerM": 1.226040356345993
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1000000.0,
+            "cachePerM": 6000.0,
+            "outputPerM": 7500000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 603,288 Token、每周 不限量、每月 15,082,194 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，最高 1M 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
+        },
+        {
+          "slug": "kimi-pro-2026--kimi-k3--ctx-256k",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 12.984890682919183,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 324.6222670729796,
+            "unitPriceCnyPerM": 0.6130201781729965
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
+        },
+        {
+          "slug": "kimi-pro-2026--kimi-k2-7-code-highspeed",
+          "modelSlug": "kimi-k2-7-code-highspeed",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 3.3069139902426103,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 82.67284975606526,
+            "unitPriceCnyPerM": 2.4070780260650255
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。该模型不适用 K2.8 Preview 五折优惠，参考额度沿用原估算；输入／输出／缓存消耗暂按活动期 K2.8 Preview 的 6 倍估算，此跨版本比例不是官方公布的倍率"
+        }
+      ]
+    },
+    {
+      "slug": "kimi-max-2026",
+      "platformSlug": "kimi",
+      "name": "Max",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 699,
+      "monthlyPrice": 699,
+      "quarterlyPrice": 2097,
+      "yearlyPrice": 6708,
+      "benefits": [
+        "专属Kimi Claw"
+      ],
+      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
+      "planStatus": "open",
+      "supportsHarnessApi": true,
+      "featured": true,
+      "quota": {
+        "fiveHours": 1930520.8313486008,
+        "weekly": "unlimited",
+        "monthly": 48263020.78371502,
+        "unit": "Token"
+      },
+      "planModels": [
+        {
+          "slug": "kimi-max-2026--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 24.44214716784787,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 611.0536791961968,
+            "unitPriceCnyPerM": 1.1439256873790387
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
+        },
+        {
+          "slug": "kimi-max-2026--kimi-k3-1-pro--service-highspeed",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 12.221073583923936,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 305.5268395980984,
+            "unitPriceCnyPerM": 2.2878513747580773
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
+        },
+        {
+          "slug": "kimi-max-2026--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 63.49274861265812,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1587.3187153164529,
+            "unitPriceCnyPerM": 0.4403652481730143
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 300000.0,
+            "cachePerM": 1500.0,
+            "outputPerM": 2812500.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 1,930,521 Token、每周 不限量、每月 48,263,021 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
+        },
+        {
+          "slug": "kimi-max-2026--kimi-k3",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 20.775825092670694,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 519.3956273167673,
+            "unitPriceCnyPerM": 1.3457949263282807
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1000000.0,
+            "cachePerM": 6000.0,
+            "outputPerM": 7500000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 1,930,521 Token、每周 不限量、每月 48,263,021 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，最高 1M 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
+        },
+        {
+          "slug": "kimi-max-2026--kimi-k3--ctx-256k",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 41.55165018534139,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1038.7912546335347,
+            "unitPriceCnyPerM": 0.6728974631641403
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
+        },
+        {
+          "slug": "kimi-max-2026--kimi-k2-7-code-highspeed",
+          "modelSlug": "kimi-k2-7-code-highspeed",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 10.582124768776353,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 264.5531192194088,
+            "unitPriceCnyPerM": 2.642191489038086
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。该模型不适用 K2.8 Preview 五折优惠，参考额度沿用原估算；输入／输出／缓存消耗暂按活动期 K2.8 Preview 的 6 倍估算，此跨版本比例不是官方公布的倍率"
+        }
+      ]
+    },
+    {
+      "slug": "kimi-ultra-2026",
+      "platformSlug": "kimi",
+      "name": "Ultra",
+      "billingMode": "subscription",
+      "action": "https://api.dreamfree.space/c/s/cpyqkimi",
+      "rating": 4,
+      "firstMonthPrice": 1399,
+      "monthlyPrice": 1399,
+      "quarterlyPrice": 4197,
+      "yearlyPrice": 13428,
+      "benefits": [
+        "专属Kimi Claw"
+      ],
+      "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
+      "planStatus": "open",
+      "supportsHarnessApi": true,
+      "featured": true,
+      "quota": {
+        "fiveHours": 3861041.6626972016,
+        "weekly": "unlimited",
+        "monthly": 96526041.56743003,
+        "unit": "Token"
+      },
+      "planModels": [
+        {
+          "slug": "kimi-ultra-2026--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 48.88429433569574,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1222.1073583923935,
+            "unitPriceCnyPerM": 1.1447439460967634
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。与其他会员功能共享额度。依据老套餐社区样本，暂按 K3 的 85% 扣额估算；新套餐尚未独立实测，绝对池与跨档倍率均为估算，非官方固定 Token 配额"
+        },
+        {
+          "slug": "kimi-ultra-2026--kimi-k3-1-pro--service-highspeed",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 24.44214716784787,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 611.0536791961968,
+            "unitPriceCnyPerM": 2.289487892193527
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3.1-pro-highspeed，最高 1M 上下文，支持图片和视频；仅支持思考模式，默认 high。模型能力与标准版相同，输出约快 2–3 倍，消耗约为标准版两倍；共享额度。Token 参考额度按本档标准版的一半估算，沿用标准版的样本与限制"
+        },
+        {
+          "slug": "kimi-ultra-2026--kimi-k2-8-preview",
+          "modelSlug": "kimi-k2-8-preview",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 126.98549722531624,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 3174.6374306329058,
+            "unitPriceCnyPerM": 0.4406802447739964
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 300000.0,
+            "cachePerM": 1500.0,
+            "outputPerM": 2812500.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 0.30×、缓存读取 0.001500×、输出 2.81×；套餐共享额度：5小时 3,861,042 Token、每周 不限量、每月 96,526,042 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；kimi-for-coding 对应 K2.8 Preview，最高 1M 上下文，支持图片和视频。当前参考额度与综合单价已包含额度消耗五折；输入／输出／缓存消耗暂按 K3 的 3/10、3/8、1/4 估算，非官方固定 Token 配额。活动起止日期未公布"
+        },
+        {
+          "slug": "kimi-ultra-2026--kimi-k3",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 41.55165018534139,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1038.7912546335347,
+            "unitPriceCnyPerM": 1.3467575836432508
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1000000.0,
+            "cachePerM": 6000.0,
+            "outputPerM": 7500000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1×、缓存读取 0.006000×、输出 7.50×；套餐共享额度：5小时 3,861,042 Token、每周 不限量、每月 96,526,042 Token；Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3，最高 1M 上下文，支持图片和视频。未缓存输入／输出／缓存读取消耗暂按 1∶7.5∶0.006 估算"
+        },
+        {
+          "slug": "kimi-ultra-2026--kimi-k3--ctx-256k",
+          "modelSlug": "kimi-k3",
+          "timeTier": null,
+          "contextTier": "≤256K",
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 83.10330037068277,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 2077.5825092670693,
+            "unitPriceCnyPerM": 0.6733787918216254
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
+        },
+        {
+          "slug": "kimi-ultra-2026--kimi-k2-7-code-highspeed",
+          "modelSlug": "kimi-k2-7-code-highspeed",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 21.164249537552706,
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 529.1062384388176,
+            "unitPriceCnyPerM": 2.6440814686439786
+          },
+          "pricing": null,
+          "note": "Token 参考额度为估算，随缓存命中率和输出占比变化；月额度暂按五小时额度的 25 倍。抵扣数量以 K3 未缓存输入等价 Token 表示，并非官方公布的固定 Token 配额。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。该模型不适用 K2.8 Preview 五折优惠，参考额度沿用原估算；输入／输出／缓存消耗暂按活动期 K2.8 Preview 的 6 倍估算，此跨版本比例不是官方公布的倍率"
+        }
+      ]
+    },
+    {
+      "slug": "deepseek-official-api",
+      "platformSlug": "deepseek-official",
+      "name": "按量 API",
+      "billingMode": "payg",
+      "action": "https://api.dreamfree.space/c/s/cpyqdeepseek",
+      "rating": 5,
+      "firstMonthPrice": "不适用",
+      "monthlyPrice": "不适用",
+      "quarterlyPrice": "不适用",
+      "yearlyPrice": "不适用",
+      "currency": "¥",
+      "benefits": [],
+      "note": "独立 Search API 与 Fetch API 各按每 1000 次成功请求 5 元计费；失败、空结果与超时不计费。自2026年11月18日12:00（北京时间）起，模型内触发的服务端搜索与网页抓取免工具调用费，工具结果仍按模型上下文 Token 计费。",
+      "planStatus": "open",
+      "planModels": [
+        {
+          "slug": "deepseek-official-api--deepseek-v4-1-flash-1017--gu",
+          "modelSlug": "deepseek-v4-1-flash-1017",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.08865500000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.0,
+            "cachePerM": 0.02,
+            "outputPerM": 4.0,
+            "inputCnyPerM": 1.0,
+            "cacheCnyPerM": 0.02,
+            "outputCnyPerM": 4.0
+          },
+          "note": "API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。空闲按表列价，为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
+        },
+        {
+          "slug": "deepseek-official-api--deepseek-v4-1-flash-1017--feng",
+          "modelSlug": "deepseek-v4-1-flash-1017",
+          "timeTier": "峰",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.1773100000000001
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 2.0,
+            "cachePerM": 0.04,
+            "outputPerM": 8.0,
+            "inputCnyPerM": 2.0,
+            "cacheCnyPerM": 0.04,
+            "outputCnyPerM": 8.0
+          },
+          "note": "API模型名deepseek-flash，当前实际版本DeepSeek-V4.1-Flash-1017；旧Flash模型名为兼容入口，按当前版本价格计费。高峰按表列价。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
+        },
+        {
+          "slug": "deepseek-official-api--deepseek-v4-pro-0813--gu",
+          "modelSlug": "deepseek-v4-pro-0813",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.43316250000000023
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 4.5,
+            "cachePerM": 0.15,
+            "outputPerM": 13.5,
+            "inputCnyPerM": 4.5,
+            "cacheCnyPerM": 0.15,
+            "outputCnyPerM": 13.5
+          },
+          "note": "官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。空闲时段价格为高峰的一半。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
+        },
+        {
+          "slug": "deepseek-official-api--deepseek-v4-pro-0813--feng",
+          "modelSlug": "deepseek-v4-pro-0813",
+          "timeTier": "峰",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.8663250000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 9.0,
+            "cachePerM": 0.3,
+            "outputPerM": 27.0,
+            "inputCnyPerM": 9.0,
+            "cacheCnyPerM": 0.3,
+            "outputCnyPerM": 27.0
+          },
+          "note": "官方已撤销原定 2026-09-14 停服/路由替换安排；V4 Pro 继续提供服务，计费不变。高峰为北京时间周一至周五 09:00–12:00、14:00–18:00。 高峰为北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00，其余及法定节假日全天为谷时"
         }
       ]
     },

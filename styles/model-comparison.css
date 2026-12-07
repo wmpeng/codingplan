@@ -259,6 +259,9 @@
   background: #fff;
   box-shadow: 0 7px 20px rgba(32, 54, 77, 0.045);
 }
+.usage-preset-card--multi {
+  container-type: inline-size;
+}
 .usage-preset-card > header {
   display: flex;
   align-items: flex-start;
@@ -373,6 +376,12 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.usage-preset-card--multi .usage-preset-price {
+  color: #465a70;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
 .usage-preset-secondary-line {
   margin-top: 4px;
   color: #7a8698;
@@ -438,6 +447,17 @@
   column-gap: 6px;
   align-items: center;
   min-width: 0;
+}
+@container (min-width: 580px) {
+  .usage-preset-card--multi .usage-preset-table th:first-child {
+    width: 49%;
+  }
+  .usage-preset-card--multi .usage-preset-table th:nth-child(2) {
+    width: 32%;
+  }
+  .usage-preset-card--multi .usage-preset-identity-grid {
+    grid-template-columns: minmax(70px, 0.92fr) minmax(0, 1.08fr);
+  }
 }
 .usage-preset-platform {
   color: var(--entity-color);

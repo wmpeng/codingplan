@@ -357,7 +357,8 @@
         picker.querySelector('[data-picker-count]').textContent = Controls.pickerSummary(
           key,
           state,
-          context
+          context,
+          { platformPlans: pricing && key === 'platformSlugs' }
         );
         picker.querySelectorAll('[data-filter-option] input').forEach((el) => {
           el.checked = selected === null || selected.includes(el.value);
@@ -718,7 +719,7 @@
           pendingAll = false;
           render();
           d.open = false;
-          d.querySelector('summary')?.focus();
+          d.querySelector('summary')?.focus({ preventScroll: true });
         }
         return;
       } else return;
@@ -731,7 +732,7 @@
           pendingAll = false;
           render();
           d.open = false;
-          d.querySelector('summary').focus();
+          d.querySelector('summary').focus({ preventScroll: true });
         }
       }
     });

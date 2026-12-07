@@ -54,29 +54,55 @@
       "supportsDomestic": true
     },
     {
-      "slug": "deepseek-official",
-      "name": "DeepSeek",
+      "slug": "zhipu",
+      "name": "智谱AI",
       "rating": 5,
-      "summary": "官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。",
-      "detail": "官方DeepSeek按量通道，当前Flash实际版本为DeepSeek-V4.1-Flash-1017，原生图片理解、1M上下文；V4 Pro继续提供服务，按峰谷价格计费。",
+      "summary": "涨价后新套餐无需抢购。",
       "dimensions": {
         "value": {
           "score": 5,
-          "reason": "第一梯队模型中，最便宜的之一；空闲时段价格再降一半；按量标价透明，高峰翻倍后成本优势会收窄。"
+          "reason": "新套餐价格翻倍，性价比有所下降，[查看套餐额度](/plans/?platform=zhipu)。"
         },
         "models": {
           "score": 5,
-          "reason": "当前V4.1 Flash 1017与V4 Pro按峰谷价格分别展示；V4 Pro继续提供服务。"
+          "reason": "支持 GLM-5.4、GLM-5.3 与 GLM-5.3-Flash，按峰谷积分抵扣。"
         },
         "stability": {
           "score": 5,
-          "reason": "官方通道，稳定性强。"
+          "reason": "官方服务，稳定性强。高峰时段可能会有繁忙，整体可用性尚可。"
         }
       },
       "platformStatus": "open",
-      "action": "https://api.dreamfree.space/c/s/cpyqdeepseek",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-11-26",
+      "action": "https://api.dreamfree.space/c/s/cpyqzhipu",
+      "detail": "支持 GLM-5.4、GLM-5.3 与 GLM-5.3-Flash，按峰谷积分抵扣。",
+      "supportsDomestic": true
+    },
+    {
+      "slug": "minimax",
+      "name": "MiniMax",
+      "rating": 5,
+      "summary": "M Plan四档支持M4与M3.1 Flash；M4仅受周限额，Scale全模型无五小时限额。",
+      "detail": "Go/Explore/Build/Scale为49/119/469/1299元每月，额度相对Go为1/3/12/33；付费档含MiniMax Code及订阅API Key，跨工具与模态共享周额度。M4精确Token用量未知，Flash参考量为社区估算。",
+      "dimensions": {
+        "value": {
+          "score": 5,
+          "reason": "Go月费49元，四档按相对用量扩容；M4精确额度未知，Flash参考量为社区估算。"
+        },
+        "models": {
+          "score": 5,
+          "reason": "支持M4与M3.1 Flash；M4仅周限额，Scale所有模型无五小时限额。"
+        },
+        "stability": {
+          "score": 5,
+          "reason": "官方服务，稳定性强。"
+        }
+      },
+      "platformStatus": "open",
+      "supportsHarnessApi": true,
+      "updatedAt": "2026-12-05",
+      "action": "https://api.dreamfree.space/c/s/cpyqminimax",
       "supportsDomestic": true
     },
     {
@@ -106,55 +132,29 @@
       "supportsDomestic": true
     },
     {
-      "slug": "zhipu",
-      "name": "智谱AI",
+      "slug": "deepseek-official",
+      "name": "DeepSeek",
       "rating": 5,
-      "summary": "涨价后新套餐无需抢购。",
+      "summary": "官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。",
+      "detail": "官方DeepSeek按量通道，当前Flash实际版本为DeepSeek-V4.1-Flash-1017，原生图片理解、1M上下文；V4 Pro继续提供服务，按峰谷价格计费。",
       "dimensions": {
         "value": {
-          "score": 5,
-          "reason": "新套餐价格翻倍，性价比有所下降，[查看套餐额度](/plans/?platform=zhipu)。"
+          "score": 4,
+          "reason": "第一梯队模型中，最便宜的之一；空闲时段价格再降一半；按量标价透明，高峰翻倍后成本优势会收窄。"
         },
         "models": {
-          "score": 4,
-          "reason": "支持 GLM-5.4、GLM-5.3 与 GLM-5.3-Flash，按峰谷积分抵扣。"
+          "score": 5,
+          "reason": "当前V4.1 Flash 1017与V4 Pro按峰谷价格分别展示；V4 Pro继续提供服务。"
         },
         "stability": {
           "score": 5,
-          "reason": "官方服务，稳定性强。高峰时段可能会有繁忙，整体可用性尚可。"
+          "reason": "官方通道，稳定性强。"
         }
       },
       "platformStatus": "open",
+      "action": "https://api.dreamfree.space/c/s/cpyqdeepseek",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
-      "action": "https://api.dreamfree.space/c/s/cpyqzhipu",
-      "detail": "支持 GLM-5.4、GLM-5.3 与 GLM-5.3-Flash，按峰谷积分抵扣。",
-      "supportsDomestic": true
-    },
-    {
-      "slug": "minimax",
-      "name": "MiniMax",
-      "rating": 5,
-      "summary": "M Plan四档支持M4与M3.1 Flash；M4仅受周限额，Scale全模型无五小时限额。",
-      "detail": "Go/Explore/Build/Scale为49/119/469/1299元每月，额度相对Go为1/3/12/33；付费档含MiniMax Code及订阅API Key，跨工具与模态共享周额度。M4精确Token用量未知，Flash参考量为社区估算。",
-      "dimensions": {
-        "value": {
-          "score": 5,
-          "reason": "Go月费49元，四档按相对用量扩容；M4精确额度未知，Flash参考量为社区估算。"
-        },
-        "models": {
-          "score": 4,
-          "reason": "支持M4与M3.1 Flash；M4仅周限额，Scale所有模型无五小时限额。"
-        },
-        "stability": {
-          "score": 5,
-          "reason": "官方服务，稳定性强。"
-        }
-      },
-      "platformStatus": "open",
-      "supportsHarnessApi": true,
-      "updatedAt": "2026-12-05",
-      "action": "https://api.dreamfree.space/c/s/cpyqminimax",
+      "updatedAt": "2026-11-28",
       "supportsDomestic": true
     },
     {
