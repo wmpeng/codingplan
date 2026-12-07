@@ -6,9 +6,9 @@
 
 智谱AI、Kimi、MiniMax、阿里·百炼、字节·方舟、小米·MiMo、OpenCode、Command Code、Codex、Claude Code、Cursor、Qoder、WorkBuddy、TRAE等平台，订阅套餐与按量API对比。 涵盖GPT-6.2-Astra / Sol、GPT-6.1-Terra、Claude 5.5系列、MiniMax-M3.1-Flash、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Step-5 / Step-5-Preview、LongCat-2.5-Preview、DeepSeek-V4.1-Flash、GLM-5.4、Qwen4-Max与Hy4-Flash等模型
 
-> 更新日期 2026.12.05 | 平台套餐、模型与活动更新
+> 更新日期 2026.12.08 | 缓存计费、模型支持与活动更新
 
-当前展示 **43 个平台、150 个在售订阅套餐、2 个按量 API、209 个模型和 2847 条套餐模型关系**。
+当前展示 **43 个平台、150 个在售订阅套餐、2 个按量 API、209 个模型和 2844 条套餐模型关系**。
 
 [在线官网 codingplan.fyi](https://codingplan.fyi/) · [国内访问入口](https://vibecoding.dreamfree.space/) · [平台中心](https://codingplan.fyi/platforms/) · [模型目录](https://codingplan.fyi/models/) · [价格与额度](https://codingplan.fyi/pricing/) · [套餐对比](https://codingplan.fyi/plans/) · [预告与更新](https://codingplan.fyi/updates/) · [评测文章](https://codingplan.fyi/articles/)
 
@@ -198,9 +198,9 @@
 | [阿里·百炼 Token Plan · Pro](https://api.dreamfree.space/c/s/cpyqbailiant) | - | ¥312/首月 | 823.55M | 823.55M | 823.55M | ¥0.3788/M |
 | [阿里·百炼 Token Plan · Standard](https://api.dreamfree.space/c/s/cpyqbailiant) | - | ¥139/首月 | 329.42M | 329.42M | 329.42M | ¥0.422/M |
 | [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/首月 | 22.73M | 170.45M | 340.91M | ¥0.5867/M |
-| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/首月 | 4.55M | 34.09M | 68.18M | ¥0.5867/M |
+| [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | 入¥6.4 / 缓存¥1.6 / 出¥22.4 | - | - | - | ¥1.9428/M |
 
-还有 34 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
+还有 35 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
 
 ### Claude Sonnet 5.5
 
@@ -365,13 +365,13 @@
 | MiniMax | 5 | ¥0–¥1,299/月 | MiniMax-M4、MiniMax-M3.1-Flash |
 | Kimi | 5 | ¥49–¥1,399/月 | Kimi-K3.1-Pro、Kimi-K2.8-Preview、Kimi-K2.7-Code-HighSpeed、Kimi-K3 |
 | DeepSeek | 1 | 按量 API | DeepSeek-V4.1-Flash-1017、DeepSeek-V4-Pro-0813 |
-| OpenCode | 3 | $10–$40/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、等 31 个 |
+| OpenCode | 3 | $10–$40/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、等 32 个 |
 | Codex | 6 | $0–$500/月 | GPT-6-Astra、GPT-6.1-Sol、GPT-6.2-Astra、GPT-6.2-Sol、等 10 个 |
 | Claude | 3 | $20–$200/月 | Claude Opus 5.5、Claude Sonnet 5.5、Claude Fable 5、Claude Fable 5.1、等 15 个 |
-| Antigravity | 4 | $0–$199.99/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、Claude Sonnet 5.5、等 10 个 |
+| Antigravity | 4 | $0–$199.99/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、Claude Sonnet 5.5、等 8 个 |
 | Command Code | 5 | $1–$200/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、GPT-6-Astra、等 106 个 |
 | 智谱国际版 | 3 | $18–$168/月 | GLM-5.4、GLM-5.3-Flash、GLM-5.3 |
-| 共绩算力 | 1 | 按量 API | Kimi-K3.1-Pro、DeepSeek-V4.1-Flash-1017、GLM-5.3-Flash、DeepSeek-V4-Flash-0731、等 12 个 |
+| 共绩算力 | 1 | 按量 API | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1017、GLM-5.3-Flash、等 13 个 |
 | 优云智算 | 6 | ¥49–¥999/月 | DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、GLM-5.3-Flash、DeepSeek-V4-Flash-0731、等 9 个 |
 | Ollama | 3 | $20–$500/月 | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、等 27 个 |
 | 阿里·百炼 Token Plan | 4 | ¥39–¥312/月 | GLM-5.4、DeepSeek-V4.1-Flash-1017、DeepSeek-V4-Flash-0731、DeepSeek-V4-Pro-0813、等 13 个 |
@@ -413,16 +413,16 @@
 - [Qoder 国际版：Lite／Pro 首月限量 $4.9／$9.9](https://codingplan.fyi/updates/#announcement-qoder-intl-december-first-purchase-20261201)（2026-12-01 起）
 - [Qoder 国际版：续费或升级赠最高3,000 Credits](https://codingplan.fyi/updates/#announcement-qoder-intl-december-renewal-20261201)（2026-12-01 起）
 - [Qoder 国际版：Step 5 限时六折](https://codingplan.fyi/updates/#announcement-qoder-intl-step5-discount-20261201)（2026-12-01 起）
-- [百度积分制：ERNIE 5.5 Flash Preview 日夜优惠至12月7日](https://codingplan.fyi/updates/#announcement-baidu-ernie55-preview-discount-20261207)（2026-12-07 截止）
 - [Qoder CN：Pro 首月限量29.9元，Pro+ 首购赠额度](https://codingplan.fyi/updates/#announcement-qoder-cn-december-first-purchase-20261201)（2026-12-01 起）
+- [Qoder CN：Step 5 限时六折](https://codingplan.fyi/updates/#announcement-qoder-cn-step5-discount-20261201)（2026-12-01 起）
 
 ### 近期变更预告
 
-- [腾讯Hy4 Preview预告12月7日下线](https://codingplan.fyi/updates/#change-tencent-hy4-preview-retirement-20261207)（计划生效 2026-12-07） — 腾讯通用与Hy Token Plan预告Hy4 Preview于2026年12月7日下线，具体时刻未公布；其他模型不受此预告自动影响。
-- [方舟 Agent / Coding Plan GLM-5.4 八折将结束](https://codingplan.fyi/updates/#change-ark-agent-glm54-discount-end-20261208)（计划生效 2026-12-08） — Agent与Coding个人版GLM-5.4八折截至2026年12月7日23:59:59；每万Token3.6 AFP，活动后4.5。Coding参考量为历史基准推算，非官方固定额度；页面未明确时区。
 - [千帆 ERNIE 5.5 Flash Preview 时段优惠延至12月7日](https://codingplan.fyi/updates/#change-baidu-ernie55-preview-discount-end-20261130)（计划生效 2026-12-08） — 百度积分制ERNIE 5.5 Flash Preview日间08:00至22:00五折、夜间22:00至次日08:00两五折，优惠延至2026年12月7日23:59；后续系数与时区尚未明确。
 - [腾讯旧DeepSeek原厂直供入口计划下线](https://codingplan.fyi/updates/#change-tencent-direct-deepseek-retirement-20261210)（计划生效 2026-12-10） — 腾讯通用Token Plan的旧DeepSeek V4 Flash/Pro原厂直供入口计划2026年12月10日下线；标准路由和Flash 1017原厂直供独立，具体时刻未公布。
 - [GitHub Copilot 六个模型将于 12 月 14 日下线](https://codingplan.fyi/updates/#change-github-copilot-model-retirement-20261214)（计划生效 2026-12-14） — GitHub Copilot 将下线 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3。个人年付用户仍可使用 Claude Haiku 4.5。
+- [腾讯12月指定模型积分优惠将结束](https://codingplan.fyi/updates/#change-tencent-december-model-discounts-end-20261215)（计划生效 2026-12-15） — 腾讯通用Token Plan自12月4日00:00至12月15日12:00（北京时间）对指定模型提供3至9折积分优惠，Hy Token Plan的Hy4五折、Hy4 Flash八八折。原厂直供DeepSeek不套用标准路由折扣；套餐月积分池不变。
+- [腾讯 Kimi K3.1 Pro 六五折将结束](https://codingplan.fyi/updates/#change-tencent-k31-pro-discount-end-20261215)（计划生效 2026-12-15） — 腾讯通用Token Plan的Kimi K3.1 Pro自12月4日00:00至12月15日12:00（北京时间）六五折；输入/缓存读取/输出169/16.9/884积分每百万Token，活动结束恢复260/26/1360，缓存写入另计。
 
 完整限时活动、变更预告与全站更新历史见[在线预告与更新](https://codingplan.fyi/updates/)。
 

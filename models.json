@@ -5,8 +5,8 @@
       "name": "Artificial Analysis Intelligence Index",
       "version": "v5.0.2",
       "sourceUrl": "https://www.artificialanalysis.ai/models",
-      "fetchedAt": "2026-12-05T10:38:46Z",
-      "availableConfigurations": 777
+      "fetchedAt": "2026-12-07T16:05:26Z",
+      "availableConfigurations": 778
     },
     "deepSWE": {
       "name": "DeepSWE",
@@ -22,7 +22,7 @@
       "sourceUrl": "https://livebench.ai/",
       "releaseDate": "2026-11-06",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-12-05T10:32:08Z",
+      "fetchedAt": "2026-12-07T16:05:23Z",
       "dataUrl": "https://livebench.ai/data/20261106/table.csv",
       "availableConfigurations": 45
     },
@@ -33,7 +33,7 @@
       "revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed",
       "license": "CC-BY-4.0",
       "publishedAt": "2026-12-04",
-      "fetchedAt": "2026-12-05T10:32:08Z",
+      "fetchedAt": "2026-12-07T16:05:23Z",
       "availableConfigurations": 78
     }
   },

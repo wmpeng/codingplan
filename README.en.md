@@ -2,11 +2,11 @@
 
 # AI Coding Plan & Token Plan Comparison
 
-> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-05
+> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-08
 
 Side-by-side pricing, token quotas, and benchmark comparisons for AI coding subscriptions and pay-as-you-go APIs — covering **Claude Code, OpenAI Codex, Google Antigravity, Cursor, GitHub Copilot, OpenCode Go, Command Code, DeepSeek, Zhipu GLM, Kimi Code, MiniMax, ByteDance Ark, Alibaba Bailian, Qoder, TRAE**, and more.
 
-Currently tracking **43 platforms, 150 active subscription plans, 2 pay-as-you-go APIs, 209 models, and 2847 plan-model entries**.
+Currently tracking **43 platforms, 150 active subscription plans, 2 pay-as-you-go APIs, 209 models, and 2844 plan-model entries**.
 
 [Interactive Finder](https://codingplan.fyi/) · [Pricing & Quotas](https://codingplan.fyi/pricing/) · [Platforms](https://codingplan.fyi/platforms/) · [All Plans](https://codingplan.fyi/plans/) · [Model Benchmarks](https://codingplan.fyi/models/) · [Deals & Upcoming Changes](https://codingplan.fyi/updates/)
 
@@ -172,9 +172,9 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [阿里·百炼 Token Plan · Pro](https://api.dreamfree.space/c/s/cpyqbailiant) | - | ¥312/1st mo | 823.55M | 823.55M | 823.55M | ¥0.3788/M |
 | [阿里·百炼 Token Plan · Standard](https://api.dreamfree.space/c/s/cpyqbailiant) | - | ¥139/1st mo | 329.42M | 329.42M | 329.42M | ¥0.422/M |
 | [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/1st mo | 22.73M | 170.45M | 340.91M | ¥0.5867/M |
-| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 4.55M | 34.09M | 68.18M | ¥0.5867/M |
+| [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥6.4 / Cache ¥1.6 / Out ¥22.4 | - | - | - | ¥1.9428/M |
 
-+34 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
++35 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
 ### Claude Sonnet 5.5
 
@@ -282,7 +282,7 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 This repository publishes machine-readable JSON datasets updated alongside the website:
 
 - [`platforms.json`](platforms.json) — 43 platforms, availability status, ratings, and metadata
-- [`plans.json`](plans.json) — 150 subscription plans, 2 pay-as-you-go APIs, and 2847 plan-model quota/pricing mappings
+- [`plans.json`](plans.json) — 150 subscription plans, 2 pay-as-you-go APIs, and 2844 plan-model quota/pricing mappings
 - [`models.json`](models.json) — 209 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
 - [`announcements.json`](announcements.json) — Active promotions and limited-time model discounts
 - [`changes.json`](changes.json) — Announced upcoming pricing, quota, and deprecation changes

@@ -23,7 +23,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-08",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
       "supportsDomestic": true
     },
@@ -49,7 +49,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-08",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhou",
       "supportsDomestic": true
     },
@@ -179,7 +179,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-08",
       "action": "https://api.dreamfree.space/c/s/cpyqopencode",
       "supportsDomestic": true
     },
@@ -205,7 +205,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": false,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-08",
       "action": "https://api.dreamfree.space/c/s/cpyqchatgpt",
       "supportsDomestic": false
     },
@@ -258,7 +258,7 @@
       "platformStatus": "open",
       "action": "https://api.dreamfree.space/c/s/cpgoogleai",
       "supportsHarnessApi": null,
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-08",
       "supportsDomestic": false
     },
     {
@@ -371,7 +371,7 @@
       "platformStatus": "open",
       "action": "https://api.dreamfree.space/c/s/cpyqgongji",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-12-08",
       "supportsDomestic": true
     },
     {
@@ -1176,8 +1176,9 @@
       "platformStatus": "open",
       "supportsHarnessApi": true,
       "summary": "2026-09-23启用积分制；旧Token制仅周期内用户可续订。",
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-12-08",
       "action": "https://api.dreamfree.space/c/s/cpyqctyun",
+      "detail": "输入、缓存命中和输出分别按模型及上下文区间抵扣积分；五小时与每周额度上限未知。",
       "supportsDomestic": true
     },
     {

@@ -4206,22 +4206,22 @@
     },
     {
       "slug": "ark-agent-glm54-discount-end-20261208",
-      "title": "方舟 Agent / Coding Plan GLM-5.4 八折将结束",
+      "title": "方舟 Agent / Coding Plan GLM-5.4 八折延至2027年1月底",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-08",
-        "description": "活动截至12月7日23:59:59，页面未明确时区。"
+        "date": "2027-02-01",
+        "description": "活动截至2027年1月31日23:59:59，页面未明确时区。"
       },
       "changes": [
         {
           "type": "quota",
-          "label": "方舟 Agent Plan GLM-5.4 八折将结束",
+          "label": "GLM-5.4 八折优惠结束",
           "before": "每万Token3.6 AFP。",
-          "after": "Agent与Coding个人版GLM-5.4八折截至2026年12月7日23:59:59；每万Token3.6 AFP，活动后4.5。Coding参考量为历史基准推算，非官方固定额度；页面未明确时区。"
+          "after": "Agent与Coding个人版GLM-5.4八折截至2027年1月31日23:59:59；每万Token3.6 AFP，活动结束后恢复4.5 AFP。"
         }
       ],
-      "summary": "Agent与Coding个人版GLM-5.4八折截至2026年12月7日23:59:59；每万Token3.6 AFP，活动后4.5。Coding参考量为历史基准推算，非官方固定额度；页面未明确时区。",
+      "summary": "方舟 Agent 与 Coding Plan 个人版 GLM-5.4 八折优惠延长至2027年1月31日23:59:59，当前每万Token消耗3.6 AFP，结束后恢复4.5 AFP；官方未明确时区。",
       "archiveOn": null,
       "targets": [
         {
@@ -4673,7 +4673,7 @@
     },
     {
       "slug": "google-ai-legacy-models-retirement-20261130",
-      "title": "Antigravity Argon、Flash与旧第三方模型将于11月30日移除",
+      "title": "Antigravity旧第三方模型11月30日移除计划",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -4682,12 +4682,12 @@
       "changes": [
         {
           "type": "model_support",
-          "label": "Antigravity Argon、Flash与旧第三方模型将于11月30日移除",
+          "label": "旧第三方模型支持范围",
           "before": "当前按各套餐模型表提供。",
-          "after": "Antigravity计划于2026年11月30日移除Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；具体时刻和时区未公布。"
+          "after": "Antigravity曾公告于2026年11月30日移除Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；当前个人套餐实际支持范围尚待确认。"
         }
       ],
-      "summary": "Antigravity计划于2026年11月30日移除Gemini 4 Argon、Gemini 3.8 Flash、Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；具体时刻和时区未公布。",
+      "summary": "Antigravity曾公告于2026年11月30日移除Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；当前个人套餐实际支持范围尚待确认。",
       "archiveOn": null,
       "targets": [
         {
@@ -4745,55 +4745,6 @@
           "planSlug": "google-ai-ultra-20x",
           "planModelSlug": "google-ai-ultra-20x--gpt-oss-120b",
           "label": "Antigravity · Ultra 20× · GPT-OSS-120B"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "google-ai",
-          "planSlug": "google-ai-free",
-          "planModelSlug": "google-ai-free--gemini-3-8-flash",
-          "label": "Antigravity · 免费个人版 · Gemini-3.8-Flash"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "google-ai",
-          "planSlug": "google-ai-pro",
-          "planModelSlug": "google-ai-pro--gemini-4-argon",
-          "label": "Antigravity · Pro · Gemini 4 Argon"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "google-ai",
-          "planSlug": "google-ai-pro",
-          "planModelSlug": "google-ai-pro--gemini-3-8-flash",
-          "label": "Antigravity · Pro · Gemini-3.8-Flash"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "google-ai",
-          "planSlug": "google-ai-ultra-5x",
-          "planModelSlug": "google-ai-ultra-5x--gemini-4-argon",
-          "label": "Antigravity · Ultra 5× · Gemini 4 Argon"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "google-ai",
-          "planSlug": "google-ai-ultra-5x",
-          "planModelSlug": "google-ai-ultra-5x--gemini-3-8-flash",
-          "label": "Antigravity · Ultra 5× · Gemini-3.8-Flash"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "google-ai",
-          "planSlug": "google-ai-ultra-20x",
-          "planModelSlug": "google-ai-ultra-20x--gemini-4-argon",
-          "label": "Antigravity · Ultra 20× · Gemini 4 Argon"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "google-ai",
-          "planSlug": "google-ai-ultra-20x",
-          "planModelSlug": "google-ai-ultra-20x--gemini-3-8-flash",
-          "label": "Antigravity · Ultra 20× · Gemini-3.8-Flash"
         }
       ],
       "sources": [
@@ -4801,7 +4752,9 @@
           "url": "https://antigravity.google/docs/models"
         }
       ],
-      "relatedChanges": []
+      "relatedChanges": [
+        "google-ai-argon-flash-personal-unavailable-20261208"
+      ]
     },
     {
       "slug": "github-mai-code-2-promo-end-20270517",
@@ -6678,6 +6631,229 @@
       "relatedChanges": [
         "iflytek-deepseek-v4-pro-alias-retirement-20261124"
       ]
+    },
+    {
+      "slug": "google-ai-argon-flash-personal-unavailable-20261208",
+      "title": "Antigravity个人套餐已不包含Argon和3.8 Flash",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "2026年12月8日核对当前权限，实际切换日期未确认。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "个人套餐模型权限",
+          "before": "此前个人套餐包含Argon或3.8 Flash。",
+          "after": "个人Free、Pro及Ultra均不再包含这两个型号，Enterprise仍可用。"
+        }
+      ],
+      "audience": "Antigravity个人Free、Pro及Ultra套餐；Enterprise不在此范围。",
+      "summary": "Gemini 4 Argon与Gemini 3.8 Flash已不包含在Antigravity个人套餐中；Enterprise仍可用。",
+      "archiveOn": "2027-03-08",
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-free",
+          "planModelSlug": "google-ai-free--gemini-3-8-flash",
+          "label": "Gemini 3.8 Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-pro",
+          "planModelSlug": "google-ai-pro--gemini-4-argon",
+          "label": "Gemini 4 Argon"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-pro",
+          "planModelSlug": "google-ai-pro--gemini-3-8-flash",
+          "label": "Gemini 3.8 Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-5x",
+          "planModelSlug": "google-ai-ultra-5x--gemini-4-argon",
+          "label": "Gemini 4 Argon"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-5x",
+          "planModelSlug": "google-ai-ultra-5x--gemini-3-8-flash",
+          "label": "Gemini 3.8 Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-20x",
+          "planModelSlug": "google-ai-ultra-20x--gemini-4-argon",
+          "label": "Gemini 4 Argon"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "google-ai",
+          "planSlug": "google-ai-ultra-20x",
+          "planModelSlug": "google-ai-ultra-20x--gemini-3-8-flash",
+          "label": "Gemini 3.8 Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://antigravity.google/docs/models/"
+        }
+      ],
+      "relatedChanges": [
+        "google-ai-legacy-models-retirement-20261130"
+      ]
+    },
+    {
+      "slug": "codex-gpt56-existing-chats-migration-20261223",
+      "title": "Codex 旧会话 GPT-5.6 Sol 与 Terra 计划切换",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-23",
+        "description": "具体时刻和时区未公布；在受影响会话下次发送消息时切换。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "旧会话模型迁移",
+          "before": "多数用户不能新选GPT-5.6 Sol/Terra，原有会话暂可继续。",
+          "after": "2026年12月23日起，受影响旧会话下一次发消息时自动切换至GPT-6.2 Sol / GPT-6.1 Terra；驻留例外保留。"
+        }
+      ],
+      "audience": "大多数Codex用户的GPT-5.6 Sol/Terra旧会话；Daybreak Blue的Sol、阿联酋推理驻留工作区的Terra除外。",
+      "summary": "多数用户已无法在 Codex 新选 GPT-5.6 Sol / Terra；官方计划自 2026-12-23 起在受影响的旧会话下次发送消息时切换至 GPT-6.2 Sol / GPT-6.1 Terra。Daybreak Blue 的 Sol 和阿联酋推理驻留工作区的 Terra 有例外。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-plus",
+          "planModelSlug": "codex-plus--gpt-5-6-sol",
+          "label": "Codex · Plus · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-plus",
+          "planModelSlug": "codex-plus--gpt-5-6",
+          "label": "Codex · Plus · GPT-5.6-Terra"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-plus",
+          "planModelSlug": "codex-plus--gpt-5-6-sol--fast",
+          "label": "Codex · Plus · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-plus",
+          "planModelSlug": "codex-plus--gpt-5-6-terra--fast",
+          "label": "Codex · Plus · GPT-5.6-Terra"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro5",
+          "planModelSlug": "codex-pro5--gpt-5-6-sol",
+          "label": "Codex · Pro $100 · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro5",
+          "planModelSlug": "codex-pro5--gpt-5-6",
+          "label": "Codex · Pro $100 · GPT-5.6-Terra"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro5",
+          "planModelSlug": "codex-pro5--gpt-5-6-sol--fast",
+          "label": "Codex · Pro $100 · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro5",
+          "planModelSlug": "codex-pro5--gpt-5-6-terra--fast",
+          "label": "Codex · Pro $100 · GPT-5.6-Terra"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro20",
+          "planModelSlug": "codex-pro20--gpt-5-6",
+          "label": "Codex · Pro $200 · GPT-5.6-Terra"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro20",
+          "planModelSlug": "codex-pro20--gpt-5-6-sol",
+          "label": "Codex · Pro $200 · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro20",
+          "planModelSlug": "codex-pro20--gpt-5-6-sol--fast",
+          "label": "Codex · Pro $200 · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro20",
+          "planModelSlug": "codex-pro20--gpt-5-6-terra--fast",
+          "label": "Codex · Pro $200 · GPT-5.6-Terra"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro500",
+          "planModelSlug": "codex-pro500--gpt-5-6-sol",
+          "label": "Codex · Pro $500 · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro500",
+          "planModelSlug": "codex-pro500--gpt-5-6-terra",
+          "label": "Codex · Pro $500 · GPT-5.6-Terra"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro500",
+          "planModelSlug": "codex-pro500--gpt-5-6-sol--fast",
+          "label": "Codex · Pro $500 · GPT-5.6-Sol"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "codex",
+          "planSlug": "codex-pro500",
+          "planModelSlug": "codex-pro500--gpt-5-6-terra--fast",
+          "label": "Codex · Pro $500 · GPT-5.6-Terra"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://learn.chatgpt.com/docs/models"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "relatedChanges": []
     }
   ]
 }
