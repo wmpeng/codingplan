@@ -1042,14 +1042,14 @@
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-lite",
           "planModelSlug": "volcengine-coding-lite--kimi-k3",
-          "label": "字节·方舟 Coding Plan · Lite · Kimi-K3"
+          "label": "Coding Plan Lite / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-pro",
           "planModelSlug": "volcengine-coding-pro--kimi-k3",
-          "label": "字节·方舟 Coding Plan · Pro · Kimi-K3"
+          "label": "Coding Plan Pro / Kimi K3"
         },
         {
           "type": "plan_model",
@@ -1102,7 +1102,7 @@
           "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。Coding Plan 用量为估算。",
+      "summary": "长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。Coding Plan Token额度为实测参考，Pro按Lite的5倍换算。",
       "archiveOn": "2027-01-19",
       "targets": [
         {
@@ -1608,7 +1608,7 @@
           "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。Coding Plan 用量为估算。",
+      "summary": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。Coding Plan Token额度为实测参考，Pro按Lite的5倍换算。",
       "archiveOn": "2027-01-23",
       "targets": [
         {
@@ -3689,14 +3689,14 @@
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-lite",
           "planModelSlug": "volcengine-coding-lite--kimi-k3",
-          "label": "字节·方舟 Coding Plan · Lite · Kimi-K3"
+          "label": "Coding Plan Lite / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-pro",
           "planModelSlug": "volcengine-coding-pro--kimi-k3",
-          "label": "字节·方舟 Coding Plan · Pro · Kimi-K3"
+          "label": "Coding Plan Pro / Kimi K3"
         },
         {
           "type": "plan_model",
@@ -3734,7 +3734,7 @@
     },
     {
       "slug": "ark-kimi-k3-retirement-20261125",
-      "title": "方舟 Kimi K3 将于11月25日停止服务",
+      "title": "方舟 Agent Plan Kimi K3 停服安排",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -3749,23 +3749,9 @@
           "after": "停止服务。"
         }
       ],
-      "summary": "Kimi K3原定2026年11月25日14:00（北京时间）停止服务，当前支持表仍列为即将下线，实际停服情况未确认；未曾使用过的订户已不能使用，建议迁移至Kimi K3.1 Pro。",
+      "summary": "Agent Plan Kimi K3原定2026年11月25日14:00（北京时间）停止服务，当前官方支持表仍列为即将下线，实际停服情况未确认；仅此前使用过该模型的Medium及以上订户可能适用，建议迁移至Kimi K3.1 Pro。",
       "archiveOn": null,
       "targets": [
-        {
-          "type": "plan_model",
-          "platformSlug": "bytedance-ark",
-          "planSlug": "volcengine-coding-lite",
-          "planModelSlug": "volcengine-coding-lite--kimi-k3",
-          "label": "字节·方舟 Coding Plan · Lite · Kimi-K3"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "bytedance-ark",
-          "planSlug": "volcengine-coding-pro",
-          "planModelSlug": "volcengine-coding-pro--kimi-k3",
-          "label": "字节·方舟 Coding Plan · Pro · Kimi-K3"
-        },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
@@ -3800,10 +3786,14 @@
         },
         {
           "url": "https://console.volcengine.com/ark/region:cn-beijing/subscription/coding-plan"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
         }
       ],
       "relatedChanges": [
-        "ark-kimi-k3-new-user-restriction-20261111"
+        "ark-kimi-k3-new-user-restriction-20261111",
+        "ark-coding-kimi-k3-retired-20261208"
       ]
     },
     {
@@ -6851,6 +6841,109 @@
         },
         {
           "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-coding-kimi-k3-retired-20261208",
+      "title": "方舟 Coding Plan 已移除 Kimi K3",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "12月8日已确认控制台移除；实际移除时刻未公布，原计划11月25日14:00（UTC+8）。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Coding Plan Kimi K3",
+          "before": "仅历史使用过的订户适用，停服状态未确认。",
+          "after": "当前控制台不再提供Kimi K3，建议改用Kimi K3.1 Pro。"
+        }
+      ],
+      "summary": "方舟 Coding Plan Lite / Pro 当前已不再提供 Kimi K3，可改用 Kimi K3.1 Pro；Agent Plan 的停服状态仍待确认。",
+      "archiveOn": "2027-03-08",
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--kimi-k3",
+          "label": "Coding Plan Lite / Kimi K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--kimi-k3",
+          "label": "Coding Plan Pro / Kimi K3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://console.volcengine.com/ark/region:cn-beijing/subscription/coding-plan"
+        }
+      ],
+      "relatedChanges": [
+        "ark-kimi-k3-retirement-20261125"
+      ]
+    },
+    {
+      "slug": "ark-agent-m4-discount-end-20261222",
+      "title": "方舟 Agent Plan MiniMax M4 八折将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-22",
+        "description": "八折活动为2026年12月8日00:00:00至12月21日23:59:59；官方未明确时区。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "MiniMax M4 每万Token抵扣",
+          "before": "12月8日00:00:00至12月21日23:59:59八折，每万Token 1.6 AFP。",
+          "after": "活动后恢复每万Token 2 AFP；输入、缓存、输出同系数，官方未明确时区。"
+        }
+      ],
+      "announcedOn": "2026-12-08",
+      "summary": "Agent Plan Small / Medium / Large / Max 已支持 MiniMax M4。2026年12月8日00:00:00至12月21日23:59:59，每万Token抵扣1.6 AFP，活动后恢复2 AFP；官方未明确时区。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--minimax-m4",
+          "label": "字节·方舟 Agent Plan · Small · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--minimax-m4",
+          "label": "字节·方舟 Agent Plan · Medium · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--minimax-m4",
+          "label": "字节·方舟 Agent Plan · Large · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--minimax-m4",
+          "label": "字节·方舟 Agent Plan · Max · MiniMax-M4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
         }
       ],
       "relatedChanges": []
