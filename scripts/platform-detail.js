@@ -693,6 +693,10 @@
       });
 
       modelRows = UI.observeModelTagRows(body);
+      globalThis.CodingPlanAnalytics?.catalogAction('open_detail', {
+        type: 'platform',
+        slug: platform.slug,
+      });
     }
 
     if (typeof globalThis.addEventListener === 'function') {

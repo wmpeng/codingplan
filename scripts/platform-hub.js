@@ -10,7 +10,11 @@
 })(globalThis, function (Filters, Catalog, UI) {
   'use strict';
   const matchesName = (platform, query) =>
-    `${platform.name} ${platform.slug}`.toLocaleLowerCase('zh-CN').includes(query);
+    `${platform.name} ${platform.slug}`.toLocaleLowerCase('zh-CN').includes(
+      String(query || '')
+        .trim()
+        .toLocaleLowerCase('zh-CN')
+    );
   const prioritizeFeaturedModels = UI.prioritizeFeaturedModels;
   function select(platforms, state, options = {}) {
     const featured = new Set(options.featuredSlugs || []);
@@ -76,5 +80,5 @@
     if (featuredOnly) return current + pins;
     return `<span class="platform-count-main">${current}${total}</span>${pins}`;
   }
-  return { select, countLabel, countHtml, prioritizeFeaturedModels };
+  return { select, matchesName, countLabel, countHtml, prioritizeFeaturedModels };
 });

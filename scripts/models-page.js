@@ -183,6 +183,22 @@
         document.getElementById('modelCount').textContent = Directory.countLabel(selection);
         root.StaticContent?.ready();
         host.dataset.mounted = '1';
+        root.CodingPlanAnalytics?.results(
+          {
+            featuredMode,
+            imageInput: imageInput.checked,
+            mainlandRequired: mainlandInput.checked,
+            onSale: onSaleInput.checked,
+          },
+          selection.matchedCount,
+          {
+            resultType: 'models',
+            query: search.value,
+            searchPaused: selection.featuredMode,
+            searchMatches: (query) =>
+              Directory.select(context.models, preset.groups, { query }).matchedCount > 0,
+          }
+        );
       }
       sort.addEventListener('input', () => {
         direction = Directory.defaultDirection(sort.value);
@@ -294,6 +310,7 @@
           ],
         }
       );
+      root.CodingPlanAnalytics?.toolStatus('ready');
     } catch (error) {
       root.CodingPlanToolPage.error(host, error, { preserveContent: true });
       root.StaticContent?.fail();

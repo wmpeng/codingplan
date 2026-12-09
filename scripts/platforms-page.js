@@ -37,7 +37,7 @@
         const pinned = root.PlatformCatalog.readPinnedIdsFromStorage(root.localStorage);
         let pinnedIds = root.PlatformCatalog.sanitizePinnedIds(pinned, platforms);
 
-        function render() {
+        function render(source) {
           Url.replace(searchSchema, { query: search.value });
           const featuredSlugs = context.featuredPlatformSlugs || [];
           const selection = root.PlatformHub.select(platforms, state, {
@@ -75,9 +75,21 @@
           empty.hidden = selection.visible.length > 0;
           showing.innerHTML = root.PlatformHub.countHtml(selection, featuredOnly);
           if (root.PlatformDetail && root.PlatformDetail.syncPinUi) root.PlatformDetail.syncPinUi();
+          root.CodingPlanAnalytics?.results(
+            { ...state, platformSlugs: null, featuredOnly },
+            selection.matchedCount,
+            {
+              source,
+              resultType: 'platforms',
+              query: search.value,
+              searchPaused: featuredOnly,
+              searchMatches: (query) =>
+                platforms.some((platform) => root.PlatformHub.matchesName(platform, query)),
+            }
+          );
         }
 
-        search.addEventListener('input', render);
+        search.addEventListener('input', () => render());
         function togglePin(id) {
           pinnedIds = root.PlatformCatalog.sanitizePinnedIds(
             root.PlatformCatalog.togglePinnedId(pinnedIds, id),
@@ -119,11 +131,12 @@
             state = next;
             featuredOnly = meta.featuredOnly;
             if (meta.source === 'reset') search.value = '';
-            render();
+            render(meta.source);
           }
         );
         root.CodingPlanToolPage.mountSearch(search, showing);
         root.CodingPlanToolPage.mountDirectoryFilters('platforms', search, showing);
+        root.CodingPlanAnalytics?.toolStatus('ready');
       })
       .catch((error) => {
         const loading = document.querySelector('#toolFilters .tool-filter-loading');

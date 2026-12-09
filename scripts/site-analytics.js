@@ -8,6 +8,8 @@
     'plan_compare',
     'guide_entry',
     'tool_status',
+    'purchase_guide',
+    'catalog_action',
   ]);
   function track(name, properties = {}) {
     try {
@@ -25,6 +27,8 @@
       ['.usage-data-card', 'price_details'],
       ['.pc-board', 'plan_compare'],
       ['#plansPage', 'plan_directory'],
+      ['#platformHubApp', 'platform_directory'],
+      ['#modelDirectory', 'model_directory'],
       ['.guide-actions', 'platform_guide'],
       ['#featuredPlatforms', 'featured_platforms'],
     ])
@@ -70,8 +74,28 @@
   }
   function toolStatus(status) {
     const pathname = root.location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
-    if (['ready', 'fallback'].includes(status) && ['', '/pricing', '/plans'].includes(pathname))
+    if (
+      ['ready', 'fallback'].includes(status) &&
+      ['', '/pricing', '/plans', '/platforms', '/models'].includes(pathname)
+    )
       trackOnce('tool_status', status, { status });
+  }
+  function catalogAction(action, entity) {
+    const pathname = root.location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+    if (!['/platforms', '/models'].includes(pathname)) return;
+    track('catalog_action', {
+      action,
+      area: pathname === '/platforms' ? 'platform_directory' : 'model_directory',
+      entity_type: entity.type,
+      entity_slug: entity.slug,
+      view:
+        pathname === '/models'
+          ? root.document.getElementById('modelDirectory')?.dataset.view || 'cards'
+          : 'cards',
+    });
+  }
+  function purchaseGuide(action) {
+    if (['start', 'complete'].includes(action)) trackOnce('purchase_guide', action, { action });
   }
   function click(event) {
     const target = event.target?.closest?.('a,button');
@@ -96,6 +120,26 @@
       return;
     }
     const url = new URL(target.href, root.location.href);
+    const catalog = target.closest('#platformHubApp,#modelDirectory');
+    if (catalog && url.origin === root.location.origin) {
+      const scope = target.closest('[data-model-slug],[data-platform-id]');
+      const path = url.pathname.replace(/\/$/, '');
+      const action =
+        path === '/plans'
+          ? 'plans'
+          : path === '/pricing'
+            ? 'pricing'
+            : /^\/platforms\/[^/]+$/.test(path)
+              ? 'platform_guide'
+              : '';
+      if (action && scope) {
+        catalogAction(action, {
+          type: scope.dataset.modelSlug ? 'model' : 'platform',
+          slug: scope.dataset.modelSlug || scope.dataset.platformId,
+        });
+        return;
+      }
+    }
     // 站内购买/官网入口统一使用短链；普通资料引用不计入。
     if (url.origin !== 'https://api.dreamfree.space' || !url.pathname.startsWith('/c/s/')) return;
     const scope = target.closest(
@@ -138,6 +182,9 @@
     'excludedPlanStatuses',
     'includeDiscontinued',
     'featuredOnly',
+    'featuredMode',
+    'imageInput',
+    'onSale',
     'query',
   ];
   let previous, timer, pending;
@@ -151,7 +198,11 @@
     );
     const first = !previous;
     previous = current;
-    const outcome = { count, query: options.query, searchMatches: options.searchMatches };
+    const outcome = {
+      count,
+      query: options.searchPaused ? '' : options.query,
+      searchMatches: options.searchMatches,
+    };
     if (
       !first &&
       (!differences.length || ['init', 'catalog', 'display'].includes(options.source))
@@ -217,6 +268,8 @@
     track,
     results,
     toolStatus,
+    purchaseGuide,
+    catalogAction,
     startupEvents: () => recorded.values(),
   };
   if (root.document?.querySelector('[data-static-fallback]')) toolStatus('fallback');

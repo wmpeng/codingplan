@@ -243,6 +243,7 @@
     pending = false;
     active = true;
     render();
+    root.CodingPlanAnalytics?.purchaseGuide('start');
     host.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function validate() {
@@ -331,6 +332,7 @@
         estimateActive = answers.usageMode === 'estimate';
         active = false;
         controller.setState(result.state, 'guide');
+        root.CodingPlanAnalytics?.purchaseGuide('complete');
         render();
         showAppliedSummary();
         document.getElementById('purchaseGuideResults').scrollIntoView({ behavior: 'smooth' });
