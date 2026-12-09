@@ -23,7 +23,7 @@ Currently tracking **43 platforms, 150 active subscription plans, 2 pay-as-you-g
 | [OpenCode](https://api.dreamfree.space/c/s/cpyqopencode) | Open | ⭐️⭐️⭐️⭐️⭐️ | [Details](https://codingplan.fyi/platforms/opencode/) |
 | [Codex](https://api.dreamfree.space/c/s/cpyqchatgpt) | Open | ⭐️⭐️⭐️⭐️⭐️ | [Details](https://codingplan.fyi/platforms/codex/) |
 | [Claude](https://api.dreamfree.space/c/s/cpyqclaudeup) | Open | ⭐️⭐️⭐️⭐️ | [Details](https://codingplan.fyi/platforms/claude/) |
-| [Antigravity](https://api.dreamfree.space/c/s/cpgoogleai) | Open | ⭐️⭐️⭐️⭐️⭐️ | [Details](https://codingplan.fyi/platforms/google-ai/) |
+| [Google Antigravity](https://api.dreamfree.space/c/s/cpgoogleai) | Open | ⭐️⭐️⭐️⭐️⭐️ | [Details](https://codingplan.fyi/platforms/google-ai/) |
 | [Command Code](https://api.dreamfree.space/c/s/cpcommandcode) | Open | ⭐️⭐️⭐️⭐️⭐️ | [Details](https://codingplan.fyi/platforms/command-code/) |
 
 Browse all 43 platforms with multi-dimension scores and filters at [codingplan.fyi/platforms/](https://codingplan.fyi/platforms/).
@@ -40,8 +40,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 307.63M | 2,317.46M | 9,269.85M | ¥0.0734/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 371.89M | ¥1.8285/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 130.16M | ¥2.0375/M |
-| [Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 5.12M | 10.24M | 40.98M | ¥3.3171/M |
-| [Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $99.99/1st mo | 25.61M | 51.22M | 204.9M | ¥3.3184/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 5.12M | 10.24M | 40.98M | ¥3.3171/M |
+| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $99.99/1st mo | 25.61M | 51.22M | 204.9M | ¥3.3184/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/1st mo | 61.47M | 122.94M | 204.9M | ¥3.3187/M |
 | [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $200/1st mo | 122.94M | 245.88M | 409.79M | ¥3.3187/M |
 
@@ -51,8 +51,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $199.99/1st mo | 409.79M | 1,639.18M | 6,556.71M | ¥0.2074/M |
-| [Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 20.49M | 81.96M | 327.84M | ¥0.4146/M |
+| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $199.99/1st mo | 409.79M | 1,639.18M | 6,556.71M | ¥0.2074/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 20.49M | 81.96M | 327.84M | ¥0.4146/M |
 | [Command Code · Pro](https://api.dreamfree.space/c/s/cpcommandcode) | - | $20/1st mo | 24.59M | 61.47M | 122.94M | ¥1.1062/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/1st mo | 184.41M | 368.81M | 614.69M | ¥1.1062/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 409.79M | ¥1.6594/M |
@@ -64,8 +64,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $199.99/1st mo | 1,639.18M | 6,556.71M | 26,226.82M | ¥0.0519/M |
-| [Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 81.96M | 327.84M | 1,311.34M | ¥0.1037/M |
+| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $199.99/1st mo | 1,639.18M | 6,556.71M | 26,226.82M | ¥0.0519/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 81.96M | 327.84M | 1,311.34M | ¥0.1037/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 546.39M | ¥1.2445/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 191.24M | ¥1.3868/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/1st mo | 81.96M | 163.92M | 273.2M | ¥2.4891/M |
@@ -188,8 +188,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 260.32M | ¥1.0187/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/1st mo | 184.41M | 368.81M | 614.69M | ¥1.1062/M |
 | [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $200/1st mo | 368.81M | 737.63M | 1,229.38M | ¥1.1062/M |
-| [Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 10.24M | 20.49M | 81.96M | ¥1.6585/M |
-| [Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $99.99/1st mo | 51.22M | 102.45M | 409.79M | ¥1.6592/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 10.24M | 20.49M | 81.96M | ¥1.6585/M |
+| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $99.99/1st mo | 51.22M | 102.45M | 409.79M | ¥1.6592/M |
 
 +5 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -197,8 +197,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $199.99/1st mo | 3,278.35M | 13,113.41M | 52,453.64M | ¥0.0259/M |
-| [Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 163.92M | 655.67M | 2,622.68M | ¥0.0518/M |
+| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpgoogleai) | - | $199.99/1st mo | 3,278.35M | 13,113.41M | 52,453.64M | ¥0.0259/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpgoogleai) | - | $19.99/1st mo | 163.92M | 655.67M | 2,622.68M | ¥0.0518/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 1,092.78M | ¥0.6223/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 382.47M | ¥0.6934/M |
 

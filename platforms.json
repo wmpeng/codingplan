@@ -237,7 +237,7 @@
     },
     {
       "slug": "google-ai",
-      "name": "Antigravity",
+      "name": "Google Antigravity",
       "rating": 5,
       "summary": "Google 官方编程智能体；免费个人版提供基础额度，Pro 与 Ultra 提升模型权限和编程额度。",
       "detail": "Gemini网页端与Antigravity分别限额；编程支持应用、CLI、IDE扩展与SDK。Pro与Ultra额度按实测与推算提供参考，Gemini共享池与Claude池分别限额；订阅不等于通用API余额。",

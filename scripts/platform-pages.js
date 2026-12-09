@@ -38,7 +38,7 @@
     "url": "/platforms/deepseek-official/"
   },
   "google-ai": {
-    "title": "Google AI / Gemini / Antigravity",
+    "title": "Google Antigravity",
     "url": "/platforms/google-ai/"
   },
   "kimi": {

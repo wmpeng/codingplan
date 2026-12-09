@@ -4685,56 +4685,56 @@
           "platformSlug": "google-ai",
           "planSlug": "google-ai-free",
           "planModelSlug": "google-ai-free--gpt-oss-120b",
-          "label": "Antigravity · 免费个人版 · GPT-OSS-120B"
+          "label": "Google Antigravity · 免费个人版 · GPT-OSS-120B"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
           "planSlug": "google-ai-free",
           "planModelSlug": "google-ai-free--claude-sonnet-4-6",
-          "label": "Antigravity · 免费个人版 · Claude Sonnet 4.6"
+          "label": "Google Antigravity · 免费个人版 · Claude Sonnet 4.6"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
           "planSlug": "google-ai-free",
           "planModelSlug": "google-ai-free--claude-opus-4-6",
-          "label": "Antigravity · 免费个人版 · Claude Opus 4.6"
+          "label": "Google Antigravity · 免费个人版 · Claude Opus 4.6"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
           "planSlug": "google-ai-pro",
           "planModelSlug": "google-ai-pro--gpt-oss-120b",
-          "label": "Antigravity · Pro · GPT-OSS-120B"
+          "label": "Google Antigravity · Pro · GPT-OSS-120B"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
           "planSlug": "google-ai-pro",
           "planModelSlug": "google-ai-pro--claude-sonnet-4-6",
-          "label": "Antigravity · Pro · Claude Sonnet 4.6"
+          "label": "Google Antigravity · Pro · Claude Sonnet 4.6"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
           "planSlug": "google-ai-pro",
           "planModelSlug": "google-ai-pro--claude-opus-4-6",
-          "label": "Antigravity · Pro · Claude Opus 4.6"
+          "label": "Google Antigravity · Pro · Claude Opus 4.6"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
           "planSlug": "google-ai-ultra-5x",
           "planModelSlug": "google-ai-ultra-5x--gpt-oss-120b",
-          "label": "Antigravity · Ultra 5× · GPT-OSS-120B"
+          "label": "Google Antigravity · Ultra 5× · GPT-OSS-120B"
         },
         {
           "type": "plan_model",
           "platformSlug": "google-ai",
           "planSlug": "google-ai-ultra-20x",
           "planModelSlug": "google-ai-ultra-20x--gpt-oss-120b",
-          "label": "Antigravity · Ultra 20× · GPT-OSS-120B"
+          "label": "Google Antigravity · Ultra 20× · GPT-OSS-120B"
         }
       ],
       "sources": [
