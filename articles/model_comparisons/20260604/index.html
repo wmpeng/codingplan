@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -172,7 +172,7 @@
 * Agentic 能力则是评估模型自主规划复杂任务、调度外部工具、驱动自动化流程的核心依据</p>
 <p>从测试数据来看，国产头部大模型已全面跻身全球第一梯队，与 OpenAI、Anthropic 等海外厂商的顶尖产品差距进一步缩小，且在性价比、国内生态适配性方面具备独特优势。同时 6 月榜单迎来重大变化：<strong>GPT-5.5 稳居 Coding 指数榜首</strong>，<strong>Claude Opus 4.8 加冕 Agentic 智能指数新王</strong>，Qwen3.7 Max、DeepSeek V4 Pro、Kimi K2.6、MiMo-V2.5-Pro 等国产旗舰共同跻身两大榜单全球前十。</p>
 <h2 id="_1">一、快速对比总览</h2>
-<p>下表汇总了 6 月榜单中 19 款主流模型的四大关键指标，便于快速横向比较（上下文长度数据来源：<a href="https://llm-stats.com/models?category=llm" rel="noopener noreferrer">llm-stats.com</a>）：</p>
+<p>下表汇总了 6 月榜单中 19 款主流模型的四大关键指标，便于快速横向比较（上下文长度数据来源：<a href="https://llm-stats.com/models?category=llm">llm-stats.com</a>）：</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
 <thead>
 <tr>
@@ -327,7 +327,7 @@
 <h2 id="gpt-55-coding">二、整体格局：GPT-5.5 稳居 Coding 王座，国产头部跻身全球前十</h2>
 <h3 id="1-artificial-analysis-coding">1. Artificial Analysis Coding 指数（代码核心指标）</h3>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1256" height="474" alt="Artificial Analysis Coding Index：Terminal-Bench Hard + SciCode 综合 pass@1（分数越高越好）。" src="/articles/model_comparisons/20260604/coding_index_202606.png" /></figure>
-<p class="img-source">数据来源：<a href="https://artificialanalysis.ai/?intelligence=coding-index&amp;models=gpt-5-5%2Cgemini-3-1-pro-preview%2Cgemini-3-5-flash%2Cclaude-sonnet-4-6-adaptive%2Cclaude-opus-4-7%2Cclaude-4-5-haiku-reasoning%2Cclaude-opus-4-8%2Cdeepseek-v4-pro%2Cdeepseek-v4-flash%2Cminimax-m3%2Ckimi-k2-6%2Cmimo-v2-5-pro%2Cglm-5-1%2Cqwen3-6-35b-a3b%2Cqwen3-7-max%2Cqwen3-6-27b%2Cqwen3-7-plus%2Cgpt-5-4%2Cdeepseek-v3-2-reasoning#intelligence-tabs" rel="noopener noreferrer">Artificial Analysis - Coding Index</a></p>
+<p class="img-source">数据来源：<a href="https://artificialanalysis.ai/?intelligence=coding-index&amp;models=gpt-5-5%2Cgemini-3-1-pro-preview%2Cgemini-3-5-flash%2Cclaude-sonnet-4-6-adaptive%2Cclaude-opus-4-7%2Cclaude-4-5-haiku-reasoning%2Cclaude-opus-4-8%2Cdeepseek-v4-pro%2Cdeepseek-v4-flash%2Cminimax-m3%2Ckimi-k2-6%2Cmimo-v2-5-pro%2Cglm-5-1%2Cqwen3-6-35b-a3b%2Cqwen3-7-max%2Cqwen3-6-27b%2Cqwen3-7-plus%2Cgpt-5-4%2Cdeepseek-v3-2-reasoning#intelligence-tabs">Artificial Analysis - Coding Index</a></p>
 <p>该指数整合 Terminal-Bench Hard（终端工具使用）与 SciCode（科研代码生成）两大测试维度，全面评估模型端到端完成软件工程任务的能力，是衡量 AI 编程工具实力的核心标准。</p>
 <p><strong>Coding 指数 TOP 榜（2026年6月，530 个模型中主要的前 19 位）：</strong>
 - 全球头部阵营：<strong>GPT-5.5 59.1</strong> 分稳居榜首，<strong>GPT-5.4 57.2</strong> 紧随其后，<strong>Claude Opus 4.8 56.7</strong> 排名第三
@@ -336,7 +336,7 @@
 - 中小模型阵营：<strong>Gemini 3.5 Flash 45.0</strong>、<strong>DeepSeek V4 Flash 38.7</strong>、<strong>DeepSeek V3.2 36.7</strong>、<strong>Qwen3.6 27B 36.5</strong>、<strong>Qwen3.6 35B A3B 35.2</strong>、<strong>Claude Haiku 4.5 32.6</strong></p>
 <h3 id="2-agentic-agent">2. Agentic 智能指数（通用 Agent 核心指标）</h3>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1262" height="542" alt="Artificial Analysis Agentic Index：GDPval-AA + 𝜏²-Bench Telecom 综合分数（分数越高越好）。" src="/articles/model_comparisons/20260604/agentic_index_202606.png" /></figure>
-<p class="img-source">数据来源：<a href="https://artificialanalysis.ai/?intelligence=agentic-index&amp;models=gpt-5-5%2Cgemini-3-1-pro-preview%2Cgemini-3-5-flash%2Cclaude-sonnet-4-6-adaptive%2Cclaude-opus-4-7%2Cclaude-4-5-haiku-reasoning%2Cclaude-opus-4-8%2Cdeepseek-v4-pro%2Cdeepseek-v4-flash%2Cminimax-m3%2Ckimi-k2-6%2Cmimo-v2-5-pro%2Cglm-5-1%2Cqwen3-6-35b-a3b%2Cqwen3-7-max%2Cqwen3-6-27b%2Cqwen3-7-plus%2Cgpt-5-4%2Cdeepseek-v3-2-reasoning#intelligence-tabs" rel="noopener noreferrer">Artificial Analysis - Agentic Index</a></p>
+<p class="img-source">数据来源：<a href="https://artificialanalysis.ai/?intelligence=agentic-index&amp;models=gpt-5-5%2Cgemini-3-1-pro-preview%2Cgemini-3-5-flash%2Cclaude-sonnet-4-6-adaptive%2Cclaude-opus-4-7%2Cclaude-4-5-haiku-reasoning%2Cclaude-opus-4-8%2Cdeepseek-v4-pro%2Cdeepseek-v4-flash%2Cminimax-m3%2Ckimi-k2-6%2Cmimo-v2-5-pro%2Cglm-5-1%2Cqwen3-6-35b-a3b%2Cqwen3-7-max%2Cqwen3-6-27b%2Cqwen3-7-plus%2Cgpt-5-4%2Cdeepseek-v3-2-reasoning#intelligence-tabs">Artificial Analysis - Agentic Index</a></p>
 <p>该指数综合 GDPval-AA 真实世界任务执行能力与 𝜏²-Bench Telecom 工具调用能力两大基准，量化评估模型自主完成多步骤复杂任务的表现，是衡量 OpenClaw 自动化运营潜力的核心标准。</p>
 <p><strong>Agentic 指数 TOP 榜（2026年6月，530 个模型中主要的前 19 位）：</strong>
 - 全球头部阵营：<strong>Claude Opus 4.8 77.8</strong> 登顶，<strong>GPT-5.5 74.1</strong>、<strong>Claude Opus 4.7 71.3</strong> 占据全球前三
@@ -434,7 +434,7 @@
         <div class="article-navigation"><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>找到适合你的模型</strong><p>比较模型能力、模态与套餐支持。</p><a class="tool-button primary" href="/models/">查看模型目录 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>

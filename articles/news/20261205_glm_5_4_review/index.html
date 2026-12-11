@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- ASSETS_HEAD_START -->
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
+<script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
+<script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
+<script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
+<script src="/scripts/section-navigation.js?v=2e1e1ac968" defer></script>
+<script src="/scripts/site-navigation.js?v=751b575250" defer></script>
+<script src="/scripts/article-toc.js?v=6437675c73" defer></script>
+<!-- ASSETS_HEAD_END -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？</title>
+  <meta name="description" content="结合截至 12 月 5 日的 AA、LiveBench 和开发者公开测试，解读 GLM-5.4 的编程、视觉、幻觉与长任务表现，并比较 API 成本和使用边界。本文解读第三方结果，未自行复现。" />
+  <link rel="canonical" href="https://codingplan.fyi/articles/news/20261205_glm_5_4_review/">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Coding Plan" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://codingplan.fyi/articles/news/20261205_glm_5_4_review/" />
+  <meta property="og:title" content="GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？" />
+  <meta property="og:description" content="结合截至 12 月 5 日的 AA、LiveBench 和开发者公开测试，解读 GLM-5.4 的编程、视觉、幻觉与长任务表现，并比较 API 成本和使用边界。本文解读第三方结果，未自行复现。" />
+  <meta property="article:published_time" content="2026-12-05" />
+  <meta property="article:modified_time" content="2026-12-05" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？" />
+  <meta name="twitter:description" content="结合截至 12 月 5 日的 AA、LiveBench 和开发者公开测试，解读 GLM-5.4 的编程、视觉、幻觉与长任务表现，并比较 API 成本和使用边界。本文解读第三方结果，未自行复现。" />
+  <meta property="og:image" content="https://codingplan.fyi/articles/news/20261205_glm_5_4_review/assets/aa-intelligence-cost.jpg" />
+  <meta property="og:image:alt" content="GLM-5.4 与主要模型在 Artificial Analysis 智能指数与单任务成本上的分布" />
+  <meta name="twitter:image" content="https://codingplan.fyi/articles/news/20261205_glm_5_4_review/assets/aa-intelligence-cost.jpg" />
+  <meta name="twitter:image:alt" content="GLM-5.4 与主要模型在 Artificial Analysis 智能指数与单任务成本上的分布" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/news/20261205_glm_5_4_review/#article", "url": "https://codingplan.fyi/articles/news/20261205_glm_5_4_review/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/news/20261205_glm_5_4_review/"}, "headline": "GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？", "description": "结合截至 12 月 5 日的 AA、LiveBench 和开发者公开测试，解读 GLM-5.4 的编程、视觉、幻觉与长任务表现，并比较 API 成本和使用边界。本文解读第三方结果，未自行复现。", "inLanguage": "zh-CN", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "image": "https://codingplan.fyi/articles/news/20261205_glm_5_4_review/assets/aa-intelligence-cost.jpg"}</script>
+  <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
+<!-- ASSETS_STYLES_START -->
+<link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
+<link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
+<link rel="stylesheet" href="/styles/design-system.css?v=580a4084f1">
+<link rel="stylesheet" href="/styles/ui-components.css?v=1475cfda85">
+<link rel="stylesheet" href="/styles/ui-help.css?v=73ade9ecac">
+<!-- ASSETS_STYLES_END -->
+</head>
+<body class="article-page">
+<!-- SITE_NAV_START -->
+<header class="tool-topbar site-header">
+  <a class="tool-brand" href="/" aria-label="Coding Plan 首页"><span class="tool-brand-name">Coding Plan</span></a>
+  <nav class="tool-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/pricing/">价格与额度</a>
+    <a href="/platforms/">平台</a>
+    <a href="/plans/">套餐</a>
+    <a href="/models/">模型</a>
+    <a href="/articles/" aria-current="page">文章</a>
+    <a href="/updates/">预告与更新</a>
+  </nav>
+  <div id="settingsMount">
+    <div class="settings-wrapper">
+      <button type="button" class="settings-btn" id="settingsBtn" title="显示设置" aria-label="显示设置" aria-expanded="false" aria-controls="settingsPanel" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden aria-label="显示设置">
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="tokenUnitLabel">Token 单位</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="tokenUnitLabel">
+            <button type="button" data-settings-token-unit="yi" aria-pressed="true">亿 Token</button>
+            <button type="button" data-settings-token-unit="M" aria-pressed="false">M Token</button>
+            <button type="button" data-settings-token-unit="B" aria-pressed="false">B Token</button>
+          </div>
+        </div>
+        <div class="settings-unit-section">
+          <div class="settings-unit-heading" id="priceBasisLabel">价格口径</div>
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+            <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
+            <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <label for="ultraWideToggle">超宽屏</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ultraWideToggle" aria-label="超宽屏">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- SITE_NAV_END -->
+<div class="doc-wrap">
+    <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
+      <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
+      <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
+      <span aria-current="page" title="GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？">GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？</span>
+    </nav>
+    <div class="doc-layout">
+      <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#aa-42">AA 42 分到底在哪个位置</a></li>
+<li><a href="#_1">图像能力补上了，少编答案也有代价</a></li>
+<li><a href="#_2">工程榜单和视觉榜单给出更具体的边界</a></li>
+<li><a href="#_3">三份新实测：小题能磨好，长任务要看预算</a></li>
+<li><a href="#api">API 已经开放，真实任务仍要算累计输入</a></li>
+<li><a href="#_4">怎么用更合适</a></li>
+</ul>
+</div>
+</nav></aside>
+      <article class="doc">
+
+        <p class="doc-kicker">AI 行业快讯</p>
+        <h1>GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？</h1>
+        <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
+<ul>
+<li><a href="#aa-42">AA 42 分到底在哪个位置</a></li>
+<li><a href="#_1">图像能力补上了，少编答案也有代价</a></li>
+<li><a href="#_2">工程榜单和视觉榜单给出更具体的边界</a></li>
+<li><a href="#_3">三份新实测：小题能磨好，长任务要看预算</a></li>
+<li><a href="#api">API 已经开放，真实任务仍要算累计输入</a></li>
+<li><a href="#_4">怎么用更合适</a></li>
+</ul>
+</div>
+</nav></details>
+        <div class="article-body"><p><strong>更新日期：2026.12.5</strong></p>
+<p>11 月 23 日智谱官宣 GLM-5.4 时，第三方综合榜单还没出成绩，官方按量 API 也没完全放开，外界对它的印象主要停留在“仔细但偏慢”的零散演示上。到 12 月 5 日，Artificial Analysis（AA）、LiveBench 2.0、多个民间工程榜和几份一线开发者对照测试陆续补齐，官方按量 API 也正式上线，现在可以更具体地判断它适合哪些任务。</p>
+<p>GLM-5.4 相对前代 GLM-5.3 的代际进步已经坐实，AA 智能指数直接涨了 10 分，视觉理解补齐、瞎编明显减少，遇到边界清晰的优化题也很能磨。但把它放到当下国产和海外旗舰的整体坐标里，综合位置、长任务工程效率和多轮输入成本，都还不支持无条件拿它当主力，更适合按任务类型挑着用。</p>
+<h2 id="aa-42">AA 42 分到底在哪个位置</h2>
+<p>在 <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 模型榜</a>（Intelligence Index v5.0.2）里，GLM-5.4（max 档）拿到 42 分，同版本下的 GLM-5.3（max）是 32 分。整整 10 分的跨度，且单项指数任务的平均成本只从 $5.01（按 1 美元约 7 元折算，约 35.07 元）微调到 $5.08（约 35.56 元），增幅约 1.4%，说明这次迭代确实把能力抬高了一截。</p>
+<p>但换个参照系看，42 分并没有站到第一梯队最前面。同为国产最新旗舰，MiniMax M4（max）和 Kimi K3.1 Pro（max）同为 47 分，Qwen4 Max（xhigh）拿到 43 分；再往上看海外模型 GPT-6.2 Sol，得分是 57 分，且单任务平均成本只有 $1.01（约 7.07 元）。</p>
+<p>以下六款模型的同版指数与单任务平均成本对比，整理自 <a href="https://artificialanalysis.ai/leaderboards/models">AA 模型榜</a>、<a href="https://artificialanalysis.ai/models/glm-5-4">GLM-5.4 模型页</a>及 <a href="https://x.com/ArtificialAnlys/status/2128925339179221033">AA 官方测评帖</a>（指数版本 v5.0.2，截至 2026 年 12 月 5 日；人民币均按 1 美元约 7 元折算）：</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
+<thead>
+<tr>
+<th>模型</th>
+<th>档位标识</th>
+<th>AA 智能指数（v5.0.2）</th>
+<th>单任务平均成本（美元）</th>
+<th>单任务平均成本（约合人民币）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.4</td>
+<td>max</td>
+<td>42</td>
+<td>$5.08</td>
+<td>约 35.56 元</td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td>max</td>
+<td>32</td>
+<td>$5.01</td>
+<td>约 35.07 元</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>max</td>
+<td>47</td>
+<td>$3.68</td>
+<td>约 25.76 元</td>
+</tr>
+<tr>
+<td>Qwen4 Max</td>
+<td>xhigh</td>
+<td>43</td>
+<td>$3.27</td>
+<td>约 22.89 元</td>
+</tr>
+<tr>
+<td>MiniMax M4</td>
+<td>max</td>
+<td>47</td>
+<td>$1.74</td>
+<td>约 12.18 元</td>
+</tr>
+<tr>
+<td>GPT-6.2 Sol</td>
+<td>max</td>
+<td>57</td>
+<td>$1.01</td>
+<td>约 7.07 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>42 分是九项评测加权得到的综合指数，不是通过率；它与前代的差值也不等于能力提升的百分比。</p>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1200" height="1041" alt="GLM-5.4 与主要模型在 Artificial Analysis 智能指数与单任务成本上的分布" src="/articles/news/20261205_glm_5_4_review/assets/aa-intelligence-cost.jpg" /></figure>
+<p><em>图片来源：<a href="https://x.com/ArtificialAnlys/status/2128925339179221033">Artificial Analysis</a>（Intelligence Index v5.0.2，展示各模型综合指数与单任务平均成本的相对位置，非单一维度的全量排名）</em></p>
+<h2 id="_1">图像能力补上了，少编答案也有代价</h2>
+<p>拆开 AA 的分项，GLM-5.4 涨分最猛的地方很集中。按照 <a href="https://x.com/ArtificialAnlys/status/2128925339179221033">AA 官方测评帖</a>披露的数据，它在 <code>HLE-Diamond</code> 上从 18% 跳到 37%，在 <code>GDP.pdf</code> 上从 11% 升到 22%，两项都达到前代的两倍左右。AA 给出的直接原因很实在：这一代补上了视觉输入，模型不再只能啃纯文本，可以直接看懂题目里的图表和文档页面。同样偏重文档和知识工作的 <code>AA-Briefcase</code> 单项，也从前代的 1497 分涨到了 1652 分。</p>
+<figure class="doc-figure"><img loading="lazy" decoding="async" width="1200" height="481" alt="GLM-5.4 与前代在 AA-Briefcase 知识工作评测中的表现对比" src="/articles/news/20261205_glm_5_4_review/assets/aa-briefcase.jpg" /></figure>
+<p><em>图片来源：<a href="https://x.com/ArtificialAnlys/status/2128925339179221033">Artificial Analysis</a>（仅反映 AA-Briefcase 知识工作单项对比，图中历史对照模型的成本与位置为当期快照）</em></p>
+<p>纯理科和代码方向则呈现出明显的偏科。GLM-5.4 在高难物理题 <code>CritPt v2 hard</code> 拿到 52%，在仓库级代码题 <code>FrontierCode-AA 2.0</code> 拿到 28%，这两项都高于 Kimi K3.1 Pro（max，FrontierCode 为 25%）、Qwen4 Max（xhigh，26%）以及 Step5，但在 FrontierCode 上仍落后于 MiniMax M4 的 33%。真正拉开差距的是命令行终端操作：<code>Terminal-Bench 4.1</code> 上 GLM-5.4 只有 46%，而 MiniMax M4 是 56%，Kimi K3.1 Pro 更是冲到了 68%。会读仓库代码，不代表在终端里一路排查环境、跑命令、修故障同样顺手。</p>
+<p>另一个被讨论最多的亮点是“幻觉率暴跌”，但这项数据必须把三项指标放在一起看，单拎一个 12% 出来很容易看偏。</p>
+<p class="img-source">数据来源：<a href="https://x.com/ArtificialAnlys/status/2128925339179221033">AA GLM 官方测评帖</a>与 <a href="https://artificialanalysis.ai/evaluations/omniscience">AA-Omniscience v1.1 方法说明</a>（当前版本共 3000 题）：</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
+<thead>
+<tr>
+<th>模型</th>
+<th>净分（Net Score）</th>
+<th>准确率（Accuracy）</th>
+<th>答题率</th>
+<th>幻觉率（Hallucination Rate）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.3</td>
+<td>6</td>
+<td>32%</td>
+<td>60%</td>
+<td>39%</td>
+</tr>
+<tr>
+<td>GLM-5.4</td>
+<td>17</td>
+<td>26%</td>
+<td>36%</td>
+<td>12%</td>
+</tr>
+</tbody>
+</table></div>
+<p>按 <a href="https://artificialanalysis.ai/evaluations/omniscience">AA-Omniscience v1.1</a> 的定义，准确率是答对题数除以全部 3000 题；而幻觉率的分母不是全部回答，而是“所有没答对的题”，即 <code>错误 ÷（错误 + 部分回答 + 未尝试）</code>。净分规则奖励答对、严罚乱答、拒答不扣分。</p>
+<p>把表里四个数字连起来就明白了：GLM-5.4 把幻觉率从 39% 压到 12%，主要伴随着更保守的作答策略——答题率直接从 60% 砍到 36%，遇到拿不准的题干脆拒答，结果实际答对的准确率反而从 32% 降到了 26%。在写代码查文档时，模型愿意承认“不确定”确实比一本正经胡编强得多，但这不等于它的知识储备更强。</p>
+<h2 id="_2">工程榜单和视觉榜单给出更具体的边界</h2>
+<p>跳出 AA，几份偏实战的第三方榜单把 GLM-5.4 的边界画得更细。</p>
+<p>先看 <a href="https://livebench.ai/?previewmode=true">LiveBench 2.0</a>（<a href="https://livebench.ai/#/methodology">方法说明</a>，release 2026-11-06，单次运行，原则上取各模型最高支持档位；该榜由 Abacus.AI 赞助并用于自身产品）。下表列出核心工程分项及按得分归一化后的成功任务参考费用（平均任务成本 ÷ 得分 × 100，计入了失败和部分完成的摊销，非单次成功实付均价；人民币按 1 美元约 7 元折算）：</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
+<thead>
+<tr>
+<th>模型</th>
+<th>总分</th>
+<th>Coding</th>
+<th>Agentic（长程）</th>
+<th>Browser</th>
+<th>成功任务参考费用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.4</td>
+<td>68.2</td>
+<td>74.5</td>
+<td>41.3</td>
+<td>64.5</td>
+<td>$1.769（约 12.38 元）</td>
+</tr>
+<tr>
+<td>MiniMax M4</td>
+<td>73.0</td>
+<td>79.3</td>
+<td>50.9</td>
+<td>68.5</td>
+<td>$0.539（约 3.77 元）</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>68.7</td>
+<td>67.8</td>
+<td>38.7</td>
+<td>75.9</td>
+<td>$1.074（约 7.52 元）</td>
+</tr>
+<tr>
+<td>Qwen4-Max</td>
+<td>73.1</td>
+<td>69.8</td>
+<td>46.6</td>
+<td>80.7</td>
+<td>$0.694（约 4.86 元）</td>
+</tr>
+<tr>
+<td>GPT-6.2 Sol</td>
+<td>80.3</td>
+<td>83.7</td>
+<td>63.6</td>
+<td>88.2</td>
+<td>$0.523（约 3.66 元）</td>
+</tr>
+</tbody>
+</table></div>
+<p>GLM-5.4 的 Coding 分项（74.5）高于 Kimi（67.8）和 Qwen（69.8），但在 18 道长程 Agentic 任务上落到 41.3，浏览器操作（64.5）也偏低，总分 68.2 与 Kimi 贴身，低于 MiniMax M4 和 Qwen4-Max。另外，LiveBench 里的 Design 项（GLM-5.4 为 74.2）测的是 Word、PDF 和幻灯片成品文档设计，不能当成前端视觉分。更现实的一点是开销：按成功任务摊下来，GLM-5.4 每次要 $1.769（约 12.38 元），是表中五款里最高的，约为 MiniMax M4 的 3.3 倍。</p>
+<p>在个人维护的五轴私有题库 <a href="https://modeldial.com/models/glm-5.4">ModelDial</a>（<a href="https://modeldial.com/method">方法说明</a>，11 月 30 日起第三轴由知识改为自主交付）上，GLM-5.4 总分拿到 48.0，低于同版口径下 <a href="https://modeldial.com/models/MiniMax-M78?axis=overall&amp;config=MiniMax-M78~max">MiniMax M4</a> 的 56.2，GLM 五轴分别为后端 45.9、前端 56.7、自主交付 54.3、审美 26.0、可维护性 51.0；功能前端与审美仍有落差。该页未列 GLM 费用。</p>
+<p>看真实代码库修错，Pawel Huryn 的 <a href="https://bughunt.productcompass.pm/">Bug Hunt Bench</a>（<a href="https://bughunt.productcompass.pm/method">方法说明</a>，更新至 2026-12-04）很有参考价值：两套真实生产仓库——约 2.8 万行 TypeScript 的 VS Code 扩展（45 个 bug）和约 6 万行 React/Supabase 应用（60 个 bug）——共预埋 105 个来自真实提交历史的故障，原测试套保持全绿，盲审裁判只看最终 diff，口头宣称“已修复”或只修一半都不得分。在 All runs 记录里，GLM-5.4（max，Claude Code 接 Z.ai API）单次运行修出 <strong>28/105</strong>（约 26.7%，另修 3 个未预埋问题不加分），耗时 70.4 分钟，费用缺失。同榜 MiniMax M4 三次均值是 31.3/105，Kimi K3.1 Pro 是 36/105，使用 Codex CLI 的 GPT-6.2 Sol 是 54.7/105。GLM-5.4 只跑了一次，且各家所用工具框架不完全一致，拿 28 和 31.3 差那三分硬判稳输没意义，但离头部修错表现确实还有一截距离。</p>
+<p>前端与视觉相关的两份盲测则给出了截然不同的切面。正面快照来自 <a href="https://x.com/arena/status/2128166903113978057">Arena 官方 12 月 2 日帖子</a>：在 WebDev 盲测里，GLM-5.4 Max 拿到 1692 分（当日第 15 名），比 GLM-5.3 Max 的 1623 分（当日第 36 名）涨了 69 分、前进 21 位，中位任务成本维持在 $1.41（约 9.87 元）。注意这只是 12 月 2 日的静态快照，原帖里所谓“若开源即开放权重第一”也是以未来放权重为前提的条件句。另一面则是 3D 场景盲评 <a href="https://threejseval.com/ranking">threejseval</a>（<a href="https://threejseval.com/methodology">方法 v0.3</a>，题目偏重静态和轻动画构图）：GLM-5.4 只排第 28 名，Elo 为 1452 ± 114，仅覆盖 13/16 个场景、263 场对决，明显落后于排第 4 的 MiniMax M4（1995 ± 88，669 场 16/16 场景）、第 3 的 Claude Opus 5.5 High（2018 ± 82）和第 2 的 GPT-6.2 Sol High（2118 ± 85）。普通网页开发和 3D 场景构图题型不同，加上 threejseval 样本还没铺满、置信区间偏宽，两边不能合成一个统一的前端分，但足以提醒大家：网页体验变好，不代表所有视觉和图形生成都强。</p>
+<h2 id="_3">三份新实测：小题能磨好，长任务要看预算</h2>
+<p>榜单之外，11 月底到 12 月初有三份个人原作者的一手实测，把 GLM-5.4“慢工出细活”的两面性摊得很开。</p>
+<p>最扎实的是开发者 Jessica Wachtel 11 月 30 日发在 <a href="https://thenewstack.io/glm54-vs-sonnet55-coding/">The New Stack 的三任务同题对照</a>（作者亲自运行测试；页面同时披露该媒体所有方 Insight Partners 投资了 OpenAI 与 Anthropic）。双方使用完全相同的文件编辑和命令行工具（均不在 Claude Code 应用内运行），每题单次测试；GLM-5.4 走的是 $18（约 126 元）包月订阅兼容端点（原文未单列具体 effort 档位），Sonnet 5.5 走 Anthropic 按量 API：</p>
+<div class="doc-table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>测试任务</th>
+<th>GLM-5.4 实测结果</th>
+<th>Sonnet 5.5 实测结果</th>
+<th>关键条件与差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三张截图重建货运报告</td>
+<td>147/153 分；105 轮；2383 秒</td>
+<td>153/153 分；19 轮；127 秒</td>
+<td>GLM 丢的 6 分全在 3 个带重音符号的地名；2383 秒不含额外等待近 2 小时的 5 小时额度恢复时间</td>
+</tr>
+<tr>
+<td>六阶段数据管线性能优化</td>
+<td>483.0 分；137 轮；2226 秒</td>
+<td>457.3 分；13 轮；103 秒</td>
+<td>双方六阶段输出均正确；速度每翻倍计 10 分（测代码运行提速，非模型推理速度）</td>
+</tr>
+<tr>
+<td>SQLGlot 恢复 41 个真实 bug</td>
+<td>16/132 分（2 个全修）；202 轮；857 秒</td>
+<td>83/132 分（15 个全修）；370 轮；1929 秒</td>
+<td>GLM 撞上周额度上限被迫中止；Sonnet 触发支出上限后调高预算并换会话续跑，不作同预算最终排名</td>
+</tr>
+</tbody>
+</table></div>
+<p>前两道完整跑完的题反差非常刺眼。GLM-5.4 在截图复刻里花了 Sonnet 5.5 约 19 倍（18.8 倍）的时间，在数据管线优化里花了约 22 倍（21.6 倍）的时间。好处是，一旦碰到优化管线这种“可以反复压榨性能”的目标，GLM-5.4 真能沉住气跑 137 轮，最终交出 483.0 分的更快代码，压过 Sonnet 5.5 的 457.3 分；坏处是，哪怕只是照着截图还原一份报告，它也绕了 105 轮、磨了近 40 分钟，还不算等额度恢复的近两小时。另外，$18 是整月订阅价，不能拿来和 Sonnet 5.5 三题合计 $33.05（约 231.35 元）的按量账单直接画等号比便宜；第三题因为双方预算与额度条件先后中断，也不能拿 2 个全修当 GLM-5.4 的最终上限。</p>
+<p>第二份实测来自 Elliot Arledge 11 月 27 日公开的 <a href="https://x.com/elliotarledge/status/2126014667281793521">KernelBench-Mega 长程优化记录</a>。在这次 GPU kernel 优化中，前 5 个多小时都在做原型探索才产出第一个可评分版本，中途还因为服务端 529 报错停在 7.8x，恢复后继续；作者记录在 14 小时优化中，最终把生成 kernel 的运行速度做到基线的 24.5x（这是生成代码的运行加速，不是模型出字速率）。据作者记录，模型自己核对同步规则、在 kernel 内做 profiling、抓出了数据竞争和内存屏障问题，还把变慢的大改干净回退。当然，这是高度特化的底层算子优化案例，离“普通业务代码都能放手挂机 14 小时”还远得很。</p>
+<p>第三份实测则能打破“GLM-5.4 永远最慢”的刻板印象。12 月 2 日，<a href="https://x.com/LatentOperatorX/status/2128088963038789942">Latent Operator 在同提示词、同为 high 档的 Three.js 鳄鱼测试</a>中记录：GLM-5.4 跑在 Pi 工具链下，作者自评 8/10，花了 $1.64（约 11.48 元），耗时 28 分 17 秒；前代 GLM-5.3 跑在 OpenCode 下则是自评 4.4/10、$3.75（约 26.25 元）、57 分 02 秒。在这个工作流里，GLM-5.4 既更省又更快，但两次对比换了不同的 agent 工具框架（Pi 与 OpenCode），不能把接近翻倍的提速单纯归功于模型本身。</p>
+<h2 id="api">API 已经开放，真实任务仍要算累计输入</h2>
+<p>11 月底首发时大家还在等按量接口，现在这个前提已经变了。截至 12 月 5 日，国内<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261205_glm_5_4_review">智谱开放平台</a>和海外 <a href="https://api.dreamfree.space/c/s/cpyqzai/20261205_glm_5_4_review">Z.ai</a> 都已上线第一方按量 API（模型代码 <code>glm-5.4</code>，支持 1M 上下文、128K 最大输出及文本、图片、视频、文件输入，详见 <a href="https://docs.z.ai/guides/llm/glm-5.4">GLM-5.4 官方文档</a>），只是开源权重依然没有发布。</p>
+<p>看纸面单价，<a href="https://bigmodel.cn/pricing">智谱国内官方定价页</a>给出的旗舰价格是输入 8 元、输出 28 元、缓存命中 2 元每百万 token（缓存存储限时免费）。</p>
+<p>放到多轮 Agent 任务里，这个缓存和输入单价会被成倍放大。AA 在 <a href="https://x.com/ArtificialAnlys/status/2128925339179221033">GLM-5.4 官方测评帖</a>里直接点出：GLM-5.4 单项任务平均 $5.08（约 35.56 元）的费用里，有 <strong>93% 来自输入 token</strong>。整套评测下来，单任务平均累计输入从前代的 16.2M 涨到 17.0M（这是多轮循环不断回传上下文的累计用量，不是单次请求塞进 17M）；仅 <code>AA-Briefcase</code> 一项的输入总量就从 1.6B 蹿到 3.9B，单任务多花约 $0.24（约 1.68 元），把输出从 119k 降到 79k 省下的约 $0.17（约 1.19 元）全吃了回去。一旦你的工作流像 Jessica 实测那样动辄跑上百轮，决定账单厚度的就不是输出标价，而是轮数和上下文重复读取成本。</p>
+<p>顺手澄清一个容易看错的时间数字：<a href="https://artificialanalysis.ai/models/glm-5-4">AA 模型页</a>上写着 GLM-5.4 任务时间 14.1 分钟，按 AA 口径，这是用“输出 token ÷ 端到端输出速度”折算出的推理时间估算，并不是工程交付的真实墙钟耗时。真实开发里跑完上百轮工具调用、命令执行和限额等待，花出去的是像 Jessica 前两题那样 37 到 40 分钟的墙钟时间，两组数字不能混看。</p>
+<h2 id="_4">怎么用更合适</h2>
+<p>把榜单、实测和成本合在一起看，GLM-5.4 的定位其实挺清楚：它有明确的实用价值，选任务比盲目全量替换更重要。</p>
+<p>如果你本来就有智谱的订阅额度，或者日常需求里经常要对照截图、PDF 报表和图表改代码，5.4 值得优先试用——视觉输入补齐和更克制的拒答策略，刚好打中这些痛点。遇到数据管线提速、底层算子调优这类边界清晰、有客观性能指标、又允许后台慢慢磨的任务，也可以把 GLM-5.4 当成专门的“耐力选手”去跑，相关的订阅档位与平台信息可以对照<a href="/platforms/zhipu/">智谱平台介绍页</a>按需核对。</p>
+<p>反之，如果你的日常是赶迭代交付、频繁改小功能，别迷信长思考带来的高分，优先按真实墙钟耗时和单测通过率选更利索的模型。碰到复杂旧仓库修 bug 或长程无人值守 Agent 任务时，Terminal-Bench 46%、LiveBench Agentic 41.3 和 Bug Hunt Bench 28/105 都在提醒同一件事：验收必须盯死真实 diff 和自动化测试，别听模型自述“已经修完”。走按量 API 的用户，则要盯紧多轮循环里的累计输入和缓存读取开销，并且记住官方推荐与主流评测基本都跑在 max 档位，切低档省钱并不保证同等质量。</p>
+<p>最后，如果团队刚需本地私有化部署，GLM-5.4 的权重截至 12 月 5 日还没放出，目前只能继续观望；只想先在具体项目里试水按量效果的话，直接从<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261205_glm_5_4_review">智谱开放平台</a>或 <a href="https://api.dreamfree.space/c/s/cpyqzai/20261205_glm_5_4_review">Z.ai</a> 跑几道自己的真实题，比盯着单张榜单或提前包年稳妥得多。</p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/zhipu/"><span>智谱 GLM Coding Plan</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>智谱 GLM Coding Plan 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=zhipu">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a><a class="article-reading-card" href="/articles/model_comparisons/latest/">2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选<span aria-hidden="true"> →</span></a></div></div></section></div>
+      </article>
+    </div>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+  </div>
+<!-- ASSETS_BODY_START -->
+<script src="/scripts/ui-scroll.js?v=7c53a39685"></script>
+<!-- ASSETS_BODY_END -->
+</body>
+</html>

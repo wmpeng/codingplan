@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -142,7 +142,7 @@
 </ul>
 </div>
 </nav></details>
-        <div class="article-body"><p><strong>更新日期 2026.8.3</strong> 内容来源 <a href="/" rel="noopener noreferrer">https://vibecoding.dreamfree.space</a></p>
+        <div class="article-body"><p><strong>更新日期 2026.8.3</strong> 内容来源 <a href="/">https://vibecoding.dreamfree.space</a></p>
 <blockquote class="doc-blockquote">
 <p>本次核心更新：DeepSeek-V4-Flash-0731 已作为正式版上线 API 公测；模型结构与 preview 保持一致，但后训练后 Agent / Coding 能力明显增强；官方模型卡直接给出逐项 benchmark 对比表，正式版整体压过 V4-Pro-Preview；当前仅 Flash 正式版支持 Responses API，并已适配 Codex；价格仍维持缓存未命中输入 1 元、输出 2 元 / 百万 tokens，同时保留 1M 上下文、384K 最大输出和 2500 并发这套开发者最关心的基础规格。</p>
 </blockquote>
@@ -213,11 +213,11 @@
 <p>Flash-0731 的优势也不只是“便宜”。如果它只是价格低，官方不会主动拿它去和 V4-Pro-Preview 做逐项 benchmark 对照。至少从这次模型卡的写法看，<strong>Flash 正式版已经被放到了当前最值得优先落地的 DeepSeek 开发者主力模型位置上。</strong></p>
 <h3 id="2-artificial-analysis">2. Artificial Analysis 评测 综合能力</h3>
 <p><img loading="lazy" decoding="async" width="1264" height="553" alt="Artificial Analysis Intelligence Index 榜单" src="/articles/news/20260803_deepseek_v4_flash_0731/assets/aa-intelligence-index-deepseek-v4-flash-0731.png" />
-图片来源：<a href="https://artificialanalysis.ai/?models=mimo-v2-5-pro%2Cclaude-sonnet-5%2Cminimax-m3%2Cqwen3-7-max%2Cclaude-opus-4-8%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cclaude-opus-5%2Cdeepseek-v4-pro%2Cclaude-fable-5%2Cgpt-5-6-sol%2Cglm-5-2%2Ckimi-k3%2Cdeepseek-v4-flash%2Cdeepseek-v4-flash-0420#intelligence-tabs" rel="noopener noreferrer">Artificial Analysis Intelligence Index</a></p>
+图片来源：<a href="https://artificialanalysis.ai/?models=mimo-v2-5-pro%2Cclaude-sonnet-5%2Cminimax-m3%2Cqwen3-7-max%2Cclaude-opus-4-8%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cclaude-opus-5%2Cdeepseek-v4-pro%2Cclaude-fable-5%2Cgpt-5-6-sol%2Cglm-5-2%2Ckimi-k3%2Cdeepseek-v4-flash%2Cdeepseek-v4-flash-0420#intelligence-tabs">Artificial Analysis Intelligence Index</a></p>
 <p>在这张 Intelligence Index 榜单里，DeepSeek V4 Flash 0731 拿到 <strong>50</strong>，明显高于同屏的 DeepSeek V4 Pro（<strong>44</strong>）和旧版 Flash（<strong>40</strong>），也已经贴到 GLM-5.2 的 <strong>51</strong>。第三方综合智能口径下，正式版 Flash 已经挤进开源权重模型的前排竞争带。</p>
 <h3 id="3-artificial-analysis">3. Artificial Analysis 评测 代码能力</h3>
 <p><img loading="lazy" decoding="async" width="1274" height="615" alt="Artificial Analysis Coding Index 榜单" src="/articles/news/20260803_deepseek_v4_flash_0731/assets/aa-coding-index-deepseek-v4-flash-0731.png" />
-图片来源：<a href="https://artificialanalysis.ai/?models=mimo-v2-5-pro%2Cclaude-sonnet-5%2Cminimax-m3%2Cqwen3-7-max%2Cclaude-opus-4-8%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cclaude-opus-5%2Cdeepseek-v4-pro%2Cclaude-fable-5%2Cgpt-5-6-sol%2Cglm-5-2%2Ckimi-k3%2Cdeepseek-v4-flash%2Cdeepseek-v4-flash-0420&amp;intelligence=coding-index#intelligence-tabs" rel="noopener noreferrer">Artificial Analysis Coding Index</a></p>
+图片来源：<a href="https://artificialanalysis.ai/?models=mimo-v2-5-pro%2Cclaude-sonnet-5%2Cminimax-m3%2Cqwen3-7-max%2Cclaude-opus-4-8%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cclaude-opus-5%2Cdeepseek-v4-pro%2Cclaude-fable-5%2Cgpt-5-6-sol%2Cglm-5-2%2Ckimi-k3%2Cdeepseek-v4-flash%2Cdeepseek-v4-flash-0420&amp;intelligence=coding-index#intelligence-tabs">Artificial Analysis Coding Index</a></p>
 <p>Coding Index 上，Flash-0731 是 <strong>69.1</strong>，略高于 GLM-5.2 的 <strong>68.8</strong>，并明显压过 DeepSeek V4 Pro 的 <strong>59.4</strong> 和旧版 Flash 的 <strong>56.2</strong>。这和官方把升级重点放在软件工程、Agent、工具调用上是对得上的：Coding 这一档已经能跟国产开源强对手正面硬刚。</p>
 <h2 id="flash-previewv4-pro-previewglm-52opus-48">三、和 Flash Preview、V4-Pro-Preview、GLM-5.2、Opus 4.8 怎么比</h2>
 <p>下面这几组对比更值得看：它比旧 Flash 强了多少；为什么它比 V4-Pro 更值得使用；和 GLM-5.2 这种国产开源强对手差在哪；面对 Opus 4.8 这种高端闭源模型又该怎么看。</p>
@@ -282,7 +282,7 @@
 <p>Claude Opus 4.8 的 AA Intelligence 是 <strong>56</strong>，支持图像输入，能力上限和多模态完整度仍然更高。但它的价格也大约来到输入 <strong>35 元</strong>、输出 <strong>175 元</strong> / 百万 tokens，和 Flash-0731 根本不在同一预算区间。</p>
 <p>这组对比没必要对比“谁绝对更强”。更实际的问题是：<strong>谁更适合你现在要做的事。</strong> 如果你要的是极高上限、复杂多模态、预算不敏感，Opus 4.8 当然仍然很有吸引力；但如果你要的是 <strong>Agent 能落地、成本能控制、并发也够高</strong>，那 Flash-0731 的性价比就很难忽略。</p>
 <p><img loading="lazy" decoding="async" width="1261" height="663" alt="Artificial Analysis 智力 / 成本散点图" src="/articles/news/20260803_deepseek_v4_flash_0731/assets/aa-intelligence-vs-cost-deepseek-v4-flash-0731.png" />
-图片来源：<a href="https://artificialanalysis.ai/?models=mimo-v2-5-pro%2Cclaude-sonnet-5%2Cminimax-m3%2Cqwen3-7-max%2Cclaude-opus-4-8%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cclaude-opus-5%2Cdeepseek-v4-pro%2Cclaude-fable-5%2Cgpt-5-6-sol%2Cglm-5-2%2Ckimi-k3%2Cdeepseek-v4-flash%2Cdeepseek-v4-flash-0420%2Cgpt-5-6-luna%2Cmimo-v2-5-0424#intelligence-comparison-tabs" rel="noopener noreferrer">Artificial Analysis Intelligence vs. Cost per Task</a></p>
+图片来源：<a href="https://artificialanalysis.ai/?models=mimo-v2-5-pro%2Cclaude-sonnet-5%2Cminimax-m3%2Cqwen3-7-max%2Cclaude-opus-4-8%2Cclaude-4-5-haiku-reasoning%2Cgpt-5-4%2Cgpt-5-5-high%2Cclaude-opus-5%2Cdeepseek-v4-pro%2Cclaude-fable-5%2Cgpt-5-6-sol%2Cglm-5-2%2Ckimi-k3%2Cdeepseek-v4-flash%2Cdeepseek-v4-flash-0420%2Cgpt-5-6-luna%2Cmimo-v2-5-0424#intelligence-comparison-tabs">Artificial Analysis Intelligence vs. Cost per Task</a></p>
 <h2 id="_2">四、要不要用</h2>
 <p>如果你属于下面这几类场景，Flash-0731 值得优先试：</p>
 <ul>
@@ -301,13 +301,13 @@
 <p>它的优势也不是靠某一个点撑起来的。真正让它站住的，是一整套组合拳：官方 benchmark 里对 V4-Pro-Preview 的逐项优势、1M 上下文、384K 最大输出、2500 并发、Responses API / Codex 适配，以及仍然压在 1 元输入 / 2 元输出的价格。</p>
 <p>如果你现在就要落地自动化工作流、批量 Agent 调用或者高频代码任务，Flash-0731 已经是一个非常值得先试的 DeepSeek 入口。如果你真正等的是更高参数、更重推理路线的 V4-Pro 正式版，那这次更新释放出的信号也很明确：<strong>DeepSeek 已经先把开发者侧的第一落点交给 Flash 了。</strong></p>
 <blockquote class="doc-blockquote">
-<p>数据来源 <a href="/" rel="noopener noreferrer">https://vibecoding.dreamfree.space</a></p>
-<p>相关体验 <a href="https://api.dreamfree.space/c/s/cpyqdeepseek" rel="noopener noreferrer">DeepSeek 路线对比与使用入口</a></p>
+<p>数据来源 <a href="/">https://vibecoding.dreamfree.space</a></p>
+<p>相关体验 <a href="https://api.dreamfree.space/c/s/cpyqdeepseek">DeepSeek 路线对比与使用入口</a></p>
 </blockquote></div>
         <div class="article-navigation"><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>找到适合你的模型</strong><p>比较模型能力、模态与套餐支持。</p><a class="tool-button primary" href="/models/">查看模型目录 →</a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>

@@ -148,11 +148,11 @@
     const identity = `<span class="offer-brand">${esc(item.platform.name)}</span><span class="offer-plan-name">${esc(item.plan.name)}</span>`;
     const title =
       canBuy && action !== '#'
-        ? `<a class="offer-open-link" href="${esc(action)}" target="_blank" rel="noopener noreferrer" aria-label="前往开通 ${name}">${identity}</a>`
+        ? `<a class="offer-open-link" href="${esc(action)}" target="_blank" aria-label="前往开通 ${name}">${identity}</a>`
         : `<span class="offer-name">${identity}</span>`;
     const buy =
       canBuy && action !== '#'
-        ? `<a class="offer-buy-link tool-button primary" href="${esc(action)}" target="_blank" rel="noopener noreferrer" aria-label="前往开通 ${name}">查看套餐${P.EXTERNAL_LINK_ICON}</a>`
+        ? `<a class="offer-buy-link tool-button primary" href="${esc(action)}" target="_blank" aria-label="前往开通 ${name}">查看套餐${P.EXTERNAL_LINK_ICON}</a>`
         : '';
     const fullPrice = `<a class="offer-full-price" href="${esc(UI.route('pricing', { platform: item.platform.slug, plan: item.plan.slug }))}"><span class="offer-full-price-text">完整价格与额度<span aria-hidden="true">→</span></span></a>`;
     const detailNote = api

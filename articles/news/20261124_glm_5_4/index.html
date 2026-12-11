@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -123,7 +123,7 @@
 </div>
 </nav></details>
         <div class="article-body"><p><strong>更新日期 2026.11.24</strong></p>
-<p>11 月 23 日，智谱正式发布旗舰模型 <strong>GLM-5.4</strong>。按 <a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方发布页</a>与<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4" rel="noopener noreferrer">国内模型文档</a>的规格，这是智谱首款采用 Loop Transformer（循环 Transformer）架构的旗舰模型，补齐视频、图像、文本、文件多模态输入（输出仍为文本），提供 <strong>1M 上下文</strong>与 <strong>128K 最大输出</strong>。目前国内外 GLM Coding Plan 的 Lite、Pro、Max 全部档位已直接可用，国际站同期列出 ZCode 与 Z.ai Chat 入口；按量 API 需待安全评估完成后上线，模型权重计划在安全加固后开放，两者均未给出具体日期。</p>
+<p>11 月 23 日，智谱正式发布旗舰模型 <strong>GLM-5.4</strong>。按 <a href="https://z.ai/blog/glm-5.4">Z.ai 官方发布页</a>与<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4">国内模型文档</a>的规格，这是智谱首款采用 Loop Transformer（循环 Transformer）架构的旗舰模型，补齐视频、图像、文本、文件多模态输入（输出仍为文本），提供 <strong>1M 上下文</strong>与 <strong>128K 最大输出</strong>。目前国内外 GLM Coding Plan 的 Lite、Pro、Max 全部档位已直接可用，国际站同期列出 ZCode 与 Z.ai Chat 入口；按量 API 需待安全评估完成后上线，模型权重计划在安全加固后开放，两者均未给出具体日期。</p>
 <blockquote class="doc-blockquote">
 <p>本次核心变化：</p>
 <ul>
@@ -144,25 +144,25 @@
 <li><strong>稀疏索引复用</strong>：第二轮跳过独立的索引计算（不再运行 Indexer），沿用第一轮选出的稀疏注意力索引，减少额外计算负担。不过第二轮主干前向计算本身依然存在，并不等于推理零成本。</li>
 </ul>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1280" height="960" alt="GLM-5.4 Loop Transformer 架构示意" src="/articles/news/20261124_glm_5_4/assets/glm54-loop-architecture.png" /></figure>
-<p class="img-source">图片来源：<a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方发布页</a>。图中标示 Prelude（L1–26）、共享权重执行两轮的 Loop（L27–54，复用全局稀疏 KV 与 Top-k 索引并配合 128 token 滑窗）及 Coda（L55–78）。</p>
+<p class="img-source">图片来源：<a href="https://z.ai/blog/glm-5.4">Z.ai 官方发布页</a>。图中标示 Prelude（L1–26）、共享权重执行两轮的 Loop（L27–54，复用全局稀疏 KV 与 Top-k 索引并配合 128 token 滑窗）及 Coda（L55–78）。</p>
 <p>为了验证循环结构本身的收益，官方公布了一组<strong>同参数量 30B 模型的消融实验</strong>：在 200K 长文本有监督微调（SFT）后开启思考模式，循环版本的整体训练计算量约增加 10%，五项测试成绩全部提升，同时平均输出长度出现不同程度缩短——AIME25 从 19.17 升至 30.42（输出缩短 2%），GPQA-Diamond 从 47.58 升至 56.26（-11.7%），AA-LCR 从 40.33 升至 47.67（-9.7%），MMLU-Pro 从 71.65 升至 75.05（-14.9%），IFBench 从 50.20 升至 53.47（-13.0%）。</p>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1789" height="729" alt="30B 同参数模型引入 Loop 结构的消融实验对比" src="/articles/news/20261124_glm_5_4/assets/glm54-30b-ablation.png" /></figure>
-<p class="img-source">图片来源：<a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方发布页</a>。本图为 30B 同参数模型的结构消融实验（200K 长文本 SFT 后开启思考），用于说明循环架构的设计依据，并非 GLM-5.4 旗舰模型实测跑分，也不是 5.4 对 5.3 的受控对照。</p>
-<p>这组数字需要看清边界。30B 消融验证的是“同参数下多算一轮能提分，且减少部分冗长输出”，但不能直接外推成“旗舰 GLM-5.4 在真实编码任务里比 GLM-5.3 省 10%–14% 的 token”。<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4" rel="noopener noreferrer">国内模型文档</a>还提到一项覆盖 200 个真实编程场景的内部体验评测，由于未公开完整题库、对照模型名单和明细分数，目前只适合作为厂商侧参考。</p>
+<p class="img-source">图片来源：<a href="https://z.ai/blog/glm-5.4">Z.ai 官方发布页</a>。本图为 30B 同参数模型的结构消融实验（200K 长文本 SFT 后开启思考），用于说明循环架构的设计依据，并非 GLM-5.4 旗舰模型实测跑分，也不是 5.4 对 5.3 的受控对照。</p>
+<p>这组数字需要看清边界。30B 消融验证的是“同参数下多算一轮能提分，且减少部分冗长输出”，但不能直接外推成“旗舰 GLM-5.4 在真实编码任务里比 GLM-5.3 省 10%–14% 的 token”。<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4">国内模型文档</a>还提到一项覆盖 200 个真实编程场景的内部体验评测，由于未公开完整题库、对照模型名单和明细分数，目前只适合作为厂商侧参考。</p>
 <h2 id="_1">二、从看截图改代码，到视频、游戏与机械建模</h2>
-<p>前代 <a href="https://huggingface.co/zai-org/GLM-5.3" rel="noopener noreferrer">GLM-5.3</a> 只接受文本输入，遇到页面错位、动效卡顿或图表渲染异常，开发者往往得靠文字反复描述布局。GLM-5.4 在输入端接入了 24 层视觉编码器特征投影，把<strong>视频、图像、文本、文件</strong>都纳入了原生输入范围，输出保持纯文本与代码。</p>
+<p>前代 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 只接受文本输入，遇到页面错位、动效卡顿或图表渲染异常，开发者往往得靠文字反复描述布局。GLM-5.4 在输入端接入了 24 层视觉编码器特征投影，把<strong>视频、图像、文本、文件</strong>都纳入了原生输入范围，输出保持纯文本与代码。</p>
 <p>智谱用“泛 Coding（Generalized Coding）”概括这一变化：模型先看懂视觉反馈，再写代码、调工具、看渲染结果并迭代修正。看官方案例时，需要把<strong>原生多模态输入</strong>和<strong>外部工具编排</strong>分清楚——GLM-5.4 自己只输出文本与脚本，并不原生直接生成视频流或音频流。</p>
 <ul>
-<li><strong>代码绘制 MV《Hello world》</strong>：据<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4" rel="noopener noreferrer">国内模型文档</a>介绍，创作者 Mike Luan 的这支 MV 全程通过代码实时绘制画面，没有引入外部图像素材；配乐部分则调用第三方音乐生成模型完成，GLM-5.4 负责整体分镜规划、提示词迭代与编排衔接。</li>
+<li><strong>代码绘制 MV《Hello world》</strong>：据<a href="https://docs.bigmodel.cn/cn/guide/models/glm-5.4">国内模型文档</a>介绍，创作者 Mike Luan 的这支 MV 全程通过代码实时绘制画面，没有引入外部图像素材；配乐部分则调用第三方音乐生成模型完成，GLM-5.4 负责整体分镜规划、提示词迭代与编排衔接。</li>
 <li><strong>FreeCAD 与 Blender 六轴机械臂</strong>：模型先编写脚本在 FreeCAD 里完成六轴机械臂的几何建模，再衔接到 Blender 做动作编排、视觉渲染和音频合成。这类流程展示的是跨工程软件的脚本驱动与模拟能力，距离经过实机验证的硬件控制还有明确界限。</li>
-<li><strong>3D 观鸟与完整游戏</strong>：创作者“夜神不说话”用纯几何定义与自定义 GLSL 着色器（无外部 3D 模型和贴图）还原了北长尾山雀的 3D 观鸟场景；<a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方博客</a>还演示了涵盖角色、物理碰撞、地图、战斗与美术资产的完整游戏构建案例。</li>
+<li><strong>3D 观鸟与完整游戏</strong>：创作者“夜神不说话”用纯几何定义与自定义 GLSL 着色器（无外部 3D 模型和贴图）还原了北长尾山雀的 3D 观鸟场景；<a href="https://z.ai/blog/glm-5.4">Z.ai 官方博客</a>还演示了涵盖角色、物理碰撞、地图、战斗与美术资产的完整游戏构建案例。</li>
 </ul>
 <p>对大多数日常写业务代码的开发者而言，哪怕用不到机械臂或代码 MV，直接把页面截图、报错录屏或设计稿丢进会话，让模型对着渲染图自己找边距错位和配色问题，已经比纯文本来回解释省事得多。当然，官方案例属于精选展示，不等于复杂项目都能一句话一次交付。</p>
 <h2 id="_2">三、首批实测：更愿意自查，也会想得很久</h2>
-<p>截至 11 月 24 日，<a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener noreferrer">Artificial Analysis 模型榜</a>的可见列表中，已列出 GLM-5.3 Max 与 GLM-5.3-Flash，尚未见到 GLM-5.4。</p>
-<p>一份信息较完整的首日实测来自开发者 AICodeKing（<a href="https://x.com/aicodeking/status/2124731584490111224" rel="noopener noreferrer">X 原帖</a>及 <a href="https://www.youtube.com/watch?v=AnTx-vALNH4" rel="noopener noreferrer">YouTube 评测视频</a>）。在看分数前，先把这份个人早期测试的前提讲清楚：作者获官方提前体验资格、自述无赞助，在自建的 <strong>KingBench 4（strict-v2，满分 60 分）</strong> 上测了 6 个长程工程任务。原图底部脚注标明，GLM-5.4 Max 的任务 01 与 02 使用了澄清后的提示词重跑（同提示词总分为 <strong>31.8</strong>）；任务 01/02/03/05 由 Gemini 4 Neon 评分，04/06 由 GLM-5.4 自身评分；其余模型结果来自作者既有榜单（其中 GPT-6.2 Sol 经 Neon 重评，原分为 36.0）。因此，这组数字能反映模型在复杂工程题上的行为特点和大致区间，但不能当成严格同提示词、同裁判的客观排位，也不宜在权重尚未发布时就称其为“开源第一”。</p>
+<p>截至 11 月 24 日，<a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 模型榜</a>的可见列表中，已列出 GLM-5.3 Max 与 GLM-5.3-Flash，尚未见到 GLM-5.4。</p>
+<p>一份信息较完整的首日实测来自开发者 AICodeKing（<a href="https://x.com/aicodeking/status/2124731584490111224">X 原帖</a>及 <a href="https://www.youtube.com/watch?v=AnTx-vALNH4">YouTube 评测视频</a>）。在看分数前，先把这份个人早期测试的前提讲清楚：作者获官方提前体验资格、自述无赞助，在自建的 <strong>KingBench 4（strict-v2，满分 60 分）</strong> 上测了 6 个长程工程任务。原图底部脚注标明，GLM-5.4 Max 的任务 01 与 02 使用了澄清后的提示词重跑（同提示词总分为 <strong>31.8</strong>）；任务 01/02/03/05 由 Gemini 4 Neon 评分，04/06 由 GLM-5.4 自身评分；其余模型结果来自作者既有榜单（其中 GPT-6.2 Sol 经 Neon 重评，原分为 36.0）。因此，这组数字能反映模型在复杂工程题上的行为特点和大致区间，但不能当成严格同提示词、同裁判的客观排位，也不宜在权重尚未发布时就称其为“开源第一”。</p>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1200" height="984" alt="KingBench 4 早期实测总分对比（含测试条件脚注）" src="/articles/news/20261124_glm_5_4/assets/kingbench4-aicodeking.webp" /></figure>
-<p class="img-source">图片来源：<a href="https://x.com/aicodeking/status/2124731584490111224" rel="noopener noreferrer">AICodeKing 原帖</a>。个人早期测试，并非官方或独立机构统一评测；底部脚注注明了澄清提示词重跑、部分任务自评及既有榜单合并口径。</p>
+<p class="img-source">图片来源：<a href="https://x.com/aicodeking/status/2124731584490111224">AICodeKing 原帖</a>。个人早期测试，并非官方或独立机构统一评测；底部脚注注明了澄清提示词重跑、部分任务自评及既有榜单合并口径。</p>
 <p>从原图的 19 个模型中抽取 8 个代表模型按汇总分排序（图中 GLM-5.4 带有早期代号 <code>GLM X Preview</code>），可以看到它在这份个人榜单中的大致位置：</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
 <thead>
@@ -208,16 +208,16 @@
 </table></div>
 <p>注：表中 <code>*</code> 表示经 Neon 重评，<code>†</code> 表示既有榜单部分产物；GLM-5.4 同提示词总分为 31.8。作者在视频中将 <code>33.2 / 60</code> 折算为 <strong>55.3%</strong>，这是总分归一化百分比，不是“55.3% 的任务通过率”。它与 GLM-5.3（27.5）之间的 5.7 分差距，也仅限该汇总图口径。</p>
 <p>拆开六道题的单项得分，GLM-5.4 Max 的偏科很清晰：3D 室内设计（7.0）、Fitbit 桌面应用（7.0）、QMK 键盘配置（6.6）、Pokémon Red（6.4）四项完成度都比较稳；真正拖分的是多机型游戏模拟器（3.2）和容器运行时（3.0）。在容器运行时任务里，模型在不可信归档处理与挂载边界等安全细节上出现疏漏，导致得分封顶在 3.0；遇到严格的外部 API 契约或底层硬件规格约束时，也仍有缺口。即便它在部分代码审阅里能抓出其他模型漏掉的隐患，也不能把这理解成“零安全漏洞保证”。</p>
-<p>另一项不可忽视的现实取舍是<strong>输出速度与任务总耗时的反差</strong>。<a href="https://z.ai/blog/glm-5.4" rel="noopener noreferrer">Z.ai 官方博客</a>报告非高峰输出速度最高可达 <strong>200 token/s</strong>、高峰约 <strong>70–80 token/s</strong>，同时也坦承模型有时会陷入冗长的思考与自我修正。AICodeKing 的实测记录直接印证了这一点：GLM-5.4 Max 跑完 6 套任务共用 <strong>431 分钟</strong>，同组 Gemini 4 Neon 只用了 <strong>109 分钟</strong>；单步耗时 GLM-5.4（22.9 秒）反而略短于 Neon（26.7 秒），但总步数达到 1128 步（对手 244 步），推理 token 约 1.04M（对手约 0.07M）。在带 180 秒截止的短安全题里，高思考档位甚至因为思考超时没有交出代码。吐字再快，也抵消不了长链推理和多轮返工带来的端到端等待。</p>
+<p>另一项不可忽视的现实取舍是<strong>输出速度与任务总耗时的反差</strong>。<a href="https://z.ai/blog/glm-5.4">Z.ai 官方博客</a>报告非高峰输出速度最高可达 <strong>200 token/s</strong>、高峰约 <strong>70–80 token/s</strong>，同时也坦承模型有时会陷入冗长的思考与自我修正。AICodeKing 的实测记录直接印证了这一点：GLM-5.4 Max 跑完 6 套任务共用 <strong>431 分钟</strong>，同组 Gemini 4 Neon 只用了 <strong>109 分钟</strong>；单步耗时 GLM-5.4（22.9 秒）反而略短于 Neon（26.7 秒），但总步数达到 1128 步（对手 244 步），推理 token 约 1.04M（对手约 0.07M）。在带 180 秒截止的短安全题里，高思考档位甚至因为思考超时没有交出代码。吐字再快，也抵消不了长链推理和多轮返工带来的端到端等待。</p>
 <p>中文社区首日流出的几份个人实测，呈现出的也是同样的两面性（均为作者自报单例，条件不完整，不能推导普遍均值或故障率）：</p>
 <ul>
-<li><strong>带视觉反馈的反复修正</strong>：Linux DO 用户 <a href="https://linux.do/t/topic/3226047" rel="noopener noreferrer">LightningMaster</a> 用年费 Max 订阅在 ZCode 中调用 GLM-5.4 Max 绘制“鹈鹕骑自行车”，耗时 <strong>18 分 59 秒</strong>、累计消耗约 <strong>458.5 万 token</strong>。从帖子截图可以看到模型在出图后多次查看渲染效果并逐项修正；帖子没有完整拆分输入、缓存与输出，这里的 458.5 万不能当成纯思考输出。</li>
-<li><strong>超长任务的高累计输入</strong>：另一位 Linux DO 用户 <a href="https://linux.do/t/topic/3227580" rel="noopener noreferrer">beants</a> 跑了一项复杂叠加场景的 SVG 绘图，帖子后续贴出的账单记录了 <strong>96 次调用</strong>、累计输入约 <strong>2665 万 token</strong>（其中缓存命中约 2628 万、新输入约 37.6 万）、输出约 <strong>28.8 万 token</strong>，耗时约 <strong>2 小时 19 分</strong>（楼层前后两处统计不一致，评论对画面细节准确度也看法不一）。</li>
-<li><strong>上线首日的可用性波动</strong>：<a href="https://edge.v2ex.com/t/1259083" rel="noopener noreferrer">V2EX 讨论帖</a>中既有用户反馈响应快，也有人遇到长任务耗时长、偶发断连或 1305 报错。这些反馈缺少完整配置与日志，尚不能判断是模型服务、客户端还是网络环节的问题，也不宜据此估算整体故障率。</li>
+<li><strong>带视觉反馈的反复修正</strong>：Linux DO 用户 <a href="https://linux.do/t/topic/3226047">LightningMaster</a> 用年费 Max 订阅在 ZCode 中调用 GLM-5.4 Max 绘制“鹈鹕骑自行车”，耗时 <strong>18 分 59 秒</strong>、累计消耗约 <strong>458.5 万 token</strong>。从帖子截图可以看到模型在出图后多次查看渲染效果并逐项修正；帖子没有完整拆分输入、缓存与输出，这里的 458.5 万不能当成纯思考输出。</li>
+<li><strong>超长任务的高累计输入</strong>：另一位 Linux DO 用户 <a href="https://linux.do/t/topic/3227580">beants</a> 跑了一项复杂叠加场景的 SVG 绘图，帖子后续贴出的账单记录了 <strong>96 次调用</strong>、累计输入约 <strong>2665 万 token</strong>（其中缓存命中约 2628 万、新输入约 37.6 万）、输出约 <strong>28.8 万 token</strong>，耗时约 <strong>2 小时 19 分</strong>（楼层前后两处统计不一致，评论对画面细节准确度也看法不一）。</li>
+<li><strong>上线首日的可用性波动</strong>：<a href="https://edge.v2ex.com/t/1259083">V2EX 讨论帖</a>中既有用户反馈响应快，也有人遇到长任务耗时长、偶发断连或 1305 报错。这些反馈缺少完整配置与日志，尚不能判断是模型服务、客户端还是网络环节的问题，也不宜据此估算整体故障率。</li>
 </ul>
 <h2 id="50">四、“额度增加 50%”是怎么算的？价格与积分消耗拆解</h2>
-<p>发布当天，官方人员 <a href="https://x.com/ZixuanLi_/status/2124719275864670681" rel="noopener noreferrer">Zixuan Li 在 X 宣布</a>带周额度的 GLM Coding Plan 用户使用 GLM-5.4 时，相对 GLM-5.3 可获得 <strong>50% 更多可用额度</strong>。这句话很容易被误读成“每周总积分涨了 50%”。核对<a href="https://docs.bigmodel.cn/cn/coding-plan/overview" rel="noopener noreferrer">国内 Coding Plan 概览</a>和<a href="https://bigmodel.cn/glm-coding" rel="noopener noreferrer">国内套餐页</a>后会发现：<strong>套餐积分池一分没改，实际变动的是 GLM-5.4 的模型扣分系数</strong>。绝不能把“周积分翻 1.5 倍”和“扣分系数下调”叠加成双重优惠。</p>
-<p>先看<a href="/platforms/zhipu/" rel="noopener noreferrer">智谱 GLM Coding Plan</a>当前国内个人套餐的连续包月价格与双周期积分池：</p>
+<p>发布当天，官方人员 <a href="https://x.com/ZixuanLi_/status/2124719275864670681">Zixuan Li 在 X 宣布</a>带周额度的 GLM Coding Plan 用户使用 GLM-5.4 时，相对 GLM-5.3 可获得 <strong>50% 更多可用额度</strong>。这句话很容易被误读成“每周总积分涨了 50%”。核对<a href="https://docs.bigmodel.cn/cn/coding-plan/overview">国内 Coding Plan 概览</a>和<a href="https://bigmodel.cn/glm-coding">国内套餐页</a>后会发现：<strong>套餐积分池一分没改，实际变动的是 GLM-5.4 的模型扣分系数</strong>。绝不能把“周积分翻 1.5 倍”和“扣分系数下调”叠加成双重优惠。</p>
+<p>先看<a href="/platforms/zhipu/">智谱 GLM Coding Plan</a>当前国内个人套餐的连续包月价格与双周期积分池：</p>
 <div class="doc-table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -249,7 +249,7 @@
 </tbody>
 </table></div>
 <p>购买页默认展示的是连续包季 8 折折月价（94.4 / 430.4 / 862.4 元），另有连续包年 7 折折月价（82.6 / 376.6 / 754.6 元），折月价并非单月独立购买价。5 小时积分按消耗后 5 小时动态刷新，周积分自套餐下单时起每 7 天刷新；套餐升级会刷新额度，普通续费不会额外刷新，积分耗尽后只能等待恢复，不会自动扣按量余额。</p>
-<p>真正带来“更耐用”体感的，是<a href="https://docs.bigmodel.cn/cn/coding-plan/overview" rel="noopener noreferrer">国内 Coding Plan 概览</a>里更新后的模型抵扣系数（单位为<strong>每万 token 的积分系数</strong>，不是人民币按量 API 单价）：</p>
+<p>真正带来“更耐用”体感的，是<a href="https://docs.bigmodel.cn/cn/coding-plan/overview">国内 Coding Plan 概览</a>里更新后的模型抵扣系数（单位为<strong>每万 token 的积分系数</strong>，不是人民币按量 API 单价）：</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
@@ -313,12 +313,12 @@
 </tbody>
 </table></div>
 <p>在这组假设用量下，GLM-5.4 比 GLM-5.3 <strong>约省 35% 积分</strong>（<code>(198 − 128.8) ÷ 198 ≈ 34.95%</code>）；换个分母看，同等积分预算能跑的 token 总量约多出 <strong>53.7%</strong>（<code>198 ÷ 128.8 ≈ 1.54</code>），这就是官方“50% 更多可用量”的真实机制。</p>
-<p>但算例只能说明单价变便宜，不能保证每个真实任务的账单都少扣 35%。如果 GLM-5.4 在复杂重构里比前代多思考几轮、多调几次工具，多出来的输出与缓存轮次会吃掉一部分系数红利。至于按量付费成本，目前<a href="https://bigmodel.cn/pricing" rel="noopener noreferrer">国内 API 价格页</a>的旗舰模型区列出 GLM-5.3 与 GLM-5.3-Flash，尚无 GLM-5.4 报价；不同模型完成同一任务的 token 消耗和成功率也缺乏统一分母，现阶段无法换算成跨厂商的精确单任务人民币费用。</p>
+<p>但算例只能说明单价变便宜，不能保证每个真实任务的账单都少扣 35%。如果 GLM-5.4 在复杂重构里比前代多思考几轮、多调几次工具，多出来的输出与缓存轮次会吃掉一部分系数红利。至于按量付费成本，目前<a href="https://bigmodel.cn/pricing">国内 API 价格页</a>的旗舰模型区列出 GLM-5.3 与 GLM-5.3-Flash，尚无 GLM-5.4 报价；不同模型完成同一任务的 token 消耗和成功率也缺乏统一分母，现阶段无法换算成跨厂商的精确单任务人民币费用。</p>
 <h2 id="512k">五、已有订阅怎么切：模型名、视觉与 512K 压缩窗口</h2>
-<p>按照<a href="https://docs.bigmodel.cn/cn/coding-plan/latest-model" rel="noopener noreferrer">国内最新模型切换指南</a>，所有 Lite、Pro、Max 订阅用户现在就能切到 GLM-5.4，配置时重点核对四处细节：</p>
+<p>按照<a href="https://docs.bigmodel.cn/cn/coding-plan/latest-model">国内最新模型切换指南</a>，所有 Lite、Pro、Max 订阅用户现在就能切到 GLM-5.4，配置时重点核对四处细节：</p>
 <ol>
 <li><strong>模型名与端点</strong>：支持自定义模型的兼容工具填写 <code>glm-5.4</code>；例如在 Cline 中勾选 <code>Support Images</code> 以启用图像输入；Claude Code 旧版若要启用长上下文，需带 <code>[1m]</code> 后缀写作 <code>glm-5.4[1m]</code>。国内三个主要接入端点为 Anthropic 兼容 <code>https://open.bigmodel.cn/api/anthropic</code>、Codex 接入 <code>https://open.bigmodel.cn/api/v1</code>，以及其他 OpenAI 兼容工具 <code>https://open.bigmodel.cn/api/coding/paas/v4</code>。修改配置文件时只合并目标字段，使用 Claude Code 时，切完启动新会话并执行 <code>/status</code> 核对当前生效的模型与配置来源，防止界面改了名、底层仍在调用旧模型。</li>
-<li><strong>1M 模型容量与 512K 压缩窗口</strong>：GLM-5.4 模型本身支持 <strong>1M 上下文</strong>，但国内 Coding Plan 文档当前推荐把客户端自动压缩窗口设为 <strong>512000</strong>（例如在 Claude Code 中设置 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW=512000</code>）。这是国内文档为改善编码效果给出的客户端提前压缩建议，并不代表模型缩水成了 512K。注：<a href="https://docs.z.ai/devpack/latest-model" rel="noopener noreferrer">国际站切换指南</a>中的示例窗口目前仍写为 1000000，使用海外订阅时按对应站点文档配置即可。</li>
+<li><strong>1M 模型容量与 512K 压缩窗口</strong>：GLM-5.4 模型本身支持 <strong>1M 上下文</strong>，但国内 Coding Plan 文档当前推荐把客户端自动压缩窗口设为 <strong>512000</strong>（例如在 Claude Code 中设置 <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW=512000</code>）。这是国内文档为改善编码效果给出的客户端提前压缩建议，并不代表模型缩水成了 512K。注：<a href="https://docs.z.ai/devpack/latest-model">国际站切换指南</a>中的示例窗口目前仍写为 1000000，使用海外订阅时按对应站点文档配置即可。</li>
 <li><strong>默认 <code>max</code> 思考与档位取舍</strong>：依据国内现行文档，GLM-5.4 提供 <strong><code>low</code>、<code>high</code>、<code>max</code></strong> 三档思考强度，<strong>未传参数时默认 <code>max</code></strong>；关闭思考优先落到 <code>low</code>，传入 <code>medium</code> 会映射到 <code>high</code>（国际站文档中显式思考强度参数与思考开关的优先级略有不同）。日常改几行代码或写简单脚本，主动降到 <code>low</code> 或 <code>high</code> 往往更省等待时间。</li>
 <li><strong>使用范围边界</strong>：Coding Plan 额度限定在官方支持的编程工具与产品内使用，不能直接充当自建网站、聊天机器人或公开 SaaS 的后端 API；OpenClaw 等渠道享有次级调度，高负载时段可能触发排队限流。</li>
 </ol>
@@ -330,11 +330,11 @@
 <li><strong>尚未订阅，正考虑直接买连续包年，或准备彻底替掉现有顶级闭源主力</strong>：建议等可比的独立评测与公开仓库实测更充分后，再决定是否长期投入。</li>
 <li><strong>依赖按量 API 做线上服务集成，或计划私有化自部署</strong>：仍需分别等待按量 API 的开放与报价，或安全加固后的模型权重发布。</li>
 </ul>
-<p>产品入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261124_glm_5_4" rel="noopener noreferrer">智谱 GLM Coding Plan（国内站）</a> · <a href="https://api.dreamfree.space/c/s/cpyqzai/20261124_glm_5_4" rel="noopener noreferrer">Z.ai Coding Plan（国际站）</a></p></div>
-        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/zhipu/"><span>智谱 GLM Coding Plan</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>智谱 GLM Coding Plan 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=zhipu">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a><a class="article-reading-card" href="/articles/model_comparisons/latest/">2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选<span aria-hidden="true"> →</span></a></div></div></section></div>
+<p>产品入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261124_glm_5_4">智谱 GLM Coding Plan（国内站）</a> · <a href="https://api.dreamfree.space/c/s/cpyqzai/20261124_glm_5_4">Z.ai Coding Plan（国际站）</a></p></div>
+        <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/zhipu/"><span>智谱 GLM Coding Plan</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>智谱 GLM Coding Plan 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=zhipu">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/news/20261205_glm_5_4_review/">GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？<span aria-hidden="true"> →</span></a><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>

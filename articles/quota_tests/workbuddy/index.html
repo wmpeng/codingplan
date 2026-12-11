@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -139,7 +139,7 @@
         <div class="article-body"><p>2026年11月29–30日，我们通过 CodeBuddy 的命令行工具（CLI），测试了16个付费模型档位和1条免费路由，再按标准、高级、旗舰三档的月积分换算参考用量。重点不是回答了多少次，而是把普通输入、缓存读取和输出拆开，看看各自扣多少积分。以标准版4000积分为例，高缓存、少输出时，Hy4 Flash付费档约能处理2681百万 Token，Kimi K3约40百万 Token；负载一变，这些数字也会明显变化。</p>
 <h2 id="token">标准／高级／旗舰版，各模型能用多少 Token</h2>
 <p>先统一比较条件：<strong>输入占总 Token 的99.5%，其中95%命中缓存；输出占总 Token 的0.5%。</strong> 下表单位为<strong>百万总 Token</strong>，包含普通输入、缓存读取和输出，不是能生成的代码量。</p>
-<p>套餐采用2026年11月30日已核对的<a href="https://www.workbuddy.cn/docs/workbuddy/Pricing" rel="noopener noreferrer">官方定价</a>：标准、高级、旗舰每月含限时加赠分别为4000、9000、50000积分；基础积分分别为2000、4000、20000。加赠活动的起止日期未公布，表中不能当作长期保证。仅按基础积分计算时，标准版约为表内一半，高级版为4/9，旗舰版为2/5。</p>
+<p>套餐采用2026年11月30日已核对的<a href="https://www.workbuddy.cn/docs/workbuddy/Pricing">官方定价</a>：标准、高级、旗舰每月含限时加赠分别为4000、9000、50000积分；基础积分分别为2000、4000、20000。加赠活动的起止日期未公布，表中不能当作长期保证。仅按基础积分计算时，标准版约为表内一半，高级版为4/9，旗舰版为2/5。</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
@@ -254,9 +254,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>每格都假设<strong>整个月的共享积分全部用在该行模型</strong>，各行不能相加，WorkBuddy 与 CodeBuddy 也不是各领一份额度。<strong>同一模型、同一服务档和负载下，高级版、旗舰版的参考量分别为标准版的2.25倍、12.5倍。</strong> 三档采用同一组实测费率进行情景估算；实验没有分别购买三档套餐重新测量，也没有逐档验证费率相同。这个比例按含加赠积分计算，不能套用到仅含基础积分的情形。按<a href="https://www.codebuddy.cn/docs/ide/Account/credits" rel="noopener noreferrer">官方积分说明</a>，月积分当月有效、不累积结转。</p>
+<p>每格都假设<strong>整个月的共享积分全部用在该行模型</strong>，各行不能相加，WorkBuddy 与 CodeBuddy 也不是各领一份额度。<strong>同一模型、同一服务档和负载下，高级版、旗舰版的参考量分别为标准版的2.25倍、12.5倍。</strong> 三档采用同一组实测费率进行情景估算；实验没有分别购买三档套餐重新测量，也没有逐档验证费率相同。这个比例按含加赠积分计算，不能套用到仅含基础积分的情形。按<a href="https://www.codebuddy.cn/docs/ide/Account/credits">官方积分说明</a>，月积分当月有效、不累积结转。</p>
 <p><strong>95%缓存是比较条件，不是本次测出的平均命中率。</strong> 频繁新开任务、输入变化很大或长篇生成时，实际可用总量通常更少。多轮修改会反复读取同一段上下文，累计 Token 很大，也不等于完成了更多独立任务。</p>
-<p>免费路由沿用前序8个模型计费阶段均返回0积分的记录，11月30日精度补测未重测这条路由。免费期、月 Token 上限仍未知，不能用“4000÷0”写成无限额度。更多套餐、接入和型号说明见<a href="/platforms/workbuddy/" rel="noopener noreferrer">WorkBuddy / CodeBuddy介绍</a>。</p>
+<p>免费路由沿用前序8个模型计费阶段均返回0积分的记录，11月30日精度补测未重测这条路由。免费期、月 Token 上限仍未知，不能用“4000÷0”写成无限额度。更多套餐、接入和型号说明见<a href="/platforms/workbuddy/">WorkBuddy / CodeBuddy介绍</a>。</p>
 <h2 id="_1">普通输入、缓存读取和输出分别怎么收费</h2>
 <p>单位为 <strong>Credits／百万 Token</strong>，Credits在本文与积分同义。普通输入是未命中缓存的部分；输出采用客户端报告的全部输出 Token，包含计入该字段的思考用量。</p>
 <p>每格写作“估计值（可行范围）”。<strong>这些是从本账户测试记录反推的费率，不是官方精确报价。</strong> 保留三位小数便于比较，不代表已经测准到小数点后三位。额度表用未舍入的估计值计算。</p>
@@ -1695,7 +1695,7 @@
         <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/workbuddy/"><span>WorkBuddy / CodeBuddy</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>比较价格与额度</strong><p>WorkBuddy / CodeBuddy 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=workbuddy">查看价格与额度 →</a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>

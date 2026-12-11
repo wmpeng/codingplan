@@ -48,7 +48,7 @@
     const url = UI.sanitizeUrl(plan.action, '');
     const title =
       plan.planStatus !== 'delisted' && url
-        ? `<a class="pc-plan-name" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc((plan.planStatus === 'restricted' ? '去官网查看 ' : '开通 ') + label)}">${esc(plan.name)} ${UI.externalLinkIcon}</a>`
+        ? `<a class="pc-plan-name" href="${esc(url)}" target="_blank" aria-label="${esc((plan.planStatus === 'restricted' ? '去官网查看 ' : '开通 ') + label)}">${esc(plan.name)} ${UI.externalLinkIcon}</a>`
         : `<strong class="pc-plan-name">${esc(plan.name)}</strong>`;
     const featured =
       plan.featured === true && plan.planStatus !== 'delisted'

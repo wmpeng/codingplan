@@ -361,7 +361,7 @@
     const actionUrl = String(point.actionUrl || '').trim();
     if (point.planStatus === 'delisted' || !/^https?:\/\//i.test(actionUrl))
       return `<strong>${vendor}</strong>`;
-    return `<a class="usage-platform-link" data-track-platform="${escapeHtml(point.platformSlug)}" data-track-plan="${escapeHtml(point.planSlug)}" href="${escapeHtml(UI.sanitizeUrl(actionUrl))}" target="_blank" rel="noopener noreferrer"><strong>${vendor}</strong>${UI.externalLinkIcon}</a>`;
+    return `<a class="usage-platform-link" data-track-platform="${escapeHtml(point.platformSlug)}" data-track-plan="${escapeHtml(point.planSlug)}" href="${escapeHtml(UI.sanitizeUrl(actionUrl))}" target="_blank"><strong>${vendor}</strong>${UI.externalLinkIcon}</a>`;
   }
 
   function comparisonPlatformHtml(point) {
@@ -383,7 +383,7 @@
     const action = String(point.actionUrl || '').trim();
     if (point.planStatus === 'delisted' || !/^https?:\/\//i.test(action))
       return `<strong>${name}</strong>`;
-    return `<a class="usage-plan-link" data-track-platform="${escapeHtml(point.platformSlug)}" data-track-plan="${escapeHtml(point.planSlug)}" href="${escapeHtml(UI.sanitizeUrl(action))}" target="_blank" rel="noopener noreferrer">${name}${UI.externalLinkIcon}</a>`;
+    return `<a class="usage-plan-link" data-track-platform="${escapeHtml(point.platformSlug)}" data-track-plan="${escapeHtml(point.planSlug)}" href="${escapeHtml(UI.sanitizeUrl(action))}" target="_blank">${name}${UI.externalLinkIcon}</a>`;
   }
 
   function formatNumber(value, maximumFractionDigits) {
@@ -923,7 +923,7 @@
                 const linked = member.planStatus !== 'delisted' && /^https?:\/\//i.test(action);
                 const tag = linked ? 'a' : 'span';
                 const link = linked
-                  ? ` href="${escapeHtml(UI.sanitizeUrl(action))}" data-track-platform="${escapeHtml(member.platformSlug)}" data-track-plan="${escapeHtml(member.planSlug)}" target="_blank" rel="noopener noreferrer"`
+                  ? ` href="${escapeHtml(UI.sanitizeUrl(action))}" data-track-platform="${escapeHtml(member.platformSlug)}" data-track-plan="${escapeHtml(member.planSlug)}" target="_blank"`
                   : '';
                 return `<${tag} class="usage-preset-plan-option" data-preset-member="${escapeHtml(member.slug)}"${link}><span class="usage-preset-plan">${name}</span>${qualifier ? `<small class="usage-preset-qualifier">${escapeHtml(qualifier)}</small>` : ''} <span class="usage-preset-price">${fee}</span><span class="usage-preset-quota-group"><span class="usage-preset-quota-arrow" aria-hidden="true">→</span><span class="usage-preset-quota" aria-label="${escapeHtml(planName)}：月额度 ${escapeHtml(quota(member))}">${quota(member)}</span></span></${tag}>`;
               })

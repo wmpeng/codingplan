@@ -432,9 +432,9 @@
 
 - [2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选](https://codingplan.fyi/articles/model_comparisons/latest/) — 对比28款主流模型的综合、编程、长程Agent、前端与知识表现，结合Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4及GLM-5.4的能力、接入与费用边界，按任务选择主力。
 - [2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼](https://codingplan.fyi/articles/plan_comparisons/latest/) — 对比14个AI编程平台与3个免费入口，梳理GLM-5.4接入、OpenCode提额、百炼降价，以及Codex、Claude Code、Antigravity的价格、共享额度与地区限制，按模型、预算和使用路径选套餐。
-- [快讯] [Gemini 4 连发四款模型：Argon、Carbon、Hydrogen、Neon 怎么选，订阅又变了什么？](https://codingplan.fyi/articles/news/20261127_gemini_models_subscriptions/)（2026-11-27）
-- [快讯] [GLM-5.4 发布：循环架构、视觉编程与更充裕的 Coding Plan 额度](https://codingplan.fyi/articles/news/20261124_glm_5_4/)（2026-11-24）
-- [快讯] [Codex Pro 额度翻倍：三档现为 Plus 的 10、20、50 倍](https://codingplan.fyi/articles/news/20261030_codex_pro_limits/)（2026-11-01）
+- [快讯] [MiniMax M4 拿到 AA 47 分：追平 Kimi 之后，真实编程到底怎么样？](https://codingplan.fyi/articles/news/20261205_minimax_m4_review/)（2026-12-05）
+- [快讯] [GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？](https://codingplan.fyi/articles/news/20261205_glm_5_4_review/)（2026-12-05）
+- [快讯] [MiniMax M4 发布：前端和 3D 很能打，真实工程与成本表现如何？](https://codingplan.fyi/articles/news/20261204_minimax_m4/)（2026-12-04）
 - [查看全部文章](https://codingplan.fyi/articles/)
 
 ## 常见问题

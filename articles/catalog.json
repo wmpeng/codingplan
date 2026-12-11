@@ -398,6 +398,60 @@
       }
     },
     {
+      "series": "news",
+      "slug": "20261204_minimax_m4",
+      "title": "MiniMax M4 发布：前端和 3D 很能打，真实工程与成本表现如何？",
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
+      "description": "梳理 MiniMax M4 的多模态规格、API 价格与开放状态，结合独立榜单、工具厂商和开发者公开测试，分析前端、3D、数据分析与真实工程表现，区分厂商宣传、测试结果和使用限制。",
+      "kicker": "AI 行业快讯",
+      "url": "/articles/news/20261204_minimax_m4/",
+      "archiveUrl": "/articles/news/20261204_minimax_m4/",
+      "platformSlugs": [
+        "minimax"
+      ],
+      "cover": {
+        "src": "/articles/news/20261204_minimax_m4/assets/minimax-m4-official-overview.png",
+        "alt": "MiniMax M4官方能力与推理效率概览"
+      }
+    },
+    {
+      "series": "news",
+      "slug": "20261205_glm_5_4_review",
+      "title": "GLM-5.4 终于有 AA 成绩了：42 分背后，编程、幻觉与长任务表现如何？",
+      "publishedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
+      "description": "结合截至 12 月 5 日的 AA、LiveBench 和开发者公开测试，解读 GLM-5.4 的编程、视觉、幻觉与长任务表现，并比较 API 成本和使用边界。本文解读第三方结果，未自行复现。",
+      "kicker": "AI 行业快讯",
+      "url": "/articles/news/20261205_glm_5_4_review/",
+      "archiveUrl": "/articles/news/20261205_glm_5_4_review/",
+      "platformSlugs": [
+        "zhipu"
+      ],
+      "cover": {
+        "src": "/articles/news/20261205_glm_5_4_review/assets/aa-intelligence-cost.jpg",
+        "alt": "GLM-5.4 与主要模型在 Artificial Analysis 智能指数与单任务成本上的分布"
+      }
+    },
+    {
+      "series": "news",
+      "slug": "20261205_minimax_m4_review",
+      "title": "MiniMax M4 拿到 AA 47 分：追平 Kimi 之后，真实编程到底怎么样？",
+      "publishedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
+      "description": "结合截至 12 月 5 日的 AA、LiveBench、threejseval 和 Bug Hunt Bench 结果，分析 MiniMax M4 的编程进步、任务成本，以及长程交付、浏览器操作和修复真实代码库的局限。本文未自行复现公开评测。",
+      "kicker": "AI 行业快讯",
+      "url": "/articles/news/20261205_minimax_m4_review/",
+      "archiveUrl": "/articles/news/20261205_minimax_m4_review/",
+      "platformSlugs": [
+        "minimax"
+      ],
+      "cover": {
+        "src": "/articles/news/20261205_minimax_m4_review/assets/aa-intelligence-cost.jpg",
+        "alt": "MiniMax M4 在 Artificial Analysis Intelligence Index v5.0.2 中的得分与成本位置"
+      }
+    },
+    {
       "series": "plan_comparisons",
       "slug": "20260519",
       "title": "2026年5月主流AI Coding Plan平台全解析：能力、价格与选型指南",

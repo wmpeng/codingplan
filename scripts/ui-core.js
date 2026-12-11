@@ -27,7 +27,7 @@
         const placeholder = `__INLINE_MD_LINK_${linkPlaceholders.length}__`;
         linkPlaceholders.push(
           external
-            ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+            ? `<a href="${escapeHtml(safeUrl)}" target="_blank">${escapeHtml(label)}</a>`
             : `<a href="${escapeHtml(safeUrl)}">${escapeHtml(label)}</a>`
         );
         return placeholder;

@@ -36,7 +36,7 @@
     const prefix = escapeHtml(nameParts.join('')).replace(/([a-z])([A-Z])/g, '$1<wbr>$2');
     const linkedName = `${prefix}<span class="platform-table-name-tail">${escapeHtml(tail)}${CatalogUI.externalLinkIcon}</span>`;
     const title = url
-      ? `<a class="${className}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${linkedName}</a>`
+      ? `<a class="${className}" href="${escapeHtml(url)}" target="_blank">${linkedName}</a>`
       : `<strong>${label}</strong>`;
     const href = getPlatformGuideUrl(slug) || CatalogUI.route('platforms', { platform: slug });
     const detail = `<a class="ui-icon-button platform-table-detail" href="${escapeHtml(href)}" data-platform-detail="${escapeHtml(slug)}" aria-haspopup="dialog" aria-label="查看 ${label} 平台详情" title="查看平台详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M3 14v7h7"></path></svg></a>`;
@@ -270,7 +270,7 @@
     const action = sanitizeUrl(platform.action);
     const name = escapeHtml(platform.name || '');
     const nameHtml = action
-      ? `<a class="platform-name-link" href="${escapeHtml(action)}" target="_blank" rel="noopener noreferrer"><span class="platform-name-text">${name}</span>${EXTERNAL_LINK_ICON}</a>`
+      ? `<a class="platform-name-link" href="${escapeHtml(action)}" target="_blank"><span class="platform-name-text">${name}</span>${EXTERNAL_LINK_ICON}</a>`
       : `<span class="platform-name">${name}</span>`;
 
     const rating = Math.max(0, Math.min(5, Number(platform.rating) || 0));

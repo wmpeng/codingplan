@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -126,7 +126,7 @@
 </ul>
 </div>
 </nav></details>
-        <div class="article-body"><p><strong>更新日期 2026.9.10</strong> 数据来源 <a href="/" rel="noopener noreferrer">https://vibecoding.dreamfree.space</a></p>
+        <div class="article-body"><p><strong>更新日期 2026.9.10</strong> 数据来源 <a href="/">https://vibecoding.dreamfree.space</a></p>
 <blockquote class="doc-blockquote">
 <p>本次核心更新：</p>
 <ul>
@@ -138,7 +138,7 @@
 <li>腾讯 WorkBuddy（含 CodeBuddy）与 OpenCode 已全量接入；OpenCode Go 同期给出限时 4 倍额度。</li>
 </ul>
 </blockquote>
-<p>DeepSeek 把全新模型结构系列里尺寸最小的一档换成了 V4.1 Flash。9 月 10 日发布当天，模型同步上线 DeepSeek API 并放出开源权重的技术报告（<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/" rel="noopener noreferrer">官方发布页</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" rel="noopener noreferrer">Hugging Face 模型卡</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf" rel="noopener noreferrer">技术报告</a>）。这条产品线的定位很清楚：用一个重新设计的结构把长输入、长上下文的成本压下来，让 Agent 类工作负载更便宜。</p>
+<p>DeepSeek 把全新模型结构系列里尺寸最小的一档换成了 V4.1 Flash。9 月 10 日发布当天，模型同步上线 DeepSeek API 并放出开源权重的技术报告（<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/">官方发布页</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">Hugging Face 模型卡</a>、<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf">技术报告</a>）。这条产品线的定位很清楚：用一个重新设计的结构把长输入、长上下文的成本压下来，让 Agent 类工作负载更便宜。</p>
 <h2 id="_1">一、新结构：输入和输出不再对称</h2>
 <p>V4.1 Flash 是 552B 参数的 MoE 模型，用的是全新的 Causal-Encoder-Decoder（CED，因果编码器—解码器）结构：整网 40 层 Transformer，由 20 层因果编码器和 20 层解码器组成。解码器不再各自从本层隐状态构造全局 KV，而是直接从编码器末层的隐状态投影得到。</p>
 <p>这带来的直接结果是激活参数不对称：预填充阶段每 token 只激活 8B 参数，解码阶段每 token 激活 16B。Agent 任务通常是先读入很长的上下文、再一步步产出少量输出，把长输入阶段的算力压下来，省的正是成本大头。</p>
@@ -276,20 +276,20 @@
 </table></div>
 <p>Agent 这一组的提升幅度明显：Terminal-Bench 3.0 从 V4 Pro 的 11.8 提到 30.0，DeepSWE v1.1 从 62.7 提到 74.2，Automation-Bench 从 43.2 提到 54.8，Agents' Last Exam 从 25.7 提到 31.8。</p>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1253" height="1280" alt="DeepSeek V4.1 Flash 与主流前沿模型的完整对照表" src="/articles/news/20260910_deepseek_v4_1_flash/assets/deepseek-v41-flash-benchmark-table-cn.png" /></figure>
-<p class="img-source">图片来源：<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/" rel="noopener noreferrer">DeepSeek 官方发布页</a></p>
+<p class="img-source">图片来源：<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/">DeepSeek 官方发布页</a></p>
 <p>注：公告表与官方更新日志在个别单元格上取值不同，正文数字统一以官方更新日志为准。</p>
 <p>只看 DeepSeek 自家三款，能说明的是代际变化；放进同一张官方表横向比，位置才清楚。V4.1 Flash 的 DeepSWE v1.1 达到 74.2，略高于 Claude Opus 5.0 的 74.0 和 GPT-5.6 Sol 的 73.0，也高于 Kimi K3 的 67.5、GLM-5.3 的 66.9；CyberGym 88.1 高于 GLM-5.3 与 GPT-5.6 Sol 的 84.5；Automation-Bench 54.8 高于 Opus 5.0 的 50.3。落后的地方同样清楚：Terminal-Bench 3.0 与 4.0 上，Opus 5.0 的 43.3 与 51.8 仍明显领先 V4.1 Flash 的 30.0 与 31.2，GPT-5.6 Sol 的 34.4 与 39.9 也在前面。</p>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1280" height="656" alt="DeepSeek V4.1 Flash 重点 Agent 指标的同类对比" src="/articles/news/20260910_deepseek_v4_1_flash/assets/deepseek-v41-flash-benchmark.png" /></figure>
-<p class="img-source">图片来源：<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/" rel="noopener noreferrer">DeepSeek 官方发布页</a></p>
+<p class="img-source">图片来源：<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/">DeepSeek 官方发布页</a></p>
 <p>还有个容易被忽略的变量：换 Agent 框架带来的差距，和换模型差不多大。官方模型卡里，同一个 V4.1 Flash 在 DeepSWE v1.1 上按框架分布为 mini-SWE 74.2、DSH Minimal 72.6、Claude Code 69.8、Pi 66.2、Codex 65.6、OpenCode 65.5；Terminal-Bench 2.1 上则是 DSH Minimal 90.6、mini-SWE 90.3、Claude Code 88.0、OpenCode 85.0、Codex 84.1。横向比分数时，跑分用的框架和模型本身一样值得看。</p>
 <p>以上分数均为厂商自测，第三方复测尚未出现。</p>
 <h2 id="kv-cache-890-token">三、KV Cache 压缩到 890 字节/token</h2>
 <p>Agent 场景里，缓存命中的费用往往占大头，所以 KV Cache 的体积直接决定使用成本。官方给出的每 token 全局 KV Cache 数据是：DeepSeek-V1 为 389,120 字节，V3.2 降到 48,068 字节，V4-Flash 降到 3,514 字节，V4.1-Flash 进一步降到 890 字节。</p>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1280" height="656" alt="DeepSeek 各代模型每 token 全局 KV Cache 体积对比" src="/articles/news/20260910_deepseek_v4_1_flash/assets/deepseek-v41-flash-kvcache.png" /></figure>
-<p class="img-source">图片来源：<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/" rel="noopener noreferrer">DeepSeek 官方发布页</a></p>
+<p class="img-source">图片来源：<a href="https://www.deepseek.com/news/deepseek-v4-1-flash/">DeepSeek 官方发布页</a></p>
 <p>换算下来，V4.1 Flash 的全局缓存约为上一代 V4-Flash 的 1/4，相对初代模型缩小约 437 倍。官方同时说明，与上一代相比 HBM 需求降到 1/4、SSD 需求降到 1/8 —— 后者的实现方式是 SWA Bounded Replay：只需要重放最近一段 token 就能重建缺失的滑动窗口 KV，不必把它持久化到 SSD。</p>
 <h2 id="api-deepseek-flash-flash-v4-pro">四、API 与价格：模型名改为 deepseek-flash，单价低于上一代 Flash 和 V4 Pro</h2>
-<p>调用方式上，正式模型名是 <code>deepseek-flash</code>。旧模型 V4 Flash 与 V4 Flash Vision Exp 已经下线，<code>deepseek-v4-flash</code>、<code>deepseek-v4-flash-vision-exp</code> 两个旧名字暂时仍可调用，由 V4.1 Flash 提供服务并按 Flash 价格计费。需要直接接入的话，可以从 <a href="https://api.dreamfree.space/c/s/cpyqdeepseek/20260910_deepseek_v4_1_flash" rel="noopener noreferrer">DeepSeek API 按量入口</a> 进入控制台。</p>
+<p>调用方式上，正式模型名是 <code>deepseek-flash</code>。旧模型 V4 Flash 与 V4 Flash Vision Exp 已经下线，<code>deepseek-v4-flash</code>、<code>deepseek-v4-flash-vision-exp</code> 两个旧名字暂时仍可调用，由 V4.1 Flash 提供服务并按 Flash 价格计费。需要直接接入的话，可以从 <a href="https://api.dreamfree.space/c/s/cpyqdeepseek/20260910_deepseek_v4_1_flash">DeepSeek API 按量入口</a> 进入控制台。</p>
 <p>更需要注意的是 V4 Pro 的走向：北京时间 2026 年 9 月 14 日 12:00 之后，直至未来的 V4.1 Pro 上线之前，访问 <code>deepseek-v4-pro</code> 的请求会全部路由到 V4.1 Flash，并按 V4.1 Flash 的价格计费。</p>
 <p>新价格自北京时间 9 月 10 日 12:00 起生效。峰谷时段为：高峰是北京时间周一至周五 9:00–12:00 与 14:00–18:00，其余时间（含周末）为空闲，空闲价正好是高峰价的一半。把前后两代 Flash 与 V4 Pro 放在一起看（元 / 百万 tokens；表中「上一代 V4 Flash」为 2026 年 8 月 17 日起、本次调价前的官方价，V4 Pro 为 9 月 14 日路由前的官方价）：</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 5">
@@ -349,7 +349,7 @@
 </table></div>
 <p>对照上一代 V4 Flash，V4.1 Flash 的缓存命中输入从 0.05 元降到 0.02 元，降幅 60%；缓存未命中输入从 1.5 元降到 1 元，输出从 4.5 元降到 4 元。相对 V4 Pro 的差距更大：缓存命中输入只有它的 13%，缓存未命中输入约 22%，输出约 30%，空闲与高峰两档的比值一致。</p>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1280" height="705" alt="DeepSeek V4.1 Flash API 价格表" src="/articles/news/20260910_deepseek_v4_1_flash/assets/deepseek-v41-flash-price-cn.jpeg" /></figure>
-<p class="img-source">图片来源：<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing" rel="noopener noreferrer">DeepSeek 官方定价页</a></p>
+<p class="img-source">图片来源：<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing">DeepSeek 官方定价页</a></p>
 <p><strong>按 1 亿 tokens 算一笔总账</strong></p>
 <p>单价看不出总成本，按一组偏 Agent 场景的假设折算：总量 1 亿 tokens、输入与输出比 99.5% : 0.5%、输入里 97% 命中缓存。对应缓存命中输入 9,651.5 万 tokens、未命中输入 298.5 万 tokens、输出 50 万 tokens，结果如下：</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 3">
@@ -381,7 +381,7 @@
 <p>折成综合单价，V4.1 Flash 是每百万 tokens 约 0.069 元（空闲）、0.138 元（高峰）。同一份工作量，用它比上一代 V4 Flash 省约 40%，比 V4 Pro 省约 80%，两个时段档位的比例一致。命中缓存那一档的单价虽然比上一代 Flash 低了 60%，但未命中输入和输出的降幅较小，所以在这组假设下，综合成本降幅约 40%；命中率或输入输出比例变化时，总价也会跟着变。</p>
 <h2 id="opencode">五、生态与活动：腾讯与 OpenCode 同日接入</h2>
 <p>DeepSeek 把腾讯 WorkBuddy（含 CodeBuddy）和 OpenCode 列为官方合作伙伴，两家都已全量接入 V4.1 Flash。</p>
-<p>OpenCode 这边同期给了一个限时活动：<a href="https://api.dreamfree.space/c/s/cpyqopencode/20260910_deepseek_v4_1_flash" rel="noopener noreferrer">OpenCode Go</a> 订阅用户在 V4.1 Flash 上享受 4 倍使用额度。按官方页面，每 5 小时预估请求数从 6,500 提升到 26,000，每月使用额度从 15 美元提到 60 美元（按 1 美元 ≈ 7 元折算，约 105 元、420 元）。OpenCode Go 本身的订阅价是每月 10 美元（约 70 元），页面没有标注活动截止时间，想蹭这波额度的话别拖太久。</p>
+<p>OpenCode 这边同期给了一个限时活动：<a href="https://api.dreamfree.space/c/s/cpyqopencode/20260910_deepseek_v4_1_flash">OpenCode Go</a> 订阅用户在 V4.1 Flash 上享受 4 倍使用额度。按官方页面，每 5 小时预估请求数从 6,500 提升到 26,000，每月使用额度从 15 美元提到 60 美元（按 1 美元 ≈ 7 元折算，约 105 元、420 元）。OpenCode Go 本身的订阅价是每月 10 美元（约 70 元），页面没有标注活动截止时间，想蹭这波额度的话别拖太久。</p>
 <h2 id="_2">六、对开发者意味着什么</h2>
 <ul>
 <li><strong>正在用 <code>deepseek-v4-flash</code> 或 <code>deepseek-v4-flash-vision-exp</code></strong>：旧模型名会自动路由到 V4.1 Flash，代码不用改，但计费按 Flash 价走，账单口径要对一下。</li>
@@ -399,13 +399,13 @@
 <p>V4.1 Flash 换掉的不只是底座：CED 把长输入的算力拆开，KV Cache 压到上一代的 1/4，并发从 500 放到 2500，Agent 类分数普遍抬升，各项价格大约只有 V4 Pro 的 13%–30%。对绝大多数跑 Agent、长上下文和多模态任务的开发者来说，这是一次可以直接受益的替换。</p>
 <p>需要留意的有三点：分数是厂商自测，第三方复测还没出现；V4 Pro 的路由会在 9 月 14 日 12:00 生效，依赖纯推理能力的业务要提前确认；OpenCode 的 4 倍额度是限时活动，官方没有写截止日期。</p>
 <blockquote class="doc-blockquote doc-source">
-<p>数据来源 <a href="/" rel="noopener noreferrer">https://vibecoding.dreamfree.space</a></p>
-<p>原文链接 <a href="/articles/news/20260910_deepseek_v4_1_flash/" rel="noopener noreferrer">https://vibecoding.dreamfree.space/articles/news/20260910_deepseek_v4_1_flash/</a></p>
+<p>数据来源 <a href="/">https://vibecoding.dreamfree.space</a></p>
+<p>原文链接 <a href="/articles/news/20260910_deepseek_v4_1_flash/">https://vibecoding.dreamfree.space/articles/news/20260910_deepseek_v4_1_flash/</a></p>
 </blockquote></div>
         <div class="article-navigation"><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>找到适合你的模型</strong><p>比较模型能力、模态与套餐支持。</p><a class="tool-button primary" href="/models/">查看模型目录 →</a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>

@@ -65,7 +65,7 @@
         );
         const title =
           status !== 'delisted' && url
-            ? `<a class="plan-title" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${status === 'open' ? '开通' : '去官网查看'} ${esc(label)}">${esc(plan.name)} ${UI.externalLinkIcon}</a>`
+            ? `<a class="plan-title" href="${esc(url)}" target="_blank" aria-label="${status === 'open' ? '开通' : '去官网查看'} ${esc(label)}">${esc(plan.name)} ${UI.externalLinkIcon}</a>`
             : `<strong class="plan-title">${esc(plan.name)}</strong>`;
         const valueHtml = Value.summary(
           plan,

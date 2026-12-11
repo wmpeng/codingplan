@@ -366,7 +366,7 @@
       const discontinued = status === 'delisted';
       const actionUrl = platform.action;
       const actionLink = actionUrl
-        ? `<a class="platform-detail-action" href="${esc(actionUrl)}" target="_blank" rel="noopener noreferrer">去官网 ${PlatformCatalog.EXTERNAL_LINK_ICON}</a>`
+        ? `<a class="platform-detail-action" href="${esc(actionUrl)}" target="_blank">去官网 ${PlatformCatalog.EXTERNAL_LINK_ICON}</a>`
         : '';
       const platformId = platform && typeof platform.slug === 'string' ? platform.slug.trim() : '';
       const pinned =
@@ -446,7 +446,7 @@
         : '';
       const featured = context.entityContext?.featuredPlatformSlugs?.includes(platformId);
       const titleHtml = actionUrl
-        ? `<a class="platform-detail-name-link" href="${esc(actionUrl)}" target="_blank" rel="noopener noreferrer"><span class="platform-name-text">${name}</span>${PlatformCatalog.EXTERNAL_LINK_ICON}</a>`
+        ? `<a class="platform-detail-name-link" href="${esc(actionUrl)}" target="_blank"><span class="platform-name-text">${name}</span>${PlatformCatalog.EXTERNAL_LINK_ICON}</a>`
         : name;
 
       return (

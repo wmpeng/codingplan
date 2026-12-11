@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -134,7 +134,7 @@
 </nav></details>
         <div class="article-body"><p>2026年11月29–30日，我们通过 Qoder 国内版的命令行工具（CLI）和程序调用工具包（SDK），测了12个模型的输入、缓存读取和输出分别消耗多少 Credits。Credits 是平台的用量额度；同样2000 Credits，模型、缓存和输出量不同，能处理的 Token 总量可以相差几十倍。先看统一条件下的结果。</p>
 <h2 id="proproultra-token">Pro／Pro+／Ultra，各模型能处理多少 Token</h2>
-<p>按<a href="https://docs.qoder.cn/product-overview/billing-description" rel="noopener noreferrer">官方计费说明</a>，个人Pro、Pro+、Ultra的基础月额度分别为2000、6000、20000 Credits。<strong>同一模型、同一服务档与时段、相同输入输出组成下，三档参考Token量按1∶3∶10换算。</strong> 这不是分别购买三档后逐档实测的结果。</p>
+<p>按<a href="https://docs.qoder.cn/product-overview/billing-description">官方计费说明</a>，个人Pro、Pro+、Ultra的基础月额度分别为2000、6000、20000 Credits。<strong>同一模型、同一服务档与时段、相同输入输出组成下，三档参考Token量按1∶3∶10换算。</strong> 这不是分别购买三档后逐档实测的结果。</p>
 <p>以下按<strong>每次请求报告的 Credits 消耗</strong>估算，所有型号都采用同一组条件：输入占总 Token 的99.5%，其中95%命中缓存，输出占总 Token 的0.5%。不计专属赠额和每日领取奖励；三列均采用下文实测费率换算，使用未舍入值计算后再取一位小数。单位为<strong>百万总 Token</strong>。</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
@@ -266,7 +266,7 @@
 </tbody>
 </table></div>
 <p>单位仍是百万总 Token；缓存比例以输入为分母，输出比例以总 Token 为分母。长代码生成、频繁新开会话，通常不该直接拿第一列做预算。反过来，高缓存的多轮修改会反复读取已有上下文，总 Token 很大，也不代表完成了更多独立任务。</p>
-<p>对于Pro+和Ultra，上面的负载情景也分别按3倍、10倍换算；额度更多不会消除缓存比例和输出量带来的差异。套餐和接入方式可以结合<a href="/platforms/qoder-cn/" rel="noopener noreferrer">Qoder 国内版介绍</a>一起看。</p>
+<p>对于Pro+和Ultra，上面的负载情景也分别按3倍、10倍换算；额度更多不会消除缓存比例和输出量带来的差异。套餐和接入方式可以结合<a href="/platforms/qoder-cn/">Qoder 国内版介绍</a>一起看。</p>
 <h2 id="_1">分项费率与换算公式</h2>
 <p>单位都是 <strong>Credits／百万 Token</strong>。普通输入指未命中缓存的输入，缓存读取只算实际命中的部分；输出采用服务返回的输出 Token，包含计入该字段的思考用量。</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
@@ -366,7 +366,7 @@
 </tbody>
 </table></div>
 <p>这是根据测试记录推算的费率，<strong>不是官方固定报价</strong>。请求返回的用量、会话累计和后台账单的核对情况见下文。</p>
-<p>按实验时的<a href="https://docs.qoder.cn/product-overview/qwen-3-7-series-model-staggering-discount" rel="noopener noreferrer">官方分时规则</a>，两款 Qwen3.8 在北京时间22:00至次日08:00为常规费率的四折，所以各列两行。其他型号没有自动套用这个折扣。Qwen3.8-Flash 的底层版本尚未独立确认；Step-5-Preview 的结果也不能直接套到 Step-5 正式版。</p>
+<p>按实验时的<a href="https://docs.qoder.cn/product-overview/qwen-3-7-series-model-staggering-discount">官方分时规则</a>，两款 Qwen3.8 在北京时间22:00至次日08:00为常规费率的四折，所以各列两行。其他型号没有自动套用这个折扣。Qwen3.8-Flash 的底层版本尚未独立确认；Step-5-Preview 的结果也不能直接套到 Step-5 正式版。</p>
 <p>设普通输入、缓存读取、输出单价分别为 A、B、C：</p>
 <pre><code class="language-text">每百万总 Token 成本 = 0.995 ×（0.05 × A + 0.95 × B）+ 0.005 × C
 可用总量（百万 Token）= 套餐月Credits ÷ 每百万总 Token 成本
@@ -1315,18 +1315,18 @@
 <p>11月30日21:45的 MiniMax 独立 CLI 样本（MM-05），返回0.080495328、后台显示0.08，吻合请求原值保留两位小数，而非乘1.5后的0.12。它和7条 SDK 记录提示：请求返回与后台显示之间的关系，可能随入口而变。但两批并非同一时间、同一负载的严格对照，还不能宣称「所有 SDK 请求固定比 CLI 贵50%」。也不能把1.5统一乘到整张费率表上，或认为本文三档套餐的估算都已通过后台实扣验证。</p>
 <p>后台显示精度也会干扰判断。11月30日另一批33条 CLI 成功请求返回合计18.952169 Credits，按型号、分钟和顺序对应的后台记录，两位小数相加为18.78；其中32条符合原值截断到两位小数，另有一条 GLM-5.4 显示1.15、请求返回1.16361696，原因未明。不能据此把差额全当优惠，也不能把界面小数相加当成精确余额对账。</p>
 <h3 id="token">官方倍率不能直接当作 Token 单价</h3>
-<p>实验时读取的<a href="https://docs.qoder.cn/qoder/model-selector#指定模型" rel="noopener noreferrer">官方模型选择说明</a>和<a href="https://docs.qoder.cn/product-overview/credits" rel="noopener noreferrer">Credits 规则</a>把倍率作为类似任务的相对参考。它没有承诺普通输入、缓存读取和输出都按同一个比例缩放。当时 GLM-5.3 与 GLM-5.4 的参考倍率同为0.8×，实测 GLM-5.4 的三项费率却均约为 GLM-5.3 的1.6倍。估算 Token 用量时，应看分项价格和自己的负载。</p>
+<p>实验时读取的<a href="https://docs.qoder.cn/qoder/model-selector#指定模型">官方模型选择说明</a>和<a href="https://docs.qoder.cn/product-overview/credits">Credits 规则</a>把倍率作为类似任务的相对参考。它没有承诺普通输入、缓存读取和输出都按同一个比例缩放。当时 GLM-5.3 与 GLM-5.4 的参考倍率同为0.8×，实测 GLM-5.4 的三项费率却均约为 GLM-5.3 的1.6倍。估算 Token 用量时，应看分项价格和自己的负载。</p>
 <h3 id="_5">继续原会话，更容易复用缓存</h3>
 <p>例如 GLM-5.3-Flash 的两笔 CLI 请求（GF-06、GF-07）：首条没有命中缓存，返回约0.128 Credits；续问时5764个输入 Token 中有5696个命中缓存，虽然输出从3个增加到72个 Token，返回消耗仍降至约0.044 Credits。这两笔尚未逐笔核对后台，负载也不同，费用比不能直接当作缓存折扣率。</p>
 <p>同批 GLM-5.3-Flash、Step-5-Preview、Kimi-K2.8-Preview、GLM-5.4 的11轮同会话续问都有非零缓存读取。此前部分新会话即使重复长前缀，仍没命中。实际使用时，继续原会话有利于复用上下文，但不能保证每次续聊都有缓存。</p>
 <h3 id="_6">适用范围和未知项</h3>
-<p>本文的费率主要依据请求返回的用量，后台账单提供补充对照，账户实际扣减尚未全部验证。用量记录的含义可参阅<a href="https://docs.qoder.cn/cli/sdk/cost-usage" rel="noopener noreferrer">官方成本和用量文档</a>。</p>
+<p>本文的费率主要依据请求返回的用量，后台账单提供补充对照，账户实际扣减尚未全部验证。用量记录的含义可参阅<a href="https://docs.qoder.cn/cli/sdk/cost-usage">官方成本和用量文档</a>。</p>
 <p>所有有效样本的缓存写入字段都为零，所以缓存写入单价未知，不能推断为免费。排队、超时且没有最终用量记录的尝试没有用于费率计算，也没有按零扣费处理。</p>
 <p>这些结果只覆盖11月29–30日单账号、上述版本和专门构造的测试文本，不保证其他账号、客户端、上下文档位、工具或图片输入、未来路由和费率都相同。Pro、Pro+、Ultra可以按各自月Credits参考同一组费率换算，但三档仍沿用同样的账单验证缺口与缓存未知项，不代表逐档确认了实际可用总量。它适合回答「这份 Credits 在什么负载下大约能处理多少 Token」；选模型还要看完成质量、重试次数和完整任务成本，不能仅凭这张表决定谁更值得用。</p></div>
         <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/qoder-cn/"><span>Qoder 国内版</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>比较价格与额度</strong><p>Qoder 国内版 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=qoder-cn">查看价格与额度 →</a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>

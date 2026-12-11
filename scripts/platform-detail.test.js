@@ -36,8 +36,9 @@ describe('buildDetailBodyHtml', () => {
     const header = featuredHtml.slice(0, featuredHtml.indexOf('</header>'));
     assert.match(
       header,
-      /class="platform-detail-name-link" href="https:\/\/go.example\/demo" target="_blank" rel="noopener noreferrer"/
+      /class="platform-detail-name-link" href="https:\/\/go.example\/demo" target="_blank"/
     );
+    assert.doesNotMatch(header, /\bnoreferrer\b/);
     assert.match(header, /Demo Platform<\/span><svg[^>]*class="link-icon"/);
     assert.match(header, />去官网 /);
     assert.equal((header.match(/href="https:\/\/go.example\/demo"/g) || []).length, 2);

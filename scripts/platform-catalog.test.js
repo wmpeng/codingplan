@@ -113,7 +113,7 @@ describe('formatInlineMarkdown', () => {
     assert.equal(formatInlineMarkdown('看看**重点**'), '看看<strong>重点</strong>');
     assert.match(
       formatInlineMarkdown('[加群](https://example.com/a)'),
-      /<a href="https:\/\/example\.com\/a" target="_blank" rel="noopener noreferrer">加群<\/a>/
+      /<a href="https:\/\/example\.com\/a" target="_blank">加群<\/a>/
     );
   });
 

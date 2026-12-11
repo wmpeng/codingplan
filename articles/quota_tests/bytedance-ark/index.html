@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -144,7 +144,7 @@
 </nav></details>
         <div class="article-body"><p>2026年12月4日，本站对方舟 Coding Plan Lite 的13个模型入口进行了52次请求测试，拆开普通输入、缓存读取和输出，观察它们怎样扣减五小时、每周和每月额度。</p>
 <p>本次短上下文样本中，DeepSeek V4 Flash 的五小时参考总量仍约为4000万 Token；Kimi K3.1 Pro 约为800万，DeepSeek V4 Pro、Kimi K2.8 Preview和GLM 5.3各约364万。<strong>9个完成独立验证的入口，三类 Token 的扣量倍率基本相同，没有观察到缓存命中带来额度折扣。</strong> 另外4个入口的缓存证据不足，下面单独保留未知或验证限制。</p>
-<p>上面的数量对应Lite。按<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh" rel="noopener noreferrer">官方套餐说明</a>，Pro为Lite的5倍用量；下面同时列出两档参考量，方便按自己的套餐查看。<strong>Lite基于本次实测折算，Pro按5倍推算，没有逐项复测Pro。</strong></p>
+<p>上面的数量对应Lite。按<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh">官方套餐说明</a>，Pro为Lite的5倍用量；下面同时列出两档参考量，方便按自己的套餐查看。<strong>Lite基于本次实测折算，Pro按5倍推算，没有逐项复测Pro。</strong></p>
 <h2 id="litepro-token">Lite／Pro各模型能用多少 Token</h2>
 <p>下表单位为<strong>百万总 Token</strong>，包含普通输入、缓存读取和输出，不是能生成的代码量。主实验每次约7K—10K输入，短输入长输出轮约1.6K总 Token；表格采用与实测接近的简洁倍率折算，没有把整个额度池实际耗尽。Pro的五小时、周、月分别按Lite对应窗口的5倍换算，使用未舍入值计算后再取两位小数。</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 7">
@@ -281,7 +281,7 @@
 </table></div>
 <p><strong>每行假设额度全部用于该模型，各行不能相加。</strong> 五小时、周、月是同时约束使用的三个窗口，不能理解成三份额外可领取的额度。模型混用时，剩余量取决于实际组合。</p>
 <p>已完成三项独立验证的9个入口，本批观察到的三类 Token 系数相同，因此表格不需要额外假设95%缓存命中。<strong>Lite、Mini的缓存系数未知，表内采用未缓存输入与输出的系数；Seed Pro、Evolving的缓存仅有一个命中样本，涉及高缓存负载时应保留额外不确定性。</strong></p>
-<p>Pro推算以同一模型、同一扣量规则和相同使用条件为前提，沿用Lite样本的缓存未知项与验证限制；没有将Pro的缓存折扣或分项系数视为已实测。大项目长上下文、跨时段使用、活动调整和底层模型更新后，不能保证仍有相同可用量。套餐与接入条件可结合<a href="/platforms/bytedance-ark/" rel="noopener noreferrer">字节方舟 Coding Plan介绍</a>查看。</p>
+<p>Pro推算以同一模型、同一扣量规则和相同使用条件为前提，沿用Lite样本的缓存未知项与验证限制；没有将Pro的缓存折扣或分项系数视为已实测。大项目长上下文、跨时段使用、活动调整和底层模型更新后，不能保证仍有相同可用量。套餐与接入条件可结合<a href="/platforms/bytedance-ark/">字节方舟 Coding Plan介绍</a>查看。</p>
 <h2 id="_1">普通输入、缓存与输出怎样扣量</h2>
 <p>为方便比较，下面把DeepSeek V4 Flash的扣量定为1。<strong>倍率越大，相同 Token 占用的额度越多。</strong> 这是本账户实验反推的相对扣量，不是官方AFP积分，也不是普通方舟按量API单价。</p>
 <p>输出列包含原生输出字段中已经计入的思考 Token。本次把“输出与思考同价”作为拟合前提，没有再拆成第四项独立测量；也没有把思考重复加到总输出上。</p>
@@ -938,8 +938,8 @@ Pro同一窗口参考量 ≈ Lite同一窗口未舍入参考量 × 5
 </table></div>
 <p><strong>这些差异不能直接称为“最近涨价、缩水或提额”。</strong> 原值大多没有逐型号实测，且此前比较负载和本次短上下文不同；当前结果既可能纠正原估算，也可能受到上下文、时段或模型版本影响。本次没有隔离这些原因。</p>
 <h3 id="agentcoding">Agent官方比例不能直接套给Coding</h3>
-<p>2026年12月4日查阅的<a href="https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-afp-credits-billing-rules" rel="noopener noreferrer">Agent Plan AFP抵扣表</a>中，DeepSeek V4 Flash系数为0.5、V4.1 Flash为0.75、Kimi K3.1 Pro为3.5。若直接以Flash归一，后两者应为1.5和7；Coding实测却约为2.1和5。</p>
-<p>但<a href="https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-discount" rel="noopener noreferrer">Coding活动说明</a>写的是可用量与Agent对应折扣活动期间“相当”，没有直接承诺采用相同AFP系数。<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh" rel="noopener noreferrer">Coding套餐概览</a>也提醒，请求上下文和模型差异会影响可用次数。</p>
+<p>2026年12月4日查阅的<a href="https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-afp-credits-billing-rules">Agent Plan AFP抵扣表</a>中，DeepSeek V4 Flash系数为0.5、V4.1 Flash为0.75、Kimi K3.1 Pro为3.5。若直接以Flash归一，后两者应为1.5和7；Coding实测却约为2.1和5。</p>
+<p>但<a href="https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-discount">Coding活动说明</a>写的是可用量与Agent对应折扣活动期间“相当”，没有直接承诺采用相同AFP系数。<a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh">Coding套餐概览</a>也提醒，请求上下文和模型差异会影响可用次数。</p>
 <p>因此可以确认跨产品直接照搬比例不够可靠；还不能据此认定官方没有执行活动。Coding的实测倍率与Agent的官方AFP，应分别使用。</p>
 <h3 id="_9">一次额度查询还不足以确认结算</h3>
 <p>本批读取精确用量时，GET和控制台原生POST都曾返回过旧快照，表现为已用百分比短暂增大、随后回退，或短暂保持不变。服务端更新时间也可能回退。</p>
@@ -948,7 +948,7 @@ Pro同一窗口参考量 ≈ Lite同一窗口未舍入参考量 × 5
         <div class="article-navigation"><section class="article-related-platforms" aria-label="相关平台"><h2>相关平台</h2><div class="article-platform-grid"><a class="article-platform-card" href="/platforms/bytedance-ark/"><span>字节·方舟 Coding Plan</span><span aria-hidden="true">→</span></a></div></section><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid"><div class="article-tool-card"><strong>比较价格与额度</strong><p>字节·方舟 Coding Plan 的套餐与模型支持。</p><a class="tool-button primary" href="/pricing/?platform=bytedance-ark">查看价格与额度 →</a></div><div class="article-related-reading"><a class="article-reading-card" href="/articles/plan_comparisons/latest/">2026年11月 Coding Plan与API平台全面对比｜智谱、MiniMax、Kimi、DeepSeek、OpenCode、字节方舟、阿里百炼<span aria-hidden="true"> →</span></a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>

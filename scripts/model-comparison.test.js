@@ -842,7 +842,7 @@ test('platform table cell links to safe plan actions', () => {
   assert.match(linked, /class="usage-platform-link"/);
   assert.match(linked, /href="https:\/\/example\.com\/plan\?a=1&amp;b=2"/);
   assert.match(linked, /target="_blank"/);
-  assert.match(linked, /rel="noopener noreferrer"/);
+  assert.doesNotMatch(linked, /\bnoreferrer\b/);
   assert.match(linked, /平台A/);
 
   const unlinked = platformCellHtml({ platformName: '平台B', actionUrl: 'javascript:alert(1)' });

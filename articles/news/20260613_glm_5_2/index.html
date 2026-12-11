@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=2756c87164"></script>
+<script src="/scripts/ui-core.js?v=9498b9da72"></script>
 <script src="/scripts/site-analytics.js?v=94d6df0826" defer></script>
 <script src="/scripts/ui-help.js?v=ddb7e2b651"></script>
 <script src="/scripts/ui-dialog.js?v=dd1a68b773" defer></script>
@@ -170,7 +170,7 @@
 </ul>
 </div>
 </nav></details>
-        <div class="article-body"><p><strong>更新日期 2026.6.13</strong> 数据来源 <a href="/" rel="noopener noreferrer">https://vibecoding.dreamfree.space</a></p>
+        <div class="article-body"><p><strong>更新日期 2026.6.13</strong> 数据来源 <a href="/">https://vibecoding.dreamfree.space</a></p>
 <blockquote class="doc-blockquote">
 <p>本次核心更新：6 月 13 日 17:21 起 <strong>GLM-5.2</strong> 面向 <strong>GLM Coding Plan 全量用户</strong>开放；官方称 <strong>1M 可用上下文</strong>；<strong>API 与 MIT 开源</strong>计划下周上线；智谱<strong>尚未公布</strong> SWE-bench 等官方榜单；<strong>LLM Benchmark Code V3</strong> 中 <strong>GLM-5.2(max)</strong> 综合第 <strong>3</strong>，公开 5 工程中获 <strong>3 个 A 档</strong>，维护者称可用性<strong>持平 Opus 4.8</strong>、<strong>大幅领先其他国产模型</strong>。</p>
 </blockquote>
@@ -184,7 +184,7 @@
 <p><strong>GLM-5.1 高速版</strong>（2026 年 5 月，约 <strong>400 tokens/s</strong>）仍适用于低延迟补全；<strong>GLM-5.2</strong> 定位长上下文旗舰，二者按场景切换即可。</p>
 <h2 id="code-v3">二、Code V3 私有评测：官方榜单空缺下的参考坐标</h2>
 <h3 id="1">1. 榜单来源</h3>
-<p>智谱尚未发布 GLM-5.2 官方 benchmark 时，可参考维护者 <strong>toyama nao</strong>（llm2014）的 <a href="https://llm2014.github.io/llm_benchmark/#category=code_v3&amp;dataset=code_v3%7C2026-06%7C0" rel="noopener noreferrer"><strong>LLM Benchmark Code V3</strong></a>——个人私有题库、Agent 实装向，维护者亦提醒「不可盲信任何评测」。GLM-5.2 以 <strong><code>GLM-5.2(max)</code> + Claude Code</strong> 入榜；下图为 <strong>2026-06 月榜</strong>截图，下文结合 CSV 与维护者解读展开。</p>
+<p>智谱尚未发布 GLM-5.2 官方 benchmark 时，可参考维护者 <strong>toyama nao</strong>（llm2014）的 <a href="https://llm2014.github.io/llm_benchmark/#category=code_v3&amp;dataset=code_v3%7C2026-06%7C0"><strong>LLM Benchmark Code V3</strong></a>——个人私有题库、Agent 实装向，维护者亦提醒「不可盲信任何评测」。GLM-5.2 以 <strong><code>GLM-5.2(max)</code> + Claude Code</strong> 入榜；下图为 <strong>2026-06 月榜</strong>截图，下文结合 CSV 与维护者解读展开。</p>
 <figure class="doc-figure"><img loading="lazy" decoding="async" width="1387" height="958" alt="LLM Benchmark Code V3 2026-06 月榜" src="/articles/news/20260613_glm_5_2/assets/2026_165850_llm2014.github.io.jpeg" /></figure>
 <h3 id="2-glm-52max">2. 综合排序：GLM-5.2(max) 暂列总榜第三</h3>
 <p>按该 CSV 当前行序（维护者按综合表现排序），<strong>GLM-5.2(max) 位列第 3</strong>，仅次于 <strong>GPT-5.5 (high)</strong> 与 <strong>Claude Opus 4.8 (high)</strong>，领先于 <strong>GPT-5.4 (high)</strong>、<strong>Claude Opus 4.6</strong> 等主流闭源模型。在<strong>国产 / 可经由 Coding Plan 使用的模型</strong>中，GLM-5.2 为<strong>本轮 Code V3 最高分</strong>；同榜 <strong>GLM-5.1</strong> 排在第 9 位，<strong>DeepSeek V4 Pro (max)</strong>、<strong>MiniMax-M3</strong> 等亦在榜，但综合位次低于 GLM-5.2。</p>
@@ -400,7 +400,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>三档 + 团队版均可调用 GLM-5.2；<strong>1M 上下文长会话</strong>更消耗 Token 计量，重度用户优先 <strong>Pro 以上</strong>。订阅入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu" rel="noopener noreferrer">智谱 AI GLM Coding Plan</a></p>
+<p>三档 + 团队版均可调用 GLM-5.2；<strong>1M 上下文长会话</strong>更消耗 Token 计量，重度用户优先 <strong>Pro 以上</strong>。订阅入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu">智谱 AI GLM Coding Plan</a></p>
 <h2 id="claude-code-openclaw">五、接入指南：Claude Code 与 OpenClaw</h2>
 <h3 id="claude-code">Claude Code</h3>
 <pre><code class="language-json">{
@@ -418,7 +418,7 @@
 <h2 id="code-v3_1">六、与国产同梯队对比（综合 Code V3 + 订阅体验）</h2>
 <ul>
 <li><strong>智谱 GLM-5.2</strong>：Code V3 本轮<strong>综合第三</strong>；Coding Plan <strong>限购</strong>，但模型升级<strong>不额外加价</strong>；1M + 下周 MIT 权重预期。</li>
-<li><strong><a href="/articles/news/20260602_minimax_m3/" rel="noopener noreferrer">MiniMax-M3</a></strong>：<strong>不限购</strong>，多模态 + 1M；Code V3 本轮 Web <strong>51/D+</strong>，与 GLM-5.2 差距较大（部分场景 Skip）。</li>
+<li><strong><a href="/articles/news/20260602_minimax_m3/">MiniMax-M3</a></strong>：<strong>不限购</strong>，多模态 + 1M；Code V3 本轮 Web <strong>51/D+</strong>，与 GLM-5.2 差距较大（部分场景 Skip）。</li>
 <li><strong>DeepSeek V4 Pro</strong>：按量灵活；Code V3 (max) 弱于 GLM-5.2，Rust 仍 Failed。</li>
 <li><strong>字节·方舟</strong>：多模型聚合 + 活动价；GLM-5.2 需等智谱 API 或 Coding Plan 直连。</li>
 </ul>
@@ -426,7 +426,7 @@
 <h3 id="glm-coding-plan">已订阅 GLM Coding Plan</h3>
 <ul>
 <li><strong>立刻切换</strong> GLM-5.2(max) 跑真实仓库；优先在之前 GLM-5.1 吃力的 <strong>Game / Rust / 大 Web 项目</strong> 上验证。</li>
-<li>对照 <a href="https://llm2014.github.io/llm_benchmark/#category=code_v3&amp;dataset=code_v3%7C2026-06%7C0" rel="noopener noreferrer">Code V3 榜单</a> 关注后续月份是否维持领先。</li>
+<li>对照 <a href="https://llm2014.github.io/llm_benchmark/#category=code_v3&amp;dataset=code_v3%7C2026-06%7C0">Code V3 榜单</a> 关注后续月份是否维持领先。</li>
 </ul>
 <h3 id="_2">尚未订阅</h3>
 <ul>
@@ -437,13 +437,13 @@
 <p>GLM-5.2 发布在<strong>官方 benchmark 空白期</strong>，但 Code V3 给出了迄今最可跟进的一条线：<strong>CSV 上综合第三、五场景全面碾压 GLM-5.1、公开工程 3 个 A 档</strong>；维护者 toyama nao 进一步判断其<strong>可用性接近 Opus 4.8、国产 Coding 首次拉开代差</strong>——后者含隐藏题与消耗统计等<strong>维护者自述</strong>，需与 CSV 分层看待。</p>
 <p>对<strong>已持有 Coding Plan</strong> 的开发者：值得立即以 <strong>max effort</strong> 切换 GLM-5.2，并在 Game / Rust / 大 Web 仓库上复验。对<strong>观望者</strong>：等 MIT 权重与官方 SWE-bench 双落地；在此之前，Code V3 + 维护者解读已是判断 GLM-5.2 是否「能干活」的最佳公开材料之一。</p>
 <blockquote class="doc-blockquote doc-source">
-<p>数据来源 <a href="/" rel="noopener noreferrer">https://vibecoding.dreamfree.space</a></p>
-<p>原文链接 <a href="/articles/news/20260613_glm_5_2/" rel="noopener noreferrer">https://vibecoding.dreamfree.space/articles/news/20260613_glm_5_2/</a></p>
+<p>数据来源 <a href="/">https://vibecoding.dreamfree.space</a></p>
+<p>原文链接 <a href="/articles/news/20260613_glm_5_2/">https://vibecoding.dreamfree.space/articles/news/20260613_glm_5_2/</a></p>
 </blockquote></div>
         <div class="article-navigation"><section class="article-next-steps" aria-label="继续探索"><h2>继续探索</h2><div class="article-next-grid article-next-grid--tool-only"><div class="article-tool-card"><strong>找到适合你的模型</strong><p>比较模型能力、模态与套餐支持。</p><a class="tool-button primary" href="/models/">查看模型目录 →</a></div></div></section></div>
       </article>
     </div>
-    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank" rel="noopener noreferrer">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
+    <footer class="reading-footer"><span>文章与评测附带来源与核对日期，内容随平台调整持续更新。</span><div class="tool-footer-links"><a href="https://api.dreamfree.space/c/s/cpfeishulink" target="_blank">反馈 / 飞书群 ↗</a><a href="/articles/">全部文章</a><a href="/">返回首页</a></div></footer>
   </div>
 <!-- ASSETS_BODY_START -->
 <script src="/scripts/ui-scroll.js?v=7c53a39685"></script>
