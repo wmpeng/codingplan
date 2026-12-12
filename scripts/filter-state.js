@@ -198,8 +198,8 @@
     }
     function createDefaults(config, tokenUnit = 'yi') {
       const state = createDefaultState(config, { mode: full ? 'full' : 'home' });
-      state.platformSlugs = null;
-      state.modelSlugs = null;
+      state.platformSlugs = plansPage ? [] : null;
+      state.modelSlugs = plansPage || platformHub ? [] : null;
       state.tokenUnit = tokenUnit;
       state.modelMatch = 'any';
       if (purchaseTool) {
@@ -220,21 +220,25 @@
     };
   }
 
-  // 价格页全量超过 2,700 条报价，直接全量渲染会导致散点图过度拥挤，
-  // 因此价格页裸地址默认与「恢复默认」统一回到精选平台 × 精选模型范围。
+  // Use individual picks so users can edit the featured preset in the ordinary filters.
   function createPricingDefaultState(context, config, tokenUnit = 'yi') {
     const state = createViewPolicy({ mode: 'full', view: 'pricing' }).createDefaults(
       config,
       tokenUnit
     );
-    state.platformSlugs = (context.featuredPlatformSlugs || []).filter((slug) =>
-      context.platforms.some((platform) => platform.slug === slug)
-    );
+    const platformSlugs = context.featuredPlatformSlugs || [];
+    state.planSlugs = context.plans
+      .filter(
+        (plan) => planStatusMatches(plan, state) && EntityData.isFeaturedOffer(plan, platformSlugs)
+      )
+      .map((plan) => plan.slug);
+    // With no current featured offers, keep the featured platform scope instead of opening all platforms.
+    state.platformSlugs = state.planSlugs.length ? [] : platformSlugs.slice();
     state.modelSlugs = UI.modelPresetSlugs(context.modelGroups, 'featured', context.models || []);
     return state;
   }
 
-  // 价格目录精选包含独立精选的订阅套餐；普通默认筛选仍只选择精选平台。
+  // The temporary featured view checks offer eligibility independently of user picks.
   function createFeaturedState(context, config, view, tokenUnit = 'yi') {
     const state = createViewPolicy({ mode: 'full', view }).createDefaults(config, tokenUnit);
     state.platformSlugs = [
@@ -360,6 +364,16 @@
         ? '（部分）'
         : '')
     );
+  }
+
+  // Keep platform scope, purchase status and tool compatibility intact.
+  function relaxationOptions(state) {
+    return [
+      { key: 'budgetCny', value: null, label: '月价格', dimension: 'cost' },
+      { key: 'monthlyTokenRange', value: null, label: '月用量', dimension: 'volume' },
+      { key: 'modelSlugs', value: null, label: '模型范围', dimension: 'quality' },
+      { key: 'modelMatch', value: 'any', label: '同时支持全部所选模型', dimension: 'quality' },
+    ].filter(({ key, value }) => state[key] !== undefined && state[key] !== value);
   }
 
   function filterPlans(plans, state, options) {
@@ -593,6 +607,7 @@
     inRange,
     modelMatch,
     formatMonthlyTokens,
+    relaxationOptions,
     tokenInRange,
     filterPlans,
     filterPlatforms,

@@ -2,11 +2,11 @@
 
 # AI Coding Plan & Token Plan Comparison
 
-> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-08
+> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-12
 
 Side-by-side pricing, token quotas, and benchmark comparisons for AI coding subscriptions and pay-as-you-go APIs — covering **Claude Code, OpenAI Codex, Google Antigravity, Cursor, GitHub Copilot, OpenCode Go, Command Code, DeepSeek, Zhipu GLM, Kimi Code, MiniMax, ByteDance Ark, Alibaba Bailian, Qoder, TRAE**, and more.
 
-Currently tracking **43 platforms, 150 active subscription plans, 2 pay-as-you-go APIs, 209 models, and 2846 plan-model entries**.
+Currently tracking **43 platforms, 150 active subscription plans, 2 pay-as-you-go APIs, 210 models, and 2854 plan-model entries**.
 
 [Interactive Finder](https://codingplan.fyi/) · [Pricing & Quotas](https://codingplan.fyi/pricing/) · [Platforms](https://codingplan.fyi/platforms/) · [All Plans](https://codingplan.fyi/plans/) · [Model Benchmarks](https://codingplan.fyi/models/) · [Deals & Upcoming Changes](https://codingplan.fyi/updates/)
 
@@ -73,21 +73,6 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 +2 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
-### GPT-6-Astra
-
-| Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
-|---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 413.53M | 413.53M | 1,654.11M | ¥0.4111/M |
-| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/1st mo | 827.06M | 827.06M | 3,308.23M | ¥0.4111/M |
-| [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/1st mo | - | - | 110.06M | ¥6.1782/M |
-| [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/1st mo | - | - | 38.52M | ¥6.8843/M |
-| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/1st mo | 17.72M | 35.45M | 59.08M | ¥11.5107/M |
-| [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $200/1st mo | 35.45M | 70.89M | 118.15M | ¥11.5107/M |
-| [TRAE 国际版 · Lite](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $8/1st mo | - | - | 4.73M | ¥11.5107/M |
-| [TRAE 国际版 · Pro](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $20/1st mo | - | - | 11.82M | ¥11.5107/M |
-
-+15 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
-
 ### GPT-6.1-Sol
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
@@ -103,20 +88,14 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 +15 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
-### GPT-6.2-Astra
+### GPT-6.3-Astra
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 384.58M | 384.58M | 1,538.33M | ¥0.442/M |
-| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/1st mo | 769.16M | 769.16M | 3,076.65M | ¥0.442/M |
-| [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/1st mo | - | - | 185.94M | ¥3.657/M |
-| [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/1st mo | - | - | 65.08M | ¥4.075/M |
-| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $100/1st mo | 30.73M | 61.47M | 102.45M | ¥6.6375/M |
-| [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpcommandcode) | - | $200/1st mo | 61.47M | 122.94M | 204.9M | ¥6.6375/M |
-| [TRAE 国际版 · Pro](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $20/1st mo | - | - | 20.49M | ¥6.6375/M |
-| [TRAE 国际版 · Ultra](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $200/1st mo | - | - | 204.9M | ¥6.6375/M |
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 1,153.74M | 1,153.74M | 4,614.98M | ¥0.1473/M |
+| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/1st mo | 2,307.49M | 2,307.49M | 9,229.95M | ¥0.1473/M |
 
-+15 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
++6 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
 ### GPT-6.2-Sol
 
@@ -284,8 +263,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 This repository publishes machine-readable JSON datasets updated alongside the website:
 
 - [`platforms.json`](platforms.json) — 43 platforms, availability status, ratings, and metadata
-- [`plans.json`](plans.json) — 150 subscription plans, 2 pay-as-you-go APIs, and 2846 plan-model quota/pricing mappings
-- [`models.json`](models.json) — 209 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
+- [`plans.json`](plans.json) — 150 subscription plans, 2 pay-as-you-go APIs, and 2854 plan-model quota/pricing mappings
+- [`models.json`](models.json) — 210 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
 - [`announcements.json`](announcements.json) — Active promotions and limited-time model discounts
 - [`changes.json`](changes.json) — Announced upcoming pricing, quota, and deprecation changes
 

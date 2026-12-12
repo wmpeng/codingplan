@@ -40,7 +40,12 @@
     return state[key] === null ? null : Array.isArray(state[key]) ? state[key] : [];
   }
 
-  function pickerSummary(key, state, context, { platformPlans = false } = {}) {
+  function pickerSummary(
+    key,
+    state,
+    context,
+    { platformPlans = false, singleModelName = false } = {}
+  ) {
     const selected = valuesFor(state, key);
     if (platformPlans && key === 'platformSlugs') {
       const platforms = new Set(
@@ -71,6 +76,10 @@
         const slugs = root.CodingPlanUI.modelPresetSlugs(context.modelGroups, id, context.models);
         if (slugs.length === selected.length && slugs.every((slug) => selected.includes(slug)))
           return label;
+      }
+      if (singleModelName && selected.length === 1) {
+        const item = context.models.find((item) => item.slug === selected[0]);
+        if (item) return optionLabel(item, key);
       }
     }
     return `${selected.length} 项`;
@@ -151,11 +160,12 @@
     groups,
     context,
     platformPlans = false,
+    singleModelName = false,
   }) {
     const model = key === 'modelSlugs';
     const rawSelected = valuesFor(state, key);
     const selected = rawSelected === null ? items.map((item) => item.slug) : rawSelected || [];
-    const countText = pickerSummary(key, state, context, { platformPlans });
+    const countText = pickerSummary(key, state, context, { platformPlans, singleModelName });
     const options = platformPlans
       ? root.CodingPlanPlatformPlanPicker.optionsHtml(context)
       : items
@@ -205,7 +215,7 @@
       ${featuredCatalog ? `<div class="platform-filter-row"><fieldset class="platform-filter-fields" data-featured-filter-fields ${platformHub ? 'data-platform-filter-fields' : plansPage ? 'data-plan-filter-fields' : 'data-pricing-filter-fields'}><legend class="sr-only">${platformHub ? '平台' : plansPage ? '套餐' : '价格与额度'}筛选条件</legend>` : ''}
       <div class="filter-state-grid">
       ${platformHub ? '' : buildPicker({ ...pickers.platform, label: pricing ? '平台和套餐' : pickers.platform.label, items: platforms, state, context, platformPlans: pricing })}
-      ${buildPicker({ ...pickers.model, items: models, state, groups: context.modelGroups, context })}
+      ${buildPicker({ ...pickers.model, items: models, state, groups: context.modelGroups, context, singleModelName: plansPage || pricing })}
       ${buildRangePicker('budget', state, plansPage)}${buildRangePicker('token', state, plansPage)}
       ${buildStatusPicker(purchaseTool, planStatusOnly)}
       ${full ? '' : `<div class="usage-entry-control"><span>使用方式</span><select id="homeUsageEntry" data-custom-select data-filter-field="usageEntry" aria-label="使用方式">${root.PurchaseGuide.entryOptions.map((option) => `<option value="${option.value}">${escapeHtml(option.label)}</option>`).join('')}</select></div>`}
@@ -213,7 +223,7 @@
       ${featuredCatalog ? `<\/fieldset><div class="platform-featured-control"><button type="button" class="platform-featured-button" data-catalog-featured ${platformHub ? 'data-platform-featured' : plansPage ? 'data-plan-featured' : 'data-pricing-featured'} aria-pressed="false">${platformHub ? '显示精选平台' : '显示精选'}</button><button type="button" data-hub-retry-featured hidden>重试精选名单</button></div></div>` : ''}
       <div class="filter-state-footer">
       ${full ? '' : `<div class="filter-state-controls home-sort-control"><span>排序</span><select id="homeSort" data-custom-select data-home-sort aria-label="排序">${root.PurchaseGuide.sortOptions.map((option) => `<option value="${option.value}" ${state.sort === option.value ? 'selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}</select></div>`}
-      <div class="filter-state-actions">${pricing ? '' : `<button type="button" data-filter-action="reset"${purchaseTool && !platformHub && !plansPage ? ' title="显示全部平台与模型，已下架内容需单独勾选"' : ''}>${platformHub || plansPage ? '重置筛选' : full ? '显示全部' : '恢复默认'}</button>`}${full && !platformHub && !plansPage ? `<button type="button" data-filter-action="restore-defaults" title="选择精选平台与精选模型，${purchaseTool ? '已下架内容需单独勾选' : '其他条件恢复不限'}">${pricing ? '恢复默认' : '显示精选'}</button>` : ''}</div>${full ? '</div>' : '</div></div>'}
+      <div class="filter-state-actions">${pricing ? '' : `<button type="button" data-filter-action="reset"${purchaseTool && !platformHub && !plansPage ? ' title="显示全部平台与模型，已下架内容需单独勾选"' : ''}>${platformHub || plansPage ? '重置筛选' : full ? '显示全部' : '恢复默认'}</button>`}${full && !platformHub && !plansPage ? `<button type="button" data-filter-action="restore-defaults" title="${pricing ? '恢复精选模型、精选订阅套餐及精选平台的按量 API' : '选择精选平台与精选模型，已下架内容需单独勾选'}">${pricing ? '恢复默认' : '显示精选'}</button>` : ''}</div>${full ? '</div>' : '</div></div>'}
       </section>`;
   }
   function directoryControls(host, view, state) {

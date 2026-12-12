@@ -3,6 +3,7 @@
   async function boot() {
     const restore = window.CodingPlanToolPage?.capturePreview(
       document.getElementById('featuredPlatforms'),
+      document.getElementById('recommendedPlans'),
       document.getElementById('featuredComparisons')
     );
     if (!restore) return;
@@ -70,6 +71,7 @@
       OfferResults.mount(document.getElementById('purchaseGuideResults'), context, config);
       PlatformDetail.bindLinks(document.getElementById('purchaseGuideResults'), context);
       CodingPlanFilterUI.mount({ context, config, featuredPreset: preset });
+      RecommendedPlans.mount(document.getElementById('recommendedPlans'), context, config);
       window.StaticContent?.ready();
       document.querySelectorAll('[data-open-guide]').forEach((button) => {
         button.disabled = false;

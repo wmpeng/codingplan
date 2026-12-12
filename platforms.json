@@ -187,8 +187,8 @@
       "slug": "codex",
       "name": "Codex",
       "rating": 5,
-      "summary": "Codex 官方 Plus / Pro 支持 GPT-6.2 Astra / Sol；Pro $200 可用 Sol Ultrafast，$500 可用两款。",
-      "detail": "GPT-6.2 Fast / Ultrafast 的订阅用量消耗为 Standard 的2倍/6倍；Token参考容量按社区样本和历史基准推算，样本有限且会波动，并非官方固定配额。",
+      "summary": "Codex Plus 和 Pro 均支持 GPT-6.3 Astra，订阅内用量为 GPT-6.2 Astra 的 3 倍。",
+      "detail": "GPT-6.3 Astra 支持标准档和 Fast，Fast 消耗 2 倍额度，不支持 Ultrafast。Token 参考量按社区样本估算，实际用量随任务变化。",
       "dimensions": {
         "value": {
           "score": 5,
@@ -196,7 +196,7 @@
         },
         "models": {
           "score": 5,
-          "reason": "GPT-6.2 Fast / Ultrafast 的订阅用量消耗为 Standard 的2倍/6倍；Token参考容量按社区样本和历史基准推算，样本有限且会波动，并非官方固定配额。"
+          "reason": "GPT-6.3 Astra 支持标准档和 Fast，Fast 消耗 2 倍额度，不支持 Ultrafast。Token 参考量按社区样本估算，实际用量随任务变化。"
         },
         "stability": {
           "score": 5,
@@ -205,7 +205,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": false,
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-12",
       "action": "https://api.dreamfree.space/c/s/cpyqchatgpt",
       "supportsDomestic": false
     },

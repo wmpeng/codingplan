@@ -52,24 +52,49 @@
           : '输入模态待确认';
     return model.modalities.input.map((x) => names[x] || x).join(' / ') + '输入';
   }
-  function modelChannelCounts(model, context) {
-    const all = new Set(),
-      subscription = new Set(),
-      api = new Set();
+  function modelOffers(model, context) {
+    const plans = new Map();
     for (const r of context.planModels) {
       if (r.modelSlug !== model.slug) continue;
       const p = context.planBySlug.get(r.planSlug);
       const platform = p && context.platformBySlug.get(p.platformSlug);
       if (!p || p.planStatus === 'delisted' || !platform || platform.platformStatus === 'delisted')
         continue;
-      all.add(p.platformSlug);
-      if (p.billingMode === 'payg') api.add(p.platformSlug);
-      else subscription.add(p.platformSlug);
+      plans.set(r.planSlug, p);
     }
-    return { total: all.size, subscription: subscription.size, api: api.size };
+    return [...plans.values()];
+  }
+  function modelChannelCounts(model, context) {
+    const all = new Set(),
+      subscription = new Set(),
+      api = new Set();
+    const plans = modelOffers(model, context);
+    let apiCount = 0;
+    for (const p of plans) {
+      all.add(p.platformSlug);
+      if (p.billingMode === 'payg') {
+        api.add(p.platformSlug);
+        apiCount++;
+      } else subscription.add(p.platformSlug);
+    }
+    return {
+      total: all.size,
+      subscription: subscription.size,
+      api: api.size,
+      planCount: plans.length - apiCount,
+      apiCount,
+    };
   }
   function modelPlatformCount(model, context) {
     return modelChannelCounts(model, context).total;
+  }
+  function directoryLinks(model, counts, compact = false) {
+    if (!counts.total) return '';
+    const params = { model: model.slug };
+    const plans = counts.planCount
+      ? `<a class="model-offers-link" href="${esc(UI.route('plans', params))}">查看套餐${compact ? '' : ' →'}</a>`
+      : '';
+    return `<div class="model-actions">${plans}<a class="model-price-link" href="${esc(UI.route('pricing', params))}#pricingDetails">${compact ? '价格与额度' : '比较价格与额度 →'}</a></div>`;
   }
   function modelCardLinksHtml(model, counts) {
     if (counts.total === 0) return '<p class="model-offers-empty">暂无在售平台收录</p>';
@@ -81,12 +106,12 @@
       return `<a class="model-offers-link" href="${plansHref}">${counts.total} 个平台收录（${counts.subscription} 个订阅）· 查看套餐 →</a><a class="model-price-link" href="${pricingHref}">比较价格与额度（含按量）→</a>`;
     return `<a class="model-offers-link" href="${plansHref}">${counts.total} 个平台收录 · 查看套餐 →</a><a class="model-price-link" href="${pricingHref}">比较价格与额度 →</a>`;
   }
-  function modelCard(model, context, options = {}) {
+  function modelCard(model, context) {
     const counts = modelChannelCounts(model, context);
-    const title = options.directory
-      ? `<header class="model-card-header"><h3>${esc(model.name)}</h3><div class="model-card-aside">${options.featured ? '<span class="model-featured-badge">精选</span>' : ''}${UI.pinButton({ pinned: options.pinned, label: `${options.pinned ? '取消置顶' : '置顶'} ${model.name}`, attributes: { 'data-model-pin': model.slug } })}</div></header>`
-      : `<h3>${esc(model.name)}</h3>`;
-    return `<article class="model-card${options.featured ? ' is-featured' : ''}${options.pinned ? ' is-pinned' : ''}" data-model-slug="${esc(model.slug)}">${title}<p class="model-modality">${esc(modalities(model))}</p><div class="model-scores">${Scores.keys.map((key) => Scores.cardHtml(model, key, context.benchmarks?.[key])).join('')}</div>${modelCardLinksHtml(model, counts)}</article>`;
+    const scores = Scores.keys
+      .map((key) => Scores.cardHtml(model, key, context.benchmarks?.[key]))
+      .join('');
+    return `<article class="model-card" data-model-slug="${esc(model.slug)}"><h3>${esc(model.name)}</h3><p class="model-modality">${esc(modalities(model))}</p><div class="model-scores">${scores}</div>${modelCardLinksHtml(model, counts)}</article>`;
   }
   function modelGroups(config, context) {
     return config.groups
@@ -293,6 +318,8 @@
     score,
     modalities,
     modelChannelCounts,
+    modelOffers,
+    directoryLinks,
     modelPlatformCount,
     modelCard,
     modelGroups,

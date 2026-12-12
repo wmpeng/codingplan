@@ -331,9 +331,12 @@
       const pricingHref = platform?.slug
         ? UI.route('pricing', { platform: platform.slug })
         : '/pricing/';
+      const compare = options.planCompareLink?.(platform.slug);
+      const heading =
+        '<h3 id="platformDetailPlansHeading" class="platform-detail-section-title">套餐</h3>';
       return (
         `<section class="platform-detail-section" data-section="plans" aria-labelledby="platformDetailPlansHeading">` +
-        `<h3 id="platformDetailPlansHeading" class="platform-detail-section-title">套餐</h3>` +
+        (compare ? `<div class="plan-tier-heading">${heading}${compare}</div>` : heading) +
         `<div class="platform-detail-plans-list" aria-label="在售套餐">` +
         rows +
         `</div>` +

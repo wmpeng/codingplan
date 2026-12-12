@@ -67,6 +67,46 @@ test('实体摘要按精选集合识别，保留全部、空选和自定义计�
   assert.match(customHtml, /<summary><span>模型<\/span><span[^>]*data-picker-count>1 项<\/span>/);
 });
 
+test('套餐与价格单模型摘要显示名称，保留分组优先和其他页面计数', () => {
+  const controls = loadControls();
+  const context = {
+    platforms: [{ slug: 'p', name: '平台' }],
+    models: [
+      { slug: 'head', name: '头部模型' },
+      { slug: 'sweet', name: '甜品模型' },
+      { slug: 'custom', name: 'Model <A> & B' },
+      { slug: 'unnamed' },
+    ],
+    modelGroups: [
+      { id: 'sota-models', modelSlugs: ['head'] },
+      { id: 'high-volume-models', modelSlugs: ['sweet'] },
+    ],
+  };
+  const before = JSON.stringify(context);
+  const summary = (modelSlugs) => controls.pickerSummary(
+    'modelSlugs', { modelSlugs }, context, { singleModelName: true }
+  );
+  assert.equal(summary(['custom']), 'Model <A> & B');
+  assert.equal(summary(['unnamed']), 'unnamed');
+  assert.equal(summary(['missing']), '1 项');
+  assert.equal(summary(['head']), '头部');
+  assert.equal(summary(['sweet']), '甜品');
+  assert.equal(summary(['sweet', 'head']), '精选');
+  assert.equal(summary(['custom', 'unnamed']), '2 项');
+  assert.equal(summary(null), '全部');
+  assert.equal(summary([]), '不限');
+  for (const view of ['home', 'platforms', 'plans', 'pricing']) {
+    const policy = Filters.createViewPolicy(view === 'home' ? {} : { mode: 'full', view });
+    const state = { ...policy.createDefaults({}, 'M'), modelSlugs: ['custom'] };
+    const stateBefore = JSON.stringify(state);
+    const html = controls.render({ policy, state, context });
+    const expected = ['plans', 'pricing'].includes(view) ? 'Model &lt;A&gt; &amp; B' : '1 项';
+    assert.match(html, new RegExp(`<summary><span>模型</span><span[^>]*data-picker-count>${expected}</span>`));
+    assert.equal(JSON.stringify(state), stateBefore);
+  }
+  assert.equal(JSON.stringify(context), before);
+});
+
 test('价格页摘要分开统计整平台与单独套餐，避免父项重复计数且不改其他页', () => {
   const controls = loadControls();
   const context = {

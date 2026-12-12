@@ -1315,26 +1315,26 @@ body:is(.homepage-unified-active, .tool-unified-active)
 }
 
 /* Model picks, preset shortcuts and the optional strict requirement share one panel. */
-body :is(#homePlatformPicker, #homeModelPicker) .filter-picker-menu {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) .filter-picker-menu {
   width: 380px;
   max-height: min(620px, 75dvh);
   overflow-y: auto;
 }
-body :is(#homePlatformPicker, #homeModelPicker) [data-picker-options] {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) [data-picker-options] {
   flex: 1 1 auto;
   min-height: 100px;
   max-height: 260px;
   padding-top: 6px;
   border-top: 1px solid var(--border-light);
 }
-body :is(#homePlatformPicker, #homeModelPicker) .filter-picker-tools {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) .filter-picker-tools {
   display: flex;
   gap: 8px;
   padding: 0;
   border-bottom: 0;
   margin: 2px 0 12px;
 }
-body :is(#homePlatformPicker, #homeModelPicker) .filter-picker-tools {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) .filter-picker-tools {
   align-items: center;
   flex-wrap: wrap;
   width: 100%;
@@ -1356,49 +1356,65 @@ body .picker-count-divider {
   padding: 0 2px;
   color: var(--text-muted);
 }
-body :is(#homePlatformPicker, #homeModelPicker) [data-picker-options] {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) [data-picker-options] {
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
   padding-right: 4px;
 }
-body :is(#homePlatformPicker, #homeModelPicker) [data-picker-options]::-webkit-scrollbar {
+body
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
+  [data-picker-options]::-webkit-scrollbar {
   width: 6px;
 }
-body :is(#homePlatformPicker, #homeModelPicker) [data-picker-options]::-webkit-scrollbar-thumb {
+body
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
+  [data-picker-options]::-webkit-scrollbar-thumb {
   border-radius: 6px;
   background: #cbd5e1;
 }
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option] {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) label[data-filter-option] {
   min-height: var(--control-height);
   padding: 9px 10px;
   gap: 10px;
   align-items: center;
   font-weight: 400;
 }
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option]:has(input:checked) {
+body
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
+  label[data-filter-option]:has(input:checked) {
   background: #f3f4f6;
   color: #111827;
   font-weight: 600;
 }
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option]:hover,
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option]:focus-within {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) label[data-filter-option]:hover,
+body
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
+  label[data-filter-option]:focus-within {
   background: #f3f4f6;
 }
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option]:has(input:checked):hover,
 body
-  :is(#homePlatformPicker, #homeModelPicker)
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
+  label[data-filter-option]:has(input:checked):hover,
+body
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
   label[data-filter-option]:has(input:checked):focus-within {
   background: #e5e7eb;
 }
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option] input[type='checkbox'] {
+body
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
+  label[data-filter-option]
+  input[type='checkbox'] {
   width: 14px;
   height: 14px;
   accent-color: #374151;
 }
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option] input:focus-visible {
+body
+  :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker)
+  label[data-filter-option]
+  input:focus-visible {
   outline-color: #6b7280;
 }
-body :is(#homePlatformPicker, #homeModelPicker) label[data-filter-option] span {
+body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) label[data-filter-option] span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -1852,7 +1868,7 @@ body.plans-page .filter-state-footer .filter-state-actions {
   display: none;
 }
 @media (max-width: 650px) {
-  body :is(#homePlatformPicker, #homeModelPicker) [data-picker-options] {
+  body :is(#homePlatformPicker, #homeModelPicker, #modelSeriesPicker) [data-picker-options] {
     max-height: none;
   }
   body [data-picker] .filter-picker-menu {

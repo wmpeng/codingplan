@@ -1,3 +1,65 @@
+.plans-page [data-plan-total]::after {
+  content: attr(data-plan-total);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+#plansPage .plan-relax:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+#plansPage .plan-relax button {
+  color: var(--accent-primary);
+}
+.plans-page .filter-result-search {
+  position: relative;
+}
+.filter-result-search > .plan-model-suggestions:not([hidden]) {
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  z-index: 4;
+  width: min(360px, 100%);
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--control-radius);
+  background: var(--bg-primary);
+  box-shadow: 0 8px 24px #1536611c;
+}
+.plan-model-suggestions {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+.plan-model-suggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: var(--accent-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.plan-model-suggestions span {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.plan-model-suggestions button:is(:hover, :focus-visible) {
+  background: var(--bg-tertiary);
+}
 /* Quota details use the visible table width, including while scrolling sideways. */
 #plansPage .plan-quota-toggle {
   display: inline-flex;
@@ -164,11 +226,68 @@
   --plan-platform-width: var(--table-platform-width);
   --plan-price-width: 112px;
 }
+@media (min-width: 1101px) {
+  #plansPage {
+    --plan-platform-width: 248px;
+  }
+}
+@media (min-width: 1101px) and (pointer: coarse) {
+  #plansPage {
+    --plan-platform-width: 260px;
+  }
+}
+#plansPage.split-models {
+  --model-width: 124px;
+  --model-columns-width: calc(var(--model-count) * var(--model-width));
+}
+#plansPage.split-models th:is([data-plan-col='models'], [data-plan-col='monthlyToken']) {
+  display: none;
+}
+#plansPage .tool-table [data-plan-col='modelToken'] {
+  width: var(--model-width);
+  padding-inline: 6px;
+  font-size: 13px;
+}
+#plansPage [data-plan-col='modelToken'] button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#plansPage [data-plan-col='modelToken'] .plan-quota-toggle {
+  width: 100%;
+  padding-inline: 0;
+  gap: 5px;
+}
+#plansPage [data-plan-col='modelToken'] .plan-quota-toggle span {
+  flex: 1;
+}
+#plansPage .plan-token-bar {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  margin-top: 5px;
+  background: linear-gradient(to right, var(--bar, #578cda) var(--fill), #e4ecf5 var(--fill));
+}
+#plansPage [data-model-index='1'] {
+  --bar: #319a96;
+}
+#plansPage [data-model-index='2'] {
+  --bar: #966ac9;
+}
+@media (max-width: 850px) {
+  #plansPage.split-models {
+    --model-width: 112px;
+  }
+}
 #plansPage .tool-table {
-  min-width: 2000px;
+  /* Fixed layout needs room for the 640px note after all explicitly sized columns. */
+  min-width: calc(
+    var(--plan-platform-width) + 1308px + var(--model-columns-width, 510px) +
+      var(--extra-width, 0px)
+  );
 }
 #plansPage.show-all-columns .tool-table {
-  min-width: 2868px;
+  --extra-width: 868px;
 }
 #plansPage .tool-table [data-plan-col='platform'] {
   width: var(--plan-platform-width);
@@ -253,10 +372,13 @@
     --plan-price-width: 88px;
   }
   #plansPage .tool-table {
-    min-width: 1864px;
+    min-width: calc(
+      var(--plan-platform-width) + 1224px + var(--model-columns-width, 510px) +
+        var(--extra-width, 0px)
+    );
   }
   #plansPage.show-all-columns .tool-table {
-    min-width: 2708px;
+    --extra-width: 796px;
   }
   #plansPage .tool-table [data-plan-col='identity'] {
     width: 180px;
@@ -365,6 +487,39 @@
   #plansPage .tool-table [data-plan-col='value'] {
     width: 240px;
   }
+}
+.plan-tier-link svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+#plansPage .table-pin-identity .plan-tier-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: var(--control-compact-height);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+#plansPage .table-pin-identity .plan-tier-link:hover {
+  text-decoration: underline;
+}
+.plan-tier-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.plan-tier-heading .platform-detail-section-title {
+  margin: 0;
+}
+.plan-tier-heading .plan-tier-link {
+  --button-height: var(--control-compact-height);
+  --button-radius: var(--control-compact-radius);
+  --button-padding: var(--control-compact-padding);
 }
 .plans-table-actions {
   display: flex;

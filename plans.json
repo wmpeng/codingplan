@@ -7544,7 +7544,7 @@
         "桌面端 GPT-6 Luna 标准速度，按账号逐步开放"
       ],
       "note": "• 可用性取决于账号与客户端的开放进度；不包含 GPT-6.1 Sol / Terra 首发权限，精确 Token 配额未公开。",
-      "featured": true,
+      "featured": false,
       "planStatus": "open",
       "planModels": [
         {
@@ -7579,6 +7579,38 @@
       "featured": true,
       "planStatus": "open",
       "planModels": [
+        {
+          "slug": "codex-plus--gpt-6-3-astra",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 18.027248560035446,
+            "weeklyTokenInM": 115.37439078422686,
+            "monthlyTokenInM": 461.49756313690744,
+            "unitPriceCnyPerM": 0.2946927803379416
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+        },
+        {
+          "slug": "codex-plus--gpt-6-3-astra--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "Fast",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": 9.013624280017723,
+            "weeklyTokenInM": 57.68719539211343,
+            "monthlyTokenInM": 230.74878156845372,
+            "unitPriceCnyPerM": 0.5893855606758832
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
+        },
         {
           "slug": "codex-plus--gpt-6-2-astra",
           "modelSlug": "gpt-6-2-astra",
@@ -7924,6 +7956,38 @@
       },
       "planStatus": "open",
       "planModels": [
+        {
+          "slug": "codex-pro5--gpt-6-3-astra",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 1153.7439078422685,
+            "monthlyTokenInM": 4614.975631369074,
+            "unitPriceCnyPerM": 0.1473463901689708
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+        },
+        {
+          "slug": "codex-pro5--gpt-6-3-astra--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "Fast",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 576.8719539211343,
+            "monthlyTokenInM": 2307.487815684537,
+            "unitPriceCnyPerM": 0.2946927803379416
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
+        },
         {
           "slug": "codex-pro5--gpt-6-2-astra",
           "modelSlug": "gpt-6-2-astra",
@@ -8311,6 +8375,38 @@
       },
       "planStatus": "open",
       "planModels": [
+        {
+          "slug": "codex-pro20--gpt-6-3-astra",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 2307.487815684537,
+            "monthlyTokenInM": 9229.951262738148,
+            "unitPriceCnyPerM": 0.1473463901689708
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+        },
+        {
+          "slug": "codex-pro20--gpt-6-3-astra--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "Fast",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 1153.7439078422685,
+            "monthlyTokenInM": 4614.975631369074,
+            "unitPriceCnyPerM": 0.2946927803379416
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
+        },
         {
           "slug": "codex-pro20--gpt-6-2-astra",
           "modelSlug": "gpt-6-2-astra",
@@ -8716,6 +8812,38 @@
       },
       "planStatus": "open",
       "planModels": [
+        {
+          "slug": "codex-pro500--gpt-6-3-astra",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 5768.719539211342,
+            "monthlyTokenInM": 23074.878156845367,
+            "unitPriceCnyPerM": 0.14734639016897083
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+        },
+        {
+          "slug": "codex-pro500--gpt-6-3-astra--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "Fast",
+          "method": "multiplied",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 2884.359769605671,
+            "monthlyTokenInM": 11537.439078422683,
+            "unitPriceCnyPerM": 0.29469278033794166
+          },
+          "pricing": null,
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
+        },
         {
           "slug": "codex-pro500--gpt-6-2-astra",
           "modelSlug": "gpt-6-2-astra",

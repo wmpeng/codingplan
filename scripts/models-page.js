@@ -5,11 +5,23 @@
       Catalog = root.FeaturedCatalog,
       Directory = root.ModelDirectory;
     try {
-      const [{ context }, preset] = await Promise.all([
+      const [{ context, config }, preset] = await Promise.all([
         root.CodingPlanToolPage.load(),
         root.CodingPlanToolPage.loadPreset(),
       ]);
       Catalog.validate(preset, context);
+      root.ModelDetail.mount(host, context, config);
+      const seriesCatalog = Directory.seriesCatalog(context.models);
+      const seriesPicker = document.getElementById('modelSeriesPicker');
+      const seriesOptions = seriesPicker.querySelector('[data-model-series-options]');
+      const seriesValue = seriesPicker.querySelector('[data-model-series-summary]');
+      seriesOptions.innerHTML = seriesCatalog.options
+        .map(
+          ({ key, label, count }) =>
+            `<label data-filter-option><input type="checkbox" data-model-series-option value="${root.CodingPlanUI.escapeHtml(key)}"><span>${root.CodingPlanUI.escapeHtml(label)}</span><span class="model-series-count">${count}</span></label>`
+        )
+        .join('');
+      seriesPicker.removeAttribute('inert');
       const search = document.getElementById('modelSearch'),
         sort = document.getElementById('modelSort');
       const imageInput = document.getElementById('modelImageInput'),
@@ -35,6 +47,13 @@
         imageInput: Url.flag('image'),
         mainland: Url.flag('domestic'),
         onSale: Url.flag('onSale'),
+        series: {
+          ...Url.selection(
+            'series',
+            seriesCatalog.options.map(({ key }) => ({ slug: key }))
+          ),
+          fallback: [],
+        },
         featuredMode: Url.choice(
           'featured',
           ['all', ...preset.groups.map((group) => group.id)],
@@ -45,6 +64,7 @@
       const saved = Url.read(urlSchema);
       let featuredMode = saved.featuredMode || '';
       let view = saved.view || 'cards';
+      let series = saved.series || [];
       search.value = saved.query || '';
       sort.value = saved.sort || 'default';
       imageInput.checked = saved.imageInput === true;
@@ -61,7 +81,28 @@
       );
       picker.sync();
       let pins = Directory.readPins(root.localStorage, context.models);
+      const controls = document.getElementById('modelControls');
+      const positionSeries = () => {
+        if (seriesPicker.open) root.CodingPlanFilterPopovers.positionSelectionPanels(controls);
+      };
+      const closeSeries = (returnFocus = false) => {
+        seriesPicker.open = false;
+        if (returnFocus) seriesPicker.querySelector('summary').focus({ preventScroll: true });
+      };
       function render() {
+        const selectedSeries = new Set(series);
+        seriesOptions.querySelectorAll('[data-model-series-option]').forEach((input) => {
+          input.checked = selectedSeries.has(input.value);
+        });
+        let seriesSummary = '不限';
+        if (series.length === 1) {
+          seriesSummary = seriesCatalog.options.find(({ key }) => key === series[0]).label;
+        } else if (series.length > 1) {
+          seriesSummary =
+            series.length === seriesCatalog.options.length ? '全部' : `${series.length} 项`;
+        }
+        seriesValue.textContent = seriesSummary;
+        seriesPicker.querySelector('summary').setAttribute('aria-label', `系列：${seriesSummary}`);
         Url.replace(
           urlSchema,
           {
@@ -73,6 +114,7 @@
             onSale: onSaleInput.checked,
             featuredMode,
             view,
+            series,
           },
           { remove: ['multimodal'] }
         );
@@ -87,15 +129,15 @@
             imageInput: imageInput.checked,
             mainland: mainlandInput.checked,
             onSale: onSaleInput.checked,
+            series,
           },
           pins,
-          platformCounts
+          platformCounts,
+          seriesCatalog.bySlug
         );
-        fields.disabled = selection.featuredMode;
-        fields.inert = selection.featuredMode;
-        fields.classList.toggle('is-paused', selection.featuredMode);
-        search.disabled = selection.featuredMode;
-        reset.disabled = selection.featuredMode;
+        fields.disabled = false;
+        search.disabled = false;
+        reset.disabled = false;
         buttons.forEach((button) => {
           button.disabled = false;
           button.setAttribute(
@@ -109,8 +151,11 @@
         });
         host.classList.toggle('model-grid', view === 'cards');
         host.dataset.view = view;
+        const scoreSort = root.BenchmarkScores.keys.includes(sort.value) ? sort.value : '';
+        host.classList.toggle('is-score-sorted', !!scoreSort);
         const nextKey = JSON.stringify([
           view,
+          scoreSort,
           selection.visible.map((model) => [
             model.slug,
             selection.pinned.has(model.slug),
@@ -129,12 +174,12 @@
               host.innerHTML = '<p class="tool-empty">没有匹配模型，试着清空搜索或减少条件。</p>';
             else {
               const nodes = selection.visible.map((model) => {
-                const signature = `${selection.featured.has(model.slug)}:${selection.pinned.has(model.slug)}`;
+                const signature = `${scoreSort}:${selection.featured.has(model.slug)}:${selection.pinned.has(model.slug)}`;
                 let cached = cardNodes.get(model.slug);
                 if (!cached || cached.signature !== signature) {
                   const template = document.createElement('template');
-                  template.innerHTML = Catalog.modelCard(model, context, {
-                    directory: true,
+                  template.innerHTML = Directory.cardHtml(model, context, {
+                    sort: scoreSort,
                     featured: selection.featured.has(model.slug),
                     pinned: selection.pinned.has(model.slug),
                   });
@@ -189,12 +234,12 @@
             imageInput: imageInput.checked,
             mainlandRequired: mainlandInput.checked,
             onSale: onSaleInput.checked,
+            series,
           },
           selection.matchedCount,
           {
             resultType: 'models',
             query: search.value,
-            searchPaused: selection.featuredMode,
             searchMatches: (query) =>
               Directory.select(context.models, preset.groups, { query }).matchedCount > 0,
           }
@@ -203,7 +248,35 @@
       sort.addEventListener('input', () => {
         direction = Directory.defaultDirection(sort.value);
       });
-      document.getElementById('modelControls').addEventListener('input', render);
+      seriesPicker.addEventListener('input', () => {
+        series = [...seriesOptions.querySelectorAll('[data-model-series-option]:checked')].map(
+          (input) => input.value
+        );
+      });
+      seriesPicker.addEventListener('click', (event) => {
+        const action = event.target.closest('[data-model-series-action]');
+        if (action) {
+          series =
+            action.dataset.modelSeriesAction === 'all'
+              ? seriesCatalog.options.map(({ key }) => key)
+              : [];
+          render();
+        } else if (event.target.closest('[data-picker-close]')) closeSeries(true);
+      });
+      seriesPicker.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && seriesPicker.open) {
+          event.preventDefault();
+          closeSeries(true);
+        }
+      });
+      seriesPicker.addEventListener('toggle', positionSeries);
+      document.addEventListener('click', (event) => {
+        if (seriesPicker.open && !seriesPicker.contains(event.target)) closeSeries();
+      });
+      root.addEventListener('resize', positionSeries);
+      root.addEventListener('scroll', positionSeries, { passive: true });
+      root.visualViewport?.addEventListener('resize', positionSeries);
+      controls.addEventListener('input', render);
       viewButtons.forEach((button) =>
         button.addEventListener('click', () => {
           if (view === button.dataset.modelView) return;
@@ -225,6 +298,8 @@
         imageInput.checked = false;
         mainlandInput.checked = false;
         onSaleInput.checked = false;
+        series = [];
+        closeSeries();
         direction = 'asc';
         picker.sync();
         picker.close();
@@ -267,6 +342,13 @@
         {
           pausedFields: fields,
           controls: [
+            {
+              element: seriesPicker,
+              label: '系列',
+              picker: true,
+              paused: true,
+              read: () => [series.length > 0, seriesValue.textContent],
+            },
             {
               element: onSaleInput.closest('label'),
               label: '只看在售',

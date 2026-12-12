@@ -10,6 +10,9 @@
   const EntityData = globalThis.EntityData || require('./entity-data.js');
   const UI = globalThis.CodingPlanUI || require('./ui-core.js');
   const Scores = globalThis.BenchmarkScores || require('./benchmark-scores.js');
+  const Comparison = globalThis.ModelComparisonCore || require('./model-comparison-core.js');
+  const Help = globalThis.CodingPlanHelp || require('./ui-help.js');
+  const esc = UI.escapeHtml;
   const pinKey = 'codingplanPinnedModels';
   const sortKeys = ['default', 'name', ...Scores.keys, 'platformCount'];
   const defaultDirection = (key) => (key === 'name' || key === 'default' ? 'asc' : 'desc');
@@ -21,7 +24,119 @@
       : { key: 'default', direction: 'asc' };
   }
   const { sanitizePins, readPins, writePins } = UI.pinStore(pinKey);
-  function select(models, groups, state = {}, pins = [], platformCounts = new Map()) {
+  // 系列图标只用于辨识模型，不参与厂商、平台或销售渠道判断。
+  const seriesIcons = new Map(
+    Object.entries({
+      claude: 'claude-color',
+      gemini: 'gemini-color',
+      gpt: 'openai',
+      glm: 'zai',
+      kimi: 'kimi-color',
+      deepseek: 'deepseek-color',
+      minimax: 'minimax-color',
+      qwen: 'qwen-color',
+      doubao: 'doubao-color',
+      hy: 'hunyuan-color',
+      step: 'stepfun-color',
+      sensenova: 'sensenova-color',
+      grok: 'grok',
+      ling: 'ling-color',
+      nemotron: 'nvidia-color',
+      ernie: 'wenxin-color',
+      longcat: 'longcat-color',
+      spark: 'spark-color',
+      mistral: 'mistral-color',
+      gemma: 'gemma-color',
+      mimo: 'xiaomimimo',
+    })
+  );
+  const seriesKey = (model) => model.slug.split('-')[0].replace(/\d+$/, '').toLowerCase();
+  function seriesIcon(model) {
+    const icon = seriesIcons.get(seriesKey(model));
+    return icon
+      ? `<img class="model-series-icon" src="/assets/model-series/${icon}.svg" width="32" height="32" loading="lazy" alt="">`
+      : `<span class="model-series-icon" aria-hidden="true">${esc(model.name.slice(0, 2).toUpperCase())}</span>`;
+  }
+  function tokenConsumptionHtml(model, location) {
+    const rate = model.tokenConsumptionRate;
+    const text = Comparison.formatTokenConsumptionRate(rate);
+    const state = text === '—' || rate === 1 ? 'neutral' : rate < 1 ? 'lower' : 'higher';
+    const help = Help.html(
+      `model-token-${location}-${model.slug}`,
+      `${model.name} Token 消耗 ${text}，查看说明`,
+      '与本站有效样本的平均值相比，每个任务的输出 Token 消耗量，包含思考与答案。负值表示消耗较少，正值表示较多，0% 表示持平，— 表示暂无数据。消耗多少不能单独说明完成质量或实际费用。',
+      { buttonText: text, buttonClass: 'model-token-value' }
+    );
+    return `<div class="model-token" data-consumption="${state}"><span>Token 消耗</span>${help}</div>`;
+  }
+  function cardHtml(model, context, { featured, pinned, sort } = {}) {
+    const counts = Catalog.modelChannelCounts(model, context);
+    const pin = UI.pinButton({
+      pinned,
+      label: `${pinned ? '取消置顶' : '置顶'} ${model.name}`,
+      attributes: { 'data-model-pin': model.slug },
+    });
+    const keys = Scores.keys.includes(sort)
+      ? [sort, ...Scores.keys.filter((key) => key !== sort)]
+      : Scores.keys;
+    const scores = keys.some((key) => Scores.value(model.scores?.[key]) !== null)
+      ? `<div class="model-scores">${keys.map((key) => Scores.cardHtml(model, key, context.benchmarks?.[key])).join('')}</div>`
+      : '<p class="model-no-scores">暂无评分</p>';
+    const channels = [
+      [counts.total, '平台'],
+      [counts.planCount, '套餐'],
+      [counts.apiCount, '按量方案'],
+    ]
+      .filter(([count]) => count)
+      .map(([count, label]) => `<span><b>${count}</b> ${label}</span>`)
+      .join(' ');
+    return `<article class="model-card${featured ? ' is-featured' : ''}${pinned ? ' is-pinned' : ''}" data-model-slug="${esc(model.slug)}">
+      <header class="model-card-header">
+        ${seriesIcon(model)}
+        <div><h3><button type="button" data-model-detail aria-haspopup="dialog">${esc(model.name)}</button></h3>
+        <p class="model-modality">${esc(Catalog.modalities(model))}</p></div>
+        <div class="model-card-aside">${pin}${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div>
+      </header>
+      ${scores}
+      <div class="model-card-footer">
+        ${tokenConsumptionHtml(model, 'card')}
+        <button class="model-channels" type="button" data-model-detail aria-haspopup="dialog" title="快速查看 ${esc(model.name)}">${channels || '<span>暂无在售平台收录</span>'}${UI.expandIcon}</button>
+        ${Catalog.directoryLinks(model, counts, true)}
+      </div></article>`;
+  }
+  function seriesCatalog(models) {
+    const families = new Map();
+    for (const model of models) {
+      const key = seriesKey(model);
+      const namePart = String(model.name || '')
+        .trim()
+        .split(/[-\s]/)[0];
+      const label = namePart.replace(/[\d.]+$/, '') || key;
+      const hasDigits = /\d/.test(namePart);
+      let family = families.get(key);
+      if (!family) {
+        family = { key, label, hasDigits, slugs: [] };
+        families.set(key, family);
+      } else if (family.hasDigits && !hasDigits) {
+        family.label = label;
+        family.hasDigits = false;
+      }
+      family.slugs.push(model.slug);
+    }
+    const bySlug = new Map(),
+      options = [];
+    let otherCount = 0;
+    for (const family of families.values()) {
+      const single = family.slugs.length === 1;
+      for (const slug of family.slugs) bySlug.set(slug, single ? 'other' : family.key);
+      if (single) otherCount++;
+      else options.push({ key: family.key, label: family.label, count: family.slugs.length });
+    }
+    options.sort((a, b) => b.count - a.count);
+    if (otherCount) options.push({ key: 'other', label: '其他', count: otherCount });
+    return { options, bySlug };
+  }
+  function select(models, groups, state = {}, pins = [], platformCounts = new Map(), bySlug) {
     const featured = new Set(UI.modelPresetSlugs(groups, 'featured', models));
     const enabledGroups = groups.filter((group) => group.enabled !== false);
     const group = enabledGroups.find((group) => group.id === state.featuredMode);
@@ -31,7 +146,7 @@
         : group
           ? new Set(UI.modelPresetSlugs(groups, group.id, models))
           : null;
-    const onSaleOnly = state.onSale === true && !modeSlugs;
+    const onSaleOnly = state.onSale === true;
     const pinned = new Set(
       sanitizePins(pins, models).filter(
         (slug) => !onSaleOnly || (platformCounts.get(slug) || 0) > 0
@@ -40,13 +155,16 @@
     const query = String(state.query || '')
       .trim()
       .toLocaleLowerCase();
-    const matched = models.filter((model) =>
-      modeSlugs
-        ? modeSlugs.has(model.slug)
-        : (!query || `${model.name} ${model.slug}`.toLocaleLowerCase().includes(query)) &&
-          (!state.imageInput || EntityData.supportsImageInput(model)) &&
-          (!state.mainland || model.supportsDomestic === true) &&
-          (!onSaleOnly || (platformCounts.get(model.slug) || 0) > 0)
+    const series = new Set(Array.isArray(state.series) ? state.series : []);
+    if (series.size) bySlug ??= seriesCatalog(models).bySlug;
+    const matched = models.filter(
+      (model) =>
+        (!modeSlugs || modeSlugs.has(model.slug)) &&
+        (!series.size || series.has(bySlug.get(model.slug))) &&
+        (!query || `${model.name} ${model.slug}`.toLocaleLowerCase().includes(query)) &&
+        (!state.imageInput || EntityData.supportsImageInput(model)) &&
+        (!state.mainland || model.supportsDomestic === true) &&
+        (!onSaleOnly || (platformCounts.get(model.slug) || 0) > 0)
     );
     const matchedIds = new Set(matched.map((model) => model.slug));
     const order = new Map(models.map((model, index) => [model.slug, index]));
@@ -95,7 +213,6 @@
     );
   }
   function tableRowsHtml(selection, context) {
-    const esc = UI.escapeHtml;
     if (!selection.visible.length)
       return '<tr><td colspan="8"><p class="tool-empty">没有匹配模型，试着清空搜索或减少条件。</p></td></tr>';
     return selection.visible
@@ -109,7 +226,7 @@
         });
         const counts = Catalog.modelChannelCounts(model, context);
         const plansHref = esc(UI.route('plans', { model: model.slug }));
-        const pricingHref = esc(UI.route('pricing', { model: model.slug }));
+        const pricingHref = esc(UI.route('pricing', { model: model.slug }) + '#pricingDetails');
         const actionsHtml =
           counts.total === 0
             ? '<span class="model-offers-empty">暂无在售方案</span>'
@@ -118,7 +235,7 @@
               : counts.subscription < counts.total
                 ? `<a href="${plansHref}">订阅套餐（${counts.subscription}）→</a><a href="${pricingHref}">价格与额度 →</a>`
                 : `<a href="${plansHref}">查看套餐 →</a><a href="${pricingHref}">价格与额度 →</a>`;
-        return `<tr data-model-slug="${esc(model.slug)}" class="${featured ? 'is-featured' : ''}${pinned ? ' is-pinned' : ''}"><th scope="row" class="table-pin-cell"><div class="model-table-identity table-pin-identity">${pin}<div><span class="model-table-name">${esc(model.name)}</span>${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div></div></th><td>${esc(Catalog.modalities(model))}</td>${Scores.keys.map((key) => `<td class="model-table-score">${Scores.cardHtml(model, key, context.benchmarks?.[key])}</td>`).join('')}<td class="model-table-platforms">${counts.total}</td><td class="model-table-actions">${actionsHtml}</td></tr>`;
+        return `<tr data-model-slug="${esc(model.slug)}" class="${featured ? 'is-featured' : ''}${pinned ? ' is-pinned' : ''}"><th scope="row" class="table-pin-cell"><div class="model-table-identity table-pin-identity">${pin}<div><button type="button" class="model-table-name" data-model-detail aria-haspopup="dialog">${esc(model.name)}</button>${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div></div></th><td>${esc(Catalog.modalities(model))}</td>${Scores.keys.map((key) => `<td class="model-table-score">${Scores.cardHtml(model, key, context.benchmarks?.[key])}</td>`).join('')}<td class="model-table-platforms">${counts.total}</td><td class="model-table-actions">${actionsHtml}</td></tr>`;
       })
       .join('');
   }
@@ -129,6 +246,9 @@
   }
   return {
     select,
+    seriesCatalog,
+    cardHtml,
+    tokenConsumptionHtml,
     countLabel,
     tableHtml,
     tableRowsHtml,

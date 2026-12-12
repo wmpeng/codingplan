@@ -60,6 +60,36 @@ const plans = [
 const options = { context: { platforms }, config: { usdToCnyRate: 7 } };
 const ids = (selection) => selection.visible.map((plan) => plan.slug);
 
+test('模型建议优先完整名称，替换模型时仍按平台、预算和状态计数', () => {
+  const models = [
+    { slug: 'demo-pro', name: 'Demo 2.0 Pro' },
+    { slug: 'demo', name: 'Demo 2.0' },
+  ];
+  const catalog = plans.map((plan) => ({ ...plan, modelSlugs: ['demo', 'demo-pro'] }));
+  const query = (text) =>
+    Directory.modelSuggestions(
+      catalog,
+      {
+        ...state,
+        modelSlugs: ['other'],
+        platformSlugs: ['z'],
+        budgetCny: { max: 20 },
+        planStatusOnly: true,
+      },
+      text,
+      { context: { platforms, models }, usdToCnyRate: 7 }
+    );
+  assert.deepEqual(
+    query('dEmO-20').map((m) => [m.slug, m.count]),
+    [
+      ['demo', 1],
+      ['demo-pro', 1],
+    ]
+  );
+  assert.deepEqual(query(' -- '), []);
+  assert.deepEqual(query('no match'), []);
+});
+
 test('无订阅平台按名单、搜索与精选补提示行，不计入套餐数或误判被过滤的套餐', () => {
   const api = { slug: 'api', name: '按量平台', platformStatus: 'open' };
   const otherApi = { slug: 'other-api', name: '另一个按量平台', platformStatus: 'open' };
@@ -169,7 +199,7 @@ test('套餐精选只读明确标记，独立于模型名单和搜索，保留�
     new Set(ids(selection)),
     new Set(['selected', 'no-models', 'restricted', 'unselected', 'delisted'])
   );
-  assert.equal(selection.effectiveState.modelSlugs, null);
+  assert.deepEqual(selection.effectiveState.modelSlugs, []);
   assert.equal(JSON.stringify(saved), snapshot);
   for (const patch of [{ modelGroups: [] }, { modelGroups: [{ modelSlugs: ['other'] }] }]) {
     const changed = Directory.select(rows, saved, {

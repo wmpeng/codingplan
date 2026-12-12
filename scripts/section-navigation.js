@@ -29,7 +29,7 @@
       );
       let current;
       sections.forEach((section) => {
-        if (section.getBoundingClientRect().top <= edge) current = section.id;
+        if (!section.hidden && section.getBoundingClientRect().top <= edge) current = section.id;
       });
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2)
         current = sections.at(-1).id;

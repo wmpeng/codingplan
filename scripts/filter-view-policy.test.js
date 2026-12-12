@@ -25,7 +25,7 @@ const views = [
     name: 'platforms',
     options: { mode: 'full', view: 'platforms' },
     platformSlugs: null,
-    modelSlugs: null,
+    modelSlugs: [],
     history: false,
     max: 'restricted',
     planOnly: false,
@@ -33,8 +33,8 @@ const views = [
   {
     name: 'plans',
     options: { mode: 'full', view: 'plans' },
-    platformSlugs: null,
-    modelSlugs: null,
+    platformSlugs: [],
+    modelSlugs: [],
     history: false,
     max: 'delisted',
     planOnly: true,
@@ -150,7 +150,7 @@ test('目录全选模型与不限等价，严格同时支持和部分选择不�
   }
 });
 
-test('价格页静态快照与浏览器默认初始态保持逐条一致', () => {
+test('价格页静态快照、默认筛选和临时精选保持逐条一致', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const E = require('./entity-data');
@@ -163,14 +163,16 @@ test('价格页静态快照与浏览器默认初始态保持逐条一致', () =>
   context.featuredPlatformSlugs = preset.platformSlugs;
   const snapshot = Snapshots.pricingSelection(context, config);
   const browserDefault = Filters.createPricingDefaultState(context, config, 'yi');
-  const browserMatched = require('./model-comparison-core').preferredServiceRows(
-    Filters.filterPoints(snapshot.points, browserDefault, {
-      context,
-      usdToCnyRate: config.usdToCnyRate,
-    })
+  const options = { context, usdToCnyRate: config.usdToCnyRate };
+  const browserMatched = Filters.filterPoints(snapshot.points, browserDefault, options);
+  const temporaryFeatured = Filters.filterFeaturedPoints(
+    snapshot.points,
+    Filters.createFeaturedState(context, config, 'pricing'),
+    options
   );
+  assert.deepEqual(browserMatched, temporaryFeatured);
   assert.deepEqual(
-    snapshot.matched.map((p) => p.slug),
-    browserMatched.map((p) => p.slug)
+    snapshot.matched,
+    require('./model-comparison-core').preferredServiceRows(browserMatched)
   );
 });

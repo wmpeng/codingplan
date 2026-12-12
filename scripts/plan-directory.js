@@ -48,6 +48,76 @@
     const text = normalizeSearch(query);
     return plans.some((plan) => matchesText(plan, text));
   }
+  function modelSuggestions(plans, state, query, options) {
+    const key = (value) => normalizeSearch(value).replace(/[\s._-]+/g, '');
+    const text = key(query);
+    if (!text) return [];
+    const matches = options.context.models
+      .map(({ name, slug }) => {
+        const keys = [key(name), key(slug)];
+        return {
+          name,
+          slug,
+          rank: Math.min(
+            ...keys.map((k) => (k === text ? 0 : k.startsWith(text) ? 1 : k.includes(text) ? 2 : 3))
+          ),
+        };
+      })
+      .filter((item) => item.rank < 3)
+      .sort((a, b) => a.rank - b.rank);
+    const suggestions = [];
+    for (const model of matches) {
+      const count = Filters.filterPlans(
+        plans,
+        {
+          ...state,
+          billingMode: 'subscription',
+          modelSlugs: [model.slug],
+          modelMatch: 'any',
+        },
+        options
+      ).length;
+      if (count) suggestions.push({ ...model, count });
+      if (suggestions.length === 5) break;
+    }
+    return suggestions;
+  }
+
+  function pickerCounts(plans, state, options) {
+    const platformSlugs = new Map(),
+      modelSlugs = new Map();
+    const add = (map, slug) => map.set(slug, (map.get(slug) || 0) + 1);
+    for (const plan of Filters.filterPlans(plans, { ...state, platformSlugs: null }, options)) {
+      add(platformSlugs, plan.platformSlug);
+    }
+    // Count a plan only once per model, even with multiple billing tiers.
+    const offers = Filters.matchingOffers(
+      { ...options.context, plans },
+      { ...state, modelSlugs: null },
+      options
+    );
+    for (const { rows } of offers) {
+      for (const slug of new Set(rows.map((row) => row.modelSlug))) add(modelSlugs, slug);
+    }
+    return { platformSlugs, modelSlugs };
+  }
+
+  function alternatives(state, match) {
+    const results = [];
+    for (const { key, value, label } of Filters.relaxationOptions(state)) {
+      if (key === 'modelSlugs' && !state.modelSlugs?.length) continue;
+      const patch = key === 'modelSlugs' ? { modelSlugs: [] } : { [key]: value };
+      const count = match({ ...state, ...patch }).length;
+      if (count)
+        results.push({
+          patch,
+          count,
+          label: key === 'modelMatch' ? '改为满足任一模型' : `不限${label}`,
+        });
+    }
+    return results;
+  }
+
   function select(plans, state, options = {}) {
     const {
       context,
@@ -72,11 +142,12 @@
     const effectiveState = options.featuredOnly ? featuredState : state;
     const pinned = new Set(sanitizePins(options.pins, plans));
     const text = normalizeSearch(query);
+    const searched = text ? plans.filter((plan) => matchesText(plan, text)) : plans;
+    const match = (filters) =>
+      Filters.filterPlans(searched, { ...filters, billingMode: 'subscription' }, filterOptions);
     const matched = options.featuredOnly
       ? plans.filter((plan) => featured.has(plan.slug))
-      : Filters.filterPlans(plans, { ...state, billingMode: 'subscription' }, filterOptions).filter(
-          (plan) => matchesText(plan, text)
-        );
+      : match(state);
     const matchedIds = new Set(matched.map((plan) => plan.slug));
     const visible = plans.filter((plan) => matchedIds.has(plan.slug) || pinned.has(plan.slug));
     // Platform-only rows describe the catalog, not a purchasable or matching plan.
@@ -113,13 +184,11 @@
         return Value.summary(plan, context, effectiveState, config.usdToCnyRate, options.priceBasis)
           .max;
       }
-      if (sort.key === 'monthlyToken') {
+      if (sort.key === 'monthlyToken' || sort.key.startsWith('token:')) {
+        const selected =
+          sort.key === 'monthlyToken' ? effectiveState.modelSlugs : [sort.key.slice(6)];
         const values = (plan.monthlyTokenOptions || [])
-          .filter(
-            (row) =>
-              !effectiveState.modelSlugs?.length ||
-              effectiveState.modelSlugs.includes(row.modelSlug)
-          )
+          .filter((row) => !selected?.length || selected.includes(row.modelSlug))
           .map((row) => (row.value === 'unlimited' ? Infinity : row.value))
           .filter((value) => typeof value === 'number' && !Number.isNaN(value));
         return values.length ? Math.max(...values) : null;
@@ -178,6 +247,8 @@
       featuredOnly: !!options.featuredOnly,
       extraPinnedCount: [...pinned].filter((slug) => !matchedIds.has(slug)).length,
       matchedCount: matched.length,
+      alternatives: matched.length || options.featuredOnly ? [] : alternatives(state, match),
+      pickerCounts: options.includeCounts ? pickerCounts(searched, state, filterOptions) : null,
       totalCount: plans.length,
     };
   }
@@ -197,6 +268,7 @@
     cycleSort,
     priceValue,
     hasSearchMatch,
+    modelSuggestions,
     select,
     countLabel,
   };

@@ -159,15 +159,23 @@
       );
     const canRestoreDefaults = () =>
       groupsReady && featuredPlatforms().length > 0 && presetSlugs('featured').length > 0;
+    function applyDefaultSelection() {
+      if (pricing) {
+        const { platformSlugs, planSlugs, modelSlugs } = Filters.createPricingDefaultState(
+          context, config, state.tokenUnit
+        );
+        Object.assign(state, { platformSlugs, planSlugs, modelSlugs });
+      } else {
+        state.platformSlugs = featuredPlatforms();
+        state.modelSlugs = presetSlugs('featured');
+      }
+    }
     function resetFilters(featured = false) {
       if (featured && !canRestoreDefaults()) return false;
       budgetControl?.resetDraft();
       state = Filters.cloneControlState(defaults);
       if (featuredCatalog) featuredOnly = false;
-      if (featured) {
-        state.platformSlugs = featuredPlatforms();
-        state.modelSlugs = presetSlugs('featured');
-      }
+      if (featured) applyDefaultSelection();
       resetModelList();
       resetUrl = !full || featured || featuredCatalog;
       publish(platformHub || plansPage ? 'reset' : 'manual');
@@ -248,8 +256,7 @@
           context.planModels.some((row) => row.slug === params.get('relation'))));
     function applyInitialPreset() {
       if (!initialPresetPending || !canRestoreDefaults()) return false;
-      state.platformSlugs = featuredPlatforms();
-      state.modelSlugs = presetSlugs('featured');
+      applyDefaultSelection();
       initialPresetPending = false;
       return true;
     }
@@ -358,7 +365,7 @@
           key,
           state,
           context,
-          { platformPlans: pricing && key === 'platformSlugs' }
+          { platformPlans: pricing && key === 'platformSlugs', singleModelName: plansPage || pricing }
         );
         picker.querySelectorAll('[data-filter-option] input').forEach((el) => {
           el.checked = selected === null || selected.includes(el.value);
@@ -748,7 +755,7 @@
       });
     });
     function selectAllIfCleared(key) {
-      if (!Array.isArray(state[key]) || state[key].length) return;
+      if (plansPage || platformHub || !Array.isArray(state[key]) || state[key].length) return;
       if (key === 'platformSlugs' && state.planSlugs.length) return;
       state[key] = null;
       // Only normalize the checklist; keep display state and persist the selection.

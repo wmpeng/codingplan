@@ -33,6 +33,125 @@ const groups = [
   { id: 'featured', enabled: true, modelSlugs: ['featured-a', 'featured-b'] },
   { id: 'disabled', enabled: false, modelSlugs: ['ordinary'] },
 ];
+
+test('模型系列由slug首段归一，名称保留大小写并优先无版本数字形式，数量排序稳定且单型号归其他', () => {
+  const entries = [
+    { slug: 'beta1-first', name: 'Beta1-First' },
+    { slug: 'alpha-first', name: 'Alpha First' },
+    { slug: 'qwen3-first', name: 'Qwen3.5-First' },
+    { slug: 'hy4-preview', name: 'Hy4-preview' },
+    { slug: 'beta-second', name: 'Beta Second' },
+    { slug: 'alpha-second', name: 'Alpha-Second' },
+    { slug: 'qwen-second', name: 'Qwen Second' },
+    { slug: 'hy-t1', name: 'HY-T1' },
+    { slug: 'qwen-last', name: 'Qwen4-Last' },
+    { slug: 'delta', name: 'Delta' },
+    { slug: 'epsilon', name: 'Epsilon' },
+    { slug: 'zeta', name: 'Zeta' },
+  ];
+  const before = JSON.stringify(entries);
+  const catalog = Directory.seriesCatalog(entries);
+  assert.deepEqual(catalog.options, [
+    { key: 'qwen', label: 'Qwen', count: 3 },
+    { key: 'beta', label: 'Beta', count: 2 },
+    { key: 'alpha', label: 'Alpha', count: 2 },
+    { key: 'hy', label: 'HY', count: 2 },
+    { key: 'other', label: '其他', count: 3 },
+  ]);
+  assert.deepEqual(
+    [...catalog.bySlug],
+    [
+      ['beta1-first', 'beta'],
+      ['beta-second', 'beta'],
+      ['alpha-first', 'alpha'],
+      ['alpha-second', 'alpha'],
+      ['qwen3-first', 'qwen'],
+      ['qwen-second', 'qwen'],
+      ['qwen-last', 'qwen'],
+      ['hy4-preview', 'hy'],
+      ['hy-t1', 'hy'],
+      ['delta', 'other'],
+      ['epsilon', 'other'],
+      ['zeta', 'other'],
+    ]
+  );
+  assert.equal(JSON.stringify(entries), before);
+  assert.deepEqual(Directory.seriesCatalog([]), { options: [], bySlug: new Map() });
+  assert.deepEqual(Directory.seriesCatalog(entries.slice(0, 1)).options, [
+    { key: 'other', label: '其他', count: 1 },
+  ]);
+  assert.deepEqual(
+    Directory.seriesCatalog([
+      { slug: 'mimo-one', name: 'MiMo-One' },
+      { slug: 'mimo-two', name: 'MiMo Two' },
+    ]).options,
+    [{ key: 'mimo', label: 'MiMo', count: 2 }]
+  );
+});
+
+test('系列多选取并集，与精选及全部条件取交集，缓存索引与自动计算一致且保持置顶例外', () => {
+  const model = (slug, changes = {}) => ({
+    slug,
+    name: '目标',
+    modalities: { input: ['image'] },
+    supportsDomestic: true,
+    ...changes,
+  });
+  const entries = [
+    model('alpha-match'),
+    model('alpha-query', { name: '其他' }),
+    model('alpha-image', { modalities: { input: ['text'] } }),
+    model('alpha-domestic', { supportsDomestic: false }),
+    model('alpha-sale'),
+    model('beta-match'),
+    model('beta-extra'),
+    model('solo'),
+  ];
+  const preset = [
+    { id: 'sota-models', modelSlugs: entries.slice(0, 6).map((entry) => entry.slug) },
+  ];
+  const counts = new Map(entries.map((entry) => [entry.slug, entry.slug === 'alpha-sale' ? 0 : 1]));
+  const catalog = Directory.seriesCatalog(entries);
+  const state = {
+    series: ['alpha'],
+    featuredMode: 'all',
+    query: '目标',
+    imageInput: true,
+    mainland: true,
+    onSale: true,
+  };
+  const select = (changes = {}, pins = [], index = catalog.bySlug) =>
+    Directory.select(entries, preset, { ...state, ...changes }, pins, counts, index);
+  const ids = (selection) => selection.visible.map((entry) => entry.slug);
+  assert.deepEqual(ids(select()), ['alpha-match']);
+  for (const [changes, expected] of [
+    [{ series: ['alpha', 'beta', 'alpha'] }, ['alpha-match', 'beta-match']],
+    [{ series: ['beta'] }, ['beta-match']],
+    [{ series: [] }, ['alpha-match', 'beta-match']],
+    [{ series: ['other'], featuredMode: '' }, ['solo']],
+    [{ series: ['missing'] }, []],
+    [{ query: '' }, ['alpha-match', 'alpha-query']],
+    [{ imageInput: false }, ['alpha-match', 'alpha-image']],
+    [{ mainland: false }, ['alpha-match', 'alpha-domestic']],
+    [{ onSale: false }, ['alpha-match', 'alpha-sale']],
+  ]) {
+    assert.deepEqual(ids(select(changes)), expected);
+    assert.deepEqual(
+      ids(Directory.select(entries, preset, { ...state, ...changes }, [], counts)),
+      expected
+    );
+  }
+  const pinned = select({}, ['beta-match', 'alpha-sale', 'solo']);
+  assert.deepEqual(ids(pinned), ['beta-match', 'solo', 'alpha-match']);
+  assert.equal(Directory.countLabel(pinned), '精选 1 个 · 置顶 2 个');
+  assert.equal(pinned.pinned.has('alpha-sale'), false);
+  assert.deepEqual(ids(select({ onSale: false }, ['beta-match', 'alpha-sale', 'solo'])), [
+    'alpha-sale',
+    'beta-match',
+    'solo',
+    'alpha-match',
+  ]);
+});
 test('所有排序始终置顶、精选、普通优先，默认精选按配置顺序，分数未知排后', () => {
   const ids = (sort) =>
     Directory.select(models, groups, { sort }, ['pinned']).visible.map((model) => model.slug);
@@ -64,39 +183,55 @@ test('置顶绕过搜索和图片输入条件，不计入匹配数，重复和�
   );
 });
 
-test('精选模式互斥且忽略搜索与图片输入，保留置顶、去重并仅统计额外置顶', () => {
-  const grouped = [
-    { id: 'high-volume-models', modelSlugs: ['featured-a'] },
-    { id: 'sota-models', modelSlugs: ['featured-b'] },
-    groups[1],
+test('精选分组与搜索、图片、大陆、在售取交集，置顶去重且仅统计额外项', () => {
+  const entries = [
+    { slug: 'match', name: '目标', modalities: { input: ['image'] }, supportsDomestic: true },
+    { slug: 'query', name: '其他', modalities: { input: ['image'] }, supportsDomestic: true },
+    { slug: 'image', name: '目标', modalities: { input: ['text'] }, supportsDomestic: true },
+    { slug: 'domestic', name: '目标', modalities: { input: ['image'] }, supportsDomestic: false },
+    { slug: 'sale', name: '目标', modalities: { input: ['image'] }, supportsDomestic: true },
+    { slug: 'other-group', name: '目标', modalities: { input: ['image'] }, supportsDomestic: true },
+    { slug: 'ordinary', name: '目标', modalities: { input: ['image'] }, supportsDomestic: true },
   ];
-  const all = Directory.select(
-    models,
-    grouped,
-    { featuredMode: 'all', query: 'missing', imageInput: true },
-    ['pinned', 'featured-a']
+  const grouped = [
+    { id: 'sota-models', modelSlugs: ['match', 'query', 'image', 'domestic', 'sale'] },
+    { id: 'high-volume-models', modelSlugs: ['other-group'] },
+    { id: 'disabled', enabled: false, modelSlugs: ['ordinary'] },
+  ];
+  const counts = new Map(entries.map((model) => [model.slug, model.slug === 'sale' ? 0 : 1]));
+  const state = {
+    featuredMode: 'sota-models',
+    query: '目标',
+    imageInput: true,
+    mainland: true,
+    onSale: true,
+  };
+  const select = (change = {}, pins = []) =>
+    Directory.select(entries, grouped, { ...state, ...change }, pins, counts);
+  const ids = (selection) => selection.visible.map((model) => model.slug);
+  assert.deepEqual(ids(select()), ['match']);
+  for (const [change, expected] of [
+    [{ query: '' }, ['match', 'query']],
+    [{ imageInput: false }, ['match', 'image']],
+    [{ mainland: false }, ['match', 'domestic']],
+    [{ onSale: false }, ['match', 'sale']],
+    [{ featuredMode: 'all' }, ['match', 'other-group']],
+    [{ featuredMode: 'high-volume-models' }, ['other-group']],
+    [{ featuredMode: '' }, ['match', 'other-group', 'ordinary']],
+  ])
+    assert.deepEqual(ids(select(change)), expected);
+  const pinned = select({}, ['ordinary', 'match', 'image', 'sale', 'ordinary', 'missing']);
+  assert.deepEqual(ids(pinned), ['match', 'image', 'ordinary']);
+  assert.equal(Directory.countLabel(pinned), '精选 1 个 · 置顶 2 个');
+  assert.equal(pinned.pinned.has('sale'), false);
+  assert.equal(
+    Directory.countLabel(select({ query: 'missing' }, ['ordinary'])),
+    '精选 0 个 · 置顶 1 个'
   );
-  assert.deepEqual(
-    all.visible.map((model) => model.slug),
-    ['pinned', 'featured-a', 'featured-b']
-  );
-  assert.equal(Directory.countLabel(all), '精选 2 个 · 置顶 1 个');
-  for (const [mode, slug] of [
-    ['high-volume-models', 'featured-a'],
-    ['sota-models', 'featured-b'],
-  ]) {
-    const selection = Directory.select(
-      models,
-      grouped,
-      { featuredMode: mode, query: 'missing', imageInput: true },
-      ['ordinary']
-    );
-    assert.deepEqual(
-      selection.visible.map((model) => model.slug),
-      ['ordinary', slug]
-    );
-    assert.equal(Directory.countLabel(selection), '精选 1 个 · 置顶 1 个');
-  }
+  assert.deepEqual(ids(select({ query: 'missing', onSale: false }, ['ordinary', 'sale'])), [
+    'sale',
+    'ordinary',
+  ]);
   assert.equal(Directory.select(models, grouped, { featuredMode: 'disabled' }).featuredMode, false);
   assert.equal(
     Directory.select(models, grouped, { featuredMode: '' }).visible.length,
@@ -186,7 +321,7 @@ test('只看在售默认关闭，开启后隐藏无在售置顶并保留存储�
   assert.equal(restored.pinned.has('pinned'), true);
 });
 
-test('全部和单组精选暂停只看在售，关闭精选恢复原条件及置顶过滤', () => {
+test('全部和单组精选均遵守在售条件，零渠道置顶仅在关闭在售后恢复', () => {
   const counts = new Map([['featured-a', 1]]);
   const pins = ['pinned'];
   const state = { onSale: true };
@@ -194,9 +329,15 @@ test('全部和单组精选暂停只看在售，关闭精选恢复原条件及�
     const featured = Directory.select(models, groups, { ...state, featuredMode }, pins, counts);
     assert.deepEqual(
       featured.visible.map((model) => model.slug),
+      ['featured-a']
+    );
+    assert.equal(Directory.countLabel(featured), '精选 1 个');
+    assert.deepEqual(
+      Directory.select(models, groups, { featuredMode }, pins, counts).visible.map(
+        (model) => model.slug
+      ),
       ['pinned', 'featured-a', 'featured-b']
     );
-    assert.equal(Directory.countLabel(featured), '精选 2 个 · 置顶 1 个');
   }
   const restored = Directory.select(models, groups, { ...state, featuredMode: '' }, pins, counts);
   assert.deepEqual(
@@ -256,13 +397,14 @@ test('模型收录平台数排除下架套餐及平台，保留受限渠道并�
   );
   const html = Catalog.modelCard(models[0], context);
   assert.match(html, /2 个平台收录/);
+  assert.ok(html.includes('href="/pricing/?model=ordinary"'));
   assert.doesNotMatch(html, /data-model-pin|model-featured-badge/);
-  const decorated = Catalog.modelCard(models[0], context, {
-    directory: true,
+  const decorated = Directory.cardHtml(models[0], context, {
     featured: true,
     pinned: true,
   });
   assert.match(decorated, /is-featured is-pinned/);
+  assert.ok(decorated.includes('href="/pricing/?model=ordinary#pricingDetails"'));
   assert.match(decorated, /model-featured-badge/);
   assert.match(decorated, /aria-pressed="true"/);
 });
@@ -367,12 +509,15 @@ test('0平台模型不输出死链，区分纯按量与订阅+按量平台计数
     ...ctx,
     planModels: [{ modelSlug: 'api-only', planSlug: 'api1' }],
   };
-  const apiOnlyCard = Catalog.modelCard(
+  const apiOnlyCard = Directory.cardHtml(
     { slug: 'api-only', name: 'ApiOnly', scores: {} },
     apiOnlyCtx
   );
   assert.doesNotMatch(apiOnlyCard, /\/plans\//);
-  assert.match(apiOnlyCard, /1 个按量 API 平台 · 比较价格与额度/);
+  assert.ok(apiOnlyCard.includes('href="/pricing/?model=api-only#pricingDetails"'));
+  assert.match(apiOnlyCard, /<b>1<\/b> 平台.*<b>1<\/b> 按量方案/);
+  assert.match(apiOnlyCard, /暂无评分/);
+  assert.doesNotMatch(apiOnlyCard, /class="model-scores"/);
 
   const tableRows = Directory.tableRowsHtml(
     {
@@ -386,6 +531,7 @@ test('0平台模型不输出死链，区分纯按量与订阅+按量平台计数
     ctx
   );
   assert.match(tableRows, /暂无在售方案/);
+  assert.ok(tableRows.includes('href="/pricing/?model=mixed#pricingDetails"'));
   assert.match(tableRows, /订阅套餐（1）→/);
 
   const domModels = [
@@ -397,4 +543,32 @@ test('0平台模型不输出死链，区分纯按量与订阅+按量平台计数
     Directory.select(domModels, [], { mainland: true }).visible.map((m) => m.slug),
     ['cn']
   );
+});
+
+test('目录主评分跟随评分排序，Token 消耗复用价格页的相对值，首页不变', () => {
+  const model = { ...models[0], slug: 'gpt-example', name: 'Example' };
+  const context = { planModels: [] };
+  const card = (sort) => Directory.cardHtml(model, context, { sort });
+  assert.match(card(), /class="model-series-icon" src="\/assets\/model-series\/openai.svg"/);
+  assert.match(card('arena'), /class="model-scores"><div class="model-score" data-score="arena"/);
+  assert.match(
+    card('name'),
+    /class="model-scores"><div class="model-score" data-score="artificialAnalysis"/
+  );
+  assert.doesNotMatch(
+    Catalog.modelCard(model, context),
+    /model-token|model-series-icon|data-model-detail/
+  );
+  for (const [value, state, text] of [
+    [0, 'lower', '-100%'],
+    [0.75, 'lower', '-25%'],
+    [1, 'neutral', '0%'],
+    [1.125, 'higher', '+12.50%'],
+    [null, 'neutral', '—'],
+  ]) {
+    model.tokenConsumptionRate = value;
+    const html = card();
+    assert.ok(html.includes(`data-consumption="${state}"`));
+    assert.ok(html.includes(`<span>${text}</span>`), text);
+  }
 });

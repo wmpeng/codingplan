@@ -38,11 +38,11 @@
     }
   },
   "coverage": {
-    "artificialAnalysisScores": 62,
+    "artificialAnalysisScores": 63,
     "deepSWEScores": 28,
-    "liveBenchScores": 41,
+    "liveBenchScores": 42,
     "arenaScores": 63,
-    "multimodalKnown": 186
+    "multimodalKnown": 187
   },
   "models": [
     {
@@ -7781,6 +7781,109 @@
       "tokenConsumptionRate": null,
       "supportsDomestic": true,
       "officialPricing": null
+    },
+    {
+      "slug": "gpt-6-3-astra",
+      "name": "GPT-6.3-Astra",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "speech",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": {
+          "score": 64,
+          "scoreExact": 64.0301395661311,
+          "configuration": "GPT-6.3 Astra (Max)",
+          "modelSlug": "gpt-6-3-astra",
+          "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+        },
+        "deepSWE": null,
+        "liveBench": {
+          "score": 85.0,
+          "scoreExact": 85.03333333333333,
+          "configuration": "GPT-6.3 Astra (max)",
+          "modelName": "gpt-6.3-astra",
+          "sourceUrl": "https://livebench.ai/",
+          "publishedAt": "2026-11-11"
+        },
+        "arena": null
+      },
+      "officialPricing": {
+        "defaultTierId": "standard-short-30m",
+        "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "tiers": [
+          {
+            "id": "standard-short-30m",
+            "name": "缓存30分钟",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 10.0,
+              "cachePerM": 0.4,
+              "outputPerM": 40.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 7.314080000000002
+          },
+          {
+            "id": "standard-short-12h",
+            "name": "缓存12小时",
+            "contextTier": "≤272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 8.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.4,
+              "outputPerM": 40.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 10.697080000000005
+          },
+          {
+            "id": "standard-long-30m",
+            "name": "缓存30分钟",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 16.0,
+              "cacheWritePerM": 20.0,
+              "cachePerM": 0.8,
+              "outputPerM": 60.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 13.948160000000003
+          },
+          {
+            "id": "standard-long-12h",
+            "name": "缓存12小时",
+            "contextTier": ">272K",
+            "serviceTier": "标准",
+            "cacheWriteRatio": 1,
+            "pricing": {
+              "inputPerM": 16.0,
+              "cacheWritePerM": 40.0,
+              "cachePerM": 0.8,
+              "outputPerM": 60.0,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 20.71416000000001
+          }
+        ]
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": false
     },
     {
       "slug": "gpt-6-2-astra",

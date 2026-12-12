@@ -31,6 +31,7 @@
       ['#modelDirectory', 'model_directory'],
       ['.guide-actions', 'platform_guide'],
       ['#featuredPlatforms', 'featured_platforms'],
+      ['.recommended-plans', 'recommended_plans'],
     ])
       if (element.closest(selector)) return name;
     return 'page';
@@ -120,7 +121,7 @@
       return;
     }
     const url = new URL(target.href, root.location.href);
-    const catalog = target.closest('#platformHubApp,#modelDirectory');
+    const catalog = target.closest('#platformHubApp,#modelDirectory,#modelDetail');
     if (catalog && url.origin === root.location.origin) {
       const scope = target.closest('[data-model-slug],[data-platform-id]');
       const path = url.pathname.replace(/\/$/, '');
@@ -183,6 +184,7 @@
     'includeDiscontinued',
     'featuredOnly',
     'featuredMode',
+    'series',
     'imageInput',
     'onSale',
     'query',

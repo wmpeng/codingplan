@@ -189,17 +189,6 @@ body :is(#featuredPricing + .pricing-explorer, #featuredPricingSection + .select
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.models-page .model-card-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-}
-.models-page .model-card-aside {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
 .models-page .model-featured-badge {
   display: inline-flex;
   align-items: center;
@@ -217,10 +206,6 @@ body.models-page .model-card.is-featured {
 }
 body.models-page .model-card.is-pinned {
   border-color: #a5b9d1;
-}
-/* Keep two score columns normally; enlarged text can use the full card width. */
-body.models-page .model-scores {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(50%, 7em)), 1fr));
 }
 .models-page #modelControls {
   position: relative;
@@ -263,6 +248,14 @@ body.models-page .model-scores {
   gap: 12px;
   margin-left: auto;
   max-width: 100%;
+}
+.models-page #modelSeriesPicker .model-series-count {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 .models-page #modelSearch:disabled {
   background: var(--bg-tertiary);

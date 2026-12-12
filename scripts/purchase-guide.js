@@ -278,14 +278,7 @@
             .filter((offer) => unconfirmedFacts({ ...offer, ...offerCosts(offer, s) }, s).length)
             .map((offer) => offer.plan.slug)
         );
-        // Preserve actual access constraints and selected platform scope. Relax only
-        // budget, quantity and model range; each changed condition remains explicit.
-        const changes = [
-          { key: 'budgetCny', value: null, label: '月价格', dimension: 'cost' },
-          { key: 'monthlyTokenRange', value: null, label: '月用量', dimension: 'volume' },
-          { key: 'modelSlugs', value: null, label: '模型范围', dimension: 'quality' },
-          { key: 'modelMatch', value: 'any', label: '同时支持全部所选模型', dimension: 'quality' },
-        ].filter((change) => JSON.stringify(s[change.key]) !== JSON.stringify(change.value));
+        const changes = F.relaxationOptions(s);
         const choices = new Map();
         for (let mask = 1; mask < 1 << changes.length; mask++) {
           const relaxed = changes.filter((_, index) => mask & (1 << index));
