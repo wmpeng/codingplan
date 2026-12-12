@@ -23,6 +23,8 @@
         .join('');
       seriesPicker.removeAttribute('inert');
       const search = document.getElementById('modelSearch'),
+        aa = document.getElementById('modelAA'),
+        consumption = document.getElementById('modelConsumption'),
         sort = document.getElementById('modelSort');
       const imageInput = document.getElementById('modelImageInput'),
         mainlandInput = document.getElementById('modelMainland'),
@@ -38,10 +40,17 @@
             button.dataset.modelFeatured
           );
       });
-      const picker = root.CodingPlanSingleSelect.mount(sort, '排序');
       const Url = root.CodingPlanFilterUrl;
+      const choice = (key, select) =>
+        Url.choice(
+          key,
+          Array.from(select.options, (o) => o.value),
+          ''
+        );
       const urlSchema = {
         query: Url.text('q'),
+        aa: choice('aa', aa),
+        consumption: choice('consumption', consumption),
         sort: Url.choice('sort', Directory.sortKeys, 'default'),
         direction: Url.choice('dir', ['asc', 'desc'], ''),
         imageInput: Url.flag('image'),
@@ -66,6 +75,8 @@
       let view = saved.view || 'cards';
       let series = saved.series || [];
       search.value = saved.query || '';
+      aa.value = saved.aa || '';
+      consumption.value = saved.consumption || '';
       sort.value = saved.sort || 'default';
       imageInput.checked = saved.imageInput === true;
       mainlandInput.checked = saved.mainland === true;
@@ -79,8 +90,27 @@
       const platformCounts = new Map(
         context.models.map((model) => [model.slug, Catalog.modelPlatformCount(model, context)])
       );
-      picker.sync();
+      const metricFilters = [aa, consumption].map((select) => {
+        const label = select.getAttribute('aria-label');
+        const picker = root.CodingPlanSingleSelect.mount(select, label);
+        const element = document.getElementById(select.id + 'Picker');
+        element.querySelector('summary [data-select-value]').classList.add('filter-picker-value');
+        return {
+          element,
+          picker: true,
+          paused: true,
+          label,
+          read: () => [!!select.value, select.selectedOptions[0].textContent],
+          reset() {
+            select.value = '';
+            picker.close();
+            picker.sync();
+          },
+        };
+      });
+      const picker = root.CodingPlanSingleSelect.mount(sort, '排序');
       let pins = Directory.readPins(root.localStorage, context.models);
+      const compare = root.ModelCompare.mount(document.getElementById('compareModels'), context);
       const controls = document.getElementById('modelControls');
       const positionSeries = () => {
         if (seriesPicker.open) root.CodingPlanFilterPopovers.positionSelectionPanels(controls);
@@ -103,38 +133,32 @@
         }
         seriesValue.textContent = seriesSummary;
         seriesPicker.querySelector('summary').setAttribute('aria-label', `系列：${seriesSummary}`);
-        Url.replace(
-          urlSchema,
-          {
-            query: search.value,
-            sort: sort.value,
-            direction: sort.value === 'default' ? '' : direction,
-            imageInput: imageInput.checked,
-            mainland: mainlandInput.checked,
-            onSale: onSaleInput.checked,
-            featuredMode,
-            view,
-            series,
-          },
-          { remove: ['multimodal'] }
-        );
+        const state = {
+          query: search.value,
+          aa: aa.value,
+          consumption: consumption.value,
+          sort: sort.value,
+          direction: sort.value === 'default' ? '' : direction,
+          imageInput: imageInput.checked,
+          mainland: mainlandInput.checked,
+          onSale: onSaleInput.checked,
+          featuredMode,
+          view,
+          series,
+        };
+        Url.replace(urlSchema, state, { remove: ['multimodal'] });
         const selection = Directory.select(
           context.models,
           preset.groups,
-          {
-            query: search.value,
-            featuredMode,
-            sort: sort.value,
-            direction,
-            imageInput: imageInput.checked,
-            mainland: mainlandInput.checked,
-            onSale: onSaleInput.checked,
-            series,
-          },
+          state,
           pins,
           platformCounts,
           seriesCatalog.bySlug
         );
+        for (const input of seriesOptions.querySelectorAll('[data-model-series-option]')) {
+          input.parentElement.querySelector('.model-series-count').textContent =
+            selection.seriesCounts.get(input.value) || 0;
+        }
         fields.disabled = false;
         search.disabled = false;
         reset.disabled = false;
@@ -153,6 +177,8 @@
         host.dataset.view = view;
         const scoreSort = root.BenchmarkScores.keys.includes(sort.value) ? sort.value : '';
         host.classList.toggle('is-score-sorted', !!scoreSort);
+        host.classList.toggle('is-token-sorted', sort.value === 'tokenConsumptionRate');
+        compare.setPins(pins);
         const nextKey = JSON.stringify([
           view,
           scoreSort,
@@ -229,13 +255,7 @@
         root.StaticContent?.ready();
         host.dataset.mounted = '1';
         root.CodingPlanAnalytics?.results(
-          {
-            featuredMode,
-            imageInput: imageInput.checked,
-            mainlandRequired: mainlandInput.checked,
-            onSale: onSaleInput.checked,
-            series,
-          },
+          { ...state, mainlandRequired: state.mainland },
           selection.matchedCount,
           {
             resultType: 'models',
@@ -299,6 +319,7 @@
         mainlandInput.checked = false;
         onSaleInput.checked = false;
         series = [];
+        metricFilters.forEach((filter) => filter.reset());
         closeSeries();
         direction = 'asc';
         picker.sync();
@@ -367,6 +388,7 @@
               paused: true,
               read: () => [mainlandInput.checked, mainlandInput.checked ? '开启' : '关闭'],
             },
+            ...metricFilters,
             {
               element: document.querySelector('.model-featured-controls'),
               label: '精选模型',

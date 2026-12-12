@@ -40,12 +40,7 @@
     return state[key] === null ? null : Array.isArray(state[key]) ? state[key] : [];
   }
 
-  function pickerSummary(
-    key,
-    state,
-    context,
-    { platformPlans = false, singleModelName = false } = {}
-  ) {
+  function pickerSummary(key, state, context, { platformPlans = false } = {}) {
     const selected = valuesFor(state, key);
     if (platformPlans && key === 'platformSlugs') {
       const platforms = new Set(
@@ -77,7 +72,7 @@
         if (slugs.length === selected.length && slugs.every((slug) => selected.includes(slug)))
           return label;
       }
-      if (singleModelName && selected.length === 1) {
+      if (selected.length === 1) {
         const item = context.models.find((item) => item.slug === selected[0]);
         if (item) return optionLabel(item, key);
       }
@@ -160,12 +155,11 @@
     groups,
     context,
     platformPlans = false,
-    singleModelName = false,
   }) {
     const model = key === 'modelSlugs';
     const rawSelected = valuesFor(state, key);
     const selected = rawSelected === null ? items.map((item) => item.slug) : rawSelected || [];
-    const countText = pickerSummary(key, state, context, { platformPlans, singleModelName });
+    const countText = pickerSummary(key, state, context, { platformPlans });
     const options = platformPlans
       ? root.CodingPlanPlatformPlanPicker.optionsHtml(context)
       : items
@@ -215,7 +209,7 @@
       ${featuredCatalog ? `<div class="platform-filter-row"><fieldset class="platform-filter-fields" data-featured-filter-fields ${platformHub ? 'data-platform-filter-fields' : plansPage ? 'data-plan-filter-fields' : 'data-pricing-filter-fields'}><legend class="sr-only">${platformHub ? '平台' : plansPage ? '套餐' : '价格与额度'}筛选条件</legend>` : ''}
       <div class="filter-state-grid">
       ${platformHub ? '' : buildPicker({ ...pickers.platform, label: pricing ? '平台和套餐' : pickers.platform.label, items: platforms, state, context, platformPlans: pricing })}
-      ${buildPicker({ ...pickers.model, items: models, state, groups: context.modelGroups, context, singleModelName: plansPage || pricing })}
+      ${buildPicker({ ...pickers.model, items: models, state, groups: context.modelGroups, context })}
       ${buildRangePicker('budget', state, plansPage)}${buildRangePicker('token', state, plansPage)}
       ${buildStatusPicker(purchaseTool, planStatusOnly)}
       ${full ? '' : `<div class="usage-entry-control"><span>使用方式</span><select id="homeUsageEntry" data-custom-select data-filter-field="usageEntry" aria-label="使用方式">${root.PurchaseGuide.entryOptions.map((option) => `<option value="${option.value}">${escapeHtml(option.label)}</option>`).join('')}</select></div>`}
@@ -295,7 +289,46 @@
     segments('.usage-scale-control', '坐标轴', true);
     return controls;
   }
+  function mountRelaxations(host, noun, unit) {
+    const box = document.createElement('div');
+    box.className = 'plan-relax';
+    box.hidden = true;
+    host.prepend(box);
+    let choices;
+    box.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-relax]');
+      if (!button) return;
+      const { patch } = choices[button.dataset.relax];
+      document.getElementById('toolFilters').filterController.setState(patch, 'manual');
+    });
+    return (items) => {
+      choices = items;
+      box.hidden = !items.length;
+      box.innerHTML = box.hidden ? '' : '暂无符合全部条件的' + noun +
+        items.map(({ label, count }, index) =>
+          `<button type="button" class="tool-button" data-relax="${index}">${escapeHtml(label)} · ${count} ${unit}</button>`
+        ).join('');
+    };
+  }
+
+  function updateCounts(host, counts, unit) {
+    for (const [key, totals] of Object.entries(counts)) {
+      const selector = key === 'planSlugs' ? '[data-plan-option]' :
+        `[data-picker="${key}"] [data-filter-option]`;
+      for (const label of host.querySelectorAll(selector)) {
+        const input = label.querySelector('input');
+        const total = String(totals.get(input.value) || 0);
+        if (label.dataset.planTotal === total) continue;
+        label.dataset.planTotal = total;
+        const name = label.dataset.searchText || label.querySelector('.platform-plan-copy span').textContent;
+        input.setAttribute('aria-label', `${name}，${total} ${unit}`);
+      }
+    }
+  }
+
   root.CodingPlanFilterControls = {
+    mountRelaxations,
+    updateCounts,
     render,
     pickerSummary,
     directoryControls,

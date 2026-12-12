@@ -336,7 +336,7 @@ describe('buildDetailBodyHtml', () => {
     assert.ok(html.includes('¥4.8'));
     assert.ok(html.includes('官方价格的 8 折'));
     assert.ok(html.includes('在价格与额度中查看'));
-    assert.ok(html.includes('href="/pricing/?platform=gongji"'));
+    assert.ok(html.includes('href="/pricing/?platform=gongji&amp;billing=payg"'));
     assert.ok(!html.includes('view=usage'));
     assert.ok(!html.includes('data-section="plans"'));
     const dimsAt = html.indexOf('data-section="dimensions"');

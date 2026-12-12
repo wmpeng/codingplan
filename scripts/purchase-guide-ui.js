@@ -346,10 +346,10 @@
   host.addEventListener('input', (event) => {
     const el = event.target;
     if (el.hasAttribute('data-model-search')) {
-      const q = el.value.trim().toLowerCase();
+      const q = UI.searchKey(el.value);
       host
         .querySelectorAll('[data-model-name]')
-        .forEach((row) => (row.hidden = !row.dataset.modelName.includes(q)));
+        .forEach((row) => (row.hidden = !UI.searchKey(row.dataset.modelName).includes(q)));
       return;
     }
     if (!el.dataset.number) return;

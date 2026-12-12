@@ -37,7 +37,20 @@
         const pinned = root.PlatformCatalog.readPinnedIdsFromStorage(root.localStorage);
         let pinnedIds = root.PlatformCatalog.sanitizePinnedIds(pinned, platforms);
 
+        const filterOptions = {
+          context,
+          usdToCnyRate: appConfig.usdToCnyRate,
+          entityData: root.EntityData,
+        };
+        const showSuggestions = root.CodingPlanToolPage.mountModelSearch(search, '平台', (query) => {
+          const counts = root.PlatformHub.modelCounts(state, filterOptions);
+          return {
+            replacing: state.modelSlugs?.length,
+            matches: root.CodingPlanFilters.modelSuggestions(context.models, query, (slug) => counts.get(slug)),
+          };
+        });
         function render(source) {
+          filterOptions.priceBasis = root.EntityData.displayPriceBasis();
           Url.replace(searchSchema, { query: search.value });
           const featuredSlugs = context.featuredPlatformSlugs || [];
           const selection = root.PlatformHub.select(platforms, state, {
@@ -45,21 +58,19 @@
             featuredSlugs,
             pinnedIds,
             query: search.value,
-            filterOptions: {
-              context,
-              usdToCnyRate: appConfig.usdToCnyRate,
-              entityData: root.EntityData,
-              priceBasis: root.EntityData.displayPriceBasis(),
-            },
+            filterOptions,
           });
           const cardHtml = (platform) => {
             const apiGroups = root.EntityData.buildApiPricingGroups(context, platform.slug);
+            const { models, highlightCount } = root.CodingPlanUI.orderedModels(
+              root.EntityData.platformModels(context, platform.slug),
+              context,
+              featuredOnly ? [] : state.modelSlugs
+            );
             return root.PlatformCatalog.buildPlatformCardHtml(platform, plans, {
               hasApiPlan: apiGroups.length > 0,
-              supportedModels: root.PlatformHub.prioritizeFeaturedModels(
-                root.EntityData.platformModels(context, platform.slug),
-                context.modelGroups
-              ),
+              supportedModels: models,
+              highlightCount,
               featured: featuredSlugs.includes(platform.slug),
               modelMaxRows: 2,
               pinnedIds,
@@ -70,6 +81,12 @@
           root.StaticContent?.ready(host);
           modelRows.refresh();
           search.disabled = featuredOnly;
+          showSuggestions();
+          if (!featuredOnly) root.CodingPlanFilterControls.updateCounts(
+            document.getElementById('toolFilters'),
+            { modelSlugs: root.PlatformHub.modelCounts(state, filterOptions, search.value) },
+            '个平台'
+          );
           search.closest('.tool-result-bar').classList.toggle('is-search-paused', featuredOnly);
           host.setAttribute('aria-busy', 'false');
           empty.hidden = selection.visible.length > 0;
@@ -116,11 +133,6 @@
             getPlans: () => plans,
             getEntityContext: () => context,
             getConfig: () => appConfig,
-            onJumpPlansTable: (platformName) => {
-              window.location.href = root.CodingPlanUI.route('plans', {
-                platform: platforms.find((item) => item.name === platformName)?.slug,
-              });
-            },
             isPlatformPinned: (id) => pinnedIds.includes(id),
             onTogglePlatformPin: togglePin,
           });

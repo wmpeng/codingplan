@@ -6947,6 +6947,216 @@
         }
       ],
       "relatedChanges": []
+    },
+    {
+      "slug": "qoder-cn-m4-free-end-20261213",
+      "title": "Qoder 国内版 MiniMax M4 每日限免结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-13",
+        "description": "00:00（UTC+8）"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "Qoder 国内版 MiniMax M4 每日限免结束",
+          "before": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。",
+          "after": "限免结束后的实际费率未明确。"
+        }
+      ],
+      "summary": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。限免结束后的实际费率未明确。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro",
+          "planModelSlug": "qoder-cn-pro--minimax-m4",
+          "label": "Qoder 国内版 · Pro · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro-plus",
+          "planModelSlug": "qoder-cn-pro-plus--minimax-m4",
+          "label": "Qoder 国内版 · Pro+ · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-ultra",
+          "planModelSlug": "qoder-cn-ultra--minimax-m4",
+          "label": "Qoder 国内版 · Ultra · MiniMax-M4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.cn/events/minimax-m4-discount"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-cn-k28-retirement-20261215",
+      "title": "Qoder 国内版 常规账号下线 Kimi K2.8 Preview",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-15",
+        "description": "00:00，公告未注明时区。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Qoder 国内版 常规账号下线 Kimi K2.8 Preview",
+          "before": "常规账号可在下线前切换到其他模型。",
+          "after": "2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。"
+        }
+      ],
+      "summary": "常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro",
+          "planModelSlug": "qoder-cn-pro--kimi-k2-8-preview",
+          "label": "Qoder 国内版 · Pro · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro-plus",
+          "planModelSlug": "qoder-cn-pro-plus--kimi-k2-8-preview",
+          "label": "Qoder 国内版 · Pro+ · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-ultra",
+          "planModelSlug": "qoder-cn-ultra--kimi-k2-8-preview",
+          "label": "Qoder 国内版 · Ultra · Kimi-K2.8-Preview"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.cn/product-overview/kimi-k2-8-preview-retirement"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-m4-free-end-20261213",
+      "title": "Qoder 国际版 MiniMax M4 每日限免结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-13",
+        "description": "00:00（UTC+8）"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "Qoder 国际版 MiniMax M4 每日限免结束",
+          "before": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。",
+          "after": "限免结束后的实际费率未明确。"
+        }
+      ],
+      "summary": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。限免结束后的实际费率未明确。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-lite",
+          "planModelSlug": "qoder-intl-lite--minimax-m4",
+          "label": "Qoder 国际版 · Lite · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "planModelSlug": "qoder-intl-pro--minimax-m4",
+          "label": "Qoder 国际版 · Pro · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "planModelSlug": "qoder-intl-pro-plus--minimax-m4",
+          "label": "Qoder 国际版 · Pro+ · MiniMax-M4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-ultra",
+          "planModelSlug": "qoder-intl-ultra--minimax-m4",
+          "label": "Qoder 国际版 · Ultra · MiniMax-M4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/events/minimax-m4-discount"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "qoder-intl-k28-retirement-20261215",
+      "title": "Qoder 国际版 常规账号下线 Kimi K2.8 Preview",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-15",
+        "description": "00:00，公告未注明时区。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Qoder 国际版 常规账号下线 Kimi K2.8 Preview",
+          "before": "常规账号可在下线前切换到其他模型。",
+          "after": "2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。"
+        }
+      ],
+      "summary": "常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-lite",
+          "planModelSlug": "qoder-intl-lite--kimi-k2-8-preview",
+          "label": "Qoder 国际版 · Lite · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "planModelSlug": "qoder-intl-pro--kimi-k2-8-preview",
+          "label": "Qoder 国际版 · Pro · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "planModelSlug": "qoder-intl-pro-plus--kimi-k2-8-preview",
+          "label": "Qoder 国际版 · Pro+ · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-ultra",
+          "planModelSlug": "qoder-intl-ultra--kimi-k2-8-preview",
+          "label": "Qoder 国际版 · Ultra · Kimi-K2.8-Preview"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/release-notes/kimi-k2-8-preview-retirement"
+        }
+      ],
+      "relatedChanges": []
     }
   ]
 }

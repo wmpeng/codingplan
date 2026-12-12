@@ -124,6 +124,14 @@ test('系列多选取并集，与精选及全部条件取交集，缓存索引�
     Directory.select(entries, preset, { ...state, ...changes }, pins, counts, index);
   const ids = (selection) => selection.visible.map((entry) => entry.slug);
   assert.deepEqual(ids(select()), ['alpha-match']);
+  assert.deepEqual(
+    [...select().seriesCounts],
+    [
+      ['alpha', 1],
+      ['beta', 1],
+    ]
+  );
+  assert.equal(select({ query: '' }).seriesCounts.get('alpha'), 2);
   for (const [changes, expected] of [
     [{ series: ['alpha', 'beta', 'alpha'] }, ['alpha-match', 'beta-match']],
     [{ series: ['beta'] }, ['beta-match']],
@@ -152,12 +160,12 @@ test('系列多选取并集，与精选及全部条件取交集，缓存索引�
     'alpha-match',
   ]);
 });
-test('所有排序始终置顶、精选、普通优先，默认精选按配置顺序，分数未知排后', () => {
+test('默认精选按配置顺序，主动排序仅保留置顶优先，未知分数排后', () => {
   const ids = (sort) =>
     Directory.select(models, groups, { sort }, ['pinned']).visible.map((model) => model.slug);
   assert.deepEqual(ids('default'), ['pinned', 'featured-a', 'featured-b', 'ordinary', 'unknown']);
   for (const sort of ['name', 'artificialAnalysis', 'deepSWE'])
-    assert.deepEqual(ids(sort), ['pinned', 'featured-a', 'featured-b', 'ordinary', 'unknown']);
+    assert.deepEqual(ids(sort), ['pinned', 'ordinary', 'featured-a', 'featured-b', 'unknown']);
   assert.deepEqual(
     models.map((model) => model.slug),
     ['ordinary', 'featured-b', 'pinned', 'featured-a', 'unknown']
@@ -409,16 +417,82 @@ test('模型收录平台数排除下架套餐及平台，保留受限渠道并�
   assert.match(decorated, /aria-pressed="true"/);
 });
 
-test('模型表头三态排序沿用名称升序、评分和平台数降序的首次方向', () => {
+test('AA 与 Token 消耗组合筛选按原始值处理持平、零和缺失，双向排序均把缺失项排后', () => {
+  const items = [
+    { slug: 'none' },
+    { slug: 'equal', tokenConsumptionRate: 1 },
+    {
+      slug: 'low',
+      tokenConsumptionRate: 0.8,
+      scores: { artificialAnalysis: { score: 50, scoreExact: 49.99 } },
+    },
+    { slug: 'high', tokenConsumptionRate: 1.2, scores: { artificialAnalysis: { score: 0 } } },
+    { slug: 'zero', tokenConsumptionRate: 0, scores: { artificialAnalysis: { score: 50 } } },
+  ];
+  const ids = (state, pins) =>
+    Directory.select(items, [], { sort: 'tokenConsumptionRate', ...state }, pins).visible.map(
+      (m) => m.slug
+    );
+  assert.deepEqual(ids({}), ['zero', 'low', 'equal', 'high', 'none']);
+  assert.deepEqual(ids({ direction: 'desc' }), ['high', 'equal', 'low', 'zero', 'none']);
+  assert.deepEqual(ids({ consumption: 'known' }), ['zero', 'low', 'equal', 'high']);
+  assert.deepEqual(ids({ consumption: 'below', aa: '50' }), ['zero']);
+  assert.deepEqual(ids({ consumption: 'above', aa: 'rated' }), ['high']);
+  assert.deepEqual(ids({ consumption: 'below' }, ['none']), ['none', 'zero', 'low']);
+});
+
+test('全部支持按平台判断，共同订阅按同一套餐去重，排除按量、下架及单模型', () => {
+  const plans = [
+    { slug: 'a', platformSlug: 'split' },
+    { slug: 'b', platformSlug: 'split' },
+    { slug: 'both', platformSlug: 'shared', planStatus: 'restricted' },
+    { slug: 'old', platformSlug: 'shared', planStatus: 'delisted' },
+    { slug: 'api', platformSlug: 'api', billingMode: 'payg' },
+    { slug: 'removed', platformSlug: 'gone' },
+  ];
+  const context = {
+    featuredPlatformSlugs: ['split'],
+    platformBySlug: new Map(
+      ['split', 'shared', 'api', 'gone'].map((slug) => [
+        slug,
+        { slug, platformStatus: slug === 'gone' ? 'delisted' : 'open' },
+      ])
+    ),
+    planBySlug: new Map(plans.map((plan) => [plan.slug, plan])),
+    planModels: ['a', 'b'].flatMap((modelSlug) =>
+      [modelSlug, 'both', 'both', 'api', 'old', 'removed'].map((planSlug) => ({
+        modelSlug,
+        planSlug,
+      }))
+    ),
+  };
+  const pair = [{ slug: 'a' }, { slug: 'b' }];
+  const result = Directory.compareChannels(pair, context);
+  assert.equal(result.commonCount, 1);
+  assert.deepEqual(
+    result.rows.map((row) => [row.platform.slug, row.supported, row.common.length]),
+    [
+      ['shared', 2, 1],
+      ['split', 2, 0],
+      ['api', 2, 0],
+    ]
+  );
+  assert.equal(result.columns[0].apiCount, 1);
+  assert.equal(result.columns[0].subscriptions.length, 2);
+  assert.equal(Directory.compareChannels(pair.slice(0, 1), context).commonCount, 0);
+});
+
+test('模型表头三态排序沿用名称和 Token 消耗升序、评分和平台数降序的首次方向', () => {
   for (const key of [
     'name',
     'artificialAnalysis',
     'deepSWE',
     'liveBench',
     'arena',
+    'tokenConsumptionRate',
     'platformCount',
   ]) {
-    const first = key === 'name' ? 'asc' : 'desc',
+    const first = ['name', 'tokenConsumptionRate'].includes(key) ? 'asc' : 'desc',
       second = first === 'asc' ? 'desc' : 'asc';
     let state = Directory.cycleSort({ key: 'default', direction: 'asc' }, key);
     assert.deepEqual(state, { key, direction: first });
@@ -428,7 +502,7 @@ test('模型表头三态排序沿用名称升序、评分和平台数降序的�
   }
 });
 
-test('模型双向排序保留置顶和精选层级、未知评分排后，收录数沿用去重计数', () => {
+test('模型双向排序仅保留置顶层级、未知评分排后，收录数沿用去重计数', () => {
   const ids = (sort, direction, counts) =>
     Directory.select(models, groups, { sort, direction }, ['pinned'], counts).visible.map(
       (m) => m.slug
@@ -442,16 +516,16 @@ test('模型双向排序保留置顶和精选层级、未知评分排后，收�
   ]);
   assert.deepEqual(ids('artificialAnalysis', 'desc'), [
     'pinned',
+    'ordinary',
     'featured-a',
     'featured-b',
-    'ordinary',
     'unknown',
   ]);
   assert.deepEqual(ids('name', 'desc'), [
     'pinned',
+    'unknown',
     'featured-b',
     'featured-a',
-    'unknown',
     'ordinary',
   ]);
   const counts = new Map([
@@ -463,16 +537,16 @@ test('模型双向排序保留置顶和精选层级、未知评分排后，收�
   ]);
   assert.deepEqual(ids('platformCount', 'asc', counts), [
     'pinned',
-    'featured-b',
-    'featured-a',
     'unknown',
+    'featured-b',
     'ordinary',
+    'featured-a',
   ]);
   assert.deepEqual(ids('platformCount', 'desc', counts), [
     'pinned',
     'featured-a',
-    'featured-b',
     'ordinary',
+    'featured-b',
     'unknown',
   ]);
 });
@@ -571,4 +645,11 @@ test('目录主评分跟随评分排序，Token 消耗复用价格页的相对�
     assert.ok(html.includes(`data-consumption="${state}"`));
     assert.ok(html.includes(`<span>${text}</span>`), text);
   }
+});
+
+test('型号搜索兼容分隔符，名称和标识之间不拼接', () => {
+  const one = [{ name: 'Test-5.4', slug: 'test-5-4' }];
+  for (const query of ['Test 5.4', 'test5.4', 'test_5_4'])
+    assert.equal(Directory.select(one, [], { query }).matchedCount, 1);
+  assert.equal(Directory.select(one, [], { query: '4test' }).matchedCount, 0);
 });

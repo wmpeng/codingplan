@@ -188,7 +188,7 @@
       "name": "Codex",
       "rating": 5,
       "summary": "Codex Plus 和 Pro 均支持 GPT-6.3 Astra，订阅内用量为 GPT-6.2 Astra 的 3 倍。",
-      "detail": "GPT-6.3 Astra 支持标准档和 Fast，Fast 消耗 2 倍额度，不支持 Ultrafast。Token 参考量按社区样本估算，实际用量随任务变化。",
+      "detail": "GPT-6.3 Astra 支持标准档和 Fast，Fast 消耗 2 倍额度，不支持 Ultrafast。Token 数为估算值，实际用量随任务变化。",
       "dimensions": {
         "value": {
           "score": 5,
@@ -196,7 +196,7 @@
         },
         "models": {
           "score": 5,
-          "reason": "GPT-6.3 Astra 支持标准档和 Fast，Fast 消耗 2 倍额度，不支持 Ultrafast。Token 参考量按社区样本估算，实际用量随任务变化。"
+          "reason": "GPT-6.3 Astra 支持标准档和 Fast，Fast 消耗 2 倍额度，不支持 Ultrafast。Token 数为估算值，实际用量随任务变化。"
         },
         "stability": {
           "score": 5,
@@ -205,7 +205,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": false,
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-13",
       "action": "https://api.dreamfree.space/c/s/cpyqchatgpt",
       "supportsDomestic": false
     },
@@ -283,7 +283,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-12",
       "action": "https://api.dreamfree.space/c/s/cpcommandcode",
       "supportsDomestic": true
     },
@@ -599,7 +599,7 @@
         }
       },
       "supportsHarnessApi": false,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-12",
       "action": "https://api.dreamfree.space/c/s/cpyqqodercn",
       "supportsDomestic": true
     },
@@ -625,7 +625,7 @@
         }
       },
       "supportsHarnessApi": false,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-12",
       "action": "https://api.dreamfree.space/c/s/cpyqqoderintl",
       "supportsDomestic": true
     },
@@ -651,7 +651,7 @@
         }
       },
       "supportsHarnessApi": false,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-12",
       "action": "https://api.dreamfree.space/c/s/cpyqworkbuddy",
       "supportsDomestic": true
     },
@@ -729,7 +729,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": null,
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-12-12",
       "action": "https://api.dreamfree.space/c/s/cpyqcursor",
       "supportsDomestic": false
     },
@@ -781,7 +781,7 @@
       "platformStatus": "open",
       "supportsHarnessApi": false,
       "detail": "参考额度按模型Token价格与当前基础/Flex积分计算，部分老年付仍有过渡口径。",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-12-12",
       "action": "https://api.dreamfree.space/c/s/cpyqghcopilot",
       "supportsDomestic": false
     },

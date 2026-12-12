@@ -305,6 +305,7 @@
     const modelsHtml = CatalogUI.modelTags(models, {
       maxRows: options.modelMaxRows ?? 2,
       className: 'platform-models',
+      highlightCount: options.highlightCount,
       ariaLabel: '模型',
       toggleAttribute: 'data-platform-toggle-models',
     });

@@ -10,12 +10,12 @@
       "kind": "multi",
       "enabled": true,
       "modelSlugs": [
+        "claude-fable-5-2",
         "claude-opus-5-5",
-        "gemini-4-carbon",
-        "gemini-4-neon",
-        "gpt-6-1-sol",
         "gpt-6-3-astra",
         "gpt-6-2-sol",
+        "gemini-4-carbon",
+        "gemini-4-neon",
         "kimi-k3-1-pro",
         "minimax-m4",
         "glm-5-4"

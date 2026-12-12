@@ -250,6 +250,7 @@
     const explicitSelection =
       validPlatform ||
       validModel ||
+      saved.modelSlugs?.length ||
       (pricing && saved.planSlugs?.length > 0) ||
       (pricing &&
         (context.planBySlug.has(params.get('plan')) ||
@@ -284,6 +285,10 @@
       else applyInitialPreset();
       if (validPlatform && !platformHub) state.platformSlugs = [platform];
       if (validModel) state.modelSlugs = [model];
+      else if (saved.modelSlugs?.length) {
+        state.modelSlugs = saved.modelSlugs;
+        if (saved.modelMatch === 'all') state.modelMatch = 'all';
+      }
       if (pricing && saved.planSlugs?.length) {
         state.planSlugs = saved.planSlugs;
         state.platformSlugs = validPlatform ? [platform] : [];
@@ -295,9 +300,17 @@
     Popovers.bindSelectionHelp(host);
     const controller = {
       getState: () => Filters.cloneState(state),
+      hasInitialSelection: !saved.snapshot && Boolean(explicitSelection),
       context,
       config,
       isFeaturedOnly: () => featuredOnly,
+      getModelFocus() {
+        const picked = state.modelSlugs;
+        if (featuredOnly || !picked?.length || picked.length === models.length) return {};
+        // Default curated lists are not an explicit model request.
+        if ((pricing || !full) && selectionPreset() === 'featured') return {};
+        return { modelSlugs: picked, modelMatch: state.modelMatch };
+      },
       selectModelPreset,
       getModelPreset: selectionPreset,
       selectImageInputModels,
@@ -365,7 +378,7 @@
           key,
           state,
           context,
-          { platformPlans: pricing && key === 'platformSlugs', singleModelName: plansPage || pricing }
+          { platformPlans: pricing && key === 'platformSlugs' }
         );
         picker.querySelectorAll('[data-filter-option] input').forEach((el) => {
           el.checked = selected === null || selected.includes(el.value);
@@ -566,10 +579,12 @@
         return;
       }
       if (el.matches('[data-picker-search]')) {
-        const q = el.value.trim().toLowerCase();
+        const q = root.CodingPlanUI.searchKey(el.value);
         el.closest('.filter-picker-menu')
           .querySelectorAll('[data-filter-option]')
-          .forEach((x) => (x.hidden = !x.dataset.searchText.toLowerCase().includes(q)));
+          .forEach(
+            (x) => (x.hidden = !root.CodingPlanUI.searchKey(x.dataset.searchText).includes(q))
+          );
         const menu = el.closest('.filter-picker-menu');
         menu.querySelector('.filter-search-empty').hidden = [
           ...menu.querySelectorAll('[data-filter-option]'),

@@ -15,17 +15,41 @@
   }
   const { sanitizePins, readPins, writePins } = UI.pinStore(pinKey);
   function search(points, query) {
-    const text = String(query || '')
-      .trim()
-      .toLocaleLowerCase('zh-CN');
+    const text = UI.searchKey(query);
     return text
       ? points.filter((point) =>
-          `${point.platformName} ${point.planName} ${point.modelName} ${point.relationLabel}`
-            .toLocaleLowerCase('zh-CN')
-            .includes(text)
+          UI.searchKey(
+            `${point.platformName} ${point.planName} ${point.modelName} ${point.relationLabel}`
+          ).includes(text)
         )
       : points;
   }
+  function previews(points, state, query, options, empty) {
+    const filters = globalThis.CodingPlanFilters || require('./filter-state.js');
+    const matching = (next) => Comparison.preferredServiceRows(
+      search(filters.filterPoints(points, next, options), query), options.retainSlugs
+    );
+    const allPlatforms = { platformSlugs: [], planSlugs: [] };
+    const byPlatform = matching({ ...state, ...allPlatforms });
+    const byModel = matching({ ...state, modelSlugs: [] });
+    const counts = {
+      platformSlugs: filters.countBy(byPlatform, 'platformSlug'),
+      planSlugs: filters.countBy(byPlatform, 'planSlug'),
+      modelSlugs: filters.countBy(byModel, 'modelSlug'),
+    };
+    const alternatives = empty ? filters.singleRelaxations(state, matching) : [];
+    if (empty && query.trim() && (state.platformSlugs?.length || state.planSlugs?.length)) {
+      if (byPlatform.length) {
+        alternatives.push({ patch: allPlatforms, label: '不限平台和套餐', count: byPlatform.length });
+      } else if (state.modelSlugs?.length) {
+        const patch = { ...allPlatforms, modelSlugs: [] };
+        const count = matching({ ...state, ...patch }).length;
+        if (count > byModel.length) alternatives.push({ patch, label: '不限平台、套餐和模型', count });
+      }
+    }
+    return { counts, alternatives };
+  }
+
   function tableRows(matched, all, pins, sortRows, sort, sortOptions) {
     const pinned = new Set(sanitizePins(pins, all));
     const selected = Comparison.preferredServiceRows(matched, sortOptions?.retainSlugs);
@@ -49,5 +73,5 @@
     const page = Math.max(0, Math.min(pages - 1, targetPage));
     return { page, pages, rows: [...fixed, ...normal.slice(page * size, (page + 1) * size)] };
   }
-  return { pinKey, cycleSort, sanitizePins, readPins, writePins, search, tableRows, paginate };
+  return { pinKey, previews, cycleSort, sanitizePins, readPins, writePins, search, tableRows, paginate };
 });

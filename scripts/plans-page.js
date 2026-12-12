@@ -12,98 +12,25 @@
         const allPlans = root.EntityData.buildPlanCatalog(context).filter(
           (plan) => plan.billingMode === 'subscription'
         );
-        // Both shortcuts compare the full active range, independently of filters and pins.
-        const plansByPlatform = new Map();
-        for (const plan of allPlans) {
-          if (plan.planStatus === 'delisted') continue;
-          if (!plansByPlatform.has(plan.platformSlug)) plansByPlatform.set(plan.platformSlug, []);
-          plansByPlatform.get(plan.platformSlug).push(plan.slug);
-        }
         const compare = host.querySelector('[data-plan-compare]');
-        const compareIcon = compare.querySelector('svg').outerHTML;
-        function platformCompareLink(slug, primary = false) {
-          const ids = plansByPlatform.get(slug);
-          if (!ids || ids.length < 2) return '';
-          const href = UI.route('plans/compare', { plans: ids.join(',') });
-          const name = context.platformBySlug.get(slug).name;
-          return `<a class="plan-tier-link${primary ? ' tool-button primary' : ''}" href="${UI.escapeHtml(href)}" aria-label="对比 ${UI.escapeHtml(name)} 的 ${ids.length} 档套餐">${compareIcon}对比 ${ids.length} 档</a>`;
-        }
+        const modelFocus = () => document.getElementById('toolFilters').filterController.getModelFocus();
+        const platformCompareLink = (slug) =>
+          root.PlatformDetail.platformCompareLink(context.platformBySlug.get(slug), allPlans, modelFocus());
         root.PlatformDetail.init({
           getPlans: () => allPlans,
-          planCompareLink: (slug) => platformCompareLink(slug, true),
           getEntityContext: () => context,
           getConfig: () => config,
         });
         root.PlatformDetail.bindLinks(host, context);
         const search = host.querySelector('[data-plan-search]');
-        const suggestions = document.createElement('div');
-        suggestions.className = 'plan-model-suggestions';
-        suggestions.hidden = true;
-        suggestions.id = 'planModelSuggestions';
-        suggestions.setAttribute('role', 'group');
-        suggestions.setAttribute('aria-label', '按模型筛选');
-        search.setAttribute('aria-controls', suggestions.id);
-        function showSuggestions() {
-          suggestions.hidden = true;
-          if (search.disabled || document.activeElement !== search || !search.value.trim()) return;
-          const matches = Directory.modelSuggestions(allPlans, state, search.value, {
+        const showSuggestions = root.CodingPlanToolPage.mountModelSearch(search, '套餐', (query) => ({
+          replacing: state.modelSlugs?.length,
+          matches: Directory.modelSuggestions(allPlans, state, query, {
             context,
             usdToCnyRate: config.usdToCnyRate,
             priceBasis: root.EntityData.displayPriceBasis(),
-          });
-          if (!matches.length) return;
-          const label = state.modelSlugs?.length ? '将模型改为' : '按模型筛选';
-          suggestions.innerHTML = matches
-            .map(
-              ({ name, slug, count }) =>
-                `<button type="button" data-model-choice="${UI.escapeHtml(slug)}">${label} ${UI.escapeHtml(name)}<span>${count} 个套餐</span></button>`
-            )
-            .join('');
-          // The directory toolbar moves the input between the footer and a compact menu.
-          search.after(suggestions);
-          suggestions.hidden = false;
-        }
-        function chooseModel(button) {
-          suggestions.hidden = true;
-          search.value = '';
-          search.focus({ preventScroll: true });
-          document
-            .getElementById('toolFilters')
-            .filterController.setState({ modelSlugs: [button.dataset.modelChoice] }, 'manual');
-          if (search.closest('#directorySearchMenu'))
-            document.querySelector('.directory-search-toggle').click();
-        }
-        // Keep the input focused in browsers that blur it without focusing the clicked button.
-        suggestions.addEventListener('mousedown', (event) => event.preventDefault());
-        suggestions.addEventListener('click', (event) => {
-          const button = event.target.closest('[data-model-choice]');
-          if (button) chooseModel(button);
-        });
-        function leaveSuggestions(event) {
-          if (event.relatedTarget !== search && !suggestions.contains(event.relatedTarget))
-            suggestions.hidden = true;
-        }
-        function suggestionKey(event) {
-          if (event.isComposing || suggestions.hidden) return;
-          if (event.key === 'Escape') {
-            event.preventDefault();
-            event.stopPropagation();
-            search.focus({ preventScroll: true });
-            suggestions.hidden = true;
-          } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-            event.preventDefault();
-            const choices = [search, ...suggestions.children];
-            const next = choices.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1);
-            choices[(next + choices.length) % choices.length].focus();
-          }
-        }
-        search.addEventListener('focus', showSuggestions);
-        search.addEventListener('click', showSuggestions);
-        for (const el of [suggestions, search]) {
-          el.addEventListener('focusout', leaveSuggestions);
-          el.addEventListener('keydown', suggestionKey);
-        }
-
+          }),
+        }));
         let state = Filters.createDefaultState(config, { mode: 'full' }),
           pins = Directory.readPins(root.localStorage, allPlans);
         let sort = { key: 'platformOrder', direction: 'asc' },
@@ -148,37 +75,12 @@
         resizeQuota();
         let selection,
           columns = [];
-        const relax = document.createElement('div');
-        relax.className = 'plan-relax';
-        relax.hidden = true;
-        host.prepend(relax);
-        relax.addEventListener('click', (event) => {
-          const button = event.target.closest('[data-relax]');
-          if (!button) return;
-          const { patch } = selection.alternatives[button.dataset.relax];
-          document.getElementById('toolFilters').filterController.setState(patch, 'manual');
-        });
+        const showRelaxations = root.CodingPlanFilterControls.mountRelaxations(host, '套餐', '个套餐');
         function syncPreviews() {
-          for (const [key, counts] of Object.entries(selection.pickerCounts)) {
-            document
-              .querySelectorAll(`#toolFilters [data-picker="${key}"] [data-filter-option] input`)
-              .forEach((input) => {
-                const label = input.parentElement;
-                const total = counts.get(input.value) || 0;
-                label.dataset.planTotal = total;
-                input.setAttribute('aria-label', `${label.dataset.searchText}，${total} 个套餐`);
-              });
-          }
-          relax.hidden = !selection.alternatives.length;
-          relax.innerHTML = relax.hidden
-            ? ''
-            : '暂无符合全部条件的套餐' +
-              selection.alternatives
-                .map(
-                  ({ label, count }, index) =>
-                    `<button type="button" class="tool-button" data-relax="${index}">${label} · ${count} 个套餐</button>`
-                )
-                .join('');
+          root.CodingPlanFilterControls.updateCounts(
+            document.getElementById('toolFilters'), selection.pickerCounts, '个套餐'
+          );
+          showRelaxations(selection.alternatives);
         }
         function syncColumns() {
           const next = root.PlanTable.modelColumns(selection, context);
@@ -271,8 +173,11 @@
             const badge = compare.querySelector('[data-plan-compare-count]');
             badge.textContent = pins.length;
             badge.hidden = !pins.length;
-            compare.href =
-              UI.route('plans/compare') + '?plans=' + encodeURIComponent(pins.join(','));
+            const focus = modelFocus();
+            const params = new URLSearchParams({ plans: pins.join(',') });
+            for (const [key, value] of Object.entries(UI.modelParams(focus.modelSlugs, focus.modelMatch)))
+              if (value) params.set(key, value);
+            compare.href = UI.route('plans/compare') + '?' + params;
           }
           syncPreviews();
           syncColumns();
@@ -293,7 +198,7 @@
                 quotaContent,
                 showAllColumns: host.classList.contains('show-all-columns'),
               })
-            : relax.hidden
+            : !selection.alternatives.length
               ? `<tr><td class="table-empty-cell" data-plan-empty colspan="${root.PlanTable.columnCount(columns, colsToggle.checked)}"><div class="tool-empty table-empty-message">${emptyMessage}</div></td></tr>`
               : '';
           root.StaticContent?.ready(host);
@@ -414,6 +319,19 @@
         root.CodingPlanToolPage.mountSearch(search, count);
         syncSort();
         root.CodingPlanToolPage.mountDirectoryFilters('plans', search, count);
+        if (location.hash.startsWith('#plan-')) {
+          const slug = location.hash.slice('#plan-'.length);
+          requestAnimationFrame(() => {
+            const row = [...host.querySelectorAll('[data-plan-row]')].find(
+              (item) => item.dataset.planRow === slug
+            );
+            if (!row) return;
+            row.classList.add('plan-focus-row');
+            row.tabIndex = -1;
+            row.focus({ preventScroll: true });
+            row.scrollIntoView({ block: 'center', inline: 'nearest' });
+          });
+        }
         root.CodingPlanAnalytics?.toolStatus('ready');
       })
       .catch((error) => root.CodingPlanToolPage.error(host, error, { preserveContent: true }));

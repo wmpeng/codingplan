@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  let pending;
+  let pending, loadedContext;
   const requests = new Map();
   function dataUrl(file) {
     // 老页面/独立调试入口没有清单时保留兼容请求，避免缓存无版本的数据。
@@ -50,6 +50,7 @@
             context.modelGroups = preset.groups || [];
             context.featuredPlatformSlugs = preset.platformSlugs || [];
           }
+          loadedContext = context;
           return { context, config };
         })
         .catch((error) => {
@@ -113,9 +114,80 @@
     root.CodingPlanAnalytics?.toolStatus('fallback');
     return null;
   }
+  function mountModelSearch(search, unit, getSuggestions) {
+    const suggestions = document.createElement('div');
+    suggestions.className = 'plan-model-suggestions';
+    suggestions.hidden = true;
+    suggestions.id = 'planModelSuggestions';
+    suggestions.setAttribute('role', 'group');
+    suggestions.setAttribute('aria-label', '按模型筛选');
+    search.setAttribute('aria-controls', suggestions.id);
+    function showSuggestions() {
+      suggestions.hidden = true;
+      if (search.disabled || document.activeElement !== search || !search.value.trim()) return;
+      const { matches, replacing } = getSuggestions(search.value);
+      if (!matches.length) return;
+      const label = replacing ? '将模型改为' : '按模型筛选';
+      suggestions.innerHTML = matches
+        .map(
+          ({ name, slug, count }) =>
+            `<button type="button" data-model-choice="${root.CodingPlanUI.escapeHtml(slug)}">${label} ${root.CodingPlanUI.escapeHtml(name)}<span>${count} 个${unit}</span></button>`
+        )
+        .join('');
+      // The directory toolbar moves the input between the footer and a compact menu.
+      search.after(suggestions);
+      suggestions.hidden = false;
+    }
+    function chooseModel(button) {
+      suggestions.hidden = true;
+      search.value = '';
+      search.focus({ preventScroll: true });
+      document
+        .getElementById('toolFilters')
+        .filterController.setState({ modelSlugs: [button.dataset.modelChoice] }, 'manual');
+      if (search.closest('#directorySearchMenu'))
+        document.querySelector('.directory-search-toggle').click();
+    }
+    // Keep the input focused in browsers that blur it without focusing the clicked button.
+    suggestions.addEventListener('mousedown', (event) => event.preventDefault());
+    suggestions.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-model-choice]');
+      if (button) chooseModel(button);
+    });
+    function leaveSuggestions(event) {
+      if (event.relatedTarget !== search && !suggestions.contains(event.relatedTarget))
+        suggestions.hidden = true;
+    }
+    function suggestionKey(event) {
+      if (event.isComposing || suggestions.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        search.focus({ preventScroll: true });
+        suggestions.hidden = true;
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const choices = [search, ...suggestions.children];
+        const next = choices.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1);
+        choices[(next + choices.length) % choices.length].focus();
+      }
+    }
+    search.addEventListener('focus', showSuggestions);
+    search.addEventListener('click', showSuggestions);
+    for (const el of [suggestions, search]) {
+      el.addEventListener('focusout', leaveSuggestions);
+      el.addEventListener('keydown', suggestionKey);
+    }
+
+    return showSuggestions;
+  }
   root.CodingPlanToolPage = {
+    mountModelSearch,
     capturePreview,
     load,
+    get loadedContext() {
+      return loadedContext;
+    },
     loadPreset,
     filters,
     mountSearch,

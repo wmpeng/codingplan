@@ -4,6 +4,13 @@
   root.CodingPlanUI = api;
 })(globalThis, function () {
   'use strict';
+  // 只归一化用于匹配的副本，保留输入框、URL 和业务标识的原值。
+  function searchKey(value) {
+    const text = String(value ?? '')
+      .trim()
+      .toLowerCase();
+    return text.replace(/[\s._‐‑–—-]+/g, '') || text;
+  }
   const escapeHtml = (value) =>
     String(value ?? '').replace(
       /[&<>"']/g,
@@ -124,6 +131,21 @@
       (a, b) => (order.get(a.slug) ?? order.size) - (order.get(b.slug) ?? order.size)
     );
   }
+  function orderedModels(supported, context, selected = []) {
+    const models = prioritizeFeaturedModels(supported, context.modelGroups);
+    if (!selected?.length || selected.length >= context.models?.length)
+      return { models, highlightCount: 0 };
+    const order = new Map(selected.map((slug, index) => [slug, index]));
+    const rank = (model) => order.get(model.slug) ?? order.size;
+    models.sort((a, b) => rank(a) - rank(b));
+    return { models, highlightCount: models.filter((model) => order.has(model.slug)).length };
+  }
+
+  function modelParams(selected, match) {
+    if (!selected?.length) return {};
+    if (selected.length === 1) return { model: selected[0] };
+    return { models: selected.join(','), match: match === 'all' ? 'all' : null };
+  }
   const externalLinkIcon =
     '<svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
   const expandIcon =
@@ -169,7 +191,7 @@
     const tags = models
       .map(
         (name, index) =>
-          `<span class="model-tag"${index >= limit ? ` data-extra-model${expanded ? '' : ' hidden'}` : ''}>${escapeHtml(name)}</span>`
+          `<span class="model-tag${index < options.highlightCount ? ' is-selected' : ''}"${index >= limit ? ` data-extra-model${expanded ? '' : ' hidden'}` : ''}>${escapeHtml(name)}</span>`
       )
       .join('');
     const button = extra
@@ -346,6 +368,7 @@
     return { box, expanded };
   }
   return {
+    searchKey,
     escapeHtml,
     escapeHtmlPreserveBreaks,
     formatInlineMarkdown,
@@ -358,6 +381,8 @@
     modelGroupLabel,
     modelPresetSlugs,
     prioritizeFeaturedModels,
+    orderedModels,
+    modelParams,
     externalLinkIcon,
     expandIcon,
     collapseIcon,

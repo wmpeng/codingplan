@@ -64,6 +64,25 @@
 .pc-dock-tools .pc-add {
   margin-left: auto;
 }
+.pc-dock-tools .pc-diff {
+  margin-left: auto;
+}
+.pc-dock-tools .pc-diff + .pc-add {
+  margin-left: 0;
+}
+#pc-row-model-diff td,
+#pc-row-benefit-diff td {
+  vertical-align: middle;
+}
+#pc-row-model-diff .ui-model-tags {
+  display: inline-flex;
+  vertical-align: middle;
+}
+.pc-change {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-left: 6px;
+}
 .pc-head-scroll,
 .pc-body-scroll {
   overflow-x: auto;
@@ -646,26 +665,70 @@
     gap: 6px 10px;
   }
 }
-@media (max-width: 650px) {
-  .pc-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 88px;
-    gap: 3px;
-    font-size: 11px;
+@media (min-width: 801px) {
+  .pc-diff-on {
+    --pc-label-width: 148px;
   }
-  .pc-metric-tier {
-    grid-column: 1 / -1;
+  .pc-diff-on.pc-compact-metrics .pc-comparison tr:not(.pc-section-title) > * {
+    padding-inline: 12px;
   }
-  .pc-metric-tier:empty,
-  .pc-metric-guide > :first-child {
-    display: none;
+}
+@media (max-width: 800px) {
+  .pc-dock-tools:has(.pc-diff) {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 4px 14px;
+    padding: 6px 10px;
   }
-  .pc-metric-guide {
-    font-size: 10px;
+  .pc-dock-tools .pc-diff {
+    grid-column: 1/3;
+    margin-left: 0;
+    justify-self: start;
+    padding-left: 0;
   }
-  .pc-value-cell {
-    padding-left: 4px;
+  .pc-dock-tools .pc-diff + .pc-add {
+    grid-column: 3;
+    justify-self: end;
   }
-  .pc-board .value-multiple-button .ui-help-button-suffix {
-    font-size: 11px;
-  }
+}
+
+.pc-compact-metrics .pc-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 88px;
+  gap: 3px;
+  font-size: 11px;
+}
+.pc-compact-metrics .pc-metric-tier {
+  grid-column: 1 / -1;
+}
+.pc-compact-metrics .pc-metric-tier:empty,
+.pc-compact-metrics .pc-metric-guide > :first-child {
+  display: none;
+}
+.pc-compact-metrics .pc-metric-guide {
+  font-size: 10px;
+}
+.pc-compact-metrics .pc-value-cell {
+  padding-left: 4px;
+}
+.pc-board.pc-compact-metrics .value-multiple-button .ui-help-button-suffix {
+  display: block;
+  margin-left: 0;
+  font-size: 11px;
+}
+.pc-diff-on .pc-section-inner > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.pc-diff-on .pc-section-inner p {
+  margin: 0;
+}
+.pc-diff-on.pc-compact-metrics .pc-metrics {
+  grid-template-columns: 1fr 1.3fr 1fr minmax(80px, 34%);
+}
+.pc-comparison .pc-model-group.pc-coverage .pc-model-label,
+.pc-comparison .pc-model-group.is-selected .pc-model-label {
+  background: #eaf3ff;
+  color: #1553a4;
 }

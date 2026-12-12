@@ -27,7 +27,7 @@
     }
 
     function apply() {
-      const q = search.value.trim().toLowerCase();
+      const q = root.CodingPlanUI.searchKey(search.value);
       if (urlSchema) {
         Url.replace(urlSchema, { query: search.value, series: activeSeries });
       }
@@ -49,7 +49,7 @@
         let sectionVisible = 0;
         items.forEach((item) => {
           const text = item.dataset.articleSearch || '';
-          const match = seriesMatch && (!q || text.includes(q));
+          const match = seriesMatch && (!q || root.CodingPlanUI.searchKey(text).includes(q));
           item.hidden = !match;
           if (match) sectionVisible += 1;
         });

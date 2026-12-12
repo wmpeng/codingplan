@@ -117,6 +117,20 @@ function fixture() {
   return c;
 }
 
+test('首页筛选数量按方案去重，保留另一维度和预算条件', () => {
+  const context = fixture();
+  const current = state({
+    platformSlugs: ['p'], modelSlugs: ['strong'], billingMode: 'subscription',
+    budgetCny: { max: 50 },
+  });
+  const counts = G.pickerCounts(context, current, {});
+  assert.deepEqual([...counts.platformSlugs], [['codex', 1]]);
+  assert.deepEqual([...counts.modelSlugs], [['small', 1]]);
+  const all = G.pickerCounts(context, state({ billingMode: 'subscription' }), {});
+  assert.equal(all.platformSlugs.get('p'), 2);
+  assert.equal(all.modelSlugs.get('small'), 2);
+});
+
 test('首页全量推荐保留购买状态排除，明确解除排除后恢复结果', () => {
   const context = fixture();
   context.platformBySlug.get('p').platformStatus = 'restricted';

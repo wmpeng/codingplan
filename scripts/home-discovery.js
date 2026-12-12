@@ -54,10 +54,6 @@
         getConfig: () => config,
         isPlatformPinned: (slug) => pinned.includes(slug),
         onTogglePlatformPin: pin,
-        onJumpPlansTable: (name) => {
-          const p = context.platforms.find((x) => x.name === name);
-          location.href = CodingPlanUI.route('plans', { platform: p?.slug });
-        },
       });
       PlatformCatalog.bindPlatformCardActions(grid, {
         onTogglePin: (slug) => pin(slug),

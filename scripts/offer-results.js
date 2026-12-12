@@ -208,6 +208,15 @@
         allMatching: true,
         priceBasis,
       });
+      if (filterKey !== lastFilterKey) {
+        const counts = globalThis.PurchaseGuide.pickerCounts(context, state, {
+          usdToCnyRate: config.usdToCnyRate,
+          priceBasis,
+        });
+        globalThis.CodingPlanFilterControls.updateCounts(
+          document.getElementById('homepageUnifiedFiltersMount'), counts, '个方案'
+        );
+      }
       lastResult = result;
       globalThis.CodingPlanAnalytics?.results(state, result.candidates.length, meta);
       const initialIds = new Set(initialOffers(result.candidates).map((item) => item.id));

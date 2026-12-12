@@ -38,7 +38,7 @@
 
     function sync(searchChanged = false) {
       const state = getState();
-      const q = search.value.trim().toLowerCase();
+      const q = root.CodingPlanUI.searchKey(search.value);
       if (searchChanged) {
         if (q && beforeSearch === null) beforeSearch = new Set(expanded);
         if (!q && beforeSearch !== null) {
@@ -49,12 +49,16 @@
       }
       const basis = root.CodingPlanDisplaySettings.getPriceBasis();
       for (const group of groups) {
-        const platformMatch = `${group.platform.name} ${group.slug}`.toLowerCase().includes(q);
+        const platformMatch = root.CodingPlanUI.searchKey(
+          `${group.platform.name} ${group.slug}`
+        ).includes(q);
         const full = state.platformSlugs === null || state.platformSlugs.includes(group.slug);
         for (const { label, input, plan } of group.options) {
           label.hidden =
             (!state.includeDiscontinued && plan.planStatus === 'delisted') ||
-            (!!q && !platformMatch && !`${plan.name} ${plan.slug}`.toLowerCase().includes(q));
+            (!!q &&
+              !platformMatch &&
+              !root.CodingPlanUI.searchKey(`${plan.name} ${plan.slug}`).includes(q));
           input.checked = full || state.planSlugs.includes(plan.slug);
           const value = root.EntityData.subscriptionPrice(plan, basis);
           label.querySelector('[data-plan-price]').textContent =

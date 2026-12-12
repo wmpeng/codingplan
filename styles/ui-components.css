@@ -969,3 +969,10 @@ body
 .filter-picker-menu [data-picker-options] {
   overscroll-behavior: contain;
 }
+
+body .ui-model-tags .model-tag.is-selected {
+  background: #eaf3ff;
+  border-color: #c3dbfc;
+  color: #1553a4;
+  font-weight: 550;
+}

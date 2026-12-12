@@ -31,6 +31,25 @@ const selection = (row) => ({
 const cell = (html, key) =>
   html.match(new RegExp(`<td(?: class="[^"]*")? data-plan-col="${key}">([\\s\\S]*?)<\\/td>`))[1];
 
+test('选中超过三个模型时仅前置高亮套餐支持的所选项，全选或清空恢复原序', () => {
+  const models = ['a', 'b', 'c', 'd', 'e', 'f'].map((slug) => ({ slug, name: slug }));
+  const context = { ...emptyContext, models, modelGroups: [{ modelSlugs: ['b', 'a'] }] };
+  const supportedModels = models.slice(0, 4);
+  const tags = (modelSlugs) => {
+    const view = selection({ ...plan, supportedModels });
+    view.effectiveState.modelSlugs = modelSlugs;
+    const html = cell(Table.rowsHtml(view, context), 'models');
+    return [...html.matchAll(/<span class="model-tag( is-selected)?"[^>]*>(.*?)<\/span>/g)].map(
+      ([, selected, name]) => (selected ? '*' : '') + name
+    );
+  };
+  assert.deepEqual(tags(['d', 'e', 'c', 'f']), ['*d', '*c', 'b', 'a']);
+  assert.deepEqual(tags(['c', 'd', 'a', 'b']), ['*c', '*d', '*a', '*b']);
+  assert.deepEqual(tags(['f', 'e', 'd', 'c', 'b', 'a']), ['b', 'a', 'c', 'd']);
+  assert.deepEqual(tags([]), ['b', 'a', 'c', 'd']);
+  assert.deepEqual(supportedModels.map((model) => model.slug), ['a', 'b', 'c', 'd']);
+});
+
 test('无订阅提示保留平台详情、携带平台跳转价格页，合并列并且不产生套餐操作', () => {
   const row = {
     platformSlug: 'deepseek-official',

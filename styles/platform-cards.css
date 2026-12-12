@@ -990,3 +990,23 @@ body .platform-card:focus-visible .platform-card-hint {
 .platform-detail-plan-quota {
   color: var(--accent-primary);
 }
+
+.plan-tier-link svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.plan-tier-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.plan-tier-heading .platform-detail-section-title {
+  margin: 0;
+}
+.plan-tier-heading .plan-tier-link {
+  --button-height: var(--control-compact-height);
+  --button-radius: var(--control-compact-radius);
+  --button-padding: var(--control-compact-padding);
+}

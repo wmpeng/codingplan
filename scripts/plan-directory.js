@@ -37,50 +37,23 @@
     return plan[key];
   }
   function matchesText(plan, text) {
-    return `${plan.platformName} ${plan.name} ${plan.slug}`
-      .toLocaleLowerCase('zh-CN')
-      .includes(text);
-  }
-  function normalizeSearch(query) {
-    return String(query).trim().toLocaleLowerCase('zh-CN');
+    return (
+      UI.searchKey(`${plan.platformName} ${plan.name}`).includes(text) ||
+      UI.searchKey(plan.slug).includes(text)
+    );
   }
   function hasSearchMatch(plans, query) {
-    const text = normalizeSearch(query);
+    const text = UI.searchKey(query);
     return plans.some((plan) => matchesText(plan, text));
   }
   function modelSuggestions(plans, state, query, options) {
-    const key = (value) => normalizeSearch(value).replace(/[\s._-]+/g, '');
-    const text = key(query);
-    if (!text) return [];
-    const matches = options.context.models
-      .map(({ name, slug }) => {
-        const keys = [key(name), key(slug)];
-        return {
-          name,
-          slug,
-          rank: Math.min(
-            ...keys.map((k) => (k === text ? 0 : k.startsWith(text) ? 1 : k.includes(text) ? 2 : 3))
-          ),
-        };
-      })
-      .filter((item) => item.rank < 3)
-      .sort((a, b) => a.rank - b.rank);
-    const suggestions = [];
-    for (const model of matches) {
-      const count = Filters.filterPlans(
+    return Filters.modelSuggestions(options.context.models, query, (slug) =>
+      Filters.filterPlans(
         plans,
-        {
-          ...state,
-          billingMode: 'subscription',
-          modelSlugs: [model.slug],
-          modelMatch: 'any',
-        },
+        { ...state, billingMode: 'subscription', modelSlugs: [slug], modelMatch: 'any' },
         options
-      ).length;
-      if (count) suggestions.push({ ...model, count });
-      if (suggestions.length === 5) break;
-    }
-    return suggestions;
+      ).length
+    );
   }
 
   function pickerCounts(plans, state, options) {
@@ -102,20 +75,9 @@
     return { platformSlugs, modelSlugs };
   }
 
-  function alternatives(state, match) {
-    const results = [];
-    for (const { key, value, label } of Filters.relaxationOptions(state)) {
-      if (key === 'modelSlugs' && !state.modelSlugs?.length) continue;
-      const patch = key === 'modelSlugs' ? { modelSlugs: [] } : { [key]: value };
-      const count = match({ ...state, ...patch }).length;
-      if (count)
-        results.push({
-          patch,
-          count,
-          label: key === 'modelMatch' ? '改为满足任一模型' : `不限${label}`,
-        });
-    }
-    return results;
+  function orderedModels(supported, context, state) {
+    const selected = state.modelSlugs;
+    return UI.orderedModels(supported, context, selected?.length > 3 ? selected : []);
   }
 
   function select(plans, state, options = {}) {
@@ -141,7 +103,7 @@
     );
     const effectiveState = options.featuredOnly ? featuredState : state;
     const pinned = new Set(sanitizePins(options.pins, plans));
-    const text = normalizeSearch(query);
+    const text = UI.searchKey(query);
     const searched = text ? plans.filter((plan) => matchesText(plan, text)) : plans;
     const match = (filters) =>
       Filters.filterPlans(searched, { ...filters, billingMode: 'subscription' }, filterOptions);
@@ -158,7 +120,8 @@
         (options.featuredOnly
           ? context.featuredPlatformSlugs?.includes(platform.slug)
           : (!state.platformSlugs?.length || state.platformSlugs.includes(platform.slug)) &&
-            `${platform.name} ${platform.slug}`.toLocaleLowerCase('zh-CN').includes(text)) &&
+            (UI.searchKey(platform.name).includes(text) ||
+              UI.searchKey(platform.slug).includes(text))) &&
         (platform.platformStatus !== 'delisted' || effectiveState.includeDiscontinued)
     );
     const rows = visible.concat(
@@ -247,7 +210,7 @@
       featuredOnly: !!options.featuredOnly,
       extraPinnedCount: [...pinned].filter((slug) => !matchedIds.has(slug)).length,
       matchedCount: matched.length,
-      alternatives: matched.length || options.featuredOnly ? [] : alternatives(state, match),
+      alternatives: matched.length || options.featuredOnly ? [] : Filters.singleRelaxations(state, match),
       pickerCounts: options.includeCounts ? pickerCounts(searched, state, filterOptions) : null,
       totalCount: plans.length,
     };
@@ -269,6 +232,7 @@
     priceValue,
     hasSearchMatch,
     modelSuggestions,
+    orderedModels,
     select,
     countLabel,
   };

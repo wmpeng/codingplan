@@ -10,6 +10,7 @@
   'use strict';
   const esc = UI.escapeHtml;
   const Value = globalThis.ComparisonValue || require('./comparison-value.js');
+  const Directory = globalThis.PlanDirectory || require('./plan-directory.js');
   const windows = [
     ['fiveHourTokenInM', '5 小时'],
     ['weeklyTokenInM', '每周'],
@@ -26,9 +27,10 @@
   }
   function rows(plan, context, state, sort) {
     const selected = state.modelSlugs;
-    const models = UI.prioritizeFeaturedModels(
+    const { models } = Directory.orderedModels(
       plan.supportedModels || EntityData.supportedModels(context, [plan]),
-      context.modelGroups
+      context,
+      state
     );
     const order = new Map(models.map((model, index) => [model.slug, index]));
     const rank = (row) => order.get(row.modelSlug) ?? order.size;

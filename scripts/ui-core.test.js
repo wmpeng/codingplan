@@ -179,3 +179,11 @@ test('置顶按钮保留实体属性和可访问状态，不将名称解释成 H
   assert.doesNotMatch(html, /[☆★]/);
   assert.throws(() => UI.pinButton({ attributes: { onclick: 'alert(1)' } }), /不支持/);
 });
+
+test('搜索兼容常见版本分隔符，保留加号和纯标点查询', () => {
+  for (const term of ['GLM-5.4', 'glm 5.4', 'glm5_4', 'GLM‑5.4'])
+    assert.equal(UI.searchKey(term), 'glm54');
+  assert.equal(UI.searchKey('Pro+'), 'pro+');
+  assert.equal(UI.searchKey('-'), '-');
+  assert.equal(UI.searchKey('  '), '');
+});

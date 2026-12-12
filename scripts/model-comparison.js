@@ -316,6 +316,9 @@
       let featuredPointSlugs = new Set(),
         featuredStyleKey = '';
       const search = mountOptions.search;
+      let lastPreviewKey;
+      const showRelaxations = Directory &&
+        root.CodingPlanFilterControls.mountRelaxations(container, '报价', '条明细');
       let renderFrame = 0;
       const platformMap = new Map();
       points.forEach((point) => {
@@ -851,6 +854,21 @@
             .closest('.tool-result-bar')
             .classList.toggle('is-search-paused', state.featuredOnly);
           filtered = Directory.search(filtered, state.featuredOnly ? '' : search.value);
+          const previewKey = JSON.stringify([state.filters, search.value, priceBasis, locatedRelationSlug]);
+          if (state.featuredOnly) {
+            lastPreviewKey = null;
+            showRelaxations([]);
+          } else if (lastPreviewKey !== previewKey) {
+            lastPreviewKey = previewKey;
+            const { counts, alternatives } = Directory.previews(points, state.filters, search.value, {
+              context, usdToCnyRate: rate, priceBasis,
+              retainSlugs: [mountOptions.focusRelationSlug, locatedRelationSlug],
+            }, !filtered.length);
+            root.CodingPlanFilterControls.updateCounts(
+              document.getElementById('toolFilters'), counts, '条明细'
+            );
+            showRelaxations(alternatives);
+          }
         }
         const availableColorKeys = new Set(
           filtered.map((point) => getPointColorKey(point, state.colorMode))

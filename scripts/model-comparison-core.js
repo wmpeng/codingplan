@@ -51,7 +51,7 @@
     { key: 'model', label: '模型' },
     { key: 'valueMultiple', label: '月价值' },
     { key: 'unitPriceCnyPerM', label: '综合单价' },
-    { key: 'tokenConsumptionRate', label: 'token消耗率' },
+    { key: 'tokenConsumptionRate', label: 'Token 消耗' },
     { key: 'priceIndexCnyPerM', label: '价格指数' },
     { key: 'fiveHourTokenInM', label: '5 小时额度' },
     { key: 'weeklyTokenInM', label: '周额度' },
@@ -600,6 +600,11 @@
     );
   }
 
+  function tokenConsumptionState(value) {
+    const rate = finiteNonnegative(value);
+    return rate === null || rate === 1 ? 'neutral' : rate < 1 ? 'lower' : 'higher';
+  }
+
   function formatTokenConsumptionRate(value) {
     const rate = finiteNonnegative(value);
     if (rate === null) return '—';
@@ -638,6 +643,15 @@
         buttonClass: 'value-multiple-button',
       }
     );
+  }
+
+  function modelLink(point, quickView) {
+    const label = escapeHtml(point.relationLabel || point.modelName || '—');
+    if (!point.modelSlug) return label;
+    const detail = quickView
+      ? ` data-model-detail data-model-slug="${escapeHtml(point.modelSlug)}" aria-haspopup="dialog"`
+      : '';
+    return `<a class="price-chart-model-link" href="/models/?q=${encodeURIComponent(point.modelSlug)}"${detail}>${label}</a>`;
   }
 
   function comparisonTableRowHtml(point, tokenUnit, visualOptions) {
@@ -697,13 +711,13 @@
       `<td class="sticky-first${compact ? ' table-pin-cell' : ''}" data-comparison-col="vendor">${identity}</td>` +
       plan +
       `<td class="numeric"${compact ? ' data-comparison-col="price"' : ''}>${price}${notice('price')}</td>` +
-      `<td class="usage-table-model"${compact ? ' data-comparison-col="model"' : ''}>${point.modelSlug ? `<a class="price-chart-model-link" href="/models/?q=${encodeURIComponent(point.modelSlug)}">${escapeHtml(point.relationLabel || point.modelName)}</a>` : escapeHtml(point.relationLabel || point.modelName)}${notice('models')}</td>` +
+      `<td class="usage-table-model"${compact ? ' data-comparison-col="model"' : ''}>${modelLink(point, compact)}${notice('models')}</td>` +
       (compact
         ? `<td class="numeric" data-comparison-col="valueMultiple">${valueMultipleHtml}</td>`
         : '') +
       `<td class="numeric" data-comparison-col="unitPriceCnyPerM"><div class="usage-table-price"><span class="usage-table-price-visual">${unitPriceVisualHtml(point, tokenUnit, visualOptions)}</span><span class="usage-table-unit-price">${unitPrice}</span></div></td>` +
       (compact
-        ? `<td class="numeric" data-comparison-col="tokenConsumptionRate" title="${escapeHtml(aaScore?.configuration || '')}">${escapeHtml(formatTokenConsumptionRate(point.tokenConsumptionRate))}</td>`
+        ? `<td class="numeric" data-comparison-col="tokenConsumptionRate" data-consumption="${tokenConsumptionState(point.tokenConsumptionRate)}" title="${escapeHtml(aaScore?.configuration || '')}">${escapeHtml(formatTokenConsumptionRate(point.tokenConsumptionRate))}</td>`
         : '') +
       (compact
         ? `<td class="numeric" data-comparison-col="priceIndexCnyPerM">${formatUnitPrice(priceIndexCnyPerM(point), tokenUnit)}</td>`
@@ -936,7 +950,7 @@
               identity:
                 `<div class="usage-preset-identity-grid"><div class="usage-preset-platform" style="--entity-color:${FeaturedColors.platform[point.platformSlug] || '#344258'}">${platformCellHtml(point)}</div>` +
                 `<div class="usage-preset-package-list">${packages}</div></div>`,
-              model: `<span class="usage-table-model usage-preset-model" style="--entity-color:${FeaturedColors.model[point.modelSlug] || '#26364c'}">${escapeHtml(point.relationLabel || point.modelName || '—')}</span>`,
+              model: `<span class="usage-table-model usage-preset-model" style="--entity-color:${FeaturedColors.model[point.modelSlug] || '#26364c'}">${options.modelDetail ? modelLink(point, true) : escapeHtml(point.relationLabel || point.modelName || '—')}</span>`,
               metrics: `<div class="usage-preset-metric-primary${point.unitPriceCnyPerM == null ? ' is-unknown' : ''}"><span class="usage-preset-unit-price">${unitPrice}</span>${presetValueHtml(members, tokenUnit, `preset-${group.id}-value-${point.slug}`)}</div>`,
             };
             return `<tr data-point-id="${escapeHtml(point.slug)}"${combined ? ` data-point-ids="${escapeHtml(JSON.stringify(members.map((member) => member.slug)))}"` : ''}${index >= limit ? ' hidden data-preset-extra' : ''}>${columns
@@ -1102,6 +1116,7 @@
     comparisonTableHtml,
     unitPriceVisualHtml,
     formatTokenConsumptionRate,
+    tokenConsumptionState,
     priceIndexCnyPerM,
     comparisonTableRowHtml,
     normalizePresetConfig,

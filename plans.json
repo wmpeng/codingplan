@@ -7587,13 +7587,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 18.027248560035446,
-            "weeklyTokenInM": 115.37439078422686,
-            "monthlyTokenInM": 461.49756313690744,
-            "unitPriceCnyPerM": 0.2946927803379416
+            "fiveHourTokenInM": 19.384138236597252,
+            "weeklyTokenInM": 124.05848471422242,
+            "monthlyTokenInM": 496.23393885688967,
+            "unitPriceCnyPerM": 0.2740642857142857
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数为估算值，实际用量随任务变化"
         },
         {
           "slug": "codex-plus--gpt-6-3-astra--fast",
@@ -7603,10 +7603,10 @@
           "serviceTier": "Fast",
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 9.013624280017723,
-            "weeklyTokenInM": 57.68719539211343,
-            "monthlyTokenInM": 230.74878156845372,
-            "unitPriceCnyPerM": 0.5893855606758832
+            "fiveHourTokenInM": 9.692069118298626,
+            "weeklyTokenInM": 62.02924235711121,
+            "monthlyTokenInM": 248.11696942844483,
+            "unitPriceCnyPerM": 0.5481285714285714
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
@@ -7619,13 +7619,13 @@
           "serviceTier": null,
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 6.009082853345149,
-            "weeklyTokenInM": 38.458130261408954,
-            "monthlyTokenInM": 153.83252104563581,
-            "unitPriceCnyPerM": 0.8840783410138247
+            "fiveHourTokenInM": 6.461379412199084,
+            "weeklyTokenInM": 41.35282823807414,
+            "monthlyTokenInM": 165.41131295229656,
+            "unitPriceCnyPerM": 0.8221928571428572
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；计量修复后，Standard 参考 Token 量约为同套餐 GPT-6 Astra 的 0.93 倍。数值为社区样本估算，实际可用额度随任务波动"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Standard 的参考 Token 量估计与同套餐 GPT-6 Astra 相当，实际用量随任务波动"
         },
         {
           "slug": "codex-plus--gpt-6-2-astra--fast",
@@ -7635,10 +7635,10 @@
           "serviceTier": "Fast",
           "method": "multiplied",
           "usage": {
-            "fiveHourTokenInM": 3.0045414266725743,
-            "weeklyTokenInM": 19.229065130704477,
-            "monthlyTokenInM": 76.91626052281791,
-            "unitPriceCnyPerM": 1.7681566820276493
+            "fiveHourTokenInM": 3.230689706099542,
+            "weeklyTokenInM": 20.67641411903707,
+            "monthlyTokenInM": 82.70565647614828,
+            "unitPriceCnyPerM": 1.6443857142857143
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；参考 Token 量按同模型 Standard 的 1/2 估算，未独立实测；订阅内用量和购买 Credits 均消耗 2 倍，绝对 Token 量继承 Standard 的估算误差"
@@ -7965,12 +7965,12 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 1153.7439078422685,
-            "monthlyTokenInM": 4614.975631369074,
-            "unitPriceCnyPerM": 0.1473463901689708
+            "weeklyTokenInM": 1240.5848471422241,
+            "monthlyTokenInM": 4962.3393885688965,
+            "unitPriceCnyPerM": 0.13703214285714285
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数为估算值，实际用量随任务变化"
         },
         {
           "slug": "codex-pro5--gpt-6-3-astra--fast",
@@ -7981,9 +7981,9 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 576.8719539211343,
-            "monthlyTokenInM": 2307.487815684537,
-            "unitPriceCnyPerM": 0.2946927803379416
+            "weeklyTokenInM": 620.2924235711121,
+            "monthlyTokenInM": 2481.1696942844483,
+            "unitPriceCnyPerM": 0.2740642857142857
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
@@ -7997,12 +7997,12 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 384.5813026140895,
-            "monthlyTokenInM": 1538.325210456358,
-            "unitPriceCnyPerM": 0.44203917050691244
+            "weeklyTokenInM": 413.52828238074136,
+            "monthlyTokenInM": 1654.1131295229654,
+            "unitPriceCnyPerM": 0.41109642857142864
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；计量修复后，Standard 参考 Token 量约为同套餐 GPT-6 Astra 的 0.93 倍。数值为社区样本估算，实际可用额度随任务波动"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Standard 的参考 Token 量估计与同套餐 GPT-6 Astra 相当，实际用量随任务波动"
         },
         {
           "slug": "codex-pro5--gpt-6-2-astra--fast",
@@ -8013,9 +8013,9 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 192.29065130704475,
-            "monthlyTokenInM": 769.162605228179,
-            "unitPriceCnyPerM": 0.8840783410138249
+            "weeklyTokenInM": 206.76414119037068,
+            "monthlyTokenInM": 827.0565647614827,
+            "unitPriceCnyPerM": 0.8221928571428573
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；参考 Token 量按同模型 Standard 的 1/2 估算，未独立实测；订阅内用量和购买 Credits 均消耗 2 倍，绝对 Token 量继承 Standard 的估算误差"
@@ -8384,12 +8384,12 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 2307.487815684537,
-            "monthlyTokenInM": 9229.951262738148,
-            "unitPriceCnyPerM": 0.1473463901689708
+            "weeklyTokenInM": 2481.1696942844483,
+            "monthlyTokenInM": 9924.678777137793,
+            "unitPriceCnyPerM": 0.13703214285714285
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数为估算值，实际用量随任务变化"
         },
         {
           "slug": "codex-pro20--gpt-6-3-astra--fast",
@@ -8400,9 +8400,9 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 1153.7439078422685,
-            "monthlyTokenInM": 4614.975631369074,
-            "unitPriceCnyPerM": 0.2946927803379416
+            "weeklyTokenInM": 1240.5848471422241,
+            "monthlyTokenInM": 4962.3393885688965,
+            "unitPriceCnyPerM": 0.2740642857142857
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
@@ -8416,12 +8416,12 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 769.162605228179,
-            "monthlyTokenInM": 3076.650420912716,
-            "unitPriceCnyPerM": 0.44203917050691244
+            "weeklyTokenInM": 827.0565647614827,
+            "monthlyTokenInM": 3308.226259045931,
+            "unitPriceCnyPerM": 0.41109642857142864
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；计量修复后，Standard 参考 Token 量约为同套餐 GPT-6 Astra 的 0.93 倍。数值为社区样本估算，实际可用额度随任务波动"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Standard 的参考 Token 量估计与同套餐 GPT-6 Astra 相当，实际用量随任务波动"
         },
         {
           "slug": "codex-pro20--gpt-6-2-astra--fast",
@@ -8432,9 +8432,9 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 384.5813026140895,
-            "monthlyTokenInM": 1538.325210456358,
-            "unitPriceCnyPerM": 0.8840783410138249
+            "weeklyTokenInM": 413.52828238074136,
+            "monthlyTokenInM": 1654.1131295229654,
+            "unitPriceCnyPerM": 0.8221928571428573
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；参考 Token 量按同模型 Standard 的 1/2 估算，未独立实测；订阅内用量和购买 Credits 均消耗 2 倍，绝对 Token 量继承 Standard 的估算误差"
@@ -8821,12 +8821,12 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 5768.719539211342,
-            "monthlyTokenInM": 23074.878156845367,
-            "unitPriceCnyPerM": 0.14734639016897083
+            "weeklyTokenInM": 6202.92423571112,
+            "monthlyTokenInM": 24811.69694284448,
+            "unitPriceCnyPerM": 0.13703214285714288
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数按社区样本折算，实际用量随任务变化"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；订阅内用量为同套餐 GPT-6.2 Astra 标准档的 3 倍。Token 数为估算值，实际用量随任务变化"
         },
         {
           "slug": "codex-pro500--gpt-6-3-astra--fast",
@@ -8837,9 +8837,9 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 2884.359769605671,
-            "monthlyTokenInM": 11537.439078422683,
-            "unitPriceCnyPerM": 0.29469278033794166
+            "weeklyTokenInM": 3101.46211785556,
+            "monthlyTokenInM": 12405.84847142224,
+            "unitPriceCnyPerM": 0.27406428571428576
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Fast 消耗的订阅额度和另购 Credits 均为标准档的 2 倍，参考 Token 量按标准档的一半估算"
@@ -8853,12 +8853,12 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 1922.9065130704473,
-            "monthlyTokenInM": 7691.626052281789,
-            "unitPriceCnyPerM": 0.44203917050691244
+            "weeklyTokenInM": 2067.6414119037067,
+            "monthlyTokenInM": 8270.565647614827,
+            "unitPriceCnyPerM": 0.41109642857142864
           },
           "pricing": null,
-          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；计量修复后，Standard 参考 Token 量约为同套餐 GPT-6 Astra 的 0.93 倍。数值为社区样本估算，实际可用额度随任务波动"
+          "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；Standard 的参考 Token 量估计与同套餐 GPT-6 Astra 相当，实际用量随任务波动"
         },
         {
           "slug": "codex-pro500--gpt-6-2-astra--fast",
@@ -8869,9 +8869,9 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 961.4532565352237,
-            "monthlyTokenInM": 3845.8130261408946,
-            "unitPriceCnyPerM": 0.8840783410138249
+            "weeklyTokenInM": 1033.8207059518534,
+            "monthlyTokenInM": 4135.2828238074135,
+            "unitPriceCnyPerM": 0.8221928571428573
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；参考 Token 量按同模型 Standard 的 1/2 估算，未独立实测；订阅内用量和购买 Credits 均消耗 2 倍，绝对 Token 量继承 Standard 的估算误差"
@@ -8885,9 +8885,9 @@
           "method": "multiplied",
           "usage": {
             "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": 320.4844188450745,
-            "monthlyTokenInM": 1281.937675380298,
-            "unitPriceCnyPerM": 2.652235023041475
+            "weeklyTokenInM": 344.6069019839511,
+            "monthlyTokenInM": 1378.4276079358044,
+            "unitPriceCnyPerM": 2.466578571428572
           },
           "pricing": null,
           "note": "按缓存命中率 95%、输出占总 Token 0.5% 的负载估算；参考单位与模型系数均为经验值，非官方固定配额或购买 Credits，各模型额度不能相加；月参考按周额度 ×4 换算；参考 Token 量按同模型 Standard 的 1/6 估算，未独立实测；订阅内用量消耗 6 倍。购买 Credits 超额用量至2027-02-28为3倍，2027-03-01起为6倍（Pacific time）；绝对 Token 量继承 Standard 的估算误差"
@@ -19017,7 +19017,7 @@
           "slug": "commandcode-pro--gpt-6-2-sol",
           "modelSlug": "gpt-6-2-sol",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -19043,7 +19043,39 @@
             "cacheCnyPerM": 0.68,
             "outputCnyPerM": 68.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+        },
+        {
+          "slug": "commandcode-pro--gpt-6-2-sol--contexttier-272k-long",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 8.638375985314758,
+            "weeklyTokenInM": 21.595939963286895,
+            "monthlyTokenInM": 43.19187992657379,
+            "unitPriceCnyPerM": 3.148740000000001
+          },
+          "quota": {
+            "fiveHours": 4.0,
+            "weekly": 10.0,
+            "monthly": 20.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $5/M Token、缓存读取 $0.20/M Token、输出 $15/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-pro--gemini-4-carbon",
@@ -21379,7 +21411,7 @@
           "slug": "commandcode-max10--gpt-6-astra",
           "modelSlug": "gpt-6-astra",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -21397,19 +21429,53 @@
           "pricing": {
             "currency": "$",
             "inputPerM": 10.0,
+            "cacheWritePerM": 12.5,
             "cachePerM": 1.0,
             "outputPerM": 50.0,
             "inputCnyPerM": 68.0,
+            "cacheWriteCnyPerM": 85.0,
             "cacheCnyPerM": 6.8,
             "outputCnyPerM": 340.0
           },
-          "note": "抵扣单价：输入 $10/M Token、缓存读取 $1/M Token、输出 $50/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；平台上下文上限 1.1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+          "note": "抵扣单价：输入 $10/M Token、缓存写入 $12.50/M Token、缓存读取 $1/M Token、输出 $50/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
+          "slug": "commandcode-max10--gpt-6-astra--contexttier-272k-long",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 9.20104278484895,
+            "weeklyTokenInM": 18.4020855696979,
+            "monthlyTokenInM": 30.67014261616316,
+            "unitPriceCnyPerM": 22.171400000000002
+          },
+          "quota": {
+            "fiveHours": 30,
+            "weekly": 60,
+            "monthly": 100,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 75.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 510.0
+          },
+          "note": "抵扣单价：输入 $20/M Token、缓存写入 $25/M Token、缓存读取 $2/M Token、输出 $75/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
           "slug": "commandcode-max10--gpt-6-1-sol",
           "modelSlug": "gpt-6-1-sol",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -21427,13 +21493,47 @@
           "pricing": {
             "currency": "$",
             "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
             "cachePerM": 0.1,
             "outputPerM": 10.0,
             "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
             "cacheCnyPerM": 0.68,
             "outputCnyPerM": 68.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；平台上下文上限 1.1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
+          "slug": "commandcode-max10--gpt-6-1-sol--contexttier-272k-long",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 64.78781988986069,
+            "weeklyTokenInM": 129.57563977972137,
+            "monthlyTokenInM": 215.95939963286895,
+            "unitPriceCnyPerM": 3.148740000000001
+          },
+          "quota": {
+            "fiveHours": 30,
+            "weekly": 60,
+            "monthly": 100,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $5/M Token、缓存读取 $0.20/M Token、输出 $15/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
           "slug": "commandcode-max10--gpt-6-sol--contexttier-272k",
@@ -22861,7 +22961,7 @@
           "slug": "commandcode-max10--gpt-6-2-astra",
           "modelSlug": "gpt-6-2-astra",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -22887,13 +22987,45 @@
             "cacheCnyPerM": 2.72,
             "outputCnyPerM": 272.0
           },
-          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+        },
+        {
+          "slug": "commandcode-max10--gpt-6-2-astra--contexttier-272k-long",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 16.19695497246517,
+            "weeklyTokenInM": 32.39390994493034,
+            "monthlyTokenInM": 53.98984990821724,
+            "unitPriceCnyPerM": 12.594960000000004
+          },
+          "quota": {
+            "fiveHours": 30.0,
+            "weekly": 60.0,
+            "monthly": 100.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "抵扣单价：输入 $16/M Token、缓存写入 $20/M Token、缓存读取 $0.80/M Token、输出 $60/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-max10--gpt-6-2-sol",
           "modelSlug": "gpt-6-2-sol",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -22919,7 +23051,39 @@
             "cacheCnyPerM": 0.68,
             "outputCnyPerM": 68.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+        },
+        {
+          "slug": "commandcode-max10--gpt-6-2-sol--contexttier-272k-long",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 64.78781988986069,
+            "weeklyTokenInM": 129.57563977972137,
+            "monthlyTokenInM": 215.95939963286895,
+            "unitPriceCnyPerM": 3.148740000000001
+          },
+          "quota": {
+            "fiveHours": 30.0,
+            "weekly": 60.0,
+            "monthly": 100.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $5/M Token、缓存读取 $0.20/M Token、输出 $15/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-max10--gemini-4-carbon",
@@ -23252,6 +23416,70 @@
             "outputCnyPerM": 6.8
           },
           "note": "抵扣单价：输入 $0.30/M Token、缓存读取 $0.03/M Token、输出 $1/M Token；该模型适用额度：5小时 $45、每周 $90、每月 $150；是否共享及能否叠加以套餐说明为准；当前套餐专页标准价格；各套餐使用价值按各自月度表独立维护；按本套餐逐模型美元使用价值抵扣，与其他模型共享使用比例；Token参考量按统一负载估算"
+        },
+        {
+          "slug": "commandcode-max10--gpt-6-3-astra",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 30.734555885667437,
+            "weeklyTokenInM": 61.46911177133487,
+            "monthlyTokenInM": 102.44851961889147,
+            "unitPriceCnyPerM": 6.637480000000003
+          },
+          "quota": {
+            "fiveHours": 30.0,
+            "weekly": 60.0,
+            "monthly": 100.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+        },
+        {
+          "slug": "commandcode-max10--gpt-6-3-astra--contexttier-272k-long",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 16.19695497246517,
+            "weeklyTokenInM": 32.39390994493034,
+            "monthlyTokenInM": 53.98984990821724,
+            "unitPriceCnyPerM": 12.594960000000004
+          },
+          "quota": {
+            "fiveHours": 30.0,
+            "weekly": 60.0,
+            "monthly": 100.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "抵扣单价：输入 $16/M Token、缓存写入 $20/M Token、缓存读取 $0.80/M Token、输出 $60/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         }
       ]
     },
@@ -25287,7 +25515,7 @@
           "slug": "commandcode-max20--gpt-6-astra",
           "modelSlug": "gpt-6-astra",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -25305,19 +25533,53 @@
           "pricing": {
             "currency": "$",
             "inputPerM": 10.0,
+            "cacheWritePerM": 12.5,
             "cachePerM": 1.0,
             "outputPerM": 50.0,
             "inputCnyPerM": 68.0,
+            "cacheWriteCnyPerM": 85.0,
             "cacheCnyPerM": 6.8,
             "outputCnyPerM": 340.0
           },
-          "note": "抵扣单价：输入 $10/M Token、缓存读取 $1/M Token、输出 $50/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；平台上下文上限 1.1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+          "note": "抵扣单价：输入 $10/M Token、缓存写入 $12.50/M Token、缓存读取 $1/M Token、输出 $50/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
+          "slug": "commandcode-max20--gpt-6-astra--contexttier-272k-long",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 18.4020855696979,
+            "weeklyTokenInM": 36.8041711393958,
+            "monthlyTokenInM": 61.34028523232632,
+            "unitPriceCnyPerM": 22.171400000000002
+          },
+          "quota": {
+            "fiveHours": 60,
+            "weekly": 120,
+            "monthly": 200,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 75.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 510.0
+          },
+          "note": "抵扣单价：输入 $20/M Token、缓存写入 $25/M Token、缓存读取 $2/M Token、输出 $75/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
           "slug": "commandcode-max20--gpt-6-1-sol",
           "modelSlug": "gpt-6-1-sol",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -25335,13 +25597,47 @@
           "pricing": {
             "currency": "$",
             "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
             "cachePerM": 0.1,
             "outputPerM": 10.0,
             "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
             "cacheCnyPerM": 0.68,
             "outputCnyPerM": 68.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；平台上下文上限 1.1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
+          "slug": "commandcode-max20--gpt-6-1-sol--contexttier-272k-long",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 129.57563977972137,
+            "weeklyTokenInM": 259.15127955944274,
+            "monthlyTokenInM": 431.9187992657379,
+            "unitPriceCnyPerM": 3.148740000000001
+          },
+          "quota": {
+            "fiveHours": 60,
+            "weekly": 120,
+            "monthly": 200,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $5/M Token、缓存读取 $0.20/M Token、输出 $15/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
           "slug": "commandcode-max20--gpt-6-sol--contexttier-272k",
@@ -26769,7 +27065,7 @@
           "slug": "commandcode-max20--gpt-6-2-astra",
           "modelSlug": "gpt-6-2-astra",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -26795,13 +27091,45 @@
             "cacheCnyPerM": 2.72,
             "outputCnyPerM": 272.0
           },
-          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+        },
+        {
+          "slug": "commandcode-max20--gpt-6-2-astra--contexttier-272k-long",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 32.39390994493034,
+            "weeklyTokenInM": 64.78781988986069,
+            "monthlyTokenInM": 107.97969981643448,
+            "unitPriceCnyPerM": 12.594960000000004
+          },
+          "quota": {
+            "fiveHours": 60.0,
+            "weekly": 120.0,
+            "monthly": 200.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "抵扣单价：输入 $16/M Token、缓存写入 $20/M Token、缓存读取 $0.80/M Token、输出 $60/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-max20--gpt-6-2-sol",
           "modelSlug": "gpt-6-2-sol",
           "timeTier": null,
-          "contextTier": null,
+          "contextTier": "≤272K",
           "serviceTier": null,
           "method": "calculated",
           "usage": {
@@ -26827,7 +27155,39 @@
             "cacheCnyPerM": 0.68,
             "outputCnyPerM": 68.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+        },
+        {
+          "slug": "commandcode-max20--gpt-6-2-sol--contexttier-272k-long",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 129.57563977972137,
+            "weeklyTokenInM": 259.15127955944274,
+            "monthlyTokenInM": 431.9187992657379,
+            "unitPriceCnyPerM": 3.148740000000001
+          },
+          "quota": {
+            "fiveHours": 60.0,
+            "weekly": 120.0,
+            "monthly": 200.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $5/M Token、缓存读取 $0.20/M Token、输出 $15/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-max20--gemini-4-carbon",
@@ -27160,6 +27520,70 @@
             "outputCnyPerM": 3.4
           },
           "note": "抵扣单价：输入 $0.10/M Token、缓存读取 $0.01/M Token、输出 $0.50/M Token；该模型适用额度：5小时 $90、每周 $180、每月 $300；是否共享及能否叠加以套餐说明为准；当前套餐专页标准价格；各套餐使用价值按各自月度表独立维护；按Max10两倍使用价值继承；模型额度共享，不相加"
+        },
+        {
+          "slug": "commandcode-max20--gpt-6-3-astra",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 61.46911177133487,
+            "weeklyTokenInM": 122.93822354266975,
+            "monthlyTokenInM": 204.89703923778293,
+            "unitPriceCnyPerM": 6.637480000000003
+          },
+          "quota": {
+            "fiveHours": 60.0,
+            "weekly": 120.0,
+            "monthly": 200.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+        },
+        {
+          "slug": "commandcode-max20--gpt-6-3-astra--contexttier-272k-long",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 32.39390994493034,
+            "weeklyTokenInM": 64.78781988986069,
+            "monthlyTokenInM": 107.97969981643448,
+            "unitPriceCnyPerM": 12.594960000000004
+          },
+          "quota": {
+            "fiveHours": 60.0,
+            "weekly": 120.0,
+            "monthly": 200.0,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "抵扣单价：输入 $16/M Token、缓存写入 $20/M Token、缓存读取 $0.80/M Token、输出 $60/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；按上下文长度计费，缓存写入另计；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         }
       ]
     },
@@ -38652,6 +39076,19 @@
           },
           "pricing": null,
           "note": "自2026-12-01 00:00（UTC+8）起参考系数0.18×，常规0.3×；结束时间未公布，使用需有可用Credits；固定Token额度未知"
+        },
+        {
+          "slug": "qoder-cn-pro--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。每日上限及固定 Token 额度未知"
         }
       ]
     },
@@ -39001,6 +39438,19 @@
           },
           "pricing": null,
           "note": "自2026-12-01 00:00（UTC+8）起参考系数0.18×，常规0.3×；结束时间未公布，使用需有可用Credits；固定Token额度未知"
+        },
+        {
+          "slug": "qoder-cn-pro-plus--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。每日上限及固定 Token 额度未知"
         }
       ]
     },
@@ -39350,6 +39800,19 @@
           },
           "pricing": null,
           "note": "自2026-12-01 00:00（UTC+8）起参考系数0.18×，常规0.3×；结束时间未公布，使用需有可用Credits；固定Token额度未知"
+        },
+        {
+          "slug": "qoder-cn-ultra--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。每日上限及固定 Token 额度未知"
         }
       ]
     },
@@ -39502,6 +39965,19 @@
           },
           "pricing": null,
           "note": "自2026-12-01 00:00（UTC+8）起参考系数0.18×，常规0.3×；结束时间未公布，使用需有可用Credits；固定Token额度未知"
+        },
+        {
+          "slug": "qoder-intl-lite--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。每日上限及固定 Token 额度未知"
         }
       ]
     },
@@ -39706,6 +40182,19 @@
           },
           "pricing": null,
           "note": "自2026-12-01 00:00（UTC+8）起参考系数0.18×，常规0.3×；结束时间未公布，使用需有可用Credits；固定Token额度未知"
+        },
+        {
+          "slug": "qoder-intl-pro--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。每日上限及固定 Token 额度未知"
         }
       ]
     },
@@ -39910,6 +40399,19 @@
           },
           "pricing": null,
           "note": "自2026-12-01 00:00（UTC+8）起参考系数0.18×，常规0.3×；结束时间未公布，使用需有可用Credits；固定Token额度未知"
+        },
+        {
+          "slug": "qoder-intl-pro-plus--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。每日上限及固定 Token 额度未知"
         }
       ]
     },
@@ -40114,6 +40616,19 @@
           },
           "pricing": null,
           "note": "自2026-12-01 00:00（UTC+8）起参考系数0.18×，常规0.3×；结束时间未公布，使用需有可用Credits；固定Token额度未知"
+        },
+        {
+          "slug": "qoder-intl-ultra--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。每日上限及固定 Token 额度未知"
         }
       ]
     },
@@ -40347,7 +40862,7 @@
         },
         {
           "slug": "workbuddy-standard--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
+          "modelSlug": "deepseek-v4-1-flash-1017",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -40365,7 +40880,7 @@
             "outputPerM": 136.99588499975366,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1017 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
         },
         {
           "slug": "workbuddy-standard--deepseek-v4-pro-0813",
@@ -40612,6 +41127,32 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 102.14 积分/M Token、缓存读取 0.82 积分/M Token、输出 204.34 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-standard--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-standard--step-5",
+          "modelSlug": "step-5",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
         }
       ]
     },
@@ -40845,7 +41386,7 @@
         },
         {
           "slug": "workbuddy-advanced--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
+          "modelSlug": "deepseek-v4-1-flash-1017",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -40863,7 +41404,7 @@
             "outputPerM": 136.99588499975366,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1017 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
         },
         {
           "slug": "workbuddy-advanced--deepseek-v4-pro-0813",
@@ -41110,6 +41651,32 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 102.14 积分/M Token、缓存读取 0.82 积分/M Token、输出 204.34 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-advanced--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-advanced--step-5",
+          "modelSlug": "step-5",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
         }
       ]
     },
@@ -41343,7 +41910,7 @@
         },
         {
           "slug": "workbuddy-flagship--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
+          "modelSlug": "deepseek-v4-1-flash-1017",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -41361,7 +41928,7 @@
             "outputPerM": 136.99588499975366,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；平台入口未明确日期版本，是否提供 1017 版仍未知。入口名仍为DeepSeek-V4-Flash；按DeepSeek官方接入公告对应V4.1 Flash"
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.70 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1017 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
         },
         {
           "slug": "workbuddy-flagship--deepseek-v4-pro-0813",
@@ -41608,6 +42175,32 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 102.14 积分/M Token、缓存读取 0.82 积分/M Token、输出 204.34 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算"
+        },
+        {
+          "slug": "workbuddy-flagship--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-flagship--step-5",
+          "modelSlug": "step-5",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
         }
       ]
     },
@@ -41788,7 +42381,7 @@
         },
         {
           "slug": "workbuddy-free--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
+          "modelSlug": "deepseek-v4-1-flash-1017",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -41797,7 +42390,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "平台入口未明确日期版本，是否提供 1017 版仍未知。常规Auto调度，当前限免全模型可选，活动起止日期未公布；不含CLI访问；积分与CodeBuddy共享"
+          "note": "WorkBuddy 桌面端内置 1017 版。体验版限时可选，不含 CLI，Token 额度未知"
         },
         {
           "slug": "workbuddy-free--deepseek-v4-pro-0813",
@@ -41811,6 +42404,32 @@
           },
           "pricing": null,
           "note": "常规Auto调度，当前限免全模型可选，活动起止日期未公布；不含CLI访问；积分与CodeBuddy共享"
+        },
+        {
+          "slug": "workbuddy-free--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，体验版限时可选，不含 CLI，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-free--step-5",
+          "modelSlug": "step-5",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，体验版限时可选，不含 CLI，Token 额度未知"
         }
       ]
     },
@@ -49786,6 +50405,742 @@
             "outputCnyPerM": 102.0
           },
           "note": "第三方模型从首个请求起使用另购预付余额，不计入共享周额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 10.0,
+            "cacheWritePerM": 12.5,
+            "cachePerM": 1.0,
+            "outputPerM": 50.0,
+            "inputCnyPerM": 68.0,
+            "cacheWriteCnyPerM": 85.0,
+            "cacheCnyPerM": 6.8,
+            "outputCnyPerM": 340.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 100.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 680.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 75.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 510.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 40.0,
+            "cacheWritePerM": 50.0,
+            "cachePerM": 4.0,
+            "outputPerM": 150.0,
+            "inputCnyPerM": 272.0,
+            "cacheWriteCnyPerM": 340.0,
+            "cacheCnyPerM": 27.2,
+            "outputCnyPerM": 1020.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-luna--ctx-up-to-272k",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.1,
+            "cacheWritePerM": 0.125,
+            "cachePerM": 0.01,
+            "outputPerM": 0.5,
+            "inputCnyPerM": 0.68,
+            "cacheWriteCnyPerM": 0.85,
+            "cacheCnyPerM": 0.068,
+            "outputCnyPerM": 3.4
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-luna--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.2,
+            "cacheWritePerM": 0.25,
+            "cachePerM": 0.02,
+            "outputPerM": 1.0,
+            "inputCnyPerM": 1.36,
+            "cacheWriteCnyPerM": 1.7,
+            "cacheCnyPerM": 0.136,
+            "outputCnyPerM": 6.8
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-luna--ctx-over-272k",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.2,
+            "cacheWritePerM": 0.25,
+            "cachePerM": 0.02,
+            "outputPerM": 0.75,
+            "inputCnyPerM": 1.36,
+            "cacheWriteCnyPerM": 1.7,
+            "cacheCnyPerM": 0.136,
+            "outputCnyPerM": 5.1
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-luna--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.4,
+            "cacheWritePerM": 0.5,
+            "cachePerM": 0.04,
+            "outputPerM": 1.5,
+            "inputCnyPerM": 2.72,
+            "cacheWriteCnyPerM": 3.4,
+            "cacheCnyPerM": 0.272,
+            "outputCnyPerM": 10.2
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.2,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.4,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.4,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.8,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-terra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 1.0,
+            "cacheWritePerM": 1.25,
+            "cachePerM": 0.05,
+            "outputPerM": 5.0,
+            "inputCnyPerM": 6.8,
+            "cacheWriteCnyPerM": 8.5,
+            "cacheCnyPerM": 0.34,
+            "outputCnyPerM": 34.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-terra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-terra--ctx-over-272k",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 7.5,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 51.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-1-terra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 80.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 544.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 32.0,
+            "cacheWritePerM": 40.0,
+            "cachePerM": 1.6,
+            "outputPerM": 120.0,
+            "inputCnyPerM": 217.6,
+            "cacheWriteCnyPerM": 272.0,
+            "cacheCnyPerM": 10.88,
+            "outputCnyPerM": 816.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-2-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-3-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-3-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 80.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 544.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-3-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-premium--gpt-6-3-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 32.0,
+            "cacheWritePerM": 40.0,
+            "cachePerM": 1.6,
+            "outputPerM": 120.0,
+            "inputCnyPerM": 217.6,
+            "cacheWriteCnyPerM": 272.0,
+            "cacheCnyPerM": 10.88,
+            "outputCnyPerM": 816.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
         }
       ]
     },
@@ -50566,6 +51921,742 @@
             "outputCnyPerM": 102.0
           },
           "note": "第三方模型从首个请求起使用另购预付余额，不计入共享周额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 10.0,
+            "cacheWritePerM": 12.5,
+            "cachePerM": 1.0,
+            "outputPerM": 50.0,
+            "inputCnyPerM": 68.0,
+            "cacheWriteCnyPerM": 85.0,
+            "cacheCnyPerM": 6.8,
+            "outputCnyPerM": 340.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 100.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 680.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 75.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 510.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 40.0,
+            "cacheWritePerM": 50.0,
+            "cachePerM": 4.0,
+            "outputPerM": 150.0,
+            "inputCnyPerM": 272.0,
+            "cacheWriteCnyPerM": 340.0,
+            "cacheCnyPerM": 27.2,
+            "outputCnyPerM": 1020.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-luna--ctx-up-to-272k",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.1,
+            "cacheWritePerM": 0.125,
+            "cachePerM": 0.01,
+            "outputPerM": 0.5,
+            "inputCnyPerM": 0.68,
+            "cacheWriteCnyPerM": 0.85,
+            "cacheCnyPerM": 0.068,
+            "outputCnyPerM": 3.4
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-luna--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.2,
+            "cacheWritePerM": 0.25,
+            "cachePerM": 0.02,
+            "outputPerM": 1.0,
+            "inputCnyPerM": 1.36,
+            "cacheWriteCnyPerM": 1.7,
+            "cacheCnyPerM": 0.136,
+            "outputCnyPerM": 6.8
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-luna--ctx-over-272k",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.2,
+            "cacheWritePerM": 0.25,
+            "cachePerM": 0.02,
+            "outputPerM": 0.75,
+            "inputCnyPerM": 1.36,
+            "cacheWriteCnyPerM": 1.7,
+            "cacheCnyPerM": 0.136,
+            "outputCnyPerM": 5.1
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-luna--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.4,
+            "cacheWritePerM": 0.5,
+            "cachePerM": 0.04,
+            "outputPerM": 1.5,
+            "inputCnyPerM": 2.72,
+            "cacheWriteCnyPerM": 3.4,
+            "cacheCnyPerM": 0.272,
+            "outputCnyPerM": 10.2
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.2,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.4,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.4,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.8,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-terra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 1.0,
+            "cacheWritePerM": 1.25,
+            "cachePerM": 0.05,
+            "outputPerM": 5.0,
+            "inputCnyPerM": 6.8,
+            "cacheWriteCnyPerM": 8.5,
+            "cacheCnyPerM": 0.34,
+            "outputCnyPerM": 34.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-terra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-terra--ctx-over-272k",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 7.5,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 51.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-1-terra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 80.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 544.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 32.0,
+            "cacheWritePerM": 40.0,
+            "cachePerM": 1.6,
+            "outputPerM": 120.0,
+            "inputCnyPerM": 217.6,
+            "cacheWriteCnyPerM": 272.0,
+            "cacheCnyPerM": 10.88,
+            "outputCnyPerM": 816.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-2-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-3-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-3-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 80.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 544.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-3-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-super--gpt-6-3-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 32.0,
+            "cacheWritePerM": 40.0,
+            "cachePerM": 1.6,
+            "outputPerM": 120.0,
+            "inputCnyPerM": 217.6,
+            "cacheWriteCnyPerM": 272.0,
+            "cacheCnyPerM": 10.88,
+            "outputCnyPerM": 816.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
         }
       ]
     },
@@ -51346,6 +53437,742 @@
             "outputCnyPerM": 102.0
           },
           "note": "第三方模型从首个请求起使用另购预付余额，不计入共享周额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 10.0,
+            "cacheWritePerM": 12.5,
+            "cachePerM": 1.0,
+            "outputPerM": 50.0,
+            "inputCnyPerM": 68.0,
+            "cacheWriteCnyPerM": 85.0,
+            "cacheCnyPerM": 6.8,
+            "outputCnyPerM": 340.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 100.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 680.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 20.0,
+            "cacheWritePerM": 25.0,
+            "cachePerM": 2.0,
+            "outputPerM": 75.0,
+            "inputCnyPerM": 136.0,
+            "cacheWriteCnyPerM": 170.0,
+            "cacheCnyPerM": 13.6,
+            "outputCnyPerM": 510.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 40.0,
+            "cacheWritePerM": 50.0,
+            "cachePerM": 4.0,
+            "outputPerM": 150.0,
+            "inputCnyPerM": 272.0,
+            "cacheWriteCnyPerM": 340.0,
+            "cacheCnyPerM": 27.2,
+            "outputCnyPerM": 1020.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-luna--ctx-up-to-272k",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.1,
+            "cacheWritePerM": 0.125,
+            "cachePerM": 0.01,
+            "outputPerM": 0.5,
+            "inputCnyPerM": 0.68,
+            "cacheWriteCnyPerM": 0.85,
+            "cacheCnyPerM": 0.068,
+            "outputCnyPerM": 3.4
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-luna--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.2,
+            "cacheWritePerM": 0.25,
+            "cachePerM": 0.02,
+            "outputPerM": 1.0,
+            "inputCnyPerM": 1.36,
+            "cacheWriteCnyPerM": 1.7,
+            "cacheCnyPerM": 0.136,
+            "outputCnyPerM": 6.8
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-luna--ctx-over-272k",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.2,
+            "cacheWritePerM": 0.25,
+            "cachePerM": 0.02,
+            "outputPerM": 0.75,
+            "inputCnyPerM": 1.36,
+            "cacheWriteCnyPerM": 1.7,
+            "cacheCnyPerM": 0.136,
+            "outputCnyPerM": 5.1
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-luna--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-luna",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.4,
+            "cacheWritePerM": 0.5,
+            "cachePerM": 0.04,
+            "outputPerM": 1.5,
+            "inputCnyPerM": 2.72,
+            "cacheWriteCnyPerM": 3.4,
+            "cacheCnyPerM": 0.272,
+            "outputCnyPerM": 10.2
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.2,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.4,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.4,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.8,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-1-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-terra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 1.0,
+            "cacheWritePerM": 1.25,
+            "cachePerM": 0.05,
+            "outputPerM": 5.0,
+            "inputCnyPerM": 6.8,
+            "cacheWriteCnyPerM": 8.5,
+            "cacheCnyPerM": 0.34,
+            "outputCnyPerM": 34.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-terra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-terra--ctx-over-272k",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 7.5,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 51.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-1-terra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-1-terra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 80.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 544.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-2-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 32.0,
+            "cacheWritePerM": 40.0,
+            "cachePerM": 1.6,
+            "outputPerM": 120.0,
+            "inputCnyPerM": 217.6,
+            "cacheWriteCnyPerM": 272.0,
+            "cacheCnyPerM": 10.88,
+            "outputCnyPerM": 816.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-sol--ctx-up-to-272k",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-sol--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-sol--ctx-over-272k",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 15.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 102.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-2-sol--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-2-sol",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 30.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 204.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-3-astra--ctx-up-to-272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-3-astra--ctx-up-to-272k--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 80.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 544.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-3-astra--ctx-over-272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
+        },
+        {
+          "slug": "cursor-x-ultra--gpt-6-3-astra--ctx-over-272k--fast",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 32.0,
+            "cacheWritePerM": 40.0,
+            "cachePerM": 1.6,
+            "outputPerM": 120.0,
+            "inputCnyPerM": 217.6,
+            "cacheWriteCnyPerM": 272.0,
+            "cacheCnyPerM": 10.88,
+            "outputCnyPerM": 816.0
+          },
+          "note": "按输入长度对整次请求计费，缓存写入按普通输入价的 1.25 倍收取。区域及美国专属端点另加 10%；从首个请求起按 API 标价另付费，不占用订阅的 Grok 共享额度"
         }
       ]
     },
@@ -53982,7 +56809,7 @@
         "500当前Flex AI Credits/月",
         "代码补全无限"
       ],
-      "note": "• 当前AI Credits制，1 Credit=$0.01；Flex可能变化；短窗口未知。\n• 部分现有年付用户仍适用旧请求制。\n• AI Credits 于每自然月 1 日 00:00 UTC 重置，不结转；合资格 Auto 选择享模型费用九折。\n• 通过移动端订阅过的账号不能购买额外 AI Credits。",
+      "note": "• 当前AI Credits制，1 Credit=$0.01；Flex可能变化；短窗口未知。\n• 部分现有年付用户仍适用旧请求制。\n• AI Credits 于每自然月 1 日 00:00 UTC 重置，不结转；合资格 Auto 选择享模型费用九折。\n• 通过 iOS 或 Android 订阅后，不能在应用商店加购 AI Credits。GitHub 账号若绑定了支付方式，超额用量可能按预算设置另行扣费。",
       "featured": false,
       "quota": {
         "fiveHours": "unknown",
@@ -54609,7 +57436,7 @@
         "3100当前Flex AI Credits/月",
         "代码补全无限"
       ],
-      "note": "• 当前AI Credits制，1 Credit=$0.01；Flex可能变化；短窗口未知。\n• 部分现有年付用户仍适用旧请求制。\n• AI Credits 于每自然月 1 日 00:00 UTC 重置，不结转；合资格 Auto 选择享模型费用九折。\n• 通过移动端订阅过的账号不能购买额外 AI Credits。",
+      "note": "• 当前AI Credits制，1 Credit=$0.01；Flex可能变化；短窗口未知。\n• 部分现有年付用户仍适用旧请求制。\n• AI Credits 于每自然月 1 日 00:00 UTC 重置，不结转；合资格 Auto 选择享模型费用九折。\n• 通过 iOS 或 Android 订阅后，不能在应用商店加购 AI Credits。GitHub 账号若绑定了支付方式，超额用量可能按预算设置另行扣费。",
       "featured": false,
       "quota": {
         "fiveHours": "unknown",
@@ -55134,32 +57961,6 @@
             "outputCnyPerM": 68.0
           },
           "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$39和当前Flex$31月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
-        },
-        {
-          "slug": "github-token-plan-pro-2--claude-opus-4-8--fast",
-          "modelSlug": "claude-opus-4-8",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "Fast",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 38.52239113985003,
-            "unitPriceCnyPerM": 6.884307857142858
-          },
-          "pricing": {
-            "currency": "$",
-            "inputPerM": 10.0,
-            "cacheWritePerM": 12.5,
-            "cachePerM": 1.0,
-            "outputPerM": 50.0,
-            "inputCnyPerM": 68.0,
-            "cacheWriteCnyPerM": 85.0,
-            "cacheCnyPerM": 6.8,
-            "outputCnyPerM": 340.0
-          },
-          "note": "抵扣单价：输入 $10/M Token、缓存写入 $12.50/M Token、缓存读取 $1/M Token、输出 $50/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$39和当前Flex$31月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
         },
         {
           "slug": "github-token-plan-pro-2--claude-fable-5",
@@ -55754,6 +58555,58 @@
             "outputCnyPerM": 102.0
           },
           "note": "抵扣单价：输入 $3/M Token、缓存读取 $0.15/M Token、输出 $15/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；按输入、缓存读取与输出Token扣减共享AI Credits"
+        },
+        {
+          "slug": "github-token-plan-pro-2--gpt-6-3-astra--context-le272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 65.07995537374487,
+            "unitPriceCnyPerM": 4.07498742857143
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；仅 Pro+ / Max"
+        },
+        {
+          "slug": "github-token-plan-pro-2--gpt-6-3-astra--context-gt272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 34.126365054602175,
+            "unitPriceCnyPerM": 7.771117714285715
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "抵扣单价：输入 $16/M Token、缓存写入 $20/M Token、缓存读取 $0.80/M Token、输出 $60/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；仅 Pro+ / Max"
         }
       ]
     },
@@ -55774,7 +58627,7 @@
         "10000当前Flex AI Credits/月",
         "代码补全无限"
       ],
-      "note": "• 当前AI Credits制，1 Credit=$0.01；Flex可能变化；短窗口未知。\n• 部分现有年付用户仍适用旧请求制。\n• AI Credits 于每自然月 1 日 00:00 UTC 重置，不结转；合资格 Auto 选择享模型费用九折。\n• 通过移动端订阅过的账号不能购买额外 AI Credits。",
+      "note": "• 当前AI Credits制，1 Credit=$0.01；Flex可能变化；短窗口未知。\n• 部分现有年付用户仍适用旧请求制。\n• AI Credits 于每自然月 1 日 00:00 UTC 重置，不结转；合资格 Auto 选择享模型费用九折。\n• 通过 iOS 或 Android 订阅后，不能在应用商店加购 AI Credits。GitHub 账号若绑定了支付方式，超额用量可能按预算设置另行扣费。",
       "featured": false,
       "quota": {
         "fiveHours": "unknown",
@@ -56299,32 +59152,6 @@
             "outputCnyPerM": 68.0
           },
           "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.10/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$100和当前Flex$100月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
-        },
-        {
-          "slug": "github-token-plan-max--claude-opus-4-8--fast",
-          "modelSlug": "claude-opus-4-8",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "Fast",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 110.06397468528579,
-            "unitPriceCnyPerM": 6.178225000000002
-          },
-          "pricing": {
-            "currency": "$",
-            "inputPerM": 10.0,
-            "cacheWritePerM": 12.5,
-            "cachePerM": 1.0,
-            "outputPerM": 50.0,
-            "inputCnyPerM": 68.0,
-            "cacheWriteCnyPerM": 85.0,
-            "cacheCnyPerM": 6.8,
-            "outputCnyPerM": 340.0
-          },
-          "note": "抵扣单价：输入 $10/M Token、缓存写入 $12.50/M Token、缓存读取 $1/M Token、输出 $50/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$100和当前Flex$100月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
         },
         {
           "slug": "github-token-plan-max--claude-fable-5",
@@ -56919,6 +59746,58 @@
             "outputCnyPerM": 102.0
           },
           "note": "抵扣单价：输入 $3/M Token、缓存读取 $0.15/M Token、输出 $15/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；按输入、缓存读取与输出Token扣减共享AI Credits"
+        },
+        {
+          "slug": "github-token-plan-max--gpt-6-3-astra--context-le272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": "≤272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 185.94272963927105,
+            "unitPriceCnyPerM": 3.657040000000001
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cacheWritePerM": 10.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheWriteCnyPerM": 68.0,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "抵扣单价：输入 $8/M Token、缓存写入 $10/M Token、缓存读取 $0.40/M Token、输出 $40/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；仅 Pro+ / Max"
+        },
+        {
+          "slug": "github-token-plan-max--gpt-6-3-astra--context-gt272k",
+          "modelSlug": "gpt-6-3-astra",
+          "timeTier": null,
+          "contextTier": ">272K",
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 97.50390015600621,
+            "unitPriceCnyPerM": 6.974080000000002
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 16.0,
+            "cacheWritePerM": 20.0,
+            "cachePerM": 0.8,
+            "outputPerM": 60.0,
+            "inputCnyPerM": 108.8,
+            "cacheWriteCnyPerM": 136.0,
+            "cacheCnyPerM": 5.44,
+            "outputCnyPerM": 408.0
+          },
+          "note": "抵扣单价：输入 $16/M Token、缓存写入 $20/M Token、缓存读取 $0.80/M Token、输出 $60/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；按95%输入缓存命中、0.5%输出占比估算；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；仅 Pro+ / Max"
         }
       ]
     },

@@ -81,6 +81,25 @@
       unknown.push('部分档位月支出');
     return unknown;
   }
+  // Count confirmed offers before ranking, without constructing cards or fallback suggestions.
+  function pickerCounts(context, state, options) {
+    function confirmed(patch) {
+      const s = F.normalizeState({ ...state, ...patch });
+      return F.matchingOffers(context, s, options).filter(
+        (offer) => !unconfirmedFacts({ ...offer, ...offerCosts(offer, s) }, s).length
+      );
+    }
+    const platformSlugs = F.countBy(
+      confirmed({ platformSlugs: null }).map(({ plan }) => plan), 'platformSlug'
+    );
+    const modelSlugs = new Map();
+    for (const { rows } of confirmed({ modelSlugs: null })) {
+      for (const slug of new Set(rows.map((row) => row.modelSlug)))
+        modelSlugs.set(slug, (modelSlugs.get(slug) || 0) + 1);
+    }
+    return { platformSlugs, modelSlugs };
+  }
+
   function recommend(context, state, config, options = {}) {
     const s = F.normalizeState(state),
       opts = {
@@ -321,6 +340,7 @@
   return {
     sortOptions,
     entryOptions,
+    pickerCounts,
     recommend,
   };
 });

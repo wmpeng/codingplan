@@ -485,3 +485,48 @@ body
   box-shadow: 0 0 0 2px var(--featured-edge);
   border-radius: var(--button-radius, var(--control-radius));
 }
+
+.filter-result-search {
+  position: relative;
+}
+.filter-result-search > .plan-model-suggestions:not([hidden]) {
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  z-index: 4;
+  width: min(360px, 100%);
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--control-radius);
+  background: var(--bg-primary);
+  box-shadow: 0 8px 24px #1536611c;
+}
+.plan-model-suggestions {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+.plan-model-suggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: var(--accent-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.plan-model-suggestions span {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.plan-model-suggestions button:is(:hover, :focus-visible) {
+  background: var(--bg-tertiary);
+}

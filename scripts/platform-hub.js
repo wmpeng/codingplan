@@ -9,20 +9,36 @@
   else root.PlatformHub = api;
 })(globalThis, function (Filters, Catalog, UI) {
   'use strict';
-  const matchesName = (platform, query) =>
-    `${platform.name} ${platform.slug}`.toLocaleLowerCase('zh-CN').includes(
-      String(query || '')
-        .trim()
-        .toLocaleLowerCase('zh-CN')
-    );
+  function matchesName(platform, query) {
+    const key = UI.searchKey(query);
+    return UI.searchKey(platform.name).includes(key) || UI.searchKey(platform.slug).includes(key);
+  }
   const prioritizeFeaturedModels = UI.prioritizeFeaturedModels;
+  function modelCounts(state, options, query = '') {
+    const counts = new Map();
+    const seen = new Set();
+    const { context } = options;
+    for (const { platform, rows } of Filters.matchingOffers(
+      context,
+      { ...state, modelSlugs: null, includeDiscontinued: false },
+      { ...options, mainlandModels: false }
+    )) {
+      if (!matchesName(platform, query)) continue;
+      for (const { modelSlug } of rows) {
+        const pair = platform.slug + '/' + modelSlug;
+        if (seen.has(pair)) continue;
+        seen.add(pair);
+        counts.set(modelSlug, (counts.get(modelSlug) || 0) + 1);
+      }
+    }
+    return counts;
+  }
+
   function select(platforms, state, options = {}) {
     const featured = new Set(options.featuredSlugs || []);
     const pinnedIds = Catalog.sanitizePinnedIds(options.pinnedIds, platforms);
     const pinnedSet = new Set(pinnedIds);
-    const query = String(options.query || '')
-      .trim()
-      .toLocaleLowerCase('zh-CN');
+    const query = options.query;
     const filterOptions = options.filterOptions || {};
     const current = Filters.normalizeState({
       ...state,
@@ -80,5 +96,5 @@
     if (featuredOnly) return current + pins;
     return `<span class="platform-count-main">${current}${total}</span>${pins}`;
   }
-  return { select, matchesName, countLabel, countHtml, prioritizeFeaturedModels };
+  return { select, modelCounts, matchesName, countLabel, countHtml, prioritizeFeaturedModels };
 });

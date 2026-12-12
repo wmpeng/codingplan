@@ -79,7 +79,9 @@
       host.append(method);
       root.FeaturedCatalog.mountTables(presets, preset, data.context, data.config, {
         hideHeading: true,
+        modelDetail: true,
       });
+      root.ModelDetail.mount(host.closest('main'), data.context, data.config);
       root.PlatformDetail.init({
         getPlans: () => plans,
         getEntityContext: () => data.context,
@@ -89,18 +91,21 @@
       root.StaticContent?.ready(host);
       const details = host.querySelector('.usage-data-card');
       details.id = 'pricingDetails';
-      const openAnchor = () => {
-        if (location.hash === '#pricingMethod') {
+      const openAnchor = (hash) => {
+        if (hash === '#pricingMethod') {
           method.open = true;
           method.scrollIntoView({ block: 'start' });
-        } else if (location.hash === '#pricingDetails') details.scrollIntoView({ block: 'start' });
+        } else if (hash === '#pricingDetails') details.scrollIntoView({ block: 'start' });
       };
-      root.addEventListener('hashchange', openAnchor);
+      root.addEventListener('hashchange', () => openAnchor(location.hash));
       document.getElementById('pricingPresets').addEventListener('click', (event) => {
         if (event.target.closest('a[href="/pricing/#pricingMethod"]')) method.open = true;
       });
-      if (location.hash === '#pricingDetails') await new Promise(root.requestAnimationFrame);
-      openAnchor();
+      // 定向入口只在首次进入时定位，分享的完整筛选快照沿用自己的锚点。
+      const targeted = filterController.hasInitialSelection && !plan && !relation;
+      const anchor = location.hash || (targeted ? '#pricingDetails' : '');
+      if (anchor === '#pricingDetails') await new Promise(root.requestAnimationFrame);
+      openAnchor(anchor);
       const rows = [...host.querySelectorAll('.price-focus-row')];
       if (rows[0]) {
         rows[0].tabIndex = -1;

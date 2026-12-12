@@ -3,9 +3,11 @@
   const names = new Set([
     'outbound_click',
     'filter_results',
+    'search_intent',
     'pin_toggle',
     'image_export',
     'plan_compare',
+    'model_compare',
     'guide_entry',
     'tool_status',
     'purchase_guide',
@@ -115,13 +117,26 @@
       return;
     }
     if (event.button > 1 || target.tagName !== 'A') return;
+    if (target.hasAttribute('data-model-common')) {
+      track('model_compare', { action: 'common_plans', source: target.dataset.modelCommon });
+      return;
+    }
+    if (target.matches('[data-plan-compare], .plan-tier-link')) {
+      const source = target.hasAttribute('data-plan-compare')
+        ? 'toolbar'
+        : target.closest('#platformDetailOverlay')
+          ? 'platform_detail'
+          : 'platform_row';
+      track('plan_compare', { action: 'click', source });
+      return;
+    }
     const destination = guideDestination(target);
     if (destination) {
       guideEntry(destination, 'click');
       return;
     }
     const url = new URL(target.href, root.location.href);
-    const catalog = target.closest('#platformHubApp,#modelDirectory,#modelDetail');
+    const catalog = target.closest('#platformHubApp,#modelDirectory,#modelDetail,#modelCompare');
     if (catalog && url.origin === root.location.origin) {
       const scope = target.closest('[data-model-slug],[data-platform-id]');
       const path = url.pathname.replace(/\/$/, '');
@@ -168,6 +183,185 @@
         target.dataset.presetMember || target.closest('[data-point-id]')?.dataset.pointId || '',
     });
   }
+  const keywords = new Map([
+    ['智谱', 'zhipu'],
+    ['通义千问', 'tongyi-qianwen'],
+    ['豆包', 'doubao'],
+    ['混元', 'hunyuan'],
+    ['文心', 'wenxin'],
+    ['阶跃', 'jieyue'],
+  ]);
+  // 校验完整输入后才允许截取，避免漏掉末尾的 @、路径或凭据特征。
+  function searchPrefix(value) {
+    const text = value.normalize('NFKC').replace(/ +/g, ' ').trim();
+    if (
+      value.length > 64 ||
+      /[\r\n\t]/.test(value) ||
+      !/^[\p{Script=Han}a-z0-9][\p{Script=Han}a-z0-9 ._+\-]*$/iu.test(text) ||
+      !/[\p{Script=Han}a-z]/iu.test(text) ||
+      /\.[a-z]{2,}(?:\b|$)|\bwww\./i.test(text) ||
+      /(?:^|[ ._+-])(?:sk[-_]|rk[-_]|gh[pousr]_|github_pat_|glpat-|akia|asia[A-Z0-9]{12}|aiza|eyJ|xox[baprs]-|bearer|api[ _-]?key|password|secret|token[ _-]+[a-z0-9]{6})/i.test(
+        text
+      ) ||
+      /密码|口令|密钥|令牌|验证码|手机号|身份证/.test(text) ||
+      /[a-z0-9]{16}|[a-f0-9]{12}/i.test(text) ||
+      text.replace(/\D/g, '').length >= 7
+    )
+      return '';
+    return Array.from(text.toLowerCase()).slice(0, 15).join('').trimEnd();
+  }
+  // 完整匹配的公开对象只传标准标识。
+  function searchEntity(value, area) {
+    const key = root.CodingPlanUI?.searchKey;
+    if (!key) return {};
+    const term = key(value);
+    const alias = keywords.get(term);
+    if (alias) return { entity_type: 'keyword', entity_slug: alias };
+    const catalog = root.CodingPlanToolPage?.loadedContext;
+    if (!catalog) return {};
+    const modelSearch = ['model_directory', 'model_picker', 'purchase_guide'].includes(area);
+    for (const [type, rows] of [
+      ['model', catalog.models],
+      ['platform', catalog.platforms],
+      ['plan', catalog.plans],
+    ]) {
+      const matches = rows.filter((row) => key(row.slug) === term || key(row.name) === term);
+      if (matches.length === 1) return { entity_type: type, entity_slug: matches[0].slug };
+      if (matches.length > 1) return {};
+      // Claude 等既是系列又是平台名，搜模型时优先认系列。
+      if (type === (modelSearch ? 'model' : 'plan')) {
+        for (const model of catalog.models) {
+          const series = model.slug.split('-')[0].replace(/\d+$/, '');
+          if (series.length >= 2 && key(series) === term)
+            return { entity_type: 'series', entity_slug: series };
+        }
+      }
+    }
+    return {};
+  }
+  const searches = [
+    ['#modelSearch', 'model_directory', '#modelDirectory [data-model-slug]'],
+    ['#modelCompareSearch', 'model_picker', '#modelCompare [data-add-model]'],
+    ['[data-hub-search]', 'platform_directory', '#platformHubApp [data-platform-id]'],
+    ['[data-plan-search]', 'plan_directory', '[data-plan-row], [data-model-choice]'],
+    ['[data-price-search]', 'price_details', '.usage-data-card [data-point-id]'],
+    [
+      '[data-picker="modelSlugs"] [data-picker-search]',
+      'model_picker',
+      '[data-picker="modelSlugs"] [data-filter-option]',
+    ],
+    [
+      '[data-picker="platformSlugs"] [data-picker-search]',
+      'platform_picker',
+      '[data-picker="platformSlugs"] [data-filter-option], [data-plan-option]',
+    ],
+    ['[data-model-search]', 'purchase_guide', '[data-model-name]'],
+    ['[data-compare-search]', 'plan_compare', '.pc-choice'],
+    ['[data-guide-quota-search]', 'guide_quota', '[data-guide-quota-row]'],
+    ['[data-guide-model-search]', 'guide_models', '[data-guide-model-slug]'],
+    ['#articlesSearch', 'articles', '[data-article-search] a'],
+  ];
+  let editing, blurTimer;
+  // 单行搜索框会吞掉换行，粘贴时先检查剪贴板原文，只暂存判断结果。
+  let blockedPaste;
+  root.document?.addEventListener(
+    'paste',
+    (event) => {
+      if (!searches.some(([selector]) => event.target.matches?.(selector))) return;
+      if (!searchPrefix(event.clipboardData?.getData('text/plain') || '')) {
+        blockedPaste = event.target;
+        root.setTimeout(() => {
+          blockedPaste = null;
+        }, 0);
+      }
+    },
+    true
+  );
+  function finishSearch(action) {
+    if (!editing) return;
+    const { area, time, outcome, composing, value, blurred, blocked } = editing;
+    editing = null;
+    root.clearTimeout(blurTimer);
+    let status = 'unfinished';
+    if (!composing && action !== 'clear' && action !== 'escape') {
+      if (action === 'enter' || action === 'result_click') status = 'confirmed';
+      else if ((blurred ?? Date.now()) - time >= 1500) status = 'inferred';
+    }
+    const props = { area, action, status };
+    if (status !== 'unfinished') {
+      Object.assign(props, searchEntity(value, area));
+      if (!props.entity_slug && !blocked) {
+        const prefix = searchPrefix(value);
+        if (prefix) props.search_prefix = prefix;
+      }
+      if (outcome) addSearchOutcome(props, outcome);
+    }
+    track('search_intent', props);
+  }
+  function observeSearch(event) {
+    const field = event.target;
+    if (event.type === 'input' || event.type === 'compositionend') {
+      const config = searches.find(([selector]) => field.matches?.(selector));
+      if (!config) return;
+      if (editing && editing.field !== field) finishSearch('blur');
+      root.clearTimeout(blurTimer);
+      if (!field.value.trim()) return finishSearch('clear');
+      const outcome = editing?.value === field.value ? editing.outcome : null;
+      editing = {
+        field,
+        value: field.value,
+        area: config[1],
+        result: config[2],
+        time: Date.now(),
+        composing: event.isComposing,
+        blocked: blockedPaste === field || editing?.blocked,
+        outcome,
+      };
+      return;
+    }
+    if (!editing) return;
+    if (event.type === 'click' || event.type === 'auxclick') {
+      if (event.button <= 1 && field.closest?.(editing.result)) finishSearch('result_click');
+    } else if (field === editing.field) {
+      if (event.type === 'compositionstart') editing.composing = true;
+      // 点击结果时输入框先失焦，等 click 再决定是否为明确操作。
+      if (event.type === 'focusout') {
+        editing.blurred = Date.now();
+        blurTimer = root.setTimeout(() => finishSearch('blur'), 250);
+      }
+      if (
+        event.type === 'keydown' &&
+        !event.isComposing &&
+        event.keyCode !== 229 &&
+        !editing.composing
+      ) {
+        if (event.key === 'Enter') finishSearch('enter');
+        if (event.key === 'Escape') finishSearch('escape');
+      }
+    }
+  }
+  for (const type of [
+    'input',
+    'compositionstart',
+    'compositionend',
+    'keydown',
+    'focusout',
+    'click',
+    'auxclick',
+  ])
+    root.document?.addEventListener(type, observeSearch, true);
+  root.addEventListener?.('pagehide', () => finishSearch('pagehide'));
+
+  function addSearchOutcome(properties, outcome) {
+    properties.result_count = outcome.count;
+    if (outcome.count === 0 && outcome.query?.trim() && outcome.searchMatches) {
+      try {
+        properties.search_zero_reason = outcome.searchMatches(outcome.query)
+          ? 'filtered_out'
+          : 'no_text_match';
+      } catch {}
+    }
+  }
   const fields = [
     'platformSlugs',
     'modelSlugs',
@@ -185,6 +379,8 @@
     'featuredOnly',
     'featuredMode',
     'series',
+    'aa',
+    'consumption',
     'imageInput',
     'onSale',
     'query',
@@ -205,6 +401,15 @@
       query: options.searchPaused ? '' : options.query,
       searchMatches: options.searchMatches,
     };
+    if (
+      editing &&
+      outcome.query &&
+      editing.value === outcome.query &&
+      ['model_directory', 'platform_directory', 'plan_directory', 'price_details'].includes(
+        editing.area
+      )
+    )
+      editing.outcome = outcome;
     if (
       !first &&
       (!differences.length || ['init', 'catalog', 'display'].includes(options.source))
@@ -249,18 +454,7 @@
         usage_entry: state.usageEntry || 'all',
         has_search: !!pending.query,
       };
-      if (
-        properties.source === 'manual' &&
-        pending.count === 0 &&
-        pending.query?.trim() &&
-        pending.searchMatches
-      ) {
-        try {
-          properties.search_zero_reason = pending.searchMatches(pending.query)
-            ? 'filtered_out'
-            : 'no_text_match';
-        } catch {}
-      }
+      if (properties.source === 'manual') addSearchOutcome(properties, pending);
       track('filter_results', properties);
       changed.clear();
       pending = null;

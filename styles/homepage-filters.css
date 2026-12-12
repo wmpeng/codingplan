@@ -1900,3 +1900,22 @@ body.plans-page .filter-state-footer .filter-state-actions {
     cursor: pointer;
   }
 }
+
+[data-plan-total]::after {
+  content: attr(data-plan-total);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.plan-relax:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.plan-relax button {
+  color: var(--accent-primary);
+}

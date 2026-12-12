@@ -38,7 +38,8 @@ test('only the full pricing table renders consumption, with the shared numeric f
   ]) {
     const point = { slug: 'test', scores: {}, tokenConsumptionRate: value };
     const html = M.comparisonTableRowHtml(point, 'M', { compactIdentity: true });
-    assert.ok(html.includes(`data-comparison-col="tokenConsumptionRate" title="">${text}</td>`));
+    const state = text === '—' || text === '0%' ? 'neutral' : text.startsWith('-') ? 'lower' : 'higher';
+    assert.ok(html.includes(`data-comparison-col="tokenConsumptionRate" data-consumption="${state}" title="">${text}</td>`));
     assert.ok(
       !M.comparisonTableRowHtml(point, 'M', {}).includes(
         'data-comparison-col="tokenConsumptionRate"'
@@ -78,7 +79,7 @@ test('a supplied model rate renders only its numeric value', () => {
     'M',
     { compactIdentity: true }
   );
-  assert.match(html, /data-comparison-col="tokenConsumptionRate" title="">-17\.06%<\/td>/);
+  assert.match(html, /data-comparison-col="tokenConsumptionRate" data-consumption="lower" title="">-17\.06%<\/td>/);
   assert.ok(!html.includes('估算'));
 });
 

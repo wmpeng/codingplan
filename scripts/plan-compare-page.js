@@ -27,6 +27,15 @@
           const params = new URLSearchParams(location.search);
           return params.has('plans') ? clean(params.get('plans').split(',')) : clean(initialIds);
         };
+        function getModelFocus() {
+          const params = new URLSearchParams(location.search);
+          const requested = (params.get('model') || params.get('models') || '').split(',');
+          const modelSlugs = [
+            ...new Set(requested.filter((slug) => context.modelBySlug.has(slug))),
+          ];
+          return { modelSlugs, modelMatch: params.get('match') };
+        }
+        let differencesOnly = false;
         let ids = readIds(),
           x = 0,
           draft = [],
@@ -43,6 +52,7 @@
         const expandedModels = new Set();
         root.PlatformDetail?.init({
           getPlans: () => allPlans,
+          getModelFocus,
           getEntityContext: () => context,
           getConfig: () => config,
         });
@@ -82,6 +92,8 @@
             ids.map((id) => byId.get(id)),
             context,
             {
+              differencesOnly,
+              modelSlugs: getModelFocus().modelSlugs,
               tokenUnit: root.CodingPlanDisplaySettings?.getTokenUnit() || 'yi',
               priceBasis: root.EntityData.displayPriceBasis(),
               usdToCnyRate: config.usdToCnyRate,
@@ -147,8 +159,10 @@
             const width = body.clientWidth;
             const label = parseFloat(getComputedStyle(board).getPropertyValue('--pc-label-width'));
             // A narrow viewport always has room for one complete plan beside the fixed labels.
-            const minimum = innerWidth <= 800 ? Math.max(232, width - label) : 450;
+            const desktopMinimum = board.classList.contains('pc-diff-on') ? 260 : 450;
+            const minimum = innerWidth <= 800 ? Math.max(232, width - label) : desktopMinimum;
             const planWidth = Math.max(minimum, (width - label) / ids.length);
+            board.classList.toggle('pc-compact-metrics', planWidth < 430);
             board.style.setProperty('--pc-plan-width', `${planWidth}px`);
             board.style.setProperty('--pc-table-width', `${label + ids.length * planWidth}px`);
             board.style.setProperty('--pc-view-width', `${width}px`);
@@ -213,6 +227,19 @@
           toast.innerHTML = `<span>已移除 ${UI.escapeHtml(plan.platformName + ' ' + plan.name)}</span><button type="button" class="tool-button" data-undo>撤销</button><button type="button" class="ui-icon-button pc-toast-close" data-dismiss aria-label="关闭提示">×</button>`;
           toast.hidden = false;
         }
+        content.addEventListener('change', (event) => {
+          if (!event.target.matches('[data-differences-only]')) return;
+          differencesOnly = event.target.checked;
+          render(capturePosition());
+          content.querySelector('[data-differences-only]').focus({ preventScroll: true });
+          announce(
+            differencesOnly ? content.querySelector('.pc-position').textContent : '显示全部对比项'
+          );
+          root.CodingPlanAnalytics?.track('plan_compare', {
+            action: differencesOnly ? 'diff_on' : 'diff_off',
+            plan_count: ids.length,
+          });
+        });
         content.addEventListener('click', (event) => {
           if (UI.toggleModels(event)) return;
           const button = event.target.closest('button,a');

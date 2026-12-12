@@ -182,11 +182,24 @@ span.model-series-icon {
   margin-bottom: 12px;
   flex-wrap: wrap;
 }
+#modelDirectory.is-token-sorted .model-card .model-token {
+  background: #eaf2ff;
+  color: var(--accent-primary);
+  padding: 8px 11px;
+  border-radius: var(--control-compact-radius);
+  font-weight: 600;
+}
+.model-table-token .model-token {
+  justify-content: flex-end;
+}
+#modelCompare .model-token {
+  justify-content: center;
+}
 #modelDetail .model-token {
   display: inline-flex;
   margin-left: 10px;
 }
-:is(#modelDirectory, #modelDetail) .model-token-value {
+:is(#modelDirectory, #modelDetail, #modelCompare) .model-token-value {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
@@ -197,7 +210,12 @@ span.model-series-icon {
   width: auto;
   border-radius: 4px;
 }
-:is(#modelDirectory, #modelDetail) .model-token-value > span {
+#modelDirectory.is-token-sorted .model-token-value,
+#modelCompare .model-token-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+:is(#modelDirectory, #modelDetail, #modelCompare) .model-token-value > span {
   display: inline;
   font: inherit;
   color: inherit;
@@ -205,13 +223,15 @@ span.model-series-icon {
   height: auto;
   border: none;
 }
-:is(#modelDirectory, #modelDetail) [data-consumption='lower'] .model-token-value {
+#pricingPage td[data-consumption='lower'],
+:is(#modelDirectory, #modelDetail, #modelCompare) [data-consumption='lower'] .model-token-value {
   color: #087456;
 }
-:is(#modelDirectory, #modelDetail) [data-consumption='higher'] .model-token-value {
+#pricingPage td[data-consumption='higher'],
+:is(#modelDirectory, #modelDetail, #modelCompare) [data-consumption='higher'] .model-token-value {
   color: #ad4b0c;
 }
-:is(#modelDirectory, #modelDetail) .model-token-value:hover {
+:is(#modelDirectory, #modelDetail, #modelCompare) .model-token-value:hover {
   text-decoration: underline;
 }
 #modelDirectory .model-card-footer .model-channels {
@@ -310,14 +330,16 @@ span.model-series-icon {
   flex: none;
   color: var(--text-secondary);
 }
-.models-page .model-actions {
+.models-page .model-actions,
+#modelDetail .model-actions {
   display: flex;
   align-items: center;
   gap: 6px 12px;
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.models-page .model-actions a {
+.models-page .model-actions a,
+#modelDetail .model-actions a {
   border: 0;
   padding: 0;
   margin: 0;
@@ -326,7 +348,8 @@ span.model-series-icon {
   line-height: 2;
   text-decoration: none;
 }
-.models-page .model-actions a:hover {
+.models-page .model-actions a:hover,
+#modelDetail .model-actions a:hover {
   text-decoration: underline;
 }
 
@@ -393,6 +416,15 @@ span.model-series-icon {
   }
   .scores span {
     color: var(--text-secondary);
+  }
+  .quotes a {
+    color: inherit;
+    text-decoration: underline dotted #9aadc6;
+    text-underline-offset: 3px;
+  }
+  .quotes a:is(:hover, :focus-visible) {
+    color: var(--accent-primary);
+    text-decoration: underline;
   }
   .quotes {
     padding: 0 var(--pad);
@@ -475,6 +507,28 @@ span.model-series-icon {
     margin-left: 7px;
     background: #f1f5fb;
     border-radius: 7px;
+  }
+  .short-label {
+    display: none;
+  }
+  .table-sort-button {
+    text-align: inherit;
+    white-space: nowrap;
+  }
+  .table-sort-button::after {
+    content: ' ↕';
+    opacity: 0.55;
+  }
+  .table-sort-button:is(:hover, [aria-pressed='true']) {
+    color: var(--accent-primary);
+  }
+  .table-sort-button[data-direction='asc']::after {
+    content: ' ↑';
+    opacity: 1;
+  }
+  .table-sort-button[data-direction='desc']::after {
+    content: ' ↓';
+    opacity: 1;
   }
   .columns,
   .platform-block {
@@ -559,7 +613,7 @@ span.model-series-icon {
     gap: 9px;
     min-width: 0;
   }
-  .unit-price b {
+  .unit-price a {
     font-weight: 600;
     min-width: 62px;
   }
@@ -700,9 +754,6 @@ span.model-series-icon {
     .headline .scores span {
       font-size: 11px;
     }
-    .columns {
-      display: none;
-    }
     .platform-block {
       display: block;
     }
@@ -763,7 +814,7 @@ span.model-series-icon {
     .track {
       display: none;
     }
-    .unit-price b {
+    .unit-price a {
       min-width: 0;
     }
     footer {
@@ -883,10 +934,7 @@ span.model-series-icon {
   }
   @media (max-width: 800px) {
     & {
-      --label-height: 0px;
-    }
-    &.has-api {
-      --label-height: 33px;
+      --label-height: 36px;
     }
     .api-table {
       padding-bottom: 10px;
@@ -899,12 +947,12 @@ span.model-series-icon {
       font-size: 11px;
     }
     .api-header strong,
-    &.has-api .subscriptions .columns strong {
+    .subscriptions .columns strong {
       font-size: 13px;
       padding-left: 6px;
     }
     .api-header small,
-    &.has-api .subscriptions .columns small {
+    .subscriptions .columns small {
       font-size: 12px;
       margin-left: 1px;
     }
@@ -944,20 +992,27 @@ span.model-series-icon {
       text-align: left;
       overflow-wrap: anywhere;
     }
-    &.has-api .subscriptions .columns {
+    .subscriptions .columns {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      gap: 2px;
+      font-size: 12px;
+      padding-right: 5px;
       background: #e4edf9;
     }
-    &.has-api .subscriptions .columns .offer {
+    .subscriptions .columns :is(.offer, .who, .rate) {
+      display: contents;
+    }
+    .columns .who > span:first-child,
+    .columns .rate > span:before,
+    .columns span:has(+ .short-label) {
       display: none;
     }
-    &.has-api .subscriptions .columns:after {
-      content: attr(data-period) ' · 月参考额度 · 综合单价 · 倍数';
-      color: #526780;
-      font-size: 10px;
-      padding-right: 6px;
+    .columns .short-label {
+      display: inline;
+    }
+    .api-header .table-sort-button {
+      white-space: normal;
     }
     &.has-api .api-header {
       background: #e4edf9;
@@ -992,6 +1047,9 @@ span.model-series-icon {
     }
     .api-header small {
       font-size: 11px;
+    }
+    .api-header strong {
+      white-space: nowrap;
     }
   }
 }

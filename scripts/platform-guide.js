@@ -297,7 +297,7 @@
           tier,
           displayName: tier ? `${name} ${tier}` : name,
           pinBtn,
-          searchKey: `${name} ${tier}`.toLocaleLowerCase('zh-CN'),
+          searchKey: window.CodingPlanUI.searchKey(`${name} ${tier}`),
           creditSubs,
           tokenSubs,
         };
@@ -415,7 +415,7 @@
         });
         renderAxisDom(axisTrack, axis.ticks);
 
-        const query = (search?.value || '').trim().toLocaleLowerCase('zh-CN');
+        const query = window.CodingPlanUI.searchKey(search?.value);
         const matches = rows.filter((row) => {
           if (featuredOnly && !row.featured) return false;
           if (query && !row.searchKey.includes(query)) return false;
@@ -756,12 +756,12 @@
         expanded = false;
       let sticky;
       function render() {
-        const query = (search?.value || '').trim().toLocaleLowerCase('zh-CN');
+        const query = window.CodingPlanUI.searchKey(search?.value);
         const differing = differences?.getAttribute('aria-pressed') === 'true';
         const matches = rows.filter(
           (row) =>
             (!featuredOnly || row.featured) &&
-            row.name.toLocaleLowerCase('zh-CN').includes(query) &&
+            window.CodingPlanUI.searchKey(row.name).includes(query) &&
             (!differing || new Set(row.support.values()).size > 1)
         );
         matches.forEach((row) => syncPinButton(row));

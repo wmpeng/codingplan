@@ -270,7 +270,7 @@ body.models-page .model-card.is-pinned {
   background: var(--bg-secondary);
 }
 .models-page .model-directory-table {
-  min-width: 1120px;
+  min-width: 1240px;
 }
 .model-directory-table .model-name-col {
   width: 270px;
@@ -280,6 +280,9 @@ body.models-page .model-card.is-pinned {
 }
 .model-directory-table .model-score-col {
   width: 110px;
+}
+.model-directory-table .model-token-col {
+  width: 120px;
 }
 .model-directory-table .model-platforms-col {
   width: 100px;
@@ -327,7 +330,7 @@ body.models-page .model-directory-table .model-score-value {
   font-size: 15px;
   min-height: var(--control-compact-height);
 }
-body.models-page .model-directory-table .model-table-score {
+body.models-page .model-directory-table :is(.model-table-score, .model-table-token) {
   text-align: right;
 }
 body.models-page .model-directory-table .model-table-platforms {

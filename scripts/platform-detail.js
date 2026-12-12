@@ -25,8 +25,10 @@
       getPlans: () => [],
       getEntityContext: () => null,
       getConfig: () => null,
-      onJumpPlansTable: (_name, slug) => {
-        globalThis.location.href = UI.route('plans', { platform: slug });
+      getModelFocus: () => {
+        const filters = document.getElementById('toolFilters')?.filterController ||
+          globalThis.CodingPlanHomeFilters;
+        return filters?.getModelFocus() || {};
       },
       isPlatformPinned: (slug) =>
         PlatformCatalog.readPinnedIdsFromStorage(globalThis.localStorage).includes(slug),
@@ -42,7 +44,6 @@
     let options = { ...defaultOptions };
 
     let openPlatformId = null;
-    let openPlatformName = null;
     let openPlatformRef = null;
     let triggerEl = null;
     let releaseModal = null;
@@ -96,7 +97,8 @@
       modelGroups,
       showHarnessApi = true,
       platformSlug = '',
-      tokenUnit = currentTokenUnit()
+      tokenUnit = currentTokenUnit(),
+      focus = {}
     ) {
       const validGroups = Array.isArray(groups)
         ? groups.filter((group) => group && Array.isArray(group.rows) && group.rows.length)
@@ -104,7 +106,7 @@
       if (!validGroups.length) return '';
       const unitLabel = Numbers.tokenUnit(tokenUnit);
       const pricingHref = platformSlug
-        ? UI.route('pricing', { platform: platformSlug })
+        ? UI.route('pricing', { platform: platformSlug, billing: 'payg', ...UI.modelParams(focus.modelSlugs, focus.modelMatch) })
         : '/pricing/';
       const content = validGroups
         .map((group) => {
@@ -240,12 +242,25 @@
       return plans.filter((plan) => plan && plan.planStatus !== 'delisted');
     }
 
-    function buildModelTagsHtml(labels, ariaLabel) {
-      return UI.modelTags(labels, { maxRows: 2, className: 'platform-detail-models', ariaLabel });
+    function platformCompareLink(platform, plans, focus = {}, primary = false) {
+      const ids = plans
+        .filter((p) => p.platformSlug === platform.slug && p.planStatus !== 'delisted' && p.billingMode !== 'payg')
+        .map((p) => p.slug);
+      if (ids.length < 2) return '';
+      const href = UI.route('plans/compare', {
+        plans: ids.join(','),
+        ...UI.modelParams(focus.modelSlugs, focus.modelMatch),
+      });
+      const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/><path d="M6 9h1m10 0h1M6 13h1m10 0h1"/></svg>';
+      return `<a class="plan-tier-link${primary ? ' tool-button primary' : ''}" href="${esc(href)}" aria-label="对比 ${esc(platform.name)} 的 ${ids.length} 档套餐">${icon}对比 ${ids.length} 档</a>`;
     }
 
-    function buildModelsSectionHtml(labels) {
-      const tags = buildModelTagsHtml(labels, '平台支持模型');
+    function buildModelTagsHtml(labels, ariaLabel, highlightCount) {
+      return UI.modelTags(labels, { maxRows: 2, className: 'platform-detail-models', ariaLabel, highlightCount });
+    }
+
+    function buildModelsSectionHtml(labels, highlightCount) {
+      const tags = buildModelTagsHtml(labels, '平台支持模型', highlightCount);
       if (!tags) return '';
       return (
         `<section class="platform-detail-section" data-section="models" aria-labelledby="platformDetailModelsHeading">` +
@@ -279,7 +294,7 @@
       platform,
       entityContext,
       showHarnessApi = true,
-      { usdToCnyRate = null, tokenUnit = currentTokenUnit() } = {}
+      { usdToCnyRate = null, tokenUnit = currentTokenUnit(), focus = {} } = {}
     ) {
       const active = activePlansOnly(plans);
       if (active.length === 0) return '';
@@ -295,13 +310,14 @@
           const harnessHtml = showHarnessApi
             ? EntityData.harnessApiBadge(EntityData.resolveHarnessApi(platform, plan))
             : '';
-          const modelLabels = entityContext
-            ? UI.prioritizeFeaturedModels(
-                EntityData.supportedModels(entityContext, [plan]),
-                entityContext.modelGroups
-              ).map((model) => model.name)
-            : plan.modelLabels;
-          const modelsHtml = buildModelTagsHtml(modelLabels, `${plan.name} 支持模型`);
+          const ordered = entityContext && UI.orderedModels(
+            EntityData.supportedModels(entityContext, [plan]), entityContext, focus.modelSlugs
+          );
+          const modelsHtml = buildModelTagsHtml(
+            ordered ? ordered.models.map((model) => model.name) : plan.modelLabels,
+            `${plan.name} 支持模型`,
+            ordered?.highlightCount
+          );
           const tokenSummary = formatPlanTokenSummary(plan, entityContext, tokenUnit);
           const requestSummary = formatPlanQuota(plan);
           const quota = [tokenSummary, requestSummary].filter(Boolean).join(' · ');
@@ -329,9 +345,9 @@
         .join('');
 
       const pricingHref = platform?.slug
-        ? UI.route('pricing', { platform: platform.slug })
+        ? UI.route('pricing', { platform: platform.slug, ...UI.modelParams(focus.modelSlugs, focus.modelMatch) })
         : '/pricing/';
-      const compare = options.planCompareLink?.(platform.slug);
+      const compare = platformCompareLink(platform, active, focus, true);
       const heading =
         '<h3 id="platformDetailPlansHeading" class="platform-detail-section-title">套餐</h3>';
       return (
@@ -399,11 +415,12 @@
       const showPlanHarnessApi = activePlansOnly(capabilityPlans).some(
         (plan) => typeof plan.supportsHarnessApi === 'boolean'
       );
-      const modelLabels = context.entityContext
-        ? UI.prioritizeFeaturedModels(
-            EntityData.platformModels(context.entityContext, platformId),
-            context.entityContext.modelGroups
-          ).map((model) => model.name)
+      const focus = context.focus || {};
+      const ordered = context.entityContext && UI.orderedModels(
+        EntityData.platformModels(context.entityContext, platformId), context.entityContext, focus.modelSlugs
+      );
+      const modelLabels = ordered
+        ? ordered.models.map((model) => model.name)
         : PlatformCatalog.collectModelsForVendor(vendorPlans, platformId);
 
       const dims = dimensionMeta()
@@ -477,15 +494,17 @@
         `<section class="platform-detail-section" data-section="dimensions" aria-label="平台评价">` +
         `<ul class="platform-detail-dimensions">${dims}</ul>` +
         `</section>` +
-        buildModelsSectionHtml(modelLabels) +
+        buildModelsSectionHtml(modelLabels, ordered?.highlightCount) +
         buildApiPricingSectionHtml(
           context.apiPricingGroups,
           context.entityContext?.modelGroups,
           showPlanHarnessApi,
           platformId,
-          context.tokenUnit || currentTokenUnit()
+          context.tokenUnit || currentTokenUnit(),
+          focus
         ) +
         buildPlansSectionHtml(vendorPlans, platform, context.entityContext, showPlanHarnessApi, {
+          focus,
           usdToCnyRate: context.usdToCnyRate,
           tokenUnit: context.tokenUnit || currentTokenUnit(),
         })
@@ -566,12 +585,13 @@
         return;
       }
       if (target.closest && target.closest('[data-jump-plans="1"]')) {
-        const vendorName = openPlatformName;
-        const platformId = openPlatformId;
+        const focus = options.getModelFocus();
+        const target = UI.route('plans', {
+          platform: openPlatformId,
+          ...UI.modelParams(focus.modelSlugs, focus.modelMatch),
+        });
         close();
-        if (typeof options.onJumpPlansTable === 'function' && vendorName) {
-          options.onJumpPlansTable(vendorName, platformId);
-        }
+        globalThis.location.href = target;
       }
     }
 
@@ -638,7 +658,6 @@
       releaseModal?.();
       releaseModal = null;
       openPlatformId = null;
-      openPlatformName = null;
       openPlatformRef = null;
       triggerEl = null;
     }
@@ -655,6 +674,7 @@
           ? EntityData.buildApiPricingGroups(entityContext, platform && platform.slug)
           : [];
       return buildDetailBodyHtml(platform, {
+        focus: options.getModelFocus(),
         plans,
         entityContext,
         apiPricingGroups,
@@ -685,7 +705,6 @@
       body.scrollTop = 0;
 
       openPlatformId = platform.slug || null;
-      openPlatformName = platform.name || null;
       openPlatformRef = platform;
       triggerEl = opts.triggerEl || null;
 
@@ -721,6 +740,7 @@
       isOpen,
       getOpenPlatformId,
       syncPinUi,
+      platformCompareLink,
       buildApiPricingSectionHtml,
       buildDetailBodyHtml,
     };

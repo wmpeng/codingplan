@@ -311,3 +311,50 @@ test('精选和价格、额度、模型、一般预告完整接入，预告不�
   assert.match(html, /data-change-notice="general"/);
   assert.match(html, /&lt;预告&gt;/);
 });
+
+test('只看差异默认关闭，按所有套餐的交集去重，保留差异额度、限制和模型选择', () => {
+  const { plans, context } = fixture();
+  plans[1].benefits = ['搜索', '加速 <测试>'];
+  plans[0].benefits = ['搜索', '并发'];
+  const pair = plans.slice(0, 2);
+  const full = Compare.render(pair, context);
+  assert.match(full, /data-differences-only>/);
+  assert.doesNotMatch(full, /data-differences-only checked/);
+  const options = { differencesOnly: true };
+  assert.doesNotMatch(Compare.render([plans[0]], context, options), /data-differences-only/);
+  const diff = Compare.render(pair, context, options);
+  assert.match(diff, /data-differences-only checked/);
+  assert.doesNotMatch(diff, /pc-row-domestic|pc-row-models|pc-row-benefits/);
+  assert.match(diff, /pc-row-status/);
+  assert.match(cell(diff, 'a', 'model-diff'), /普通模型/);
+  assert.doesNotMatch(cell(diff, 'a', 'model-diff'), /精选模型/);
+  assert.doesNotMatch(cell(diff, 'a', 'benefit-diff'), /搜索/);
+  assert.match(cell(diff, 'b', 'benefit-diff'), /加速 &lt;测试&gt;/);
+  assert.deepEqual(modelOrder(diff), ['ordinary', 'other', 'featured', 'featured', 'featured']);
+  const selected = Compare.render(pair, context, { ...options, modelSlugs: ['featured'] });
+  assert.equal(modelOrder(selected)[0], 'featured');
+  const three = Compare.render(plans, context, options);
+  assert.match(cell(three, 'a', 'model-diff'), /精选模型/);
+  assert.match(cell(three, 'a', 'benefit-diff'), /搜索/);
+});
+
+test('相同套餐不因档位次序和内部编号产生差异，未知与零分开，购买限制始终保留', () => {
+  const { context } = fixture();
+  const source = context.relationsByPlanSlug.get('a');
+  const copy = source.map((item) => ({
+    ...item, planSlug: 'b', slug: 'copy-' + item.slug, usage: { ...item.usage },
+  })).reverse();
+  context.relationsByPlanSlug.set('b', copy);
+  const [first] = EntityData.buildPlanCatalog(context);
+  const left = { ...first, planStatus: 'open' };
+  const right = { ...left, slug: 'b', name: '另一档' };
+  const render = () => Compare.render([left, right], context, { differencesOnly: true });
+  assert.match(render(), /已收录的对比项没有差异/);
+  assert.doesNotMatch(render(), /data-jump=/);
+  left.planStatus = right.planStatus = 'restricted';
+  assert.match(render(), /pc-row-status/);
+  copy.find((item) => item.modelSlug === 'ordinary').usage.fiveHourTokenInM = 'unknown';
+  assert.deepEqual(modelOrder(render()), ['ordinary']);
+  copy.find((item) => item.timeTier === '峰').serviceTier = '特殊';
+  assert.equal(modelOrder(render()).filter((slug) => slug === 'featured').length, 3);
+});

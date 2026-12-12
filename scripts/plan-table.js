@@ -83,7 +83,11 @@
         }
         const status = plan.planStatus || 'open';
         const url = UI.sanitizeUrl(plan.action, '');
-        const models = UI.prioritizeFeaturedModels(plan.supportedModels || [], context.modelGroups);
+        const { models, highlightCount } = Directory.orderedModels(
+          plan.supportedModels || [],
+          context,
+          selection.effectiveState
+        );
         const hasQuotaDetail = models.length > 0;
         const label = `${plan.platformName} ${plan.name}`;
         const scope = { type: 'plan', platformSlug: plan.platformSlug, planSlug: plan.slug };
@@ -103,7 +107,7 @@
           !columns.length &&
           UI.modelTags(
             models.map((model) => model.name),
-            { maxRows: 2, ariaLabel: label + ' 支持模型' }
+            { maxRows: 2, highlightCount, ariaLabel: label + ' 支持模型' }
           );
         const title =
           status !== 'delisted' && url

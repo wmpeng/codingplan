@@ -366,6 +366,56 @@
     );
   }
 
+  function modelSuggestions(models, query, countFor) {
+    const text = UI.searchKey(query);
+    if (!text) return [];
+    const matches = models
+      .map(({ name, slug }) => {
+        const keys = [UI.searchKey(name), UI.searchKey(slug)];
+        return {
+          name,
+          slug,
+          rank: Math.min(
+            ...keys.map((k) => (k === text ? 0 : k.startsWith(text) ? 1 : k.includes(text) ? 2 : 3))
+          ),
+        };
+      })
+      .filter((item) => item.rank < 3)
+      .sort((a, b) => a.rank - b.rank);
+    const suggestions = [];
+    for (const model of matches) {
+      const count = countFor(model.slug);
+      if (count) suggestions.push({ ...model, count });
+      if (suggestions.length === 5) break;
+    }
+    return suggestions;
+  }
+
+  function singleRelaxations(state, match) {
+    const results = [];
+    for (const { key, value, label } of relaxationOptions(state)) {
+      if (key === 'modelSlugs' && !state.modelSlugs?.length) continue;
+      const patch = key === 'modelSlugs' ? { modelSlugs: [] } : { [key]: value };
+      const count = match({ ...state, ...patch }).length;
+      if (count)
+        results.push({
+          patch,
+          count,
+          label: key === 'modelMatch' ? '改为满足任一模型' : `不限${label}`,
+        });
+    }
+    return results;
+  }
+
+  function countBy(items, key) {
+    const totals = new Map();
+    for (const item of items) {
+      const slug = item[key];
+      totals.set(slug, (totals.get(slug) || 0) + 1);
+    }
+    return totals;
+  }
+
   // Keep platform scope, purchase status and tool compatibility intact.
   function relaxationOptions(state) {
     return [
@@ -607,6 +657,9 @@
     inRange,
     modelMatch,
     formatMonthlyTokens,
+    modelSuggestions,
+    countBy,
+    singleRelaxations,
     relaxationOptions,
     tokenInRange,
     filterPlans,
