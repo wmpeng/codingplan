@@ -7,12 +7,9 @@ const Plans = require('./plan-table.js');
 const Prices = require('./model-comparison-core.js');
 const { fixtureContext } = require('./test-fixtures.cjs');
 
-test('平台详情提供真实站内链接，无介绍的平台回退到预选平台目录', () => {
+test('平台详情提供真实站内链接，无介绍的平台隐藏介绍链接', () => {
   assert.match(Platforms.buildPlatformDetailLinkHtml('minimax'), /href="\/platforms\/minimax\/"/);
-  assert.match(
-    Platforms.buildPlatformDetailLinkHtml('unlisted-vendor'),
-    /href="\/platforms\/\?platform=unlisted-vendor"/
-  );
+  assert.equal(Platforms.buildPlatformDetailLinkHtml('unlisted-vendor'), '');
   assert.equal(Platforms.buildPlatformDetailLinkHtml(''), '');
 });
 
@@ -65,11 +62,10 @@ test('推荐卡与比较表提供平台详情，套餐购买入口保持独立',
   );
   const price = Prices.comparisonTableRowHtml(point, 'yi', { compactIdentity: true });
   for (const html of [card, row, price]) {
-    assert.match(html, /href="https:\/\/example.com\/buy" target="_blank"/);
+    assert.match(html, /href="https:\/\/example.com\/buy"[^>]*target="_blank"/);
   }
-  assert.match(card, /class="platform-guide-link"/);
-  assert.match(card, /href="\/platforms\/minimax\/" data-platform-detail="minimax"/);
-  assert.match(card, />平台介绍 →<\/a>/);
+  assert.match(card, /data-card-platform="minimax"/);
+  assert.match(card, /class="rec-more"/);
   for (const html of [row, price]) {
     assert.match(html, /href="\/platforms\/minimax\/" data-platform-detail="minimax"/);
     assert.match(html, /href="https:\/\/example.com\/platform" target="_blank"/);
@@ -84,7 +80,7 @@ test('推荐卡与比较表提供平台详情，套餐购买入口保持独立',
     'all'
   );
   assert.doesNotMatch(featured, /data-platform-detail=/);
-  assert.match(featured, /href="https:\/\/example.com\/buy" target="_blank"/);
+  assert.match(featured, /href="https:\/\/example.com\/buy"[^>]*target="_blank"/);
 });
 
 test('平台详情委托保留修饰键、中键、已处理点击与未知平台的原生导航', () => {

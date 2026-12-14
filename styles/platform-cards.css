@@ -264,8 +264,7 @@ body :is(.platform-card-hint, .platform-detail-close) {
   margin-right: -8px;
 }
 
-body .platform-card .platform-card-links .platform-guide-link,
-body .offer-result-actions > .platform-guide-link {
+body .platform-card .platform-card-links .platform-guide-link {
   padding: 4px 0;
   opacity: 1;
   text-decoration: none;
@@ -273,9 +272,7 @@ body .offer-result-actions > .platform-guide-link {
 }
 
 body .platform-card .platform-card-links .platform-guide-link:hover,
-body .platform-card .platform-card-links .platform-guide-link:focus-visible,
-body .offer-result-actions > .platform-guide-link:hover,
-body .offer-result-actions > .platform-guide-link:focus-visible {
+body .platform-card .platform-card-links .platform-guide-link:focus-visible {
   color: var(--accent-primary, #0f766e);
   text-decoration: underline;
 }
@@ -740,6 +737,49 @@ body .platform-card:focus-visible .platform-card-hint {
   background: rgba(255, 255, 255, 0.55);
 }
 
+.platform-quota-scope {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.platform-detail-plan-item:has(.platform-quota-lines) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 6px;
+}
+.platform-quota-details,
+.platform-quota-lines {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.platform-quota-details summary {
+  color: var(--accent-primary);
+  text-align: right;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.platform-quota-lines {
+  border-top: 1px solid var(--border-light);
+  padding-top: 6px;
+  overflow-wrap: anywhere;
+}
+.platform-quota-lines > div,
+.platform-quota-lines > div > div {
+  display: flex;
+  gap: 4px 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+.platform-quota-lines > div > div {
+  color: var(--text-secondary);
+  justify-content: flex-end;
+  margin-left: auto;
+}
+.platform-quota-lines b {
+  color: var(--text-primary);
+}
 .platform-detail-plan-main {
   display: flex;
   flex-direction: column;

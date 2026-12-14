@@ -74,14 +74,18 @@
     button.dataset.ultraWideBound = '1';
     button.disabled = false;
     syncDisplayControls();
+    const track = (setting, value) => window.CodingPlanAnalytics?.track('display_settings',
+      setting ? { action: 'change', setting, value } : { action: 'open' });
     panel.addEventListener('click', (event) => {
       const control = event.target.closest('[data-settings-token-unit]');
       if (control && control.dataset.settingsTokenUnit !== tokenUnit) {
         applyTokenUnit(control.dataset.settingsTokenUnit);
+        track('token_unit', tokenUnit);
       }
       const basis = event.target.closest('[data-settings-price-basis]');
       if (basis && basis.dataset.settingsPriceBasis !== priceBasis) {
         applyPriceBasis(basis.dataset.settingsPriceBasis);
+        track('price_basis', priceBasis);
       }
     });
     function apply(on) {
@@ -96,6 +100,7 @@
     function open(on) {
       if (panel.hidden === !on) return;
       panel.hidden = !on;
+      if (on) track();
       CodingPlanScroll.setOpen(panel, on);
       button.classList.toggle('active', on);
       button.setAttribute('aria-expanded', String(on));
@@ -103,6 +108,7 @@
     button.addEventListener('click', () => open(panel.hidden));
     toggle.addEventListener('change', () => {
       apply(toggle.checked);
+      track('ultra_wide', toggle.checked ? 'on' : 'off');
       try {
         localStorage.setItem('ultraWide', toggle.checked ? '1' : '0');
       } catch (_) {

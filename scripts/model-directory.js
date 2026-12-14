@@ -75,9 +75,9 @@
     const label = location === 'card' || location === 'detail' ? '<span>Token 消耗</span>' : '';
     return `<div class="model-token" data-consumption="${state}">${label}${help}</div>`;
   }
-  function cardHtml(model, context, { featured, pinned, sort } = {}) {
+  function cardHtml(model, context, { featured, pinned, sort, showPin = true } = {}) {
     const counts = Catalog.modelChannelCounts(model, context);
-    const pin = UI.pinButton({
+    const pin = !showPin ? '' : UI.pinButton({
       pinned,
       label: `${pinned ? '取消置顶' : '置顶'} ${model.name}`,
       attributes: { 'data-model-pin': model.slug },
@@ -101,7 +101,7 @@
         ${seriesIcon(model)}
         <div><h3><button type="button" data-model-detail aria-haspopup="dialog">${esc(model.name)}</button></h3>
         <p class="model-modality">${esc(Catalog.modalities(model))}</p></div>
-        <div class="model-card-aside">${pin}${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div>
+        ${pin || featured ? `<div class="model-card-aside">${pin}${featured ? '<span class="model-featured-badge">精选</span>' : ''}</div>` : ''}
       </header>
       ${scores}
       <div class="model-card-footer">
@@ -109,6 +109,24 @@
         <button class="model-channels" type="button" data-model-detail aria-haspopup="dialog" title="快速查看 ${esc(model.name)}">${channels || '<span>暂无在售平台收录</span>'}${UI.expandIcon}</button>
         ${Catalog.directoryLinks(model, counts, true)}
       </div></article>`;
+  }
+  function modelGroups(config, context) {
+    return config.groups
+      .map((g) => {
+        const isFlagship = g.id === 'sota-models';
+        const desc = isFlagship ? '复杂任务 · 能力优先' : '日常高频 · 性价比优先';
+        const helpHtml = Help
+          ? Help.html(
+              `featured-group-${g.id}-help`,
+              `${g.title}说明`,
+              isFlagship
+                ? '头部级模型指综合能力处于当前第一梯队的主力模型，通常适合复杂架构、多文件重构与高难度推理。'
+                : '甜品级模型指综合能力与单位成本更均衡的高性价比模型，通常适合日常高频编码与大吞吐任务。'
+            )
+          : '';
+        return `<section class="featured-model-group"><div class="section-heading"><div class="featured-model-group-title"><h3>${esc(g.title)}</h3><span class="featured-model-group-description">${desc}</span>${helpHtml}</div><span>${g.modelSlugs.length} 个模型</span></div><div class="model-grid">${g.modelSlugs.map((s) => cardHtml(context.modelBySlug.get(s), context, { showPin: false })).join('')}</div></section>`;
+      })
+      .join('');
   }
   function seriesCatalog(models) {
     const families = new Map();
@@ -324,6 +342,7 @@
     matchesQuery,
     compareChannels,
     cardHtml,
+    modelGroups,
     tokenConsumptionHtml,
     countLabel,
     tableHtml,

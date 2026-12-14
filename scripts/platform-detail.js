@@ -270,23 +270,37 @@
       );
     }
 
-    function formatPlanTokenSummary(plan, entityContext, tokenUnit) {
-      if (!plan || !entityContext?.relationsByPlanSlug) return '';
-      const relations = entityContext.relationsByPlanSlug.get(plan.slug) || [];
+    function formatPlanTokenSummary(plan, relations, tokenUnit) {
       if (!relations.length) return '';
-      const finiteValues = relations
-        .map((row) => Numbers.finite(row.usage?.monthlyTokenInM))
-        .filter((value) => value !== null && value >= 0);
-      if (finiteValues.length) {
-        const min = Math.min(...finiteValues),
-          max = Math.max(...finiteValues);
-        const minText = Numbers.tokenAmount(min, tokenUnit);
-        const maxText = Numbers.tokenAmount(max, tokenUnit);
-        return `月额度 ${minText}${min === max ? '' : '–' + maxText} ${Numbers.tokenUnit(tokenUnit)}`;
-      }
-      if (relations.some((row) => row.usage?.monthlyTokenInM === 'unlimited'))
-        return '月额度 不限量';
-      return formatPlanQuota(plan) ? '' : '月额度 未知';
+      const summary = Numbers.quotaRange(relations.map(r => r.usage?.monthlyTokenInM), tokenUnit);
+      return summary === '未知' && formatPlanQuota(plan) ? '' : '月额度 ' + summary;
+    }
+
+    function planTokenQuota(plan, context, unit, selected = []) {
+      const all = context?.relationsByPlanSlug?.get(plan.slug) || [];
+      if (!selected.length) return { summary: formatPlanTokenSummary(plan, all, unit), detail: '' };
+      const groups = selected.map((slug) => ({
+        name: context.modelBySlug.get(slug)?.name || slug,
+        rows: all.filter((row) => row.modelSlug === slug).sort(EntityData.tierOrder),
+      }));
+      const matched = groups.flatMap((group) => group.rows);
+      if (!matched.length) return { summary: '不支持所选模型', detail: '' };
+      const expanded = selected.length === 2 || selected.length === 3;
+      const summary = expanded ? '' : formatPlanTokenSummary(plan, matched, unit) || '月额度 未知';
+      if (selected.length === 1 && matched.length === 1) return { summary, detail: '' };
+      const lines = groups.map(({ name, rows }) => {
+        const values = rows.map((row) => {
+          const { tierLabel } = EntityData.billingPresentation(null, row);
+          const amount = row.usage?.monthlyTokenInM;
+          const suffix = Numbers.finite(amount) === null ? '' : ' ' + Numbers.tokenUnit(unit);
+          return `<span>${esc(tierLabel)} <b>${esc(Numbers.tokenAmount(amount, unit, '未知') + suffix)}</b></span>`;
+        });
+        return `<div><strong>${esc(name)}</strong><div>${values.join('') || '不支持'}</div></div>`;
+      }).join('');
+      const list = `<div class="platform-quota-lines">${lines}</div>`;
+      const detail = expanded ? list :
+        `<details class="platform-quota-details"><summary>查看额度明细</summary>${list}</details>`;
+      return { summary, detail };
     }
 
     function buildPlansSectionHtml(
@@ -299,6 +313,7 @@
       const active = activePlansOnly(plans);
       if (active.length === 0) return '';
 
+      const selected = entityContext && focus.modelSlugs || [];
       const rows = active
         .map((plan) => {
           const planName = esc(plan && plan.name);
@@ -318,7 +333,7 @@
             `${plan.name} 支持模型`,
             ordered?.highlightCount
           );
-          const tokenSummary = formatPlanTokenSummary(plan, entityContext, tokenUnit);
+          const { summary: tokenSummary, detail } = planTokenQuota(plan, entityContext, tokenUnit, selected);
           const requestSummary = formatPlanQuota(plan);
           const quota = [tokenSummary, requestSummary].filter(Boolean).join(' · ');
           const quotaHtml = quota
@@ -338,7 +353,7 @@
             `<div class="platform-detail-plan-side">` +
             `<div class="platform-detail-plan-price">${priceHtml}</div>` +
             quotaHtml +
-            `</div>` +
+            `</div>` + detail +
             `</div>`
           );
         })
@@ -348,11 +363,15 @@
         ? UI.route('pricing', { platform: platform.slug, ...UI.modelParams(focus.modelSlugs, focus.modelMatch) })
         : '/pricing/';
       const compare = platformCompareLink(platform, active, focus, true);
+      const scope = selected.length === 1
+        ? entityContext.modelBySlug.get(selected[0])?.name || selected[0]
+        : '已选 ' + selected.length + ' 个模型';
       const heading =
         '<h3 id="platformDetailPlansHeading" class="platform-detail-section-title">套餐</h3>';
       return (
         `<section class="platform-detail-section" data-section="plans" aria-labelledby="platformDetailPlansHeading">` +
         (compare ? `<div class="plan-tier-heading">${heading}${compare}</div>` : heading) +
+        (selected.length ? `<p class="platform-quota-scope">${esc(scope)} · 参考月额度${selected.length > 1 ? '（单独估算，不相加）' : ''}</p>` : '') +
         `<div class="platform-detail-plans-list" aria-label="在售套餐">` +
         rows +
         `</div>` +
@@ -607,6 +626,7 @@
           closeBtn.classList.add('ui-icon-button', 'ui-icon-button--soft');
           closeBtn.addEventListener('click', () => close());
         }
+        PlatformCatalog.subscribePins(syncPinUi);
         closeBound = true;
       }
     }

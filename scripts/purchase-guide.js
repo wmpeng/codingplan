@@ -21,7 +21,7 @@
     {
       value: 'cost',
       label: '价格更实惠',
-      help: '按所选价格口径比较订阅费用，或按量 API 的最低已知估算月支出，未知费用排后。',
+      help: '按首月价格比较订阅费用，或按量 API 的最低已知估算月支出，未知费用排后。',
     },
     {
       value: 'quality',
@@ -63,7 +63,7 @@
       unknown = [];
     if (item.toolSupport === null) unknown.push('工具兼容性');
     if (state.budgetCny && item.cost === null)
-      unknown.push(api ? '月支出' : item.priceBasis === 'monthly' ? '每月费用' : '首月费用');
+      unknown.push(api ? '月支出' : '首月费用');
     if (
       !api &&
       state.monthlyTokenRange &&
@@ -147,7 +147,7 @@
         reasons.push(
           api
             ? `各匹配档位的月支出估算符合预算（${budget}）`
-            : `${offer.priceBasis === 'monthly' ? '每月' : '首月'}费用 ${Numbers.monthlyFee(cost, '')} 元，符合预算（${budget}）`
+            : `首月费用 ${Numbers.monthlyFee(cost, '')} 元，符合预算（${budget}）`
         );
       }
       if (s.monthlyTokenRange)

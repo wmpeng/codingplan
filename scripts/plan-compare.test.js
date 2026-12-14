@@ -104,14 +104,14 @@ test('清理名单去重、剔除失效值，并保留用户顺序', () => {
   assert.deepEqual(Compare.cleanIds('a,b', plans), []);
 });
 
-test('价格保留首月、常规和不适用语义，选择口径只改变突出显示', () => {
+test('价格保留首月、常规和不适用语义，切换单价口径始终突出首月', () => {
   const { plans, context } = fixture();
   const html = Compare.render(plans.slice(0, 2), context, { priceBasis: 'monthly' });
   assert.equal(cell(html, 'a', 'firstMonthPrice'), '¥0');
   assert.equal(cell(html, 'a', 'monthlyPrice'), '¥20');
   assert.equal(cell(html, 'a', 'quarterlyPrice'), '不适用');
   assert.equal(cell(html, 'b', 'quarterlyPrice'), '未知');
-  assert.match(html, /<span class="pc-active-price">常规 <strong>¥20<\/strong>\/月/);
+  assert.match(html, /<span class="pc-active-price">首月 <strong>¥0<\/strong>/);
   const first = Compare.render([plans[0]], context);
   assert.match(first, /<span class="pc-active-price">首月 <strong>¥0<\/strong>/);
 });
@@ -126,7 +126,7 @@ test('Token单位同时转换数值和表头，零、未知、不限量互不混
   assert.match(html, /aria-label="5 小时 未知">未知<\/span>/);
   assert.match(html, /aria-label="周 不限量">不限量<\/span>/);
   const billions = Compare.render([plans[0]], context, { tokenUnit: 'B' });
-  assert.match(billions, /aria-label="月 0.10 B">0.10<\/span>/);
+  assert.match(billions, /aria-label="月 0.1 B">0.1<\/span>/);
   assert.equal(cell(html, 'a', 'request-fiveHours'), '0 次');
   assert.equal(cell(html, 'a', 'request-weekly'), '未知');
   assert.equal(cell(html, 'a', 'request-monthly'), '无限制');
@@ -235,6 +235,8 @@ test('同模型档位先峰再谷，未注明服务档在具名档前，其他�
 test('选择弹层显示受限、下架状态，开放购买不重复加标签', () => {
   const { plans } = fixture();
   const choices = Compare.pickerRows(plans, ['b']);
+  assert.deepEqual([...choices.matchAll(/data-pick="([^"]+)"/g)].map((m) => m[1]), ['a', 'empty', 'b']);
+  assert.deepEqual(plans.map((plan) => plan.slug), ['a', 'b', 'empty']);
   assert.match(choices, /data-plan-status="restricted">购买受限/);
   assert.match(choices, /data-plan-status="delisted">已下架/);
   assert.match(choices, /data-pick="b" value="b" checked/);
@@ -246,7 +248,7 @@ test('套餐总览覆盖全部模型的月 Token 范围，未知、部分与无�
   const html = Compare.render(plans, context, { tokenUnit: 'yi' });
   assert.match(cell(html, 'a', 'monthlyToken'), />1–4 亿</);
   assert.match(cell(html, 'b', 'monthlyToken'), />10 亿（部分）</);
-  assert.match(cell(html, 'empty', 'monthlyToken'), />未知</);
+  assert.match(cell(html, 'empty', 'monthlyToken'), />未收录</);
   assert.match(cell(html, 'a', 'models'), /精选模型[\s\S]*普通模型/);
   assert.equal(cell(html, 'empty', 'models'), '');
   assert.equal(cell(html, 'a', 'value'), '—');

@@ -6,7 +6,7 @@
 
 智谱AI、Kimi、MiniMax、阿里·百炼、字节·方舟、小米·MiMo、OpenCode、Command Code、Codex、Claude Code、Cursor、Qoder、WorkBuddy、TRAE等平台，订阅套餐与按量API对比。 涵盖GPT-6.3-Astra、GPT-6.2-Astra / Sol、GPT-6.1-Terra、Claude 5.5系列、MiniMax-M3.1-Flash、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Step-5 / Step-5-Preview、LongCat-2.5-Preview、DeepSeek-V4.1-Flash、GLM-5.4、Qwen4-Max与Hy4-Flash等模型
 
-> 更新日期 2026.12.13 | 更新 Codex Astra 额度估算
+> 更新日期 2026.12.13 | 更新 Codex Astra 和 Sol 额度估算
 
 当前展示 **43 个平台、150 个在售订阅套餐、2 个按量 API、210 个模型和 2980 条套餐模型关系**。
 
@@ -86,8 +86,8 @@
 
 | 平台 / 套餐 | 档位 | 计费 | 5小时 | 每周 | 每月 | 综合单价 |
 |---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 1,240.58M | 1,240.58M | 4,962.34M | ¥0.137/M |
-| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/首月 | 2,481.17M | 2,481.17M | 9,924.68M | ¥0.137/M |
+| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/首月 | 5,976.16M | 5,976.16M | 23,904.65M | ¥0.1422/M |
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 1,195.23M | 1,195.23M | 4,780.93M | ¥0.1422/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/首月 | - | - | 185.94M | ¥3.657/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/首月 | - | - | 65.08M | ¥4.075/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpcommandcode) | [≤272K] | $100/首月 | 30.73M | 61.47M | 102.45M | ¥6.6375/M |
@@ -99,8 +99,8 @@
 
 | 平台 / 套餐 | 档位 | 计费 | 5小时 | 每周 | 每月 | 综合单价 |
 |---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 2,255.61M | 2,255.61M | 9,022.44M | ¥0.0754/M |
-| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/首月 | 4,511.22M | 4,511.22M | 18,044.87M | ¥0.0754/M |
+| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/首月 | 11,952.33M | 11,952.33M | 47,809.31M | ¥0.0711/M |
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 2,390.47M | 2,390.47M | 9,561.86M | ¥0.0711/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/首月 | - | - | 743.77M | ¥0.9143/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/首月 | - | - | 260.32M | ¥1.0187/M |
 | [Command Code · Pro](https://api.dreamfree.space/c/s/cpcommandcode) | [≤272K] | $20/首月 | 16.39M | 40.98M | 81.96M | ¥1.6594/M |
@@ -144,9 +144,9 @@
 | [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/首月 | 40M | 300M | 600M | ¥0.3333/M |
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpcommandcode) | - | $1/首月 | - | - | 17.72M | ¥0.3837/M |
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/首月 | 35.45M | 88.61M | 177.23M | ¥0.3837/M |
+| [Kimi · Pro](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥199/首月 | 37.48M | 468.47M | 468.47M | ¥0.4248/M |
+| [Kimi · Max](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥699/首月 | 119.93M | 1,499.12M | 1,499.12M | ¥0.4663/M |
 | [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/首月 | 28.57M | 100M | 285.71M | ¥0.7/M |
-| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/首月 | 5.71M | 20M | 57.14M | ¥0.7/M |
-| [OpenCode · Go Teams](https://api.dreamfree.space/c/s/cpyqopencode) | - | $20/首月 | 38.4M | 96M | 192M | ¥0.7084/M |
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | 入¥10.4 / 缓存¥1.04 / 出¥54.4 | - | - | - | ¥1.7725/M |
 
 还有 31 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
@@ -211,8 +211,8 @@
 
 | 平台 / 套餐 | 档位 | 计费 | 5小时 | 每周 | 每月 | 综合单价 |
 |---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 5,012.46M | 5,012.46M | 20,049.86M | ¥0.0339/M |
-| [Codex · Pro $200](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $200/首月 | 10,024.93M | 10,024.93M | 40,099.71M | ¥0.0339/M |
+| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/首月 | 23,904.65M | 23,904.65M | 95,618.62M | ¥0.0356/M |
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/首月 | 4,780.93M | 4,780.93M | 19,123.72M | ¥0.0356/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/首月 | - | - | 1,487.54M | ¥0.4571/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/首月 | - | - | 520.64M | ¥0.5094/M |
 | [Command Code · Pro](https://api.dreamfree.space/c/s/cpcommandcode) | [≤272K] | $20/首月 | 32.78M | 81.96M | 163.92M | ¥0.8297/M |
@@ -241,8 +241,8 @@
 
 | 平台 / 套餐 | 档位 | 计费 | 5小时 | 每周 | 每月 | 综合单价 |
 |---|---|---|---:|---:|---:|---:|
-| [Kimi · Pro](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥199/首月 | 19.84M | 496.04M | 496.04M | ¥0.4012/M |
-| [Kimi · Max](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥699/首月 | 63.49M | 1,587.32M | 1,587.32M | ¥0.4404/M |
+| [Kimi · Pro](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥199/首月 | 59.82M | 747.78M | 747.78M | ¥0.2661/M |
+| [Kimi · Max](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥699/首月 | 191.43M | 2,392.89M | 2,392.89M | ¥0.2921/M |
 | [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/首月 | 3.64M | 27.27M | 54.55M | ¥0.7333/M |
 | [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/首月 | 18.18M | 136.36M | 272.73M | ¥0.7333/M |
 | [WorkBuddy / CodeBuddy · 旗舰版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥700/首月 | 853.18M | 853.18M | 853.18M | ¥0.8205/M |
@@ -397,11 +397,11 @@
 
 ### 近期变更预告
 
-- [Qoder 国内版 MiniMax M4 每日限免结束](https://codingplan.fyi/updates/#change-qoder-cn-m4-free-end-20261213)（计划生效 2026-12-13） — 2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。限免结束后的实际费率未明确。
-- [Qoder 国际版 MiniMax M4 每日限免结束](https://codingplan.fyi/updates/#change-qoder-intl-m4-free-end-20261213)（计划生效 2026-12-13） — 2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。限免结束后的实际费率未明确。
 - [GitHub Copilot 六个模型将于 12 月 14 日下线](https://codingplan.fyi/updates/#change-github-copilot-model-retirement-20261214)（计划生效 2026-12-14） — GitHub Copilot 将下线 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3。个人年付用户仍可使用 Claude Haiku 4.5。
 - [Qoder 国内版 常规账号下线 Kimi K2.8 Preview](https://codingplan.fyi/updates/#change-qoder-cn-k28-retirement-20261215)（计划生效 2026-12-15） — 常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。
 - [Qoder 国际版 常规账号下线 Kimi K2.8 Preview](https://codingplan.fyi/updates/#change-qoder-intl-k28-retirement-20261215)（计划生效 2026-12-15） — 常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。
+- [腾讯12月指定模型积分优惠将结束](https://codingplan.fyi/updates/#change-tencent-december-model-discounts-end-20261215)（计划生效 2026-12-15） — 腾讯通用Token Plan自12月4日00:00至12月15日12:00（北京时间）对指定模型提供3至9折积分优惠，Hy Token Plan的Hy4五折、Hy4 Flash八八折。原厂直供DeepSeek不套用标准路由折扣；套餐月积分池不变。
+- [腾讯 Kimi K3.1 Pro 六五折将结束](https://codingplan.fyi/updates/#change-tencent-k31-pro-discount-end-20261215)（计划生效 2026-12-15） — 腾讯通用Token Plan的Kimi K3.1 Pro自12月4日00:00至12月15日12:00（北京时间）六五折；输入/缓存读取/输出169/16.9/884积分每百万Token，活动结束恢复260/26/1360，缓存写入另计。
 
 完整限时活动、变更预告与全站更新历史见[在线预告与更新](https://codingplan.fyi/updates/)。
 

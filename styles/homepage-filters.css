@@ -115,6 +115,10 @@ body .platform-plan-picker label[hidden] {
 .filter-picker {
   position: relative;
 }
+/* Keep closed menu options out of browser Find without hiding the trigger. */
+details.filter-picker:not([open]) > :not(summary) {
+  display: none !important;
+}
 .filter-picker > summary,
 .filter-picker-trigger {
   display: flex;

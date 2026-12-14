@@ -27,9 +27,6 @@
   const fieldId = (key) => `pc-field-${key}`;
   const planId = (plan) => `pc-plan-${plan.slug}`;
   const relations = (plan, context) => context.relationsByPlanSlug.get(plan.slug) || [];
-  const timeRank = (row) => ({ 峰: 0, 谷: 1 })[row.timeTier] ?? 2;
-  const tierOrder = (a, b) =>
-    timeRank(a) - timeRank(b) || Number(Boolean(a.serviceTier)) - Number(Boolean(b.serviceTier));
   const statusBadge = (plan) =>
     UI.statusLabels[plan.planStatus]
       ? `<span class="tool-tag plan-status" data-plan-status="${esc(plan.planStatus)}">${esc(UI.statusLabels[plan.planStatus])}</span>`
@@ -43,7 +40,7 @@
     );
   }
 
-  function header(plan, count, priceBasis, context, showModelNotice) {
+  function header(plan, count, context, showModelNotice) {
     const label = planLabel(plan);
     const url = UI.sanitizeUrl(plan.action, '');
     const title =
@@ -54,7 +51,7 @@
       plan.featured === true && plan.planStatus !== 'delisted'
         ? '<span class="platform-featured-badge" data-plan-featured-badge>精选</span>'
         : '';
-    return `<div class="pc-plan-header">${Platforms.buildPlatformDetailLinkHtml(plan.platformSlug, { label: plan.platformName, className: 'pc-platform-name', ariaLabel: `查看 ${plan.platformName} 平台详情` })}<div class="pc-plan-title"><button type="button" class="tool-button pc-drag" data-drag="${esc(plan.slug)}" aria-label="调整 ${esc(label)} 的顺序" aria-describedby="pc-sort-help" title="拖动排序；也可按左右方向键"${count < 2 ? ' disabled' : ''}><span aria-hidden="true">⠿</span></button>${title}${featured}${notice(plan, context, 'general')}${showModelNotice ? notice(plan, context, 'models') : ''}</div><button type="button" class="ui-icon-button pc-remove" data-remove="${esc(plan.slug)}" aria-label="移除 ${esc(label)}">×</button><div class="pc-price-pair"><span${priceBasis === 'monthly' ? '' : ' class="pc-active-price"'}>首月 <strong>${esc(money(plan, 'firstMonthPrice'))}</strong></span><span${priceBasis === 'monthly' ? ' class="pc-active-price"' : ''}>常规 <strong>${esc(money(plan, 'monthlyPrice'))}</strong>/月</span></div></div>`;
+    return `<div class="pc-plan-header">${Platforms.buildPlatformDetailLinkHtml(plan.platformSlug, { label: plan.platformName, className: 'pc-platform-name', ariaLabel: `查看 ${plan.platformName} 平台详情` })}<div class="pc-plan-title"><button type="button" class="tool-button pc-drag" data-drag="${esc(plan.slug)}" aria-label="调整 ${esc(label)} 的顺序" aria-describedby="pc-sort-help" title="拖动排序；也可按左右方向键"${count < 2 ? ' disabled' : ''}><span aria-hidden="true">⠿</span></button>${title}${featured}${notice(plan, context, 'general')}${showModelNotice ? notice(plan, context, 'models') : ''}</div><button type="button" class="ui-icon-button pc-remove" data-remove="${esc(plan.slug)}" aria-label="移除 ${esc(label)}">×</button><div class="pc-price-pair"><span class="pc-active-price">首月 <strong>${esc(money(plan, 'firstMonthPrice'))}</strong></span><span>常规 <strong>${esc(money(plan, 'monthlyPrice'))}</strong>/月</span></div></div>`;
   }
 
   function metricGuide(unit) {
@@ -116,7 +113,7 @@
     const sets = plans.map((plan) =>
       relations(plan, context)
         .filter((row) => row.modelSlug === model.slug)
-        .sort(tierOrder)
+        .sort(EntityData.tierOrder)
     );
     if (diff && identical(sets.map((rows) => tierValues(rows, points)))) {
       diff.hidden++;
@@ -191,7 +188,7 @@
     const valueHelp = Help.html(
       'pc-value-heading-help',
       '价值计算说明',
-      '倍数 = 对应官方档位综合参考价 ÷ 当前价格口径综合单价。括号金额 = 月 Token 参考额度 × 同一官方档位综合参考价，按套餐币种显示，是估算参考金额，不代表可兑现余额。套餐总览显示全部模型及档位的最小至最大已知值；部分表示仍有模型或档位的价值未知。各模型的共享额度及参考金额不能相加。首月/每月价格口径只改变倍数，月参考金额不变。点击模型价值可查看实际官方参考档及分项报价。'
+      '倍数 = 对应官方档位综合参考价 ÷ 当前综合单价。括号金额 = 月 Token 参考额度 × 同一官方档位综合参考价，按套餐币种显示，是估算参考金额，不代表可兑现余额。套餐总览显示全部模型及档位的最小至最大已知值；部分表示仍有模型或档位的价值未知。各模型的共享额度及参考金额不能相加。首月/每月单价口径只改变倍数，月参考金额不变。点击模型价值可查看实际官方参考档及分项报价。'
     );
     return (
       row(
@@ -412,7 +409,7 @@
         ? `<label class="plan-columns-control pc-diff"><input type="checkbox" role="switch" data-differences-only${diff ? ' checked' : ''}><span>只看差异</span><span class="plan-columns-switch" aria-hidden="true"></span></label>`
         : '';
     const count = diff ? `已隐藏 ${diff.hidden} 项` : `${plans.length} 个套餐`;
-    return `<section class="pc-board${diff ? ' pc-diff-on' : ''}" aria-label="套餐对比表"><p class="sr-only" id="pc-sort-help">拖动调整套餐顺序，也可以聚焦排序按钮后使用左右方向键、Home 或 End。</p><div class="pc-dock"><div class="pc-dock-tools">${jumps}<span class="pc-position">${count}</span>${toggle}<button type="button" class="tool-button primary pc-add" data-add>＋ 添加套餐</button></div><div class="pc-head-scroll" tabindex="0" role="region" aria-label="套餐表头，可横向滚动"><table class="pc-comparison">${columns}<thead><tr><th class="pc-field"><div class="pc-header-label"><strong>对比项目</strong><span>Token 单位：${esc(unit)}</span></div></th>${plans.map((plan) => `<th scope="col" data-plan-head="${esc(plan.slug)}">${header(plan, plans.length, priceBasis, context, diff && diff.commonModels.size === models.length)}${metricGuide(unit)}</th>`).join('')}</tr></thead></table></div></div><div class="pc-body-scroll" tabindex="0" role="region" aria-label="套餐对比明细，可横向滚动"><table class="pc-comparison" aria-label="套餐对比明细">${columns}<thead class="sr-only"><tr><th scope="col">对比项目</th>${plans.map((plan) => `<th scope="col" id="${esc(planId(plan))}">${esc(planLabel(plan))}</th>`).join('')}</tr></thead>${body}</table></div></section>`;
+    return `<section class="pc-board${diff ? ' pc-diff-on' : ''}" aria-label="套餐对比表"><p class="sr-only" id="pc-sort-help">拖动调整套餐顺序，也可以聚焦排序按钮后使用左右方向键、Home 或 End。</p><div class="pc-dock"><div class="pc-dock-tools">${jumps}<span class="pc-position">${count}</span>${toggle}<button type="button" class="tool-button primary pc-add" data-add>＋ 添加套餐</button></div><div class="pc-head-scroll" tabindex="0" role="region" aria-label="套餐表头，可横向滚动"><table class="pc-comparison">${columns}<thead><tr><th class="pc-field"><div class="pc-header-label"><strong>对比项目</strong><span>Token 单位：${esc(unit)}</span></div></th>${plans.map((plan) => `<th scope="col" data-plan-head="${esc(plan.slug)}">${header(plan, plans.length, context, diff && diff.commonModels.size === models.length)}${metricGuide(unit)}</th>`).join('')}</tr></thead></table></div></div><div class="pc-body-scroll" tabindex="0" role="region" aria-label="套餐对比明细，可横向滚动"><table class="pc-comparison" aria-label="套餐对比明细">${columns}<thead class="sr-only"><tr><th scope="col">对比项目</th>${plans.map((plan) => `<th scope="col" id="${esc(planId(plan))}">${esc(planLabel(plan))}</th>`).join('')}</tr></thead>${body}</table></div></section>`;
   }
 
   function pickerRows(plans, selectedIds, query = '') {
@@ -424,6 +421,7 @@
     );
     return matches.length
       ? matches
+          .sort(EntityData.delistedPlansLast)
           .map(
             (plan) =>
               `<label class="pc-choice"><input type="checkbox" data-pick="${esc(plan.slug)}" value="${esc(plan.slug)}"${selected.has(plan.slug) ? ' checked' : ''}><span><strong>${esc(plan.platformName)} · ${esc(plan.name)}</strong>${['restricted', 'delisted'].includes(plan.planStatus) ? ` ${statusBadge(plan)}` : ''}</span><span class="pc-choice-price">首月 ${esc(money(plan, 'firstMonthPrice'))}<small>常规 ${esc(money(plan, 'monthlyPrice'))}/月</small></span></label>`

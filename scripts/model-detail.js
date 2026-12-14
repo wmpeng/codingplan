@@ -14,15 +14,15 @@
 
   function platformLink(platform) {
     const guide = root.PlatformPages.getUrl(platform.slug);
-    const href = guide || UI.route('platforms', { platform: platform.slug });
-    return `<a href="${esc(href)}" title="${guide ? '查看平台介绍' : '在平台目录查看'}">${esc(platform.name)}</a>`;
+    if (!guide) return esc(platform.name);
+    return `<a href="${esc(guide)}" title="查看平台介绍">${esc(platform.name)}</a>`;
   }
 
   function offersFor(model, context, rate, basis) {
     const selection = { modelSlugs: [model.slug] };
     return Catalog.modelOffers(model, context).map((plan) => {
       const platform = context.platformBySlug.get(plan.platformSlug);
-      const rows = Core.preferredServiceRows(Value.selected(plan, context, selection, rate, basis));
+      const rows = Core.preferredServiceRows(Value.selected(plan, context, selection, rate, basis)).sort(root.EntityData.tierOrder);
       const restricted =
         plan.planStatus === 'restricted' || platform.platformStatus === 'restricted';
       return { platform, plan, rows, restricted };
@@ -62,7 +62,7 @@
 
   function render(modal, model, context, rate, sorts) {
     const basis = root.EntityData.displayPriceBasis();
-    const period = basis === 'monthly' ? '每月价格' : '首月价格';
+    const period = '首月价格';
     const unit = root.CodingPlanDisplaySettings?.getTokenUnit() || 'yi';
     const suffix = Numbers.tokenUnit(unit);
     const counts = Catalog.modelChannelCounts(model, context);
@@ -105,12 +105,6 @@
       return `<span><button type="button" class="table-sort-button" data-section="${section}" data-sort="${key}" data-direction="${dir}" aria-pressed="${!!dir}" aria-label="${label}，点击${action}" title="${action}">${title}</button></span>`;
     }
 
-    function priceText(perM) {
-      const price = perM * Numbers.tokenFactor(unit);
-      return price > 0 && price < 1
-        ? Numbers.referencePrice(Number(price.toPrecision(3)))
-        : Numbers.tokenPrice(perM, unit);
-    }
     function metric(point) {
       const price = point.unitPriceCnyPerM;
       const multiple = root.EntityData.comparisonValueMultiple(point);
@@ -122,9 +116,9 @@
       const reference = point.officialUnitPriceCnyPerM;
       const hint =
         reference != null
-          ? `对应官方参考价 ${priceText(reference)} / ${suffix} Token`
+          ? `对应官方参考价 ${Numbers.tokenPrice(reference, unit)} / ${suffix} Token`
           : '官方参考价未知';
-      return `<span class="unit-price" data-label="综合单价 / ${suffix}">${bar}<a href="${esc(UI.route('pricing', { model: model.slug, relation: point.slug }))}#pricingDetails" title="定位到这条报价"><b>${priceText(price)}</b></a></span>
+      return `<span class="unit-price" data-label="综合单价 / ${suffix}">${bar}<a href="${esc(UI.route('pricing', { model: model.slug, relation: point.slug }))}#pricingDetails" title="定位到这条报价"><b>${Numbers.tokenPrice(price, unit)}</b></a></span>
         <span class="factor" data-label="价值倍数" title="${hint}">${multiple === null ? '—' : esc(Numbers.amount(multiple)) + '×'}</span>`;
     }
     function subscription(offer) {
@@ -145,7 +139,7 @@
         .map((p) => {
           const pricing = relations.find((row) => row.slug === p.slug).pricing;
           const quote = (key) =>
-            Numbers.referencePrice(
+            Numbers.unitPrice(
               pricing?.[key] == null ? null : pricing[key] * Numbers.tokenFactor(unit),
               '¥',
               '—'

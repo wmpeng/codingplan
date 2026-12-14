@@ -22,6 +22,29 @@ function samplePlatform(overrides = {}) {
 }
 
 describe('buildDetailBodyHtml', () => {
+  it('按所选型号显示套餐额度，分开峰谷、未知和不支持，四项起收拢', () => {
+    const plan = { slug: 'p', platformSlug: 'demo', name: 'Pro', billingMode: 'subscription', planStatus: 'open' };
+    const models = ['a', 'b', 'c', 'd', 'e'].map((slug) => ({ slug, name: slug.toUpperCase() }));
+    const rows = [['a', '谷', 20], ['a', '峰', 10], ['b', null, null], ['e', null, 500]]
+      .map(([modelSlug, timeTier, monthlyTokenInM]) => ({ modelSlug, timeTier, usage: { monthlyTokenInM } }));
+    const entityContext = {
+      plans: [plan], models, modelGroups: [],
+      modelBySlug: new Map(models.map((m) => [m.slug, m])),
+      relationsByPlanSlug: new Map([['p', rows]]),
+    };
+    const render = (...modelSlugs) => buildDetailBodyHtml(samplePlatform(), {
+      plans: [plan], entityContext, tokenUnit: 'M', focus: { modelSlugs },
+    });
+    assert.match(render(), /月额度 10–500 M/);
+    assert.match(render('a'), /月额度 10–20 M[\s\S]*<details[\s\S]*峰[\s\S]*谷/);
+    assert.match(render('c'), /不支持所选模型/);
+    for (const ids of [['a', 'b'], ['a', 'b', 'c']]) {
+      const html = render(...ids);
+      assert.match(html, /platform-quota-lines.*未知/);
+      assert.doesNotMatch(html, /platform-quota-details|500 M/);
+    }
+    assert.match(render('a', 'b', 'c', 'd'), /platform-quota-details.*不支持/);
+  });
   it('links the title to the platform action and reads featured membership from the shared catalog', () => {
     const platform = samplePlatform({ action: 'https://go.example/demo' });
     const entityContext = fixtureContext(
@@ -421,7 +444,7 @@ describe('buildDetailBodyHtml', () => {
       },
     ];
     const html = buildDetailBodyHtml(samplePlatform({ slug: 'x', name: 'X' }), { plans });
-    assert.ok(html.includes('2.40万次/月') || html.includes('24000'));
+    assert.ok(html.includes('2.4万次/月') || html.includes('24000'));
   });
 
   it('hides plans section when only discontinued plans exist', () => {

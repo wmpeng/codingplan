@@ -78,6 +78,7 @@
       root.CodingPlanToolPage.mountDirectoryFilters('pricing', search, count);
       host.append(method);
       root.FeaturedCatalog.mountTables(presets, preset, data.context, data.config, {
+        pricing: true,
         hideHeading: true,
         modelDetail: true,
       });

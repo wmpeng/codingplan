@@ -203,7 +203,7 @@ test('首月综合单价按售价比例换算，原始精度、常规月费与�
   assert.deepEqual(points, before);
   const monthly = E.withComparisonPriceBasis(points, context, 'monthly');
   assert.equal(monthly[0].unitPriceCnyPerM, points[0].unitPriceCnyPerM);
-  assert.equal(monthly[0].monthlyFeeCny, null);
+  assert.equal(monthly[0].monthlyFeeCny, 680);
   assert.deepEqual(points, before);
 });
 

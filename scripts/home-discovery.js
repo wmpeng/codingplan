@@ -21,7 +21,6 @@
         ),
         grid = document.getElementById('featuredPlatforms');
       let modelRows;
-      let pinned = PlatformCatalog.readPinnedIdsFromStorage(localStorage);
       function platforms() {
         grid.innerHTML = preset.platformSlugs
           .map((slug) =>
@@ -32,7 +31,6 @@
                 preset.groups
               ),
               hasApiPlan: EntityData.buildApiPricingGroups(context, slug).length > 0,
-              pinnedIds: pinned,
               showPin: false,
               sanitizeUrl: C.url,
             })
@@ -40,27 +38,20 @@
           .join('');
         modelRows?.refresh();
       }
-      function pin(slug) {
-        pinned = PlatformCatalog.togglePinnedId(pinned, slug);
-        PlatformCatalog.writePinnedIdsToStorage(localStorage, pinned);
-        platforms();
-        PlatformDetail.syncPinUi();
-      }
       platforms();
       modelRows = CodingPlanUI.observeModelTagRows(grid);
       PlatformDetail.init({
         getPlans: () => plans,
         getEntityContext: () => context,
         getConfig: () => config,
-        isPlatformPinned: (slug) => pinned.includes(slug),
-        onTogglePlatformPin: pin,
       });
       PlatformCatalog.bindPlatformCardActions(grid, {
-        onTogglePin: (slug) => pin(slug),
         onOpen: (slug, card) =>
           PlatformDetail.open(context.platformBySlug.get(slug), { triggerEl: card }),
       });
-      document.getElementById('featuredModels').innerHTML = C.modelGroups(preset, context);
+      const models = document.getElementById('featuredModels');
+      models.innerHTML = ModelDirectory.modelGroups(preset, context);
+      ModelDetail.mount(models, context, config);
       C.mountTables(document.getElementById('featuredComparisons'), preset, context, config, {
         hideHeading: true,
       });

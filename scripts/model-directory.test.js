@@ -403,9 +403,9 @@ test('模型收录平台数排除下架套餐及平台，保留受限渠道并�
     ),
     ['ordinary']
   );
-  const html = Catalog.modelCard(models[0], context);
-  assert.match(html, /2 个平台收录/);
-  assert.ok(html.includes('href="/pricing/?model=ordinary"'));
+  const html = Directory.cardHtml(models[0], context, { showPin: false });
+  assert.match(html, /<b>2<\/b> 平台/);
+  assert.ok(html.includes('href="/pricing/?model=ordinary#pricingDetails"'));
   assert.doesNotMatch(html, /data-model-pin|model-featured-badge/);
   const decorated = Directory.cardHtml(models[0], context, {
     featured: true,
@@ -552,7 +552,7 @@ test('模型双向排序仅保留置顶层级、未知评分排后，收录数�
 });
 
 test('0平台模型不输出死链，区分纯按量与订阅+按量平台计数，支持大陆可用筛选', () => {
-  const zeroHtml = Catalog.modelCard(
+  const zeroHtml = Directory.cardHtml(
     { slug: 'none', name: 'None', scores: {} },
     {
       planModels: [],
@@ -575,9 +575,9 @@ test('0平台模型不输出死链，区分纯按量与订阅+按量平台计数
       ['p2', { platformStatus: 'open' }],
     ]),
   };
-  const mixedCard = Catalog.modelCard({ slug: 'mixed', name: 'Mixed', scores: {} }, ctx);
-  assert.match(mixedCard, /2 个平台收录（1 个订阅）· 查看套餐/);
-  assert.match(mixedCard, /比较价格与额度（含按量）/);
+  const mixedCard = Directory.cardHtml({ slug: 'mixed', name: 'Mixed', scores: {} }, ctx);
+  assert.match(mixedCard, /<b>2<\/b> 平台.*<b>1<\/b> 套餐/);
+  assert.match(mixedCard, /<b>1<\/b> 按量方案/);
 
   const apiOnlyCtx = {
     ...ctx,
@@ -629,10 +629,12 @@ test('目录主评分跟随评分排序，Token 消耗复用价格页的相对�
     card('name'),
     /class="model-scores"><div class="model-score" data-score="artificialAnalysis"/
   );
-  assert.doesNotMatch(
-    Catalog.modelCard(model, context),
-    /model-token|model-series-icon|data-model-detail/
+  const home = Directory.modelGroups(
+    { groups: [{ id: 'sota-models', title: '示例', modelSlugs: [model.slug] }] },
+    { ...context, modelBySlug: new Map([[model.slug, model]]) }
   );
+  assert.ok(home.includes(Directory.cardHtml(model, context, { showPin: false })));
+  assert.doesNotMatch(home, /data-model-pin|model-featured-badge/);
   for (const [value, state, text] of [
     [0, 'lower', '-100%'],
     [0.75, 'lower', '-25%'],

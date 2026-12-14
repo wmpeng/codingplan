@@ -125,10 +125,11 @@
     };
   }
 
-  function mountStickyLegend(container) {
+  function mountStickyLegend(container, onDockChange) {
     const legend = container.querySelector('.pricing-chart-group > .tool-legend');
     const header = document.querySelector('.site-header');
     const filters = document.getElementById('toolFilters');
+    let docked = false;
     let frame = 0;
     function update() {
       frame = 0;
@@ -147,14 +148,24 @@
         top -
         legend.getBoundingClientRect().height;
       legend.classList.toggle('is-sticky', available >= 160);
-      legend.classList.toggle(
-        'is-docked',
-        available >= 160 && legend.getBoundingClientRect().top <= top + 1
-      );
+      const reached = legend.parentElement.getBoundingClientRect().top <= top;
+      const sticky = available >= 160 && reached;
+      legend.classList.toggle('is-docked', sticky);
+      // Keep manual expansion until the group returns, even if it becomes too tall to stick.
+      if ((!docked && sticky) || (docked && !reached)) {
+        docked = sticky;
+        onDockChange(docked);
+      }
     }
     function schedule() {
       if (!frame) frame = root.requestAnimationFrame(update);
     }
+    // Focus or scroll anchoring can return the legend to its inline position before the next frame.
+    legend.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-legend-toggle]')) return;
+      root.cancelAnimationFrame(frame);
+      update();
+    });
     root.addEventListener('scroll', schedule, { passive: true });
     root.addEventListener('resize', schedule);
     root.visualViewport?.addEventListener('resize', schedule);
@@ -481,6 +492,8 @@
           item.style.maxWidth = '';
         });
         toggle.hidden = false;
+        toggle.setAttribute('aria-expanded', String(state.legendExpanded));
+        toggle.lastChild.textContent = state.legendExpanded ? '收起' : '展开全部';
         const available = list.getBoundingClientRect().width;
         const cssGap = parseFloat(root.getComputedStyle(list).columnGap) || 0;
         const scale = available / list.clientWidth;
@@ -524,7 +537,7 @@
             })
             .join('') +
           (ordered.length
-            ? `<button type="button" class="usage-legend-toggle" data-legend-toggle aria-expanded="${state.legendExpanded}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 4 4 4-4M5 10l4 4 4-4"/></svg>${state.legendExpanded ? '收起' : '展开全部'}</button>`
+            ? `<button type="button" class="usage-legend-toggle" data-legend-toggle aria-expanded="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 4 4 4-4M5 10l4 4 4-4"/></svg>展开全部</button>`
             : '');
         layoutColorLegend();
       }
@@ -666,7 +679,7 @@
           if (priceHeaderBtn) {
             const label =
               priceHeaderBtn.querySelector('.usage-table-price-label') || priceHeaderBtn;
-            label.textContent = priceBasis === 'monthly' ? '每月价格' : '首月价格';
+            label.textContent = '首月价格';
           }
         }
         container.querySelectorAll('[data-comparison-col]').forEach((cell) => {
@@ -803,7 +816,7 @@
 
       let analyticsSource;
       function render() {
-        const priceLabel = priceBasis === 'monthly' ? '每月价格' : '首月价格';
+        const priceLabel = '首月价格';
         container.querySelector('[data-usage-title]').textContent = `${priceLabel} vs 月 Token`;
         container
           .querySelector('[data-chart="usage"]')
@@ -1037,7 +1050,7 @@
           benchmark: state.benchmark,
           tokenUnit: state.tokenUnit,
           tooltipHtml: (point) =>
-            tooltipHtml(point, state.benchmark, state.colorMode, state.tokenUnit, priceBasis),
+            tooltipHtml(point, state.benchmark, state.colorMode, state.tokenUnit),
         });
         if (wasOpen && host.querySelector('.price-chart-offer-note'))
           host.querySelector('.price-chart-offer-note').open = true;
@@ -1171,7 +1184,7 @@
           const option = (usage ? usageChart : intelligenceChart).getOption();
           if (!usage) option.series = intelligenceSeries(false);
           const basis = priceBasis === 'monthly' ? '每月价格' : '首月价格';
-          const title = usage ? `${basis}与月额度` : '模型能力与价格';
+          const title = usage ? `首月价格与月额度` : '模型能力与价格';
           const link = document.createElement('a');
           link.download =
             (usage ? title : `${title}-${BENCHMARKS[state.benchmark].short}`) + '.png';
@@ -1252,8 +1265,7 @@
         }
         if (event.target.closest('[data-legend-toggle]')) {
           state.legendExpanded = !state.legendExpanded;
-          render();
-          container.querySelector('[data-legend-toggle]')?.focus({ preventScroll: true });
+          layoutColorLegend();
           return;
         }
         const colorLegendItem = event.target.closest('[data-color-key]');
@@ -1337,7 +1349,14 @@
         UI.syncNotePreviews(container);
       });
       render();
-      if (Directory) mountStickyLegend(container);
+      if (Directory) {
+        let inlineExpanded = state.legendExpanded;
+        mountStickyLegend(container, (docked) => {
+          if (docked) inlineExpanded = state.legendExpanded;
+          state.legendExpanded = docked ? false : inlineExpanded;
+          layoutColorLegend();
+        });
+      }
       container.__usageMounted = true;
       container.__usageSyncUrl = syncUrl;
       if (!Directory) root.StaticContent?.ready(container);

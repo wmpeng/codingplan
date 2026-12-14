@@ -166,9 +166,8 @@
     if (!previous) return [];
     const notes = [];
     if ((a.pains || []).includes('cost')) {
-      const basis = item.priceBasis || 'firstMonth';
-      const period = basis === 'monthly' ? '每月' : '首月';
-      const cost = F.subscriptionCost(previous, rate, basis);
+      const period = '首月';
+      const cost = F.subscriptionCost(previous, rate);
       const label = item.plan.billingMode === 'payg' ? '按量 API 月支出估算' : `${period}费用`;
       if (cost !== null && item.cost !== null)
         notes.push(

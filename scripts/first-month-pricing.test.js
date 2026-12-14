@@ -103,7 +103,7 @@ test('首页价格优先级、卡片原币和原套餐比较使用首月费用',
   assert.equal(usd.cost, 14);
   const html = Cards.card(usd, F.normalizeState({}));
   assert.match(html, /\$2 \/ 首月/);
-  assert.match(html, /<small>\/ 首月<\/small>/);
+  assert.match(html, /<span>\/ 首月<\/span>/);
   assert.match(html, /offer-price-note">常规月价 \$100/);
   const regular = result.candidates.find((o) => o.plan.slug === 'regular-cheap');
   assert.deepEqual(
@@ -157,7 +157,7 @@ test('按量 API 继续按月用量估算并按同一预算筛选，不以零元
   const api = candidate(20);
   assert.equal(api.cost, 20);
   const html = Cards.card(api, F.normalizeState({ monthlyTokenRange: { min: 10 } }));
-  assert.match(html, /<small>\/ 月<\/small>/);
+  assert.match(html, /<span>\/ 月<\/span>/);
   assert.doesNotMatch(html, /\/ 首月/);
   assert.deepEqual(
     Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, api, 7),
@@ -165,19 +165,19 @@ test('按量 API 继续按月用量估算并按同一预算筛选，不以零元
   );
 });
 
-test('每月口径统一预算、推荐排序、原币主价和原套餐差额，明确周期列仍独立', () => {
+test('切换单价口径不改变预算、推荐排序、原币主价和原套餐差额，明确周期列仍独立', () => {
   const c = context(),
     before = JSON.stringify(c.plans);
   const state = { budgetCny: { max: 15 }, sort: 'cost' };
   const opts = { context: c, ...config, priceBasis: 'monthly' };
   const plans = E.buildPlanCatalog(c).filter((p) => p.billingMode === 'subscription');
-  const expected = ['regular-cheap', 'unknown'];
+  const expected = ['discount', 'free', 'usd'];
   assert.deepEqual(subscriptions(F.matchingOffers(c, state, opts)), expected);
   assert.deepEqual(
     F.filterPlans(plans, state, opts).map((p) => p.slug),
     expected
   );
-  assert.equal(F.filterPlatforms(c.platforms, { budgetCny: { min: 10, max: 10 } }, opts).length, 1);
+  assert.equal(F.filterPlatforms(c.platforms, { budgetCny: { min: 9, max: 9 } }, opts).length, 1);
   const points = E.buildComparisonPoints(c, 7, { includeUnknown: true, priceBasis: 'monthly' });
   assert.deepEqual(
     F.filterPoints(points, state, opts)
@@ -185,34 +185,30 @@ test('每月口径统一预算、推荐排序、原币主价和原套餐差额�
       .map((p) => p.planSlug),
     expected
   );
-  assert.equal(points.find((p) => p.planSlug === 'usd').monthlyFeeCny, 700);
-  assert.equal(points.find((p) => p.planSlug === 'usd').originalMonthlyFee, 100);
+  assert.equal(points.find((p) => p.planSlug === 'usd').monthlyFeeCny, 14);
+  assert.equal(points.find((p) => p.planSlug === 'usd').originalMonthlyFee, 2);
   const result = G.recommend(c, { sort: 'cost' }, config, {
     allMatching: true,
     priceBasis: 'monthly',
   });
   assert.deepEqual(subscriptions(result.candidates), [
-    'unknown',
-    'regular-cheap',
-    'free',
-    'discount',
-    'usd',
+    'free', 'discount', 'usd', 'regular-cheap', 'unknown',
   ]);
   const usd = result.candidates.find((p) => p.plan.slug === 'usd');
-  assert.equal(usd.cost, 700);
+  assert.equal(usd.cost, 14);
   const html = Cards.card(usd, F.normalizeState({}));
-  assert.match(html, /\$100 \/ 月/);
-  assert.match(html, /<small>\/ 月<\/small>/);
-  assert.doesNotMatch(html, /\/ 首月|常规月价/);
+  assert.match(html, /\$2 \/ 首月/);
+  assert.match(html, /<span>\/ 首月<\/span>/);
+  assert.match(html, /常规月价 \$100/);
   assert.deepEqual(
     Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, usd, 7),
-    ['每月费用比原套餐每月多 600 元']
+    ['首月费用比原套餐首月多 5 元']
   );
   assert.deepEqual(
     D.select(plans, state, { context: c, config, priceBasis: 'monthly' }).visible.map(
       (p) => p.slug
     ),
-    ['unknown', 'regular-cheap']
+    ['free', 'discount', 'usd']
   );
   assert.deepEqual(
     D.select(

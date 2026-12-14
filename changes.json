@@ -2171,18 +2171,18 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "unknown",
-        "description": "官方尚未公布活动截止日期；确认结束后的实际规则后再更新，不按日期自动恢复。"
+        "description": "官方未公布确切截止日。"
       },
       "changes": [
         {
           "type": "quota",
           "label": "K2.8 Preview 额度消耗",
-          "before": "当前额度消耗五折；Plus／Pro／Max／Ultra 参考用量与综合单价已包含优惠，旧套餐绝对 Token 额度仍未知",
-          "after": "活动结束后按届时常规规则消耗；不再享受五折，实际系数以官方公告和账号用量为准"
+          "before": "活动期间 K2.8 Preview 消耗减半",
+          "after": "优惠结束后恢复常规消耗，K2.7 Code HighSpeed 不受影响"
         }
       ],
       "audience": "拥有 Kimi Code K2.8 Preview 使用权限的订阅用户；仅涉及该模型，不包含 K2.7 Code HighSpeed。",
-      "summary": "K2.8 Preview 当前额度消耗五折，截止日期未公布；新套餐参考用量与综合单价已包含优惠。活动结束后按届时常规规则消耗，其他模型规则不变。",
+      "summary": "部分老套餐用户反馈已恢复常规消耗，其他账号是否仍享五折请以用量面板为准。新套餐参考用量与单价暂不计入优惠。",
       "archiveOn": "2027-01-31",
       "targets": [
         {
@@ -2245,6 +2245,9 @@
       "sources": [
         {
           "url": "https://www.kimi.com/code"
+        },
+        {
+          "url": "https://github.com/Fei-Craft/real-api-pricing/pull/270"
         }
       ],
       "relatedChanges": []

@@ -441,8 +441,8 @@ test('inventory ignores every billing tier while detailed rows retain all varian
   const rows = EntityData.buildApiPricingGroups(context, plan.platformSlug)[0].rows;
   assert.equal(rows.length, 2);
   assert.equal(rows[0].modelName, 'Model A');
-  assert.equal(rows[0].tierLabel, '[高速] [≤256K] [谷]');
-  assert.equal(rows[1].relationLabel, 'Model A [高速] [≤256K] [峰]');
+  assert.equal(rows[0].tierLabel, '[高速] [≤256K] [峰]');
+  assert.equal(rows[1].relationLabel, 'Model A [高速] [≤256K] [谷]');
   assert.equal(EntityData.buildComparisonPoints(context, 7).length, 2);
   const point = EntityData.buildComparisonPoints(context, 7)[0];
   assert.equal(point.timeTier, '谷');

@@ -1,7 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Scores = require('./benchmark-scores.js');
-const Catalog = require('./featured-catalog.js');
 const Directory = require('./model-directory.js');
 const Comparison = require('./model-comparison-core.js');
 test('four metrics retain zero, missing, signed percentages and source precision', () => {
@@ -26,7 +25,7 @@ test('cards share four quadrants, concise labels, accessible details and escaped
       },
     },
   };
-  const html = Catalog.modelCard(model, { planModels: [], benchmarks: {} });
+  const html = Directory.cardHtml(model, { planModels: [], benchmarks: {} });
   assert.equal((html.match(/class="model-score"/g) || []).length, 4);
   assert.match(html, /Demo LiveBench评分详情/);
   assert.match(html, /2026-10-23/);

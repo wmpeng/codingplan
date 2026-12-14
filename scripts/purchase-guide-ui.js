@@ -161,9 +161,8 @@
       ]);
     if (step === 'budget') {
       const plan = c.planBySlug.get(answers.plan),
-        basis = root.EntityData.displayPriceBasis(),
-        period = basis === 'monthly' ? '每月' : '首月',
-        cost = root.CodingPlanFilters.subscriptionCost(plan, root.appConfig?.usdToCnyRate, basis);
+        period = '首月',
+        cost = root.CodingPlanFilters.subscriptionCost(plan, root.appConfig?.usdToCnyRate);
       return (
         buttons('budgetMode', [
           ['free', '先看免费方案'],

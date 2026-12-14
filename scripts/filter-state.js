@@ -349,21 +349,7 @@
 
   function formatMonthlyTokens(plan, state) {
     const rows = monthlyOptions(plan, state);
-    const values = rows
-      .map((row) => row.value)
-      .filter((value) => typeof value === 'number' && Number.isFinite(value));
-    if (!values.length) return '未知';
-    const unit = Numbers.tokenUnit(state.tokenUnit);
-    const format = (value) => Numbers.tokenAmount(value, state.tokenUnit);
-    const min = Math.min(...values),
-      max = Math.max(...values);
-    const text = `${format(min)}${min === max ? '' : '–' + format(max)} ${unit}`;
-    return (
-      text +
-      (values.length + rows.filter((row) => row.value === 'unlimited').length < rows.length
-        ? '（部分）'
-        : '')
-    );
+    return Numbers.quotaRange(rows.map(row => row.value), state.tokenUnit);
   }
 
   function modelSuggestions(models, query, countFor) {
@@ -467,7 +453,7 @@
       if (!monthlyPlanMatches(plan, current, opts.context)) return false;
       if (
         plan.billingMode !== 'payg' &&
-        !inRange(subscriptionCost(plan, rate, opts.priceBasis), current.budgetCny)
+        !inRange(subscriptionCost(plan, rate), current.budgetCny)
       )
         return false;
       return true;
@@ -570,7 +556,7 @@
       if (toolSupport !== true && !(opts.allowUnconfirmedTool && toolSupport === null)) continue;
       if (s.harnessApiRequired && supportsHarnessApi !== true) continue;
       if (s.billingMode !== 'all' && plan.billingMode !== s.billingMode) continue;
-      const cost = subscriptionCost(plan, opts.usdToCnyRate, opts.priceBasis);
+      const cost = subscriptionCost(plan, opts.usdToCnyRate);
       if (
         plan.billingMode !== 'payg' &&
         !inRange(cost, s.budgetCny) &&

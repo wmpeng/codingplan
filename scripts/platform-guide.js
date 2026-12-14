@@ -142,8 +142,7 @@
       return '';
     const ratio = value / base;
     if (!Number.isFinite(ratio)) return '';
-    if (Math.abs(ratio - Math.round(ratio)) < 0.005) return `${Math.round(ratio)}×`;
-    return `${Number(ratio.toFixed(2))}×`;
+    return `${NumberDisplay.amount(ratio)}×`;
   }
 
   function computeQuotaAxis(valuesInUnit, scale) {

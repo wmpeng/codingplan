@@ -36,7 +36,7 @@
     const rank = (row) => order.get(row.modelSlug) ?? order.size;
     const items = (context.relationsByPlanSlug.get(plan.slug) || [])
       .filter((row) => !selected?.length || selected.includes(row.modelSlug))
-      .sort((a, b) => rank(a) - rank(b));
+      .sort((a, b) => rank(a) - rank(b) || EntityData.tierOrder(a, b));
     if (!windows.some(([key]) => key === sort?.key)) return items;
     const value = (row) =>
       row.usage?.[sort.key] === 'unlimited' ? Infinity : Numbers.finite(row.usage?.[sort.key]);

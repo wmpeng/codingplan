@@ -17,6 +17,11 @@
     return documentValue[key];
   }
 
+  const timeRank = row => ({ 峰: 0, 谷: 1 })[row.timeTier] ?? 2;
+  function tierOrder(a, b) {
+    return timeRank(a) - timeRank(b) || Number(!!a.serviceTier) - Number(!!b.serviceTier);
+  }
+
   function billingPresentation(model, relation) {
     const modelName = model ? model.name : relation.modelSlug;
     const tierLabel = [relation.serviceTier, relation.contextTier, relation.timeTier]
@@ -126,6 +131,11 @@
     return context.platforms.slice();
   }
 
+  // Picker lists keep catalog order within each status group.
+  function delistedPlansLast(a, b) {
+    return Number(a.planStatus === 'delisted') - Number(b.planStatus === 'delisted');
+  }
+
   // Subscription selection is an explicit Plan fact; API selection belongs to platforms.
   function isFeaturedOffer(plan, platformSlugs = []) {
     return plan.billingMode === 'payg'
@@ -208,7 +218,14 @@
           plan.planStatus !== 'delisted'
       )
       .map((plan) => {
-        const rows = (context.relationsByPlanSlug.get(plan.slug) || []).map((relation) => {
+        const relations = context.relationsByPlanSlug.get(plan.slug) || [];
+        const order = new Map();
+        for (const { modelSlug } of relations) {
+          if (!order.has(modelSlug)) order.set(modelSlug, order.size);
+        }
+        const rows = [...relations].sort((a, b) =>
+          order.get(a.modelSlug) - order.get(b.modelSlug) || tierOrder(a, b)
+        ).map((relation) => {
           const model = context.modelBySlug.get(relation.modelSlug);
           const pricing = relation.pricing || null;
           return {
@@ -374,21 +391,8 @@
     return Number.isFinite(multiple) ? multiple : null;
   }
 
-  // Start from regular-price source points on every conversion; never compound
-  // discounts or mutate quotas, API quotes or entity records. Display-point fees
-  // also follow the selected basis so both charts use the same subscription cost.
+  // 单价口径只调整单价，图表和套餐展示始终读取首月费用。
   function withComparisonPriceBasis(points, context, basis) {
-    if (basis === 'monthly')
-      return points.map((point) =>
-        point.billingMode === 'subscription'
-          ? {
-              ...point,
-              originalMonthlyFee: point.regularMonthlyFee ?? null,
-              monthlyFeeCny: point.regularMonthlyFeeCny ?? null,
-              priceBasis: 'monthly',
-            }
-          : point
-      );
     if (basis !== 'firstMonth') return points;
     return points.map((point) => {
       const plan = context.planBySlug.get(point.planSlug);
@@ -538,12 +542,14 @@
     catalogCounts,
     headerSubtitle,
     collection,
+    tierOrder,
     billingPresentation,
     supportedModels,
     platformModels,
     buildContext,
     listPlatforms,
     buildPlanCatalog,
+    delistedPlansLast,
     isFeaturedOffer,
     buildApiPricingGroups,
     buildComparisonPoints,

@@ -46,10 +46,14 @@
     const text = UI.searchKey(query);
     return plans.some((plan) => matchesText(plan, text));
   }
+  function isFeatured(plan) {
+    return plan.featured === true && plan.planStatus !== 'delisted';
+  }
   function modelSuggestions(plans, state, query, options) {
+    const candidates = options.featuredOnly ? plans.filter(isFeatured) : plans;
     return Filters.modelSuggestions(options.context.models, query, (slug) =>
       Filters.filterPlans(
-        plans,
+        candidates,
         { ...state, billingMode: 'subscription', modelSlugs: [slug], modelMatch: 'any' },
         options
       ).length
@@ -87,42 +91,31 @@
       query = '',
       sort = { key: 'platformOrder', direction: 'asc' },
     } = options;
-    const featuredState = Filters.createViewPolicy({ mode: 'full', view: 'plans' }).createDefaults(
-      config,
-      state.tokenUnit
-    );
     const filterOptions = {
       context,
       usdToCnyRate: config.usdToCnyRate,
       priceBasis: options.priceBasis,
     };
-    const featured = new Set(
-      plans
-        .filter((plan) => plan.featured === true && plan.planStatus !== 'delisted')
-        .map((plan) => plan.slug)
-    );
-    const effectiveState = options.featuredOnly ? featuredState : state;
+    const featuredPlans = plans.filter(isFeatured);
+    const featured = new Set(featuredPlans.map((plan) => plan.slug));
     const pinned = new Set(sanitizePins(options.pins, plans));
     const text = UI.searchKey(query);
-    const searched = text ? plans.filter((plan) => matchesText(plan, text)) : plans;
+    const candidates = options.featuredOnly ? featuredPlans : plans;
+    const searched = text ? candidates.filter((plan) => matchesText(plan, text)) : candidates;
     const match = (filters) =>
       Filters.filterPlans(searched, { ...filters, billingMode: 'subscription' }, filterOptions);
-    const matched = options.featuredOnly
-      ? plans.filter((plan) => featured.has(plan.slug))
-      : match(state);
+    const matched = match(state);
     const matchedIds = new Set(matched.map((plan) => plan.slug));
     const visible = plans.filter((plan) => matchedIds.has(plan.slug) || pinned.has(plan.slug));
     // Platform-only rows describe the catalog, not a purchasable or matching plan.
     const subscribedPlatforms = new Set(plans.map((plan) => plan.platformSlug));
     const emptyPlatforms = (context.platforms || []).filter(
       (platform) =>
+        !options.featuredOnly &&
         !subscribedPlatforms.has(platform.slug) &&
-        (options.featuredOnly
-          ? context.featuredPlatformSlugs?.includes(platform.slug)
-          : (!state.platformSlugs?.length || state.platformSlugs.includes(platform.slug)) &&
-            (UI.searchKey(platform.name).includes(text) ||
-              UI.searchKey(platform.slug).includes(text))) &&
-        (platform.platformStatus !== 'delisted' || effectiveState.includeDiscontinued)
+        (!state.platformSlugs?.length || state.platformSlugs.includes(platform.slug)) &&
+        (UI.searchKey(platform.name).includes(text) || UI.searchKey(platform.slug).includes(text)) &&
+        (platform.platformStatus !== 'delisted' || state.includeDiscontinued)
     );
     const rows = visible.concat(
       emptyPlatforms.map((platform) => ({
@@ -144,12 +137,12 @@
       if (sort.key === 'value') {
         if (plan.noSubscription) return null;
         const Value = globalThis.ComparisonValue || require('./comparison-value.js');
-        return Value.summary(plan, context, effectiveState, config.usdToCnyRate, options.priceBasis)
+        return Value.summary(plan, context, state, config.usdToCnyRate, options.priceBasis)
           .max;
       }
       if (sort.key === 'monthlyToken' || sort.key.startsWith('token:')) {
         const selected =
-          sort.key === 'monthlyToken' ? effectiveState.modelSlugs : [sort.key.slice(6)];
+          sort.key === 'monthlyToken' ? state.modelSlugs : [sort.key.slice(6)];
         const values = (plan.monthlyTokenOptions || [])
           .filter((row) => !selected?.length || selected.includes(row.modelSlug))
           .map((row) => (row.value === 'unlimited' ? Infinity : row.value))
@@ -157,7 +150,7 @@
         return values.length ? Math.max(...values) : null;
       }
       if (sort.key === 'platformOrder')
-        return Filters.subscriptionCost(plan, config.usdToCnyRate, options.priceBasis);
+        return Filters.subscriptionCost(plan, config.usdToCnyRate);
       const key = sort.key;
       if (key.startsWith('requestQuota.')) {
         const requests = plan.requestQuota?.[key.slice('requestQuota.'.length)];
@@ -206,11 +199,11 @@
       rows,
       pinned,
       featured,
-      effectiveState,
+      effectiveState: state,
       featuredOnly: !!options.featuredOnly,
       extraPinnedCount: [...pinned].filter((slug) => !matchedIds.has(slug)).length,
       matchedCount: matched.length,
-      alternatives: matched.length || options.featuredOnly ? [] : Filters.singleRelaxations(state, match),
+      alternatives: matched.length ? [] : Filters.singleRelaxations(state, match),
       pickerCounts: options.includeCounts ? pickerCounts(searched, state, filterOptions) : null,
       totalCount: plans.length,
     };

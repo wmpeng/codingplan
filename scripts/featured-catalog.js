@@ -5,9 +5,6 @@
 })(globalThis, function () {
   'use strict';
   const UI = globalThis.CodingPlanUI || require('./ui-core.js');
-  const Scores = globalThis.BenchmarkScores || require('./benchmark-scores.js');
-  const Help =
-    globalThis.CodingPlanHelp || (typeof require === 'function' ? require('./ui-help.js') : null);
   const esc = UI.escapeHtml,
     url = (value) => UI.sanitizeUrl(value, '#');
   function validate(config, context) {
@@ -96,41 +93,6 @@
       : '';
     return `<div class="model-actions">${plans}<a class="model-price-link" href="${esc(UI.route('pricing', params))}#pricingDetails">${compact ? '价格与额度' : '比较价格与额度 →'}</a></div>`;
   }
-  function modelCardLinksHtml(model, counts) {
-    if (counts.total === 0) return '<p class="model-offers-empty">暂无在售平台收录</p>';
-    const plansHref = esc(UI.route('plans', { model: model.slug }));
-    const pricingHref = esc(UI.route('pricing', { model: model.slug }));
-    if (counts.subscription === 0)
-      return `<a class="model-price-link model-price-link--solo" href="${pricingHref}">${counts.total} 个按量 API 平台 · 比较价格与额度 →</a>`;
-    if (counts.subscription < counts.total)
-      return `<a class="model-offers-link" href="${plansHref}">${counts.total} 个平台收录（${counts.subscription} 个订阅）· 查看套餐 →</a><a class="model-price-link" href="${pricingHref}">比较价格与额度（含按量）→</a>`;
-    return `<a class="model-offers-link" href="${plansHref}">${counts.total} 个平台收录 · 查看套餐 →</a><a class="model-price-link" href="${pricingHref}">比较价格与额度 →</a>`;
-  }
-  function modelCard(model, context) {
-    const counts = modelChannelCounts(model, context);
-    const scores = Scores.keys
-      .map((key) => Scores.cardHtml(model, key, context.benchmarks?.[key]))
-      .join('');
-    return `<article class="model-card" data-model-slug="${esc(model.slug)}"><h3>${esc(model.name)}</h3><p class="model-modality">${esc(modalities(model))}</p><div class="model-scores">${scores}</div>${modelCardLinksHtml(model, counts)}</article>`;
-  }
-  function modelGroups(config, context) {
-    return config.groups
-      .map((g) => {
-        const isFlagship = g.id === 'sota-models';
-        const desc = isFlagship ? '复杂任务 · 能力优先' : '日常高频 · 性价比优先';
-        const helpHtml = Help
-          ? Help.html(
-              `featured-group-${g.id}-help`,
-              `${g.title}说明`,
-              isFlagship
-                ? '头部级模型指综合能力处于当前第一梯队的主力模型，通常适合复杂架构、多文件重构与高难度推理。'
-                : '甜品级模型指综合能力与单位成本更均衡的高性价比模型，通常适合日常高频编码与大吞吐任务。'
-            )
-          : '';
-        return `<section class="featured-model-group"><div class="section-heading"><div class="featured-model-group-title"><h3>${esc(g.title)}</h3><span class="featured-model-group-description">${desc}</span>${helpHtml}</div><span>${g.modelSlugs.length} 个模型</span></div><div class="model-grid">${g.modelSlugs.map((s) => modelCard(context.modelBySlug.get(s), context)).join('')}</div></section>`;
-      })
-      .join('');
-  }
   function points(context, config) {
     return globalThis.EntityData.buildComparisonPoints(context, config.usdToCnyRate, {
       includeUnknown: true,
@@ -143,7 +105,7 @@
     }));
   }
   function presetTableOptions(options = {}) {
-    return { limit: 5, modelFilter: true, download: true, dedupeServiceTiers: true, ...options };
+    return { limit: options.pricing ? 7 : 5, modelFilter: true, download: true, dedupeServiceTiers: true, ...options };
   }
   function tableExportRows(groups) {
     const Comparison = globalThis.ModelComparisonCore || require('./model-comparison-core.js');
@@ -321,8 +283,6 @@
     modelOffers,
     directoryLinks,
     modelPlatformCount,
-    modelCard,
-    modelGroups,
     points,
     presetTableOptions,
     tableExportRows,

@@ -538,9 +538,10 @@ test('preset tables add model only for multi groups and preserve single-model qu
   assert.doesNotMatch(single, /（约/);
   assert.match(
     single,
-    /usage-preset-unit-amount">¥0\.10<\/span> <span class="usage-preset-unit-suffix">\/ M/
+    /usage-preset-unit-amount">¥0\.1<\/span> <span class="usage-preset-unit-suffix">\/ M/
   );
-  assert.match(multi, /平台 \/ 套餐 · 月额度/);
+  assert.match(multi, /平台 \/ 套餐 · 首月/);
+  assert.match(multi, /参考月额度/);
   assert.equal(multi.includes('<th scope="col">模型</th>'), true);
   assert.match(multi, /aria-label="包含模型">GLM-5\.3-Flash/);
   assert.match(multi, /GLM-5\.3-Flash \[谷\]/);
@@ -596,7 +597,7 @@ test('精选仅常显倍数，同价套餐月价值逐档放入提示且参考�
       'all'
     );
     const row = html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
-    assert.equal((row.match(/<td /g) || []).length, kind === 'multi' ? 3 : 2);
+    assert.equal((row.match(/<td /g) || []).length, kind === 'multi' ? 4 : 2);
     assert.equal((row.match(/class="ui-help-button value-multiple-button"/g) || []).length, 1);
     assert.match(row, /<span>4×<\/span>/);
     assert.match(row, /Pro：估算月价值 \$200；月额度 1亿/);
@@ -771,10 +772,10 @@ test('comparison table rows format subscription and API semantics', () => {
   assert.match(subscription, /平台A/);
   assert.match(subscription, /<td class="numeric">¥70<\/td>/);
   assert.match(subscription, /Model A \[峰\]/);
-  assert.match(subscription, /12\.50M/);
+  assert.match(subscription, /12\.5M/);
   assert.match(subscription, /50M/);
   assert.match(subscription, /100M/);
-  assert.match(subscription, /¥0\.70 \/ M/);
+  assert.match(subscription, /¥0\.7 \/ M/);
   assert.match(subscription, />51\.6</);
   assert.match(subscription, /40\.7 ±3/);
   assert.match(subscription, /按官方额度推算/);
@@ -810,7 +811,7 @@ test('comparison table rows format subscription and API semantics', () => {
     apiPricing: { currency: '¥', inputPerM: 1.5, cachePerM: 0.05, outputPerM: 4.5 },
   });
   assert.match(api, /按量/);
-  assert.match(api, /¥0\.14 \/ M/);
+  assert.match(api, /¥0\.144 \/ M/);
   assert.match(api, /输入 ¥1\.50 · 缓存 ¥0\.05 · 输出 ¥4\.50 \/ M/);
   assert.equal(api.includes('0M'), false);
   assert.equal(api.includes('undefined'), false);
@@ -819,7 +820,7 @@ test('comparison table rows format subscription and API semantics', () => {
 test('API pricing formatter preserves raw price components and unknowns', () => {
   assert.equal(
     formatApiPricing({ currency: '$', inputPerM: 2, cachePerM: 0.2, outputPerM: 8 }),
-    '输入 $2 · 缓存 $0.20 · 输出 $8 / M'
+    '输入 $2 · 缓存 $0.2 · 输出 $8 / M'
   );
   assert.equal(formatApiPricing(null), '—');
   assert.equal(
@@ -830,7 +831,7 @@ test('API pricing formatter preserves raw price components and unknowns', () => 
       cachePerM: 0.2,
       outputPerM: 8,
     }),
-    '输入 $2 · 缓存写入 $0 · 缓存读取 $0.20 · 输出 $8 / M'
+    '输入 $2 · 缓存写入 $0 · 缓存读取 $0.2 · 输出 $8 / M'
   );
 });
 
@@ -916,8 +917,8 @@ test('token unit conversion keeps amount and unit price mathematically aligned',
   assert.equal(unitPriceInTokenUnit(0.2, 'M'), 0.2);
   assert.equal(unitPriceInTokenUnit(0.2, 'yi'), 20);
   assert.equal(formatTokenAmount(250, 'M'), '250M');
-  assert.equal(formatTokenAmount(250, 'yi'), '2.50亿');
-  assert.equal(formatUnitPrice(0.2, 'M'), '¥0.20 / M');
+  assert.equal(formatTokenAmount(250, 'yi'), '2.5亿');
+  assert.equal(formatUnitPrice(0.2, 'M'), '¥0.2 / M');
   assert.equal(formatUnitPrice(0.2, 'yi'), '¥20 / 亿');
 
   const yiRow = comparisonTableRowHtml(
@@ -936,7 +937,7 @@ test('token unit conversion keeps amount and unit price mathematically aligned',
     'yi'
   );
   assert.match(yiRow, /¥20 \/ 亿/);
-  assert.match(yiRow, /2\.50亿/);
+  assert.match(yiRow, /2\.5亿/);
   assert.match(yiRow, /5亿/);
   assert.match(yiRow, /10亿/);
 });
@@ -1050,8 +1051,8 @@ test('B 表示十亿 Token，用量与单价反向换算且未知和零保持语
   assert.equal(M.normalizeTokenUnit('B'), 'B');
   assert.equal(M.tokenAmountInUnit(1000, 'B'), 1);
   assert.equal(M.unitPriceInTokenUnit(0.15, 'B'), 150);
-  assert.equal(M.formatTokenAmount(125, 'B'), '0.13B');
-  assert.equal(M.formatTokenAmount(0.1, 'B'), '0.0001000B');
+  assert.equal(M.formatTokenAmount(125, 'B'), '0.125B');
+  assert.equal(M.formatTokenAmount(0.1, 'B'), '0.0001B');
   assert.equal(M.formatUnitPrice(0.15, 'B'), '¥150 / B');
   assert.equal(M.formatUnitPrice(0, 'B'), '¥0 / B');
   assert.equal(M.tokenAmountInUnit(null, 'B'), null);
@@ -1063,7 +1064,7 @@ test('B 表示十亿 Token，用量与单价反向换算且未知和零保持语
     F.normalizeState({ tokenUnit: 'B', monthlyTokenRange: { min: 125 } }).tokenUnit,
     'B'
   );
-  assert.equal(R.quota(125, 'B'), '0.13 B Token');
+  assert.equal(R.quota(125, 'B'), '0.125 B Token');
 });
 
 test('shared rendering loads without the pricing runtime and keeps one owner per browser API', () => {

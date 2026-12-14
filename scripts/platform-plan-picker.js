@@ -5,7 +5,9 @@
   function optionsHtml(context) {
     return context.platforms
       .map((platform) => {
-        const plans = (context.plans || []).filter((plan) => plan.platformSlug === platform.slug);
+        const plans = (context.plans || [])
+          .filter((plan) => plan.platformSlug === platform.slug)
+          .sort(root.EntityData.delistedPlansLast);
         const id = `platform-plans-${platform.slug}`;
         return `<div class="platform-plan-group" data-platform-plan-group="${esc(platform.slug)}">
         <div class="platform-plan-heading"><label data-filter-option data-search-text="${esc(platform.name || platform.slug)}"><input type="checkbox" value="${esc(platform.slug)}"><span>${esc(platform.name || platform.slug)}</span></label>${plans.length ? `<button type="button" class="ui-icon-button platform-plan-toggle" data-platform-plan-toggle aria-expanded="false" aria-controls="${esc(id)}" aria-label="展开${esc(platform.name || platform.slug)}套餐"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m7 4 6 6-6 6"/></svg></button>` : ''}</div>
@@ -36,9 +38,13 @@
       };
     });
 
-    function sync(searchChanged = false) {
+    function sync({ searchChanged = false, opening = false } = {}) {
       const state = getState();
       const q = root.CodingPlanUI.searchKey(search.value);
+      if (opening) {
+        expanded.clear();
+        beforeSearch = q ? new Set() : null;
+      }
       if (searchChanged) {
         if (q && beforeSearch === null) beforeSearch = new Set(expanded);
         if (!q && beforeSearch !== null) {
@@ -47,33 +53,40 @@
           beforeSearch = null;
         }
       }
-      const basis = root.CodingPlanDisplaySettings.getPriceBasis();
       for (const group of groups) {
         const platformMatch = root.CodingPlanUI.searchKey(
           `${group.platform.name} ${group.slug}`
         ).includes(q);
         const full = state.platformSlugs === null || state.platformSlugs.includes(group.slug);
+        // Search narrows the list, not the scope of the parent checkbox.
+        let total = 0;
+        let checked = 0;
         for (const { label, input, plan } of group.options) {
+          const included = state.includeDiscontinued || plan.planStatus !== 'delisted';
           label.hidden =
-            (!state.includeDiscontinued && plan.planStatus === 'delisted') ||
+            !included ||
             (!!q &&
               !platformMatch &&
               !root.CodingPlanUI.searchKey(`${plan.name} ${plan.slug}`).includes(q));
           input.checked = full || state.planSlugs.includes(plan.slug);
-          const value = root.EntityData.subscriptionPrice(plan, basis);
+          if (included) {
+            total++;
+            if (input.checked) checked++;
+          }
+          const value = root.EntityData.subscriptionPrice(plan, 'firstMonth');
           label.querySelector('[data-plan-price]').textContent =
             plan.billingMode === 'payg'
               ? '按量计费'
               : root.NumberDisplay.monthlyFee(value, plan.currency || '¥', '价格未知') +
-                (value === null ? '' : basis === 'monthly' ? ' / 月' : ' / 首月');
+                (value === null ? '' : ' / 首月');
         }
         const visible = group.options.filter(({ label }) => !label.hidden);
         group.element.hidden = !!q && !platformMatch && !visible.length;
-        group.parent.checked = full;
-        group.parent.indeterminate =
-          !group.parent.checked && group.options.some(({ input }) => input.checked);
+        group.parent.checked = full || (total > 0 && checked === total);
+        group.parent.indeterminate = checked > 0 && checked < total;
         group.parent.closest('label').classList.toggle('is-partial', group.parent.indeterminate);
-        if (searchChanged && q && !group.element.hidden) expanded.add(group.slug);
+        if (opening && group.parent.indeterminate) (beforeSearch || expanded).add(group.slug);
+        if ((opening || searchChanged) && q && !group.element.hidden) expanded.add(group.slug);
         const open = expanded.has(group.slug);
         group.children.hidden = !open || !visible.length;
         if (group.toggle) {
@@ -93,7 +106,7 @@
     picker.addEventListener('input', (event) => {
       if (event.target !== search) return;
       event.stopPropagation();
-      sync(true);
+      sync({ searchChanged: true });
       root.CodingPlanFilterPopovers.positionSelectionPanels(picker.closest('#toolFilters'));
     });
     picker.addEventListener('click', (event) => {
@@ -130,7 +143,7 @@
       }
       onChange({ platformSlugs: [...platforms], planSlugs: [...plans] });
     });
-    return { sync };
+    return { sync, onOpen: () => sync({ opening: true }) };
   }
 
   root.CodingPlanPlatformPlanPicker = { optionsHtml, mount };

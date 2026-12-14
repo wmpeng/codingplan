@@ -205,7 +205,7 @@
     const headerHeight = Math.max(titleText.height, domainText.height, 24);
     const subtitle = wrapText(
       context,
-      `${period}报价 · 按综合单价升序（元 / 亿 Token）`,
+      `${period}单价 · 按综合单价升序（元 / 亿 Token）`,
       innerWidth,
       styles.subtitle
     );
@@ -257,7 +257,7 @@
     const heading = (text, width) => wrapText(context, text, width, styles.heading);
     drawText(
       context,
-      heading(`平台 / 套餐 · ${period}价 → 月额度`, DETAIL_WIDTH),
+      heading(`平台 / 套餐 · 首月价 → 月额度`, DETAIL_WIDTH),
       PADDING,
       headingY,
       DETAIL_WIDTH

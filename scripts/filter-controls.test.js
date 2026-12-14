@@ -233,7 +233,7 @@ test('目录摘要沿用控件身份、顺序和实时状态，空名单与不�
   assert.equal(specs[4].read(specs[4].element)[1], '包含已下架');
 });
 
-test('目录精选暂停筛选条件，展示分段保留独立分组', () => {
+test('目录精选入口按页面标注范围，展示分段保留独立分组', () => {
   const controls = loadControls();
   const element = {};
   const selectors = new Set([
@@ -261,6 +261,9 @@ test('目录精选暂停筛选条件，展示分段保留独立分组', () => {
   );
   assert.equal(platforms.find((spec) => spec.label === '中国大陆可用').paused, true);
   assert.equal(pricing.find((spec) => spec.label === '显示精选').paused, false);
+  assert.equal(platforms.find((spec) => spec.label === '只看精选平台').paused, false);
+  const plans = controls.directoryControls(host(false), 'plans', () => ({}));
+  assert.equal(plans.find((spec) => spec.label === '只看精选套餐').paused, false);
   assert.equal(
     platforms.some((spec) => spec.label === '计费方式'),
     false

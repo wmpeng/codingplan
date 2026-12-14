@@ -50,6 +50,7 @@
           };
         });
         function render(source) {
+          filterOptions.featuredOnly = featuredOnly;
           filterOptions.priceBasis = root.EntityData.displayPriceBasis();
           Url.replace(searchSchema, { query: search.value });
           const featuredSlugs = context.featuredPlatformSlugs || [];
@@ -65,7 +66,7 @@
             const { models, highlightCount } = root.CodingPlanUI.orderedModels(
               root.EntityData.platformModels(context, platform.slug),
               context,
-              featuredOnly ? [] : state.modelSlugs
+              state.modelSlugs
             );
             return root.PlatformCatalog.buildPlatformCardHtml(platform, plans, {
               hasApiPlan: apiGroups.length > 0,
@@ -80,14 +81,12 @@
           grid.innerHTML = selection.visible.map(cardHtml).join('');
           root.StaticContent?.ready(host);
           modelRows.refresh();
-          search.disabled = featuredOnly;
           showSuggestions();
-          if (!featuredOnly) root.CodingPlanFilterControls.updateCounts(
+          root.CodingPlanFilterControls.updateCounts(
             document.getElementById('toolFilters'),
             { modelSlugs: root.PlatformHub.modelCounts(state, filterOptions, search.value) },
             '个平台'
           );
-          search.closest('.tool-result-bar').classList.toggle('is-search-paused', featuredOnly);
           host.setAttribute('aria-busy', 'false');
           empty.hidden = selection.visible.length > 0;
           showing.innerHTML = root.PlatformHub.countHtml(selection, featuredOnly);
@@ -99,7 +98,6 @@
               source,
               resultType: 'platforms',
               query: search.value,
-              searchPaused: featuredOnly,
               searchMatches: (query) =>
                 platforms.some((platform) => root.PlatformHub.matchesName(platform, query)),
             }
@@ -107,9 +105,13 @@
         }
 
         search.addEventListener('input', () => render());
+        root.PlatformCatalog.subscribePins(() => {
+          pinnedIds = root.PlatformCatalog.readPinnedIdsFromStorage(root.localStorage);
+          render();
+        });
         function togglePin(id) {
           pinnedIds = root.PlatformCatalog.sanitizePinnedIds(
-            root.PlatformCatalog.togglePinnedId(pinnedIds, id),
+            root.PlatformCatalog.togglePinnedId(root.PlatformCatalog.readPinnedIdsFromStorage(root.localStorage), id),
             platforms
           );
           root.PlatformCatalog.writePinnedIdsToStorage(root.localStorage, pinnedIds);

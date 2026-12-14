@@ -65,7 +65,7 @@
     delisted: '已下架',
   });
   // Keep storage mechanics shared; each directory owns its key and ordering policy.
-  function pinStore(key) {
+  function pinStore(key, normalize) {
     const sanitizePins = (ids, items) => {
       const valid = new Set(items.map((item) => item.slug));
       return [
@@ -76,17 +76,28 @@
     };
     const readPins = (storage, items) => {
       try {
-        return sanitizePins(JSON.parse(storage.getItem(key)), items);
+        const ids = JSON.parse(storage.getItem(key));
+        return normalize ? normalize(ids) : sanitizePins(ids, items);
       } catch (_) {
         return [];
       }
     };
     const writePins = (storage, ids) => {
       try {
-        storage.setItem(key, JSON.stringify(ids));
-      } catch (_) {}
+        storage.setItem(key, JSON.stringify(normalize ? normalize(ids) : ids));
+        return true;
+      } catch (_) {
+        return false;
+      }
     };
-    return { sanitizePins, readPins, writePins };
+    const subscribe = (refresh) => {
+      const onStorage = (event) => {
+        if (event.key === key || event.key === null) refresh();
+      };
+      window.addEventListener('storage', onStorage);
+      return () => window.removeEventListener('storage', onStorage);
+    };
+    return { sanitizePins, readPins, writePins, subscribe };
   }
   // Geometry only: callers retain their own opening, sizing and focus behavior.
   function anchoredPanelPosition({

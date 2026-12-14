@@ -23,6 +23,7 @@
       { ...state, modelSlugs: null, includeDiscontinued: false },
       { ...options, mainlandModels: false }
     )) {
+      if (options.featuredOnly && !context.featuredPlatformSlugs?.includes(platform.slug)) continue;
       if (!matchesName(platform, query)) continue;
       for (const { modelSlug } of rows) {
         const pair = platform.slug + '/' + modelSlug;
@@ -57,12 +58,10 @@
       current.billingMode !== 'all' ||
       (current.modelMatch === 'all' && current.modelSlugs?.length)
     );
-    const matched = options.featuredOnly
-      ? platforms.filter((p) => featured.has(p.slug))
-      : Filters.filterPlatforms(platforms, current, {
-          ...filterOptions,
-          requireMatchingOffer,
-        }).filter((p) => matchesName(p, query));
+    const matched = Filters.filterPlatforms(platforms, current, {
+      ...filterOptions,
+      requireMatchingOffer,
+    }).filter((p) => (!options.featuredOnly || featured.has(p.slug)) && matchesName(p, query));
     const matchedIds = new Set(matched.map((p) => p.slug));
     const pinned = Catalog.sortPlatformsByPinned(
       platforms.filter((p) => pinnedSet.has(p.slug)),

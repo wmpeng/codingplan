@@ -62,8 +62,8 @@ test('计费类型和价格双边范围在方案、目录、图表和推荐中�
   assert.deepEqual(rows({ ...base, budgetCny: { min: 10 } }), ['s1-m', 's2-m', 'a1-m', 'a2-m']);
   assert.deepEqual(rows({ ...base, budgetCny: { max: 10 } }), ['s0-m', 's1-m', 'a0-m', 'a1-m']);
   assert.deepEqual(rows({ ...base, budgetCny: { max: 0 } }), ['s0-m', 'a0-m']);
-  assert.deepEqual(rows(base, { priceBasis: 'monthly' }), ['a1-m']);
-  assert.deepEqual(rows({ ...base, billingMode: 'subscription' }, { priceBasis: 'monthly' }), []);
+  assert.deepEqual(rows(base, { priceBasis: 'monthly' }), ['s1-m', 'a1-m']);
+  assert.deepEqual(rows({ ...base, billingMode: 'subscription' }, { priceBasis: 'monthly' }), ['s1-m']);
   const knownContext = {
     ...context,
     relationsByPlanSlug: new Map([...context.relationsByPlanSlug].map(([slug, rows]) =>
@@ -503,7 +503,7 @@ test('月 Token 按同一模型关系匹配，不相加；未知订阅在范围�
   assert.deepEqual(Filters.cloneState(state).monthlyTokenRange, { min: 200, max: null });
 });
 
-test('套餐月 Token 摘要仅统计有限额度，保留模型选择、零值及未知提示', () => {
+test('套餐月 Token 摘要区分不限量与未知，保留模型选择、零值及未知提示', () => {
   const plan = {
     monthlyTokenOptions: [
       { modelSlug: 'a', value: 13 },
@@ -516,12 +516,15 @@ test('套餐月 Token 摘要仅统计有限额度，保留模型选择、零值�
   const snapshot = JSON.stringify(plan);
   const summary = (modelSlugs, tokenUnit = 'yi') =>
     Filters.formatMonthlyTokens(plan, unrestricted({ modelSlugs, tokenUnit }));
-  assert.equal(summary(['a', 'b']), '0.13–2 亿');
-  assert.equal(summary(['a', 'b'], 'M'), '13–200 M');
-  assert.equal(summary(['a', 'b'], 'B'), '0.01–0.20 B');
-  assert.equal(summary(['a', 'b', 'c']), '0.13–2 亿（部分）');
-  assert.equal(summary(['zero', 'b']), '0 亿');
-  for (const slugs of [['b'], ['b', 'c'], ['c'], ['missing']]) assert.equal(summary(slugs), '未知');
+  assert.equal(summary(['a', 'b']), '0.13 亿–不限量');
+  assert.equal(summary(['a', 'b'], 'M'), '13 M–不限量');
+  assert.equal(summary(['a', 'b'], 'B'), '0.013 B–不限量');
+  assert.equal(summary(['a', 'b', 'c']), '0.13 亿–不限量（部分）');
+  assert.equal(summary(['zero', 'b']), '0 亿–不限量');
+  assert.equal(summary(['b']), '不限量');
+  assert.equal(summary(['b', 'c']), '不限量（部分）');
+  assert.equal(summary(['c']), '未知');
+  assert.equal(summary(['missing']), '未收录');
   assert.equal(
     Filters.formatMonthlyTokens(
       {
@@ -532,7 +535,7 @@ test('套餐月 Token 摘要仅统计有限额度，保留模型选择、零值�
       },
       unrestricted({ tokenUnit: 'yi' })
     ),
-    '0.13 亿'
+    '0.13 亿–不限量'
   );
   assert.equal(JSON.stringify(plan), snapshot);
 });
@@ -548,9 +551,9 @@ test('公开套餐不保留标签字段，默认筛选不再限制套餐名单',
 
 test('整个平台与具体套餐取并集，套餐单选经过重复克隆不扩成全平台', () => {
   const plans = [
-    { slug: 'a-small', platformSlug: 'a', billingMode: 'subscription', monthlyPrice: 10 },
-    { slug: 'a-large', platformSlug: 'a', billingMode: 'subscription', monthlyPrice: 20 },
-    { slug: 'b-small', platformSlug: 'b', billingMode: 'subscription', monthlyPrice: 30 },
+    { slug: 'a-small', platformSlug: 'a', billingMode: 'subscription', firstMonthPrice: 10, monthlyPrice: 10 },
+    { slug: 'a-large', platformSlug: 'a', billingMode: 'subscription', firstMonthPrice: 20, monthlyPrice: 20 },
+    { slug: 'b-small', platformSlug: 'b', billingMode: 'subscription', firstMonthPrice: 30, monthlyPrice: 30 },
   ];
   const state = Filters.cloneState(Filters.cloneState({ platformSlugs: [], planSlugs: ['a-small'] }));
   assert.deepEqual(state.platformSlugs, []);

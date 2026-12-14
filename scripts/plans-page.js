@@ -26,6 +26,7 @@
         const showSuggestions = root.CodingPlanToolPage.mountModelSearch(search, '套餐', (query) => ({
           replacing: state.modelSlugs?.length,
           matches: Directory.modelSuggestions(allPlans, state, query, {
+            featuredOnly,
             context,
             usdToCnyRate: config.usdToCnyRate,
             priceBasis: root.EntityData.displayPriceBasis(),
@@ -109,16 +110,10 @@
             usdToCnyRate: config.usdToCnyRate,
             priceBasis: root.EntityData.displayPriceBasis(),
           });
-        function activeSort() {
-          return featuredOnly && sort.key.startsWith('token:')
-            ? { ...sort, key: 'monthlyToken' }
-            : sort;
-        }
         function syncSort() {
-          const current = activeSort();
           host.querySelectorAll('.tool-table > thead > tr > th').forEach((th) => {
             const active = [...th.querySelectorAll('[data-plan-sort]')].find(
-              (button) => button.dataset.planSort === current.key
+              (button) => button.dataset.planSort === sort.key
             );
             th.setAttribute(
               'aria-sort',
@@ -135,7 +130,7 @@
             (!state.modelSlugs?.includes(sort.key.slice(6)) || state.modelSlugs.length > 3)
           )
             sort = { key: 'platformOrder', direction: 'asc' };
-          if (!featuredOnly && state.modelSlugs?.length && state.modelSlugs.length <= 3) {
+          if (state.modelSlugs?.length && state.modelSlugs.length <= 3) {
             if (sort.key === 'monthlyToken') sort.key = 'token:' + state.modelSlugs[0];
             if (sort.key === 'modelLabels') sort = { key: 'platformOrder', direction: 'asc' };
           }
@@ -148,23 +143,19 @@
             context,
             config,
             query: search.value,
-            sort: activeSort(),
+            sort,
             pins,
             featuredOnly,
             includeCounts: true,
             priceBasis: root.EntityData.displayPriceBasis(),
           });
-          search.disabled = featuredOnly;
           showSuggestions();
-          search.closest('.tool-result-bar').classList.toggle('is-search-paused', featuredOnly);
           count.textContent = Directory.countLabel(selection);
           root.CodingPlanAnalytics?.results(state, selection.matchedCount, {
             source: meta.source,
             query: search.value,
             featuredOnly,
-            searchMatches: featuredOnly
-              ? null
-              : (query) => Directory.hasSearchMatch(allPlans, query),
+            searchMatches: (query) => Directory.hasSearchMatch(allPlans, query),
           });
           if (compare) {
             compare.querySelector('[data-plan-compare-label]').textContent = pins.length
@@ -183,7 +174,7 @@
           syncColumns();
           syncSort();
           const emptyMessage = featuredOnly
-            ? '暂无符合精选范围的套餐，可关闭“显示精选”查看其他套餐。'
+            ? '没有匹配的精选套餐，可调整条件或关闭“只看精选套餐”。'
             : search.value.trim()
               ? '没有匹配的平台或套餐名称。可修改搜索词或筛选条件。'
               : '没有匹配套餐，试着清空搜索或减少筛选条件。';
@@ -267,7 +258,7 @@
           const header = event.target.closest('[data-plan-sort]');
           if (header) {
             const key = header.dataset.planSort;
-            sort = Directory.cycleSort(activeSort(), key);
+            sort = Directory.cycleSort(sort, key);
             apply();
           }
         });

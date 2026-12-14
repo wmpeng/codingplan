@@ -208,12 +208,13 @@
         selectedPositions = new Map(
           (selected?.length < items.length ? selected : []).map((slug, index) => [slug, index])
         );
-      const rank = (slug) =>
-        selectedPositions.has(slug)
-          ? selectedPositions.get(slug) - items.length
-          : featuredPositions.has(slug)
-            ? featuredPositions.get(slug)
-            : featured.length + positions.get(slug);
+      const rank = (slug) => {
+        const index = positions.get(slug);
+        if (key === 'platformSlugs' && items[index].platformStatus === 'delisted')
+          return featured.length + items.length + index;
+        if (selectedPositions.has(slug)) return selectedPositions.get(slug) - items.length;
+        return featuredPositions.get(slug) ?? featured.length + index;
+      };
       const list = picker.querySelector('[data-picker-options]');
       [...list.children]
         .sort((a, b) => rank(a.querySelector('input').value) - rank(b.querySelector('input').value))
@@ -306,7 +307,7 @@
       isFeaturedOnly: () => featuredOnly,
       getModelFocus() {
         const picked = state.modelSlugs;
-        if (featuredOnly || !picked?.length || picked.length === models.length) return {};
+        if ((pricing && featuredOnly) || !picked?.length || picked.length === models.length) return {};
         // Default curated lists are not an explicit model request.
         if ((pricing || !full) && selectionPreset() === 'featured') return {};
         return { modelSlugs: picked, modelMatch: state.modelMatch };
@@ -409,13 +410,14 @@
         toggle.disabled = !plansPage && !available && !featuredOnly;
         toggle.setAttribute('aria-pressed', String(featuredOnly));
         const fields = host.querySelector('[data-featured-filter-fields]');
-        fields.disabled = featuredOnly;
-        fields.inert = featuredOnly;
-        fields.setAttribute('aria-disabled', String(featuredOnly));
+        const paused = pricing && featuredOnly;
+        fields.disabled = paused;
+        fields.inert = paused;
+        fields.setAttribute('aria-disabled', String(paused));
         host.querySelector(
           '[data-filter-action="reset"], [data-filter-action="restore-defaults"]'
-        ).disabled = featuredOnly || (pricing && !available);
-        fields.closest('.filter-state-bar').classList.toggle('is-featured-mode', featuredOnly);
+        ).disabled = paused || (pricing && !available);
+        fields.closest('.filter-state-bar').classList.toggle('is-featured-mode', paused);
         host.querySelector('[data-hub-retry-featured]').hidden = available;
       }
       const modelPicker = host.querySelector('[data-picker="modelSlugs"]');
@@ -793,7 +795,8 @@
       picker.addEventListener('toggle', positionSelectionPanels);
     });
     host.querySelector('[data-picker="platformSlugs"]')?.addEventListener('toggle', (event) => {
-      if (!event.target.open) selectAllIfCleared('platformSlugs');
+      if (event.target.open) platformPlanPicker?.onOpen();
+      else selectAllIfCleared('platformSlugs');
       sortPickerOptions('platformSlugs');
       positionSelectionPanels();
     });

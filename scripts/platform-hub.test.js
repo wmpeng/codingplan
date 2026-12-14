@@ -207,7 +207,7 @@ test('无套餐平台可浏览，预算、用量及组合条件只接受同一�
     0
   );
 });
-test('精选模式忽略所有条件，补回非精选置顶、去重且不改原状态', () => {
+test('只看精选平台与条件和搜索取交集，保留范围外置顶、去重且不改原状态', () => {
   const pinnedIds = [featuredSlugs[0], platforms.find((p) => !featuredSlugs.includes(p.slug)).slug];
   const input = {
     ...state,
@@ -216,12 +216,12 @@ test('精选模式忽略所有条件，补回非精选置顶、去重且不改�
     mainlandRequired: true,
   };
   const before = JSON.stringify(input);
-  const result = Hub.select(platforms, input, {
-    ...options,
-    featuredOnly: true,
-    pinnedIds,
-    query: '__missing',
-  });
+  const scope = { ...options, featuredOnly: true, pinnedIds };
+  const none = Hub.select(platforms, input, scope);
+  assert.equal(none.matchedCount, 0);
+  assert.equal(Hub.countLabel(none, true), '精选 0 个 · 置顶 2 个');
+  assert.equal(Hub.select(platforms, state, { ...scope, query: '__missing' }).matchedCount, 0);
+  const result = Hub.select(platforms, state, scope);
   assert.equal(result.matchedCount, featuredSlugs.length);
   assert.equal(result.extraPinnedCount, 1);
   const visible = [...result.pinned, ...result.results].map((p) => p.slug);

@@ -10,7 +10,10 @@ test('官方分项参考价保留小数精度、零价和未知，不影响套�
   assert.equal(N.referencePrice(0, '$'), '$0');
   assert.equal(N.referencePrice(null, '$'), '未知');
   assert.equal(N.referencePrice(-1, '$'), '未知');
-  assert.equal(N.monthlyFee(0.125, '$'), '$0.13');
+  assert.equal(N.referencePrice(0.00000125, '$'), '$0.00000125');
+  assert.equal(N.referencePrice(1e-10, '$'), '<$0.00000001');
+  assert.equal(N.referencePrice(0.123456789, '$'), '$0.12345679');
+  assert.equal(N.monthlyFee(0.123456789, '$'), '$0.123');
 });
 
 test('非价格的额度、次数和金额按数值分段，不再保留特殊尾数', () => {
@@ -31,19 +34,19 @@ test('非价格的额度、次数和金额按数值分段，不再保留特殊�
     [199.99001, '200'],
     [100, '100'],
     [99, '99'],
-    [99.999, '100.00'],
-    [12.5, '12.50'],
+    [99.999, '100'],
+    [12.5, '12.5'],
     [1.005, '1.01'],
-    [0.016, '0.02'],
+    [0.016, '0.016'],
     [0.01, '0.01'],
-    [0.00123456, '0.001235'],
-    [0.000123456, '0.0001235'],
-    [0.001, '0.001000'],
-    [0.0001, '0.0001000'],
-    [0.00999999, '0.01000'],
-    [0.000999999, '0.001000'],
-    [0.00009999, '<0.0001'],
-    [1e-12, '<0.0001'],
+    [0.00123456, '0.00123'],
+    [0.000123456, '0.000123'],
+    [0.001, '0.001'],
+    [0.0001, '0.0001'],
+    [0.00999999, '0.01'],
+    [0.000999999, '0.001'],
+    [0.00009999, '0.0001'],
+    [1e-12, '0.000000000001'],
     [0, '0'],
     [-0, '0'],
   ];
@@ -52,7 +55,7 @@ test('非价格的额度、次数和金额按数值分段，不再保留特殊�
   }
 });
 
-test('价格只按原值是否为整数选择精度，所有小数尾数统一两位', () => {
+test('小额价格最多三位有效数字，满一的非整数价格保留两位小数', () => {
   for (const [value, expected] of [
     [0, '0'],
     [-0, '0'],
@@ -67,9 +70,9 @@ test('价格只按原值是否为整数选择精度，所有小数尾数统一�
     [1.005, '1.01'],
     [99.999, '100.00'],
     [199.89999, '199.90'],
-    [0.0012, '0.00'],
-    [0.0001, '0.00'],
-    [1e-12, '0.00'],
+    [0.0012, '0.0012'],
+    [0.0001, '0.0001'],
+    [1e-12, '0.000000000001'],
   ]) {
     assert.equal(N.price(value), expected);
     assert.equal(N.unitPrice(value), '¥' + expected);
@@ -86,7 +89,7 @@ test('单位换算后分别应用价格与非价格规则，保留负数和字�
   assert.equal(N.tokenAmount(19990, 'yi'), '200');
   assert.equal(N.tokenPrice(199.99, 'M'), '¥199.99');
   assert.equal(N.tokenPrice(1.9999, 'yi'), '¥199.99');
-  assert.equal(N.tokenPrice(0.0012, 'M'), '¥0.00');
+  assert.equal(N.tokenPrice(0.0012, 'M'), '¥0.0012');
   assert.equal(N.tokenPrice(0.0012, 'B'), '¥1.20');
 });
 
@@ -116,11 +119,11 @@ test('单位换算后格式化，范围使用实际端点，原始数值不变',
   assert.equal(N.range([null, 'unknown'], N.tokens), null);
   const priceEnd = (value) => N.unitPrice(value, '');
   assert.equal(N.range([10.09, 61.07], N.unitPrice, priceEnd), '¥10.09～61.07');
-  assert.equal(N.range([0, 0.00001], N.unitPrice, priceEnd), '¥0～0.00');
-  assert.equal(N.tokenAmount(1.23456, 'B'), '0.001235');
+  assert.equal(N.range([0, 0.00001], N.unitPrice, priceEnd), '¥0～0.00001');
+  assert.equal(N.tokenAmount(1.23456, 'B'), '0.00123');
   assert.equal(M.formatTokenAmount(12345, 'M'), '12,345M');
   assert.equal(M.formatUnitPrice(0, 'M'), '¥0 / M');
-  assert.equal(M.formatUnitPrice(0.0001, 'M'), '¥0.00 / M');
+  assert.equal(M.formatUnitPrice(0.0001, 'M'), '¥0.0001 / M');
   assert.equal(
     M.formatApiPricing({ inputPerM: 0, cachePerM: null, outputPerM: 1.2 }),
     '输入 ¥0 · 缓存 — · 输出 ¥1.20 / M'
@@ -131,5 +134,16 @@ test('单位换算后格式化，范围使用实际端点，原始数值不变',
       { modelSlug: 'm', value: 1170 },
     ],
   };
-  assert.equal(F.formatMonthlyTokens(plan, F.normalizeState({ tokenUnit: 'yi' })), '1.93–11.70 亿');
+  assert.equal(F.formatMonthlyTokens(plan, F.normalizeState({ tokenUnit: 'yi' })), '1.93–11.7 亿');
+});
+
+test('月额度汇总区分未收录、未知、零、部分与不限量', () => {
+  assert.equal(N.quotaRange([], 'M'), '未收录');
+  assert.equal(N.quotaRange([null, undefined], 'M'), '未知');
+  assert.equal(N.quotaRange([0, 0], 'M'), '0 M');
+  assert.equal(N.quotaRange([100, 200, null], 'yi'), '1–2 亿（部分）');
+  assert.equal(N.quotaRange(['unlimited'], 'M'), '不限量');
+  assert.equal(N.quotaRange(['unlimited', null], 'M'), '不限量（部分）');
+  assert.equal(N.quotaRange([200, 'unlimited', 0, null], 'M'), '0 M–不限量（部分）');
+  assert.equal(N.quotaRange([100, 200], 'yi', { compact: true }), '1～2亿');
 });

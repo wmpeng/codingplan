@@ -18,11 +18,13 @@
 
   function buildPlatformDetailLinkHtml(
     slug,
-    { label = '平台介绍 →', className = 'platform-guide-link', ariaLabel = '' } = {}
+    { label, className = 'platform-guide-link', ariaLabel = '' } = {}
   ) {
     if (typeof slug !== 'string' || !slug.trim()) return '';
     const id = slug.trim();
-    const href = getPlatformGuideUrl(id) || CatalogUI.route('platforms', { platform: id });
+    const guide = getPlatformGuideUrl(id);
+    if (!label) return guide ? `<a class="${CatalogUI.escapeHtml(className)}" href="${CatalogUI.escapeHtml(guide)}">平台介绍 →</a>` : '';
+    const href = guide || CatalogUI.route('platforms', { platform: id });
     return `<a class="${CatalogUI.escapeHtml(className)}" href="${CatalogUI.escapeHtml(href)}" data-platform-detail="${CatalogUI.escapeHtml(id)}" aria-haspopup="dialog"${ariaLabel ? ` aria-label="${CatalogUI.escapeHtml(ariaLabel)}"` : ''}>${CatalogUI.escapeHtml(label)}</a>`;
   }
 
@@ -140,28 +142,9 @@
     return head.concat(tail);
   }
 
-  function readPinnedIdsFromStorage(storage, key) {
-    const storageKey = key || PLATFORM_PIN_STORAGE_KEY;
-    if (!storage || typeof storage.getItem !== 'function') return [];
-    try {
-      const raw = storage.getItem(storageKey);
-      if (raw == null || raw === '') return [];
-      return normalizePinnedIds(JSON.parse(raw));
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function writePinnedIdsToStorage(storage, pinnedIds, key) {
-    const storageKey = key || PLATFORM_PIN_STORAGE_KEY;
-    if (!storage || typeof storage.setItem !== 'function') return false;
-    try {
-      storage.setItem(storageKey, JSON.stringify(normalizePinnedIds(pinnedIds)));
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
+  const pins = CatalogUI.pinStore(PLATFORM_PIN_STORAGE_KEY, normalizePinnedIds);
+  const readPinnedIdsFromStorage = pins.readPins;
+  const writePinnedIdsToStorage = pins.writePins;
 
   function buildPlatformPinButtonHtml({ platformId, pinned, variant } = {}) {
     const id = typeof platformId === 'string' ? platformId.trim() : '';
@@ -421,6 +404,7 @@
     togglePinnedId,
     sortPlatformsByPinned,
     sortItemsByPinned,
+    subscribePins: pins.subscribe,
     readPinnedIdsFromStorage,
     writePinnedIdsToStorage,
     buildPlatformPinButtonHtml,

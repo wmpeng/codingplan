@@ -111,8 +111,8 @@
       )
       .join('');
     return `<details class="filter-picker" id="homeBudgetPicker"><summary><span class="range-picker-title">月价格</span><span class="filter-picker-value" data-budget-label></span></summary>
-      <div class="filter-picker-menu budget-menu" role="group" aria-label="每月价格"><div class="budget-range-control">
-        <div class="budget-range-heading"><strong>价格区间</strong><button type="button" class="budget-range-clear" data-budget-clear><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 14 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-7 7H8l-5-5a1 1 0 0 1 0-1ZM7 10l8 8m-3 2h9"/></svg>清除价格</button></div>
+      <div class="filter-picker-menu budget-menu" role="group" aria-label="订阅首月价格，按量月支出"><div class="budget-range-control">
+        <div class="budget-range-heading"><strong>${subscriptionOnly ? '订阅按首月' : '订阅按首月，按量按月'}</strong><button type="button" class="budget-range-clear" data-budget-clear><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 14 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-7 7H8l-5-5a1 1 0 0 1 0-1ZM7 10l8 8m-3 2h9"/></svg>清除价格</button></div>
         <div class="budget-range-fields">${fields}</div>
         <div class="budget-range-slider"><div class="budget-range-track"></div><div class="budget-range-fill"></div>${handles}</div>
         <div class="budget-range-knots">${[...rangeKnots.budget, null].map((n, i) => `<button type="button" data-budget-knot="${n == null ? 'unlimited' : n}" style="left:${(i / 7) * 100}%" aria-label="${n == null ? '最高价不限' : `设置价格 ${n} 元`}">${n == null ? '∞' : n}</button>`).join('')}</div>
@@ -201,6 +201,7 @@
         )}${includeHistory ? `<div class="status-picker-history"><label><input type="checkbox" ${planStatusOnly ? 'data-filter-field="includeDiscontinued"' : 'data-include-delisted'}><span>包含已下架${subject}</span></label></div>` : ''}</div>
     </details>`;
   }
+  const featuredLabels = { platforms: '只看精选平台', plans: '只看精选套餐', pricing: '显示精选' };
   function render({ policy, state, context }) {
     const { full, pricing, plansPage, planStatusOnly, platformHub, purchaseTool } = policy;
     const featuredCatalog = platformHub || plansPage || pricing;
@@ -214,7 +215,7 @@
       ${buildStatusPicker(purchaseTool, planStatusOnly)}
       ${full ? '' : `<div class="usage-entry-control"><span>使用方式</span><select id="homeUsageEntry" data-custom-select data-filter-field="usageEntry" aria-label="使用方式">${root.PurchaseGuide.entryOptions.map((option) => `<option value="${option.value}">${escapeHtml(option.label)}</option>`).join('')}</select></div>`}
       ${platformHub ? `<label class="platform-access-filter"><span class="filter-control-text">${mainlandLabel}</span><span class="toggle-switch"><input type="checkbox" role="switch" data-platform-domestic><span class="toggle-slider" aria-hidden="true"></span></span></label>` : ''}${plansPage ? '<label class="plan-harness-filter"><span class="filter-control-text">可接入到其他工具</span><span class="toggle-switch"><input type="checkbox" role="switch" data-filter-field="harnessApiRequired"><span class="toggle-slider" aria-hidden="true"></span></span></label>' : ''}</div>
-      ${featuredCatalog ? `<\/fieldset><div class="platform-featured-control"><button type="button" class="platform-featured-button" data-catalog-featured ${platformHub ? 'data-platform-featured' : plansPage ? 'data-plan-featured' : 'data-pricing-featured'} aria-pressed="false">${platformHub ? '显示精选平台' : '显示精选'}</button><button type="button" data-hub-retry-featured hidden>重试精选名单</button></div></div>` : ''}
+      ${featuredCatalog ? `<\/fieldset><div class="platform-featured-control"><button type="button" class="platform-featured-button" data-catalog-featured ${platformHub ? 'data-platform-featured' : plansPage ? 'data-plan-featured' : 'data-pricing-featured'} aria-pressed="false">${featuredLabels[platformHub ? 'platforms' : plansPage ? 'plans' : 'pricing']}</button><button type="button" data-hub-retry-featured hidden>重试精选名单</button></div></div>` : ''}
       <div class="filter-state-footer">
       ${full ? '' : `<div class="filter-state-controls home-sort-control"><span>排序</span><select id="homeSort" data-custom-select data-home-sort aria-label="排序">${root.PurchaseGuide.sortOptions.map((option) => `<option value="${option.value}" ${state.sort === option.value ? 'selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}</select></div>`}
       <div class="filter-state-actions">${pricing ? '' : `<button type="button" data-filter-action="reset"${purchaseTool && !platformHub && !plansPage ? ' title="显示全部平台与模型，已下架内容需单独勾选"' : ''}>${platformHub || plansPage ? '重置筛选' : full ? '显示全部' : '恢复默认'}</button>`}${full && !platformHub && !plansPage ? `<button type="button" data-filter-action="restore-defaults" title="${pricing ? '恢复精选模型、精选订阅套餐及精选平台的按量 API' : '选择精选平台与精选模型，已下架内容需单独勾选'}">${pricing ? '恢复默认' : '显示精选'}</button>` : ''}</div>${full ? '</div>' : '</div></div>'}
@@ -276,7 +277,7 @@
     checkbox('.plan-harness-filter', '可接入到其他工具');
     add(
       '.platform-featured-control',
-      '显示精选',
+      featuredLabels[view],
       (el) => {
         const checked =
           el.querySelector('[data-catalog-featured]').getAttribute('aria-pressed') === 'true';

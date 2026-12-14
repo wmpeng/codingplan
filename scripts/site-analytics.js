@@ -5,6 +5,7 @@
     'filter_results',
     'search_intent',
     'pin_toggle',
+    'display_settings',
     'image_export',
     'plan_compare',
     'model_compare',
@@ -25,7 +26,7 @@
     for (const [selector, name] of [
       ['#platformDetailOverlay', 'platform_detail'],
       ['[data-preset-id]', 'featured_table'],
-      ['#purchaseGuideResults', 'recommendations'],
+      ['#purchaseGuideResults, .offer-overlay', 'recommendations'],
       ['.usage-data-card', 'price_details'],
       ['.pc-board', 'plan_compare'],
       ['#plansPage', 'plan_directory'],

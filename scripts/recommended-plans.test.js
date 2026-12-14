@@ -30,7 +30,7 @@ function row(modelSlug, monthlyTokenInM, tiers = {}, unitPriceCnyPerM = 1) {
   return { modelSlug, usage: { monthlyTokenInM, unitPriceCnyPerM }, ...tiers };
 }
 
-test('按当前人民币价格分档，同平台取最低价，按精选平台顺序最多四个，空档消失', () => {
+test('按首月人民币价格分档，同平台取最低价，按精选平台顺序最多四个，空档消失', () => {
   const { context, plan } = fixture();
   for (const slug of 'abcde') plan(slug, 70);
   plan('a-cheap', 39);
@@ -44,9 +44,7 @@ test('按当前人民币价格分档，同平台取最低价，按精选平台�
   assert.deepEqual(ids('firstMonth'), [
     ['b-trial'], ['e', 'a-cheap', 'd', 'b'], ['b-standard'], ['c-high'],
   ]);
-  assert.deepEqual(ids('monthly'), [
-    ['e', 'a-cheap', 'd', 'b'], ['b-standard'], ['b-usd', 'c-high'],
-  ]);
+  assert.deepEqual(ids('monthly'), ids('firstMonth'));
 });
 
 test('仅在售且含精选模型的精选订阅入选，零元有效，未知价格不能按零元处理', () => {

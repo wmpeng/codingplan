@@ -5,6 +5,7 @@ const path = require('node:path');
 const E = require('./entity-data.js'),
   F = require('./filter-state.js'),
   G = require('./purchase-guide.js'),
+  Directory = require('./model-directory.js'),
   C = require('./featured-catalog.js'),
   M = require('./model-comparison-core.js'),
   R = require('./offer-results.js');
@@ -67,7 +68,7 @@ test('下载图片逐套餐配对费用和额度，保留原币、零、未知�
   assert.equal(unknown.unitPrice, '—');
   assert.deepEqual(unknown.plans[0], { name: 'Pro', price: '未知', quota: '未知' });
   assert.deepEqual(api.plans[0], { name: 'Pro', price: '按量', quota: '—' });
-  assert.equal(monthly.plans[0].price, '$30');
+  assert.equal(monthly.plans[0].price, '$20');
 });
 
 test('两页精选表与下载优先无额外后缀，缺少时才取其他最低价档并保留名称', () => {
@@ -261,13 +262,13 @@ test('精选与完整范围可复用同一固定表，保留具体模型档位�
     scores: { artificialAnalysis: { score: 0 } },
     modalities: null,
   };
-  const html = C.modelCard(model, ctx);
+  const html = Directory.cardHtml(model, ctx);
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /0\.0/);
   assert.match(html, /待确认/);
   const speechModel = ctx.models.find((m) => m.modalities?.input?.includes('speech'));
   assert.ok(speechModel);
-  const speechCard = C.modelCard(speechModel, ctx);
+  const speechCard = Directory.cardHtml(speechModel, ctx);
   assert.match(speechCard, /音频/);
   assert.doesNotMatch(speechCard, /\bspeech\b/);
 });

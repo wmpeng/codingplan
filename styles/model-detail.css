@@ -1,5 +1,5 @@
 /* 目录卡片与快速查看共用报价入口。 */
-#modelDirectory [data-model-detail],
+:is(#modelDirectory, #featuredModels) [data-model-detail],
 #modelDetail button {
   font: inherit;
   color: inherit;
@@ -14,28 +14,31 @@
   font-size: 14px;
   font-weight: 600;
 }
-#modelDirectory [data-model-detail]:hover {
+:is(#modelDirectory, #featuredModels) [data-model-detail]:hover {
   color: var(--accent-primary);
   text-decoration: underline;
 }
 
 /* 保留五列的卡片宽度，筛到单个模型时也不拉满整行。 */
 @media (min-width: 1260px) {
-  body.models-page #modelDirectory.model-grid {
+  body.models-page #modelDirectory.model-grid,
+  #featuredModels .model-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 @media (min-width: 1051px) and (max-width: 1259px) {
-  body.models-page #modelDirectory.model-grid {
+  body.models-page #modelDirectory.model-grid,
+  #featuredModels .model-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 600px) {
-  body.models-page #modelDirectory.model-grid {
+  body.models-page #modelDirectory.model-grid,
+  #featuredModels .model-grid {
     grid-template-columns: 1fr;
   }
 }
-#modelDirectory .model-card {
+:is(#modelDirectory, #featuredModels) .model-card {
   container-type: inline-size;
   cursor: pointer;
   padding: 18px 16px 14px;
@@ -45,17 +48,20 @@
     border-color 0.16s,
     box-shadow 0.16s;
 }
-#modelDirectory .model-card:is(:hover, :focus-within) {
+:is(#modelDirectory, #featuredModels) .model-card:is(:hover, :focus-within) {
   background: #fcfdff;
   border-color: #709bdf;
   box-shadow: 0 4px 16px #274a8112;
 }
-#modelDirectory .model-card-header {
+:is(#modelDirectory, #featuredModels) .model-card-header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: 9px;
   min-height: 68px;
+}
+#featuredModels .model-card-header {
+  grid-template-columns: auto minmax(0, 1fr);
 }
 .model-series-icon {
   display: grid;
@@ -72,35 +78,35 @@ span.model-series-icon {
   font-size: 13px;
   font-weight: 650;
 }
-#modelDirectory h3 {
+:is(#modelDirectory, #featuredModels) .model-card h3 {
   font-size: 18px;
   line-height: 1.28;
   letter-spacing: -0.35px;
 }
-#modelDirectory .model-modality {
+:is(#modelDirectory, #featuredModels) .model-modality {
   min-height: 0;
   margin: 5px 0 0;
   font-size: 12px;
   color: var(--text-secondary);
 }
-#modelDirectory .model-card-aside {
+:is(#modelDirectory, #featuredModels) .model-card-aside {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: -9px -7px 0 -5px;
 }
-#modelDirectory .model-card-aside .model-featured-badge {
+:is(#modelDirectory, #featuredModels) .model-card-aside .model-featured-badge {
   padding: 1px 4px;
   font-size: 11px;
 }
-#modelDirectory .model-scores {
+:is(#modelDirectory, #featuredModels) .model-scores {
   display: grid;
   grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
   gap: 0 12px;
   background: transparent;
   margin: 10px 0 14px;
 }
-#modelDirectory .model-scores .model-score {
+:is(#modelDirectory, #featuredModels) .model-scores .model-score {
   padding: 0;
   border: 0;
   gap: 2px;
@@ -108,11 +114,11 @@ span.model-series-icon {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-#modelDirectory .model-scores .model-score-label {
+:is(#modelDirectory, #featuredModels) .model-scores .model-score-label {
   font-size: 12px;
   font-weight: 450;
 }
-#modelDirectory .model-scores .model-score-value {
+:is(#modelDirectory, #featuredModels) .model-scores .model-score-value {
   min-width: 0;
   gap: 1px;
   align-items: center;
@@ -120,16 +126,16 @@ span.model-series-icon {
   color: var(--text-primary);
   letter-spacing: -0.3px;
 }
-#modelDirectory .model-scores .score-unknown {
+:is(#modelDirectory, #featuredModels) .model-scores .score-unknown {
   color: var(--text-tertiary);
   font-weight: 400;
 }
-#modelDirectory .model-scores .model-score-value a {
+:is(#modelDirectory, #featuredModels) .model-scores .model-score-value a {
   font-size: 11px;
   padding: 0 1px;
   color: #607ea3;
 }
-#modelDirectory .model-scores .model-score:first-child {
+:is(#modelDirectory, #featuredModels) .model-scores .model-score:first-child {
   grid-row: span 3;
   flex-direction: column;
   justify-content: center;
@@ -137,13 +143,13 @@ span.model-series-icon {
   border-right: 1px solid var(--border-light);
   padding-right: 7px;
 }
-#modelDirectory .model-scores .model-score:first-child .model-score-value {
+:is(#modelDirectory, #featuredModels) .model-scores .model-score:first-child .model-score-value {
   font-size: 26px;
   line-height: 1.2;
   font-weight: 650;
   letter-spacing: -0.75px;
 }
-#modelDirectory .model-scores [data-score='arena']:first-child .model-score-value {
+:is(#modelDirectory, #featuredModels) .model-scores [data-score='arena']:first-child .model-score-value {
   font-size: 19px;
 }
 #modelDirectory.is-score-sorted .model-scores .model-score:first-child {
@@ -157,14 +163,14 @@ span.model-series-icon {
   :is(.model-score-value, .model-score-label) {
   color: var(--accent-primary);
 }
-#modelDirectory .model-no-scores {
+:is(#modelDirectory, #featuredModels) .model-no-scores {
   margin: auto 0;
   padding: 18px 0;
   color: var(--text-secondary);
   text-align: center;
   font-size: 13px;
 }
-#modelDirectory .model-card-footer {
+:is(#modelDirectory, #featuredModels) .model-card-footer {
   margin-top: auto;
 }
 .model-token {
@@ -199,7 +205,7 @@ span.model-series-icon {
   display: inline-flex;
   margin-left: 10px;
 }
-:is(#modelDirectory, #modelDetail, #modelCompare) .model-token-value {
+:is(#modelDirectory, #featuredModels, #modelDetail, #modelCompare) .model-token-value {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
@@ -215,7 +221,7 @@ span.model-series-icon {
   font-size: 16px;
   font-weight: 700;
 }
-:is(#modelDirectory, #modelDetail, #modelCompare) .model-token-value > span {
+:is(#modelDirectory, #featuredModels, #modelDetail, #modelCompare) .model-token-value > span {
   display: inline;
   font: inherit;
   color: inherit;
@@ -224,17 +230,17 @@ span.model-series-icon {
   border: none;
 }
 #pricingPage td[data-consumption='lower'],
-:is(#modelDirectory, #modelDetail, #modelCompare) [data-consumption='lower'] .model-token-value {
+:is(#modelDirectory, #featuredModels, #modelDetail, #modelCompare) [data-consumption='lower'] .model-token-value {
   color: #087456;
 }
 #pricingPage td[data-consumption='higher'],
-:is(#modelDirectory, #modelDetail, #modelCompare) [data-consumption='higher'] .model-token-value {
+:is(#modelDirectory, #featuredModels, #modelDetail, #modelCompare) [data-consumption='higher'] .model-token-value {
   color: #ad4b0c;
 }
-:is(#modelDirectory, #modelDetail, #modelCompare) .model-token-value:hover {
+:is(#modelDirectory, #featuredModels, #modelDetail, #modelCompare) .model-token-value:hover {
   text-decoration: underline;
 }
-#modelDirectory .model-card-footer .model-channels {
+:is(#modelDirectory, #featuredModels) .model-card-footer .model-channels {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -259,11 +265,11 @@ span.model-series-icon {
 .model-channels svg {
   margin-left: auto;
 }
-#modelDirectory .model-actions {
+:is(#modelDirectory, #featuredModels) .model-actions {
   margin-top: 7px;
   gap: 6px;
 }
-#modelDirectory .model-actions a {
+:is(#modelDirectory, #featuredModels) .model-actions a {
   flex: 1;
   justify-content: center;
   border-radius: 7px;
@@ -272,65 +278,77 @@ span.model-series-icon {
   min-height: var(--control-compact-height);
   font-weight: 500;
 }
-#modelDirectory .model-actions a:hover {
+:is(#modelDirectory, #featuredModels) .model-actions a:hover {
   background: #e0edfc;
   text-decoration: none;
 }
+@container (max-width:205px) {
+  #featuredModels .model-card-footer .model-channels {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #featuredModels .model-channels span {
+    gap: 2px;
+  }
+  #featuredModels .model-channels b {
+    font-size: 14px;
+  }
+}
 @container (max-width:265px) {
-  #modelDirectory .model-card-header {
+  :is(#modelDirectory, #featuredModels) .model-card-header {
     gap: 7px;
   }
   .model-series-icon {
     width: 27px;
     height: 27px;
   }
-  #modelDirectory h3 {
+  :is(#modelDirectory, #featuredModels) .model-card h3 {
     font-size: 16px;
   }
-  #modelDirectory .model-scores {
+  :is(#modelDirectory, #featuredModels) .model-scores {
     grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
     column-gap: 6px;
   }
-  #modelDirectory .model-scores .model-score-label {
+  :is(#modelDirectory, #featuredModels) .model-scores .model-score-label {
     font-size: 11px;
   }
-  #modelDirectory .model-scores .model-score-value {
+  :is(#modelDirectory, #featuredModels) .model-scores .model-score-value {
     font-size: 13px;
   }
-  #modelDirectory .model-scores .model-score:first-child .model-score-value {
+  :is(#modelDirectory, #featuredModels) .model-scores .model-score:first-child .model-score-value {
     font-size: 20px;
   }
-  #modelDirectory .model-scores [data-score='arena']:first-child .model-score-value {
+  :is(#modelDirectory, #featuredModels) .model-scores [data-score='arena']:first-child .model-score-value {
     font-size: 15px;
   }
-  #modelDirectory .model-card-footer .model-channels {
+  :is(#modelDirectory, #featuredModels) .model-card-footer .model-channels {
     column-gap: 7px;
   }
   .model-channels b {
     font-size: 16px;
   }
-  #modelDirectory .model-scores:has(> [data-score='arena']:first-child) {
+  :is(#modelDirectory, #featuredModels) .model-scores:has(> [data-score='arena']:first-child) {
     grid-template-columns: minmax(84px, 40%) minmax(0, 1fr);
   }
 }
 @container (max-width:11em) {
-  #modelDirectory .model-scores {
+  :is(#modelDirectory, #featuredModels) .model-scores {
     grid-template-columns: 1fr;
   }
-  #modelDirectory .model-scores .model-score:first-child {
+  :is(#modelDirectory, #featuredModels) .model-scores .model-score:first-child {
     grid-row: auto;
     padding: 0;
     border-right: 0;
   }
 }
-#modelDirectory .model-card-footer svg,
+:is(#modelDirectory, #featuredModels) .model-card-footer svg,
 #modelDetail .close svg {
   width: 19px;
   height: 19px;
   flex: none;
   color: var(--text-secondary);
 }
-.models-page .model-actions,
+:is(.models-page, .featured-model-group) .model-actions,
 #modelDetail .model-actions {
   display: flex;
   align-items: center;
@@ -338,7 +356,7 @@ span.model-series-icon {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.models-page .model-actions a,
+:is(.models-page, .featured-model-group) .model-actions a,
 #modelDetail .model-actions a {
   border: 0;
   padding: 0;
@@ -348,7 +366,7 @@ span.model-series-icon {
   line-height: 2;
   text-decoration: none;
 }
-.models-page .model-actions a:hover,
+:is(.models-page, .featured-model-group) .model-actions a:hover,
 #modelDetail .model-actions a:hover {
   text-decoration: underline;
 }

@@ -468,8 +468,8 @@ body .usage-preset-card .preset-footer {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 58px;
-  padding: 12px 16px;
+  min-height: 42px;
+  padding: 5px 12px;
   border-top: 1px solid var(--border-light);
   background: var(--bg-secondary);
 }
@@ -546,66 +546,32 @@ body .usage-preset-card .preset-expand:hover {
 #purchaseGuideResults {
   margin-top: 28px;
 }
-/* 推荐方案以价格为阅读起点；组件变体集中接管旧的横排卡片布局。 */
-body .offer-results-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  align-items: stretch;
+
+[data-offer-content] { container-type: inline-size; }
+[data-offer-id] .rec-models {
+  background: #f5f8fc;
+  border-radius: 9px;
+  padding: 10px 11px;
+  gap: 7px;
 }
-body .offer-card-refined {
-  --offer-inset: 22px;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: var(--offer-inset);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
+[data-offer-id] .rec-line b { color: #1c529d; }
+[data-offer-id] .muted, [data-offer-id] .muted b { color: #768699; }
+.offer-open-link { color: inherit; text-decoration: none; }
+.offer-open-link:hover { text-decoration: underline; }
+.offer-warning {
+  font-size: 12px;
+  color: #995012;
+  background: #fff5e5;
+  border-radius: 6px;
+  padding: 4px 8px;
 }
-body .offer-card-refined .offer-result-heading {
-  display: block;
-  margin: 0 0 18px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+.rec-overlay .offer-model-details { margin-top: 16px; }
+.rec-overlay .offer-reasons { font-size: 13px; }
+.rec-overlay:has(.offer-model-details) article { width: min(800px, 100%); min-width: 0; }
+@media (max-width: 480px) {
+  .rec-overlay:has(.offer-model-details) article { padding: 16px 12px; }
 }
-body .offer-card-refined .offer-title {
-  display: block;
-  margin: 0;
-  color: var(--text-primary);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-body .offer-card-refined .offer-title > :is(a, span) {
-  display: block;
-  min-width: 0;
-  max-width: 100%;
-  color: inherit;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-body .offer-card-refined .offer-title > a:hover .offer-plan-name {
-  color: var(--accent-primary);
-}
-body .offer-card-refined .offer-title .offer-brand {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.6;
-}
-body .offer-card-refined .offer-title .offer-plan-name {
-  display: block;
-  margin-top: 3px;
-  color: var(--text-primary);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-body .offer-card-refined .offer-capabilities {
+body .offer-capabilities {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -625,68 +591,7 @@ body .offer-capabilities > :is(.offer-status, .harness-api-badge) {
   font-weight: 400;
   line-height: 1.5;
 }
-body .offer-card-refined .offer-price {
-  min-width: 0;
-  margin: 0 0 22px;
-  color: var(--text-primary);
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-body .offer-card-refined .offer-price.is-unknown {
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-body .offer-card-refined .offer-price-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 6px;
-}
-body .offer-card-refined .offer-price-line > span {
-  min-width: 0;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-body .offer-card-refined .offer-price-line small {
-  display: inline;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-body .offer-card-refined :is(.offer-original-price, .offer-price-note) {
-  margin: 8px 0 0;
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.6;
-}
-body .offer-card-refined .offer-card-body {
-  min-width: 0;
-}
-body .offer-card-refined .offer-model-preview {
-  margin: 0 0 16px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-body .offer-card-refined .offer-match-reason {
-  margin: 0 0 16px;
-  color: var(--text-primary);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-body .offer-card-refined .offer-model-summary {
+body .rec-overlay .offer-model-summary {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -696,51 +601,7 @@ body .offer-card-refined .offer-model-summary {
   font-size: 12px;
   line-height: 1.8;
 }
-body .offer-card-refined [hidden] {
-  display: none !important;
-}
-body .offer-card-refined .offer-models {
-  min-width: 0;
-  margin: 0 0 18px;
-  border-top: 1px dashed var(--border-color);
-  padding-top: 8px;
-}
-body .offer-card-refined .offer-models > .offer-quota-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: var(--control-compact-height);
-  margin: 0;
-  padding: 4px 0;
-  background: transparent;
-  border-radius: 0;
-  color: var(--accent-primary);
-  font-size: var(--control-font-size);
-  font-weight: 500;
-  line-height: var(--control-line-height);
-  cursor: pointer;
-}
-body .offer-card-refined .offer-models > .offer-quota-summary::before {
-  content: none;
-}
-body .offer-card-refined .offer-models > .offer-quota-summary::after {
-  content: '＋';
-  flex: 0 0 auto;
-  font-size: 16px;
-  font-weight: 400;
-}
-body .offer-card-refined .offer-models[open] > .offer-quota-summary::after {
-  content: '−';
-}
-body .offer-card-refined .offer-models > .offer-quota-summary:hover {
-  color: var(--accent-hover);
-}
-body .offer-card-refined .offer-model-details {
-  min-width: 0;
-  padding-top: 12px;
-}
-body .offer-card-refined .offer-summary-metrics {
+body .rec-overlay .offer-summary-metrics {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -754,33 +615,40 @@ body .offer-card-refined .offer-summary-metrics {
   font-size: 13px;
   line-height: 1.7;
 }
-body .offer-card-refined :is(.offer-summary-quota, .offer-summary-price) {
+body .rec-overlay :is(.offer-summary-quota, .offer-summary-price) {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-body .offer-card-refined .offer-summary-label {
+body .rec-overlay .offer-summary-label {
   font-size: 12px;
 }
-body .offer-card-refined .offer-summary-value {
+body .rec-overlay .offer-summary-value {
   color: var(--text-primary);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
-body .offer-card-refined .offer-model-table-wrap {
+body .rec-overlay .offer-model-table-wrap {
   overflow-x: auto;
   max-width: 100%;
 }
-body .offer-card-refined .offer-model-table {
+body .rec-overlay .offer-model-table {
   width: 100%;
   min-width: 260px;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 12px;
 }
-body .offer-card-refined .offer-model-table th:first-child {
+body .rec-overlay .offer-model-table.subscription {
+  min-width: 620px;
+}
+body .rec-overlay .offer-model-table.subscription th:first-child {
+  width: 31%;
+}
+.rec-overlay .rec-buy { margin-left: auto; }
+body .rec-overlay .offer-model-table th:first-child {
   width: 43%;
 }
-body .offer-card-refined .offer-model-table :is(th, td) {
+body .rec-overlay .offer-model-table :is(th, td) {
   min-width: 0;
   padding: 10px 0;
   border-bottom: 1px solid var(--border-light);
@@ -789,39 +657,39 @@ body .offer-card-refined .offer-model-table :is(th, td) {
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-body .offer-card-refined .offer-model-table :is(th, td):first-child {
+body .rec-overlay .offer-model-table :is(th, td):first-child {
   padding-right: 8px;
   text-align: left;
   font-weight: 400;
 }
-body .offer-card-refined .offer-model-table :is(th, td):not(:first-child) {
+body .rec-overlay .offer-model-table :is(th, td):not(:first-child) {
   text-align: right;
 }
-body .offer-card-refined .offer-model-table th {
+body .rec-overlay .offer-model-table th {
   font-weight: 500;
   color: var(--text-secondary);
 }
-body .offer-card-refined .offer-model-table th small {
+body .rec-overlay .offer-model-table th small {
   display: block;
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 400;
 }
-body .offer-card-refined .offer-model-with-time {
+body .rec-overlay .offer-model-with-time {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
   max-width: 100%;
 }
-body .offer-card-refined .offer-model-with-time > span {
+body .rec-overlay .offer-model-with-time > span {
   min-width: 0;
 }
-body .offer-card-refined .offer-model-table th small.offer-time-tier {
+body .rec-overlay .offer-model-table th small.offer-time-tier {
   display: inline;
   flex-shrink: 0;
   white-space: nowrap;
 }
-body .offer-card-refined .offer-full-price {
+body .rec-overlay .offer-full-price {
   display: inline-flex;
   align-items: center;
   min-height: var(--control-compact-height);
@@ -832,44 +700,24 @@ body .offer-card-refined .offer-full-price {
   text-decoration: none;
   transition: color 0.16s;
 }
-body .offer-card-refined .offer-full-price-text {
+body .rec-overlay .offer-full-price-text {
   display: inline-block;
   padding-bottom: 1px;
   border-bottom: 1px solid currentColor;
   line-height: 1.5;
 }
-body .offer-card-refined .offer-full-price-text > span {
+body .rec-overlay .offer-full-price-text > span {
   margin-left: 6px;
 }
-body .offer-card-refined .offer-full-price:hover {
+body .rec-overlay .offer-full-price:hover {
   color: var(--accent-hover);
 }
-body .offer-card-refined .offer-model-details .comparison-method {
+body .rec-overlay .offer-model-details .comparison-method {
   margin: 10px 0;
   color: var(--text-secondary);
   font-size: 12px;
 }
-body .offer-card-refined .offer-result-actions {
-  display: block;
-  margin: auto calc(-1 * var(--offer-inset)) calc(-1 * var(--offer-inset));
-  padding: 12px var(--offer-inset) 16px;
-  border-top: 1px solid var(--border-light);
-}
-body .offer-card-refined .offer-reasons {
-  min-width: 0;
-  margin-bottom: 8px;
-}
-body .offer-card-refined .offer-reasons > summary {
-  display: flex;
-  align-items: center;
-  min-height: var(--control-compact-height);
-  padding: 0;
-  color: var(--text-secondary);
-  font-size: var(--control-font-size);
-  line-height: var(--control-line-height);
-  cursor: pointer;
-}
-body .offer-card-refined .offer-reasons ul {
+body .rec-overlay .offer-reasons ul {
   margin: 8px 0 14px;
   padding-left: 20px;
   color: var(--text-secondary);
@@ -877,48 +725,8 @@ body .offer-card-refined .offer-reasons ul {
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
-body .offer-card-refined .offer-card-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-}
-body .offer-card-refined .offer-card-links .platform-guide-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-compact-height);
-  padding: 4px 0;
-  color: var(--accent-primary);
-  font-size: var(--control-font-size);
-  line-height: var(--control-line-height);
-  text-decoration: none;
-}
-body .offer-card-refined .offer-card-links .platform-guide-link:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-body .offer-card-refined .offer-buy-link {
-  margin-left: auto;
-}
-body .offer-card-refined .offer-buy-link .link-icon {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-}
 .price-focus-row td {
   background: #eaf3ff !important;
-}
-@media (min-width: 801px) and (max-width: 1100px) {
-  body .offer-results-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 800px) {
-  body .offer-results-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 .home-knowledge {
   margin-top: 48px;

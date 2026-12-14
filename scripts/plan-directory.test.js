@@ -90,7 +90,7 @@ test('模型建议优先完整名称，替换模型时仍按平台、预算和�
   assert.deepEqual(query('no match'), []);
 });
 
-test('无订阅平台按名单、搜索与精选补提示行，不计入套餐数或误判被过滤的套餐', () => {
+test('无订阅平台按名单、搜索补提示行，精选套餐不补行，不计入套餐数或误判被过滤的套餐', () => {
   const api = { slug: 'api', name: '按量平台', platformStatus: 'open' };
   const otherApi = { slug: 'other-api', name: '另一个按量平台', platformStatus: 'open' };
   const context = {
@@ -126,14 +126,8 @@ test('无订阅平台按名单、搜索与精选补提示行，不计入套餐�
     ['api', 'other-api']
   );
   assert.equal(missing(select({}, { query: '不存在' })).length, 0);
-  const featured = select(
-    { platformSlugs: ['other-api'] },
-    { featuredOnly: true, query: '不存在' }
-  );
-  assert.deepEqual(
-    missing(featured).map((row) => row.platformSlug),
-    ['api']
-  );
+  const featured = select({}, { featuredOnly: true });
+  assert.deepEqual(missing(featured), []);
   assert.equal(Directory.countLabel(featured), '精选 0 个套餐');
   const pinned = select({ platformSlugs: ['api'] }, { pins: ['usd'] });
   assert.equal(pinned.rows[0].slug, 'usd');
@@ -161,7 +155,7 @@ test('已下架订阅不视作无订阅平台，平台提示遵守包含已下�
   assert.equal(select(true).visible.length, plans.length);
 });
 
-test('套餐精选只读明确标记，独立于模型名单和搜索，保留状态及置顶规则', () => {
+test('套餐精选与条件和搜索取交集，保留状态及范围外置顶', () => {
   const rows = [
     { ...plans[0], slug: 'selected', featured: true, supportedModels: [{ slug: 'm1' }] },
     { ...plans[0], slug: 'unselected', featured: false, supportedModels: [{ slug: 'm1' }] },
@@ -192,14 +186,17 @@ test('套餐精选只读明确标记，独立于模型名单和搜索，保留�
     pins: ['unselected', 'delisted'],
   });
   assert.deepEqual([...selection.featured], ['selected', 'no-models', 'restricted']);
-  assert.equal(selection.matchedCount, 3);
+  assert.equal(selection.matchedCount, 0);
   assert.equal(selection.extraPinnedCount, 2);
-  assert.equal(Directory.countLabel(selection), '精选 3 个套餐 · 置顶 2 个');
-  assert.deepEqual(
-    new Set(ids(selection)),
-    new Set(['selected', 'no-models', 'restricted', 'unselected', 'delisted'])
-  );
-  assert.deepEqual(selection.effectiveState.modelSlugs, []);
+  assert.equal(Directory.countLabel(selection), '精选 0 个套餐 · 置顶 2 个');
+  assert.deepEqual(new Set(ids(selection)), new Set(['unselected', 'delisted']));
+  assert.deepEqual(selection.effectiveState.modelSlugs, ['m1']);
+  const scope = { ...options, context, featuredOnly: true };
+  assert.equal(Directory.select(rows, state, scope).matchedCount, 3);
+  assert.equal(Directory.select(rows, saved, scope).matchedCount, 0);
+  const affordable = { ...saved, budgetCny: { max: 70 } };
+  assert.deepEqual(ids(Directory.select(rows, affordable, scope)), ['selected']);
+  assert.equal(Directory.select(rows, affordable, { ...scope, query: '不存在' }).matchedCount, 0);
   assert.equal(JSON.stringify(saved), snapshot);
   for (const patch of [{ modelGroups: [] }, { modelGroups: [{ modelSlugs: ['other'] }] }]) {
     const changed = Directory.select(rows, saved, {
