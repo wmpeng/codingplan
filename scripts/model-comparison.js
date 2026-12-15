@@ -96,15 +96,14 @@
                 <section class="pricing-chart-group" aria-label="价格与额度图表">
                 <div class="tool-legend"><div class="usage-color-legend"><div data-color-legend></div></div></div>
                 <article class="usage-chart-card price-intelligence-card">
-                    <div class="usage-chart-head"><div><h3>模型能力与价格</h3><p>越靠左，综合单价越低；越靠上，模型评分越高。</p></div>${exportButton('intelligence')}</div>
-                    <div class="price-chart-key"><span class="price-chart-frontier" title="当前筛选下，不存在另一个价格不高、评分不低且至少一项更好的方案。仅比较综合单价与评分。">价格—能力优势前沿</span></div>
+                    <div class="usage-chart-head"><div><h3>模型能力与价格</h3><span class="price-chart-frontier" title="当前筛选下，不存在另一个价格不高、评分不低且至少一项更好的方案。仅比较综合单价与评分。">价格与能力优势前沿</span></div>${exportButton('intelligence')}</div>
                     <div class="usage-chart-stage"><div class="usage-chart" data-chart="intelligence" role="img" aria-label="模型能力和综合单价散点图"></div><div class="usage-empty" data-empty="intelligence" hidden>当前条件下没有可绘制的评分与价格；请调整上方筛选或坐标轴。</div></div>
-                    <div class="price-chart-detail" data-chart-detail></div>
                 </article>
                 <article class="usage-chart-card" data-usage-card>
-                    <div class="usage-chart-head"><div><h3 data-usage-title>首月价格 vs 月 Token</h3><p>一个点代表一个平台 × 套餐 × 模型；越靠左上越有吸引力。</p></div>${exportButton('usage')}</div>
+                    <div class="usage-chart-head"><div><h3 data-usage-title>首月价格与月额度</h3><span class="usage-zone-key"></span></div>${exportButton('usage')}</div>
                     <div class="usage-chart-stage"><div class="usage-chart" data-chart="usage" role="img" aria-label="首月价格和月 Token 散点图"></div><div class="usage-empty" data-empty="usage" hidden>当前条件下没有可绘制的首月价格与月额度。<button type="button" class="price-chart-clear" data-chart-reset>重置筛选</button></div></div>
                 </article>
+                <div class="price-chart-detail" data-chart-detail></div>
                 </section>
                 <article class="usage-chart-card usage-data-card">
                     <div class="usage-chart-head">${compact ? '' : '<div class="usage-detail-summary"><span class="usage-table-count" data-table-count="comparison"></span></div>'}</div>
@@ -212,23 +211,6 @@
     }));
   }
 
-  function enableClickPinnedTooltip(chart) {
-    chart.on('click', (params) => {
-      if (params.componentType !== 'series') return;
-      chart.setOption({ tooltip: { alwaysShowContent: true } });
-      chart.dispatchAction({
-        type: 'showTip',
-        seriesIndex: params.seriesIndex,
-        dataIndex: params.dataIndex,
-      });
-    });
-    chart.getZr().on('click', (event) => {
-      if (event.target) return;
-      chart.setOption({ tooltip: { alwaysShowContent: false } });
-      chart.dispatchAction({ type: 'hideTip' });
-    });
-  }
-
   function labelUsageBudgets(chart, option) {
     const scatter = option.series.filter((series) => series.type === 'scatter');
     // Single-model/platform views already label the complementary dimension.
@@ -328,8 +310,8 @@
         featuredStyleKey = '';
       const search = mountOptions.search;
       let lastPreviewKey;
-      const showRelaxations = Directory &&
-        root.CodingPlanFilterControls.mountRelaxations(container, '报价', '条明细');
+      const showRelaxations =
+        Directory && root.CodingPlanFilterControls.mountRelaxations(container, '报价', '条明细');
       let renderFrame = 0;
       const platformMap = new Map();
       points.forEach((point) => {
@@ -346,7 +328,20 @@
           .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN')),
         context.modelGroups
       ).map((model) => [model.slug, model.name]);
-      const platformColors = buildVendorColorMap(platforms.map(([key]) => key));
+      const platformColors = {
+        ...buildVendorColorMap(platforms.map(([key]) => key)),
+        'bytedance-ark-agent': '#cc4369',
+        'bytedance-ark': '#008daa',
+        zhipu: '#7851c4',
+        minimax: '#e58a12',
+        kimi: '#46963b',
+        'deepseek-official': '#00706f',
+        opencode: '#a57849',
+        codex: '#235ed1',
+        claude: '#c05326',
+        'google-ai': '#4b43aa',
+        'command-code': '#49647d',
+      };
       const modelColors = buildModelColorMap(models.map(([id]) => id));
       const focusRelationSlugs = new Set(mountOptions.focusRelationSlugs || []);
       let locatedRelationSlug = null;
@@ -399,7 +394,6 @@
         container.querySelector('[data-chart="intelligence"]')
       );
       container.__usageCharts.push(intelligenceChart);
-      enableClickPinnedTooltip(usageChart);
 
       const tableSortState = {
         comparison: { key: 'unitPriceCnyPerM', direction: 'asc' },
@@ -439,6 +433,16 @@
       const latestTableRows = { comparison: [] };
       let renderedPresetKey = null;
       let latestPriceGroups = [];
+      let usageGroups = [];
+      let selectedFromUsage = false;
+      let previewPoint;
+      const linkedCharts = [intelligenceChart, usageChart].map((chart) => {
+        const ring = document.createElement('span');
+        ring.className = 'linked-quote-ring';
+        ring.hidden = true;
+        chart.getDom().parentElement.append(ring);
+        return { chart, ring, positions: new Map() };
+      });
       let onPinStorage;
 
       function applyExternalFilter(external) {
@@ -800,6 +804,15 @@
           };
         }
         if (usage) labelUsageBudgets(chart, option);
+        const linked = linkedCharts.find((entry) => entry.chart === chart);
+        linked.positions.clear();
+        for (const series of option.series) {
+          if (series.type !== 'scatter') continue;
+          series.blur = { itemStyle: { opacity: 0.14 } };
+          for (const item of series.data)
+            for (const point of item.members || [item.meta])
+              linked.positions.set(point.slug, item.value);
+        }
         chart.setOption(option, true);
       }
 
@@ -817,7 +830,7 @@
       let analyticsSource;
       function render() {
         const priceLabel = '首月价格';
-        container.querySelector('[data-usage-title]').textContent = `${priceLabel} vs 月 Token`;
+        container.querySelector('[data-usage-title]').textContent = `${priceLabel}与月额度`;
         container
           .querySelector('[data-chart="usage"]')
           .setAttribute('aria-label', `${priceLabel}和月 Token 散点图`);
@@ -867,18 +880,33 @@
             .closest('.tool-result-bar')
             .classList.toggle('is-search-paused', state.featuredOnly);
           filtered = Directory.search(filtered, state.featuredOnly ? '' : search.value);
-          const previewKey = JSON.stringify([state.filters, search.value, priceBasis, locatedRelationSlug]);
+          const previewKey = JSON.stringify([
+            state.filters,
+            search.value,
+            priceBasis,
+            locatedRelationSlug,
+          ]);
           if (state.featuredOnly) {
             lastPreviewKey = null;
             showRelaxations([]);
           } else if (lastPreviewKey !== previewKey) {
             lastPreviewKey = previewKey;
-            const { counts, alternatives } = Directory.previews(points, state.filters, search.value, {
-              context, usdToCnyRate: rate, priceBasis,
-              retainSlugs: [mountOptions.focusRelationSlug, locatedRelationSlug],
-            }, !filtered.length);
+            const { counts, alternatives } = Directory.previews(
+              points,
+              state.filters,
+              search.value,
+              {
+                context,
+                usdToCnyRate: rate,
+                priceBasis,
+                retainSlugs: [mountOptions.focusRelationSlug, locatedRelationSlug],
+              },
+              !filtered.length
+            );
             root.CodingPlanFilterControls.updateCounts(
-              document.getElementById('toolFilters'), counts, '条明细'
+              document.getElementById('toolFilters'),
+              counts,
+              '条明细'
             );
             showRelaxations(alternatives);
           }
@@ -897,7 +925,10 @@
         const usageCard = container.querySelector('[data-usage-card]');
         const wasUsageHidden = usageCard.hidden;
         usageCard.hidden = state.filters.billingMode === 'payg';
-        if (wasUsageHidden && !usageCard.hidden) usageChart.resize();
+        if (wasUsageHidden !== usageCard.hidden) {
+          intelligenceChart.resize();
+          if (!usageCard.hidden) usageChart.resize();
+        }
         const usagePoints = buildUsageChartPoints(visibleFiltered);
         const intelligencePoints = buildIntelligenceChartPoints(
           visibleFiltered,
@@ -905,12 +936,21 @@
           state.axisScale
         );
         latestPriceGroups = PriceChart.groupPoints(intelligencePoints, state.benchmark);
+        const byQuota = new Map();
+        for (const point of usagePoints) {
+          const coordinate = JSON.stringify([point.monthlyFeeCny, point.monthlyTokenInM]);
+          if (!byQuota.has(coordinate)) byQuota.set(coordinate, { members: [] });
+          byQuota.get(coordinate).members.push(point);
+        }
+        usageGroups = [...byQuota.values()];
         if (
-          !latestPriceGroups.some((group) =>
-            group.members.some((point) => point.slug === state.selectedChartSlug)
+          !selectionGroups().some((group) =>
+            group.members.some((p) => p.slug === state.selectedChartSlug)
           )
         )
           state.selectedChartSlug = null;
+        previewPoint =
+          PriceChart.paretoFrontier(latestPriceGroups).at(-1)?.members[0] || usagePoints[0];
         const pointLabelField = getSoloPointLabelField(visibleFiltered);
         const color = colorContext(filtered);
         renderColorLegend(color);
@@ -926,6 +966,9 @@
         }
 
         const tokenUnitLabel = Numbers.tokenUnit(state.tokenUnit);
+        const zoneKey = container.querySelector('.usage-zone-key');
+        zoneKey.textContent = Core.attractiveZoneLabel(state.tokenUnit);
+        zoneKey.hidden = usagePoints.length === 0;
         const usageZone = buildUsageAttractiveZone(usagePoints, state.tokenUnit, state.axisScale);
         setScatterOptions(
           usageChart,
@@ -1028,7 +1071,7 @@
                 },
                 splitLine: { lineStyle: { color: '#edf1f6' } },
               },
-              series: intelligenceSeries(intelligenceChart.getWidth() < 800),
+              series: intelligenceSeries(intelligenceChart.getWidth() < 480),
             }
           ),
           false
@@ -1040,33 +1083,77 @@
           intelligencePoints.length > 0;
       }
 
+      function selectionGroups() {
+        return selectedFromUsage ? usageGroups : latestPriceGroups;
+      }
+      function markQuote(point) {
+        if (point)
+          container.style.setProperty(
+            '--quote-color',
+            state.colorMode === 'model'
+              ? modelColors[point.modelSlug]
+              : platformColors[point.platformSlug]
+          );
+        for (const { chart, ring, positions } of linkedCharts) {
+          const value = positions.get(point?.slug);
+          ring.hidden = !value;
+          if (!value) continue;
+          const [x, y] = chart.convertToPixel({ gridIndex: 0 }, value);
+          ring.style.left = x + 'px';
+          ring.style.top = y + 'px';
+        }
+      }
+      function previewQuote(point) {
+        markQuote(point);
+        const host = container.querySelector('[data-chart-detail]');
+        host.innerHTML = point
+          ? PriceChart.summaryHtml(
+              point,
+              state.benchmark,
+              state.tokenUnit,
+              '<button type="button" class="tool-button" data-lock-quote>报价详情</button>'
+            )
+          : '';
+      }
       let chartSelects;
       function renderChartDetail() {
         const host = container.querySelector('[data-chart-detail]');
         const disclosure = host.querySelector('.price-chart-offer-note');
         const wasOpen = disclosure?.open;
         chartSelects?.destroy();
-        host.innerHTML = PriceChart.detailHtml(latestPriceGroups, state.selectedChartSlug, {
+        chartSelects = null;
+        if (!state.selectedChartSlug) return previewQuote(previewPoint);
+        markQuote(points.find((point) => point.slug === state.selectedChartSlug));
+        host.innerHTML = PriceChart.detailHtml(selectionGroups(), state.selectedChartSlug, {
           benchmark: state.benchmark,
           tokenUnit: state.tokenUnit,
           tooltipHtml: (point) =>
-            tooltipHtml(point, state.benchmark, state.colorMode, state.tokenUnit),
+            tooltipHtml(point, state.benchmark, state.colorMode, state.tokenUnit, priceBasis),
         });
         if (wasOpen && host.querySelector('.price-chart-offer-note'))
           host.querySelector('.price-chart-offer-note').open = true;
         chartSelects = root.CodingPlanSingleSelect.mountAll(host);
       }
-      intelligenceChart.on('click', (params) => {
-        if (!params.data?.meta) return;
-        state.selectedChartSlug = params.data.meta.slug;
-        intelligenceChart.dispatchAction({ type: 'hideTip' });
-        render();
-      });
-      intelligenceChart.getZr().on('click', (event) => {
-        if (event.target || !state.selectedChartSlug) return;
-        state.selectedChartSlug = null;
-        render();
-      });
+      for (const { chart } of linkedCharts) {
+        chart.on('mouseover', ({ data }) => {
+          if (data?.meta && !state.selectedChartSlug) previewQuote(data.meta);
+        });
+        chart.on('mouseout', () => {
+          if (!state.selectedChartSlug) previewQuote(previewPoint);
+        });
+        chart.on('click', ({ data }) => {
+          if (!data?.meta) return;
+          selectedFromUsage = chart === usageChart;
+          state.selectedChartSlug = data.meta.slug;
+          chart.dispatchAction({ type: 'hideTip' });
+          render();
+        });
+        chart.getZr().on('click', (event) => {
+          if (event.target || !state.selectedChartSlug) return;
+          state.selectedChartSlug = null;
+          render();
+        });
+      }
       container.addEventListener('change', (event) => {
         const target = event.target;
         if (target.matches('[data-chart-member]')) {
@@ -1127,6 +1214,17 @@
           (item) => item && item.id && !String(item.id).includes('attractive-zone')
         );
         const targets = new Set(targetIds);
+        // A whole-series highlight must not reveal every overlapping label.
+        if (chart === intelligenceChart)
+          chart.getModel().eachSeries((model) => {
+            if (!targets.has(model.id)) return;
+            model.getData().eachItemGraphicEl((group) =>
+              group.traverse((element) => {
+                const text = element.getTextContent();
+                if (text) text.ensureState('emphasis').ignore = active && text.ignore;
+              })
+            );
+          });
         chart.dispatchAction({
           type: 'downplay',
           batch: series.map((item) => ({ seriesId: item.id })),
@@ -1144,16 +1242,6 @@
         setChartSeriesHighlight(usageChart, [`usage:${key}`], active);
         setChartSeriesHighlight(intelligenceChart, [`intelligence:${key}`], active);
       }
-      [usageChart].forEach((chart) => {
-        chart.on('mouseover', (params) => {
-          if (params.componentType !== 'series' || !params.data || !params.data.meta) return;
-          setColorHighlight(getPointColorKey(params.data.meta, state.colorMode), true);
-        });
-        chart.on('mouseout', (params) => {
-          if (params.componentType !== 'series' || !params.data || !params.data.meta) return;
-          setColorHighlight(getPointColorKey(params.data.meta, state.colorMode), false);
-        });
-      });
       container.addEventListener('mouseover', (event) => {
         const item = event.target.closest('[data-color-key]');
         if (!item || item.contains(event.relatedTarget)) return;
@@ -1168,6 +1256,13 @@
       });
       container.addEventListener('click', (event) => {
         if (UI.toggleNotePreview(event)) return;
+        if (event.target.closest('[data-lock-quote]') && previewPoint) {
+          selectedFromUsage = !linkedCharts[0].positions.has(previewPoint.slug);
+          state.selectedChartSlug = previewPoint.slug;
+          render();
+          container.querySelector('.price-chart-offer-note').open = true;
+          return;
+        }
         if (event.target.closest('[data-chart-reset]')) {
           document.querySelector('#toolFilters [data-filter-action="restore-defaults"]')?.click();
           return;
@@ -1264,8 +1359,17 @@
           return;
         }
         if (event.target.closest('[data-legend-toggle]')) {
+          const group = container.querySelector('.pricing-chart-group');
+          const legend = group.querySelector('.tool-legend');
+          const collapsingTallList = state.legendExpanded && legend.offsetHeight > root.innerHeight;
           state.legendExpanded = !state.legendExpanded;
           layoutColorLegend();
+          // Keep the toggle in view when closing a multi-screen model list from its end.
+          if (collapsingTallList) {
+            const top = parseFloat(legend.style.getPropertyValue('--chart-legend-top')) || 0;
+            const delta = group.getBoundingClientRect().top - top - 12;
+            if (delta < 0) root.scrollBy({ top: delta, behavior: 'instant' });
+          }
           return;
         }
         const colorLegendItem = event.target.closest('[data-color-key]');
@@ -1298,7 +1402,7 @@
         }
       });
       let resizeFrame = 0;
-      let compactPriceLabels = intelligenceChart.getWidth() < 800;
+      let compactPriceLabels = intelligenceChart.getWidth() < 480;
       let compactUsageLabels = usageChart.getWidth() < 600;
       const resize = () => {
         if (!container.__usageMounted) return;
@@ -1316,13 +1420,18 @@
             chart.resize();
             fitScatterLayout(chart, index === 0);
           });
-          const nextCompact = intelligenceChart.getWidth() < 800;
+          const nextCompact = intelligenceChart.getWidth() < 480;
           const nextUsageCompact = usageChart.getWidth() < 600;
           if (compactPriceLabels !== nextCompact || compactUsageLabels !== nextUsageCompact) {
             compactPriceLabels = nextCompact;
             compactUsageLabels = nextUsageCompact;
             render();
           }
+          markQuote(
+            state.selectedChartSlug
+              ? points.find((p) => p.slug === state.selectedChartSlug)
+              : previewPoint
+          );
           UI.syncNotePreviews(container);
         });
       };

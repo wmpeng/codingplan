@@ -67,6 +67,26 @@
     return `<tr class="channels"><th scope="row"><span data-platform-id="${esc(platform.slug)}">${root.ModelDetail.platformLink(platform)}</span>${shared}</th>${channels.join('')}</tr>`;
   }
 
+  // 只指定比较的系列，具体型号和顺序随站内精选更新。
+  function quickPairs(context) {
+    const group = (id) =>
+      UI.modelPresetSlugs(context.modelGroups, id, context.models)
+        .map((slug) => context.modelBySlug.get(slug))
+        .filter((model) => Catalog.modelOffers(model, context).length);
+    const top = group('sota-models');
+    const value = group('high-volume-models');
+    const pair = (models, a, b) => {
+      const first = models.find((m) => Directory.seriesKey(m) === a);
+      const second = models.find((m) => m !== first && Directory.seriesKey(m) === b);
+      return [first, second];
+    };
+    return [
+      pair(top, 'gemini', 'gemini'),
+      pair(value, 'deepseek', 'glm'),
+      pair(top, 'kimi', 'minimax'),
+    ].filter(([a, b]) => a && b);
+  }
+
   function mount(trigger, context) {
     const dialog = document.createElement('dialog');
     dialog.id = 'modelCompare';
@@ -77,7 +97,10 @@
         <button type="button" class="tool-button add" aria-controls="modelComparePicker" aria-expanded="false">＋ 添加模型</button>
         <button type="button" class="ui-icon-button ui-icon-button--soft close" aria-label="关闭模型对比">${UI.closeIcon}</button>
         <section id="modelComparePicker" hidden>
-          <input id="modelCompareSearch" type="search" placeholder="搜索模型名称" aria-label="搜索对比模型">
+          <div class="chosen" hidden></div>
+          <input id="modelCompareSearch" type="search" placeholder="搜索全部模型" aria-label="搜索对比模型">
+          <div class="shortcuts" hidden></div>
+          <div class="choice-heading"></div>
           <div class="choices"></div>
         </section>
       </header>
@@ -89,19 +112,29 @@
     const close = dialog.querySelector('.close');
     const picker = dialog.querySelector('#modelComparePicker');
     const search = picker.querySelector('input');
+    const chosen = picker.querySelector('.chosen');
+    const shortcuts = picker.querySelector('.shortcuts');
+    const heading = picker.querySelector('.choice-heading');
     const choices = picker.querySelector('.choices');
     const footer = dialog.querySelector('footer');
     const allPlans = footer.querySelector('a');
-    let selected = [],
+    const pairs = quickPairs(context);
+    let visible = [],
+      others = [],
+      filtered = false,
+      counts,
+      selected = [],
       pins = [],
       compared = false,
+      pickedFirst = false,
       release;
 
-    function recordUse() {
+    function recordUse(source) {
       if (compared || selected.length < 2) return;
       compared = true;
       root.CodingPlanAnalytics?.track('model_compare', {
         action: 'use',
+        source,
         model_count: selected.length,
       });
     }
@@ -114,26 +147,60 @@
         : label;
     }
 
+    const identity = (model) =>
+      `<span class="candidate">${Directory.seriesIcon(model)}${esc(model.name)}</span>`;
+
     function renderChoices() {
       const query = UI.searchKey(search.value);
+      shortcuts.hidden = !!query || !shortcuts.childElementCount;
+      const available = (model) =>
+        !selected.includes(model.slug) && Directory.matchesQuery(model, query);
+      const matches = visible.filter(available);
+      const rest = others.filter(available);
+      const scoped = filtered && matches.length > 0;
+      heading.innerHTML = `<b>${scoped ? '当前筛选' : query ? '搜索结果' : selected.length ? '备选模型' : '自选模型'}</b>${
+        counts ? '<span>共同套餐</span>' : ''
+      }`;
+      const choice = (model) => {
+        const common = counts
+          ? `<span class="common-count" aria-label="共同套餐 ${counts.get(model.slug) || 0} 个">${counts.get(model.slug) || 0}</span>`
+          : '';
+        return `<button type="button" data-add-model="${esc(model.slug)}">${identity(model)}${common}<span aria-hidden="true">＋</span></button>`;
+      };
       choices.innerHTML =
-        context.models
-          .filter((model) => !selected.includes(model.slug) && Directory.matchesQuery(model, query))
-          .map(
-            (model) =>
-              `<button type="button" data-add-model="${esc(model.slug)}">${Directory.seriesIcon(model)}${esc(model.name)}<span aria-hidden="true">＋</span></button>`
-          )
-          .join('') || '<p>暂无可添加的匹配模型</p>';
+        matches.map(choice).join('') +
+          (scoped && rest.length ? '<div class="other-models">其他模型</div>' : '') +
+          rest.map(choice).join('') || '<p>暂无可添加的匹配模型</p>';
       choices.scrollTop = 0;
     }
     function showPicker(open) {
       picker.hidden = !open;
       add.setAttribute('aria-expanded', String(open));
       if (open) {
+        const first = selected.length === 1 && context.modelBySlug.get(selected[0]);
+        counts = first ? Directory.commonPlanCounts(first, context) : null;
+        chosen.hidden = !first;
+        chosen.innerHTML = first
+          ? `已选 ${identity(first)}<button type="button" class="ui-icon-button" data-remove-model="${esc(first.slug)}" aria-label="移除 ${esc(first.name)}">${UI.closeIcon}</button>`
+          : '';
+        shortcuts.replaceChildren();
+        if (!selected.length && !filtered && pairs.length) {
+          shortcuts.innerHTML =
+            '<b>快速对比</b>' +
+            pairs
+              .map(
+                ([a, b], i) =>
+                  `<button type="button" data-pair="${i}">${identity(a)}<span class="vs">VS</span>${identity(b)}<span aria-hidden="true">→</span></button>`
+              )
+              .join('');
+        } else if (!selected.length && filtered && visible.length >= 2 && visible.length <= 3) {
+          shortcuts.innerHTML = `<button type="button" class="tool-button primary" data-compare-filtered>对比当前 ${visible.length} 款模型 →</button>`;
+        }
         search.value = '';
         renderChoices();
         search.focus({ preventScroll: true });
       } else {
+        chosen.replaceChildren();
         choices.replaceChildren();
         if (dialog.open && !add.hidden) add.focus({ preventScroll: true });
       }
@@ -141,12 +208,13 @@
     function render() {
       const models = selected.map((slug) => context.modelBySlug.get(slug));
       const count = models.length;
-      dialog.classList.toggle('is-empty', !count);
-      add.hidden = body.hidden = footer.hidden = !count;
-      dialog.querySelector('h2').textContent = count ? '模型对比' : '选择对比模型';
-      dialog.querySelector('.selected-count').textContent = count ? `已选 ${count} 款` : '';
+      dialog.classList.toggle('is-picking', count < 2);
+      add.hidden = body.hidden = footer.hidden = count < 2;
+      dialog.querySelector('h2').textContent =
+        count < 2 ? (count ? '再选一款模型' : '选择对比模型') : '模型对比';
+      dialog.querySelector('.selected-count').textContent = count >= 2 ? `已选 ${count} 款` : '';
       const summary = dialog.querySelector('.summary');
-      if (!count) {
+      if (count < 2) {
         body.replaceChildren();
         return;
       }
@@ -186,10 +254,7 @@
       }
       toggle.addEventListener('change', renderPlatforms);
       renderPlatforms();
-      summary.innerHTML =
-        count < 2
-          ? '再添加一个模型，查看共同套餐'
-          : `<span>${full.length} 个平台全部支持</span> · <span>其中 ${shared.length} 个有共同套餐</span>`;
+      summary.innerHTML = `<span>${full.length} 个平台全部支持</span> · <span>其中 ${shared.length} 个有共同套餐</span>`;
       allPlans.hidden = !commonCount;
       allPlans.href = plansLink(selected);
       allPlans.textContent = `查看 ${commonCount} 个共同套餐 →`;
@@ -210,16 +275,32 @@
         )
           return dialog.close();
       }
-      if (selected.length && !picker.hidden && !picker.contains(event.target)) showPicker(false);
+      if (selected.length >= 2 && !picker.hidden && !picker.contains(event.target))
+        showPicker(false);
       const slug = button?.dataset.addModel;
       const removed = button?.dataset.removeModel;
-      if (!slug && !removed) return;
-      if (slug) selected.push(slug);
-      else selected = selected.filter((id) => id !== removed);
+      let source = 'manual';
+      if (button?.hasAttribute('data-pair')) {
+        selected = pairs[button.dataset.pair].map((model) => model.slug);
+        source = 'quick';
+      } else if (button?.hasAttribute('data-compare-filtered')) {
+        selected = visible.map((model) => model.slug);
+        source = 'filtered';
+      } else if (slug) {
+        if (!selected.length && !pickedFirst && !compared) {
+          pickedFirst = true;
+          root.CodingPlanAnalytics?.track('model_compare', {
+            action: 'first_pick',
+            model_count: 1,
+          });
+        }
+        selected.push(slug);
+      } else if (removed) selected = selected.filter((id) => id !== removed);
+      else return;
       render();
-      recordUse();
+      recordUse(source);
       updateLabel();
-      showPicker(!selected.length);
+      showPicker(selected.length < 2);
       body.scrollTop = 0;
       if (slug) body.scrollLeft = body.scrollWidth;
     });
@@ -227,18 +308,20 @@
       render();
       dialog.showModal();
       compared = false;
+      pickedFirst = false;
       root.CodingPlanAnalytics?.track('model_compare', {
         action: 'open',
         model_count: selected.length,
       });
-      recordUse();
+      recordUse('existing');
       release = root.CodingPlanDialogs.activate(dialog, {
         trigger,
         initialFocus: close,
-        onClose: () => (selected.length && !picker.hidden ? showPicker(false) : dialog.close()),
+        onClose: () =>
+          selected.length >= 2 && !picker.hidden ? showPicker(false) : dialog.close(),
       });
       body.scrollTop = body.scrollLeft = 0;
-      if (!selected.length) showPicker(true);
+      if (selected.length < 2) showPicker(true);
     });
     dialog.addEventListener('close', () => {
       showPicker(false);
@@ -247,7 +330,14 @@
     });
     trigger.hidden = false;
     return {
-      setPins(next) {
+      setDirectory(next, selection) {
+        // 目录会额外展示不匹配筛选的置顶项，整组比较时只取真正命中的模型。
+        const { matchedIds } = selection;
+        filtered = matchedIds.size < context.models.length;
+        visible = selection.visible.filter((model) => matchedIds.has(model.slug));
+        others = filtered
+          ? context.models.filter((model) => !matchedIds.has(model.slug)).sort(selection.compareModels)
+          : [];
         if (pins === next) return;
         pins = next;
         if (!dialog.open) selected = [...pins];

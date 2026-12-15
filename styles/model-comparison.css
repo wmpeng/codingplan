@@ -1785,3 +1785,109 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
 #pricingPage:not(.show-all-columns) [data-comparison-col='apiPricing'] {
   display: none;
 }
+
+/* The legend and quote strip span both plots, including the API-only view. */
+.pricing-directory .pricing-chart-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pricing-chart-group > .tool-legend,
+.pricing-chart-group > .price-chart-detail {
+  grid-column: 1 / -1;
+}
+.pricing-chart-group .usage-chart-head > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.pricing-chart-group .usage-chart-head h3 {
+  font-size: 18px;
+}
+.pricing-chart-group .price-chart-frontier,
+.usage-zone-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #245eb8;
+  font-size: 12px;
+}
+.usage-zone-key {
+  color: #007e6a;
+}
+.usage-zone-key::before,
+.pricing-chart-group .price-chart-frontier::before {
+  content: '';
+  width: 20px;
+  border-top: 2px dashed currentColor;
+}
+.pricing-chart-group .usage-chart-stage {
+  position: relative;
+}
+.linked-quote-ring {
+  position: absolute;
+  pointer-events: none;
+  width: 21px;
+  height: 21px;
+  border: 2px solid var(--quote-color);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.pricing-chart-group .price-chart-detail {
+  margin: 0 calc(-1 * var(--chart-inline-padding)) -10px;
+  border: 0;
+  border-top: 1px solid var(--border-light);
+  padding: 16px var(--chart-inline-padding);
+  background: #f8fbff;
+  border-radius: 0 0 12px 12px;
+  min-width: 0;
+}
+.pricing-chart-group .price-chart-metric strong {
+  font-size: 18px;
+}
+.pricing-chart-group .price-chart-identity strong {
+  font-size: 16px;
+}
+.price-chart-identity strong::before {
+  content: '';
+  display: inline-block;
+  background: var(--quote-color);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+}
+.usage-zone-key[hidden] {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .pricing-directory .pricing-chart-group:has(> [data-usage-card]:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pricing-directory
+    .pricing-chart-group:has(> [data-usage-card]:not([hidden]))
+    > .price-intelligence-card {
+    padding-right: 20px;
+  }
+  .pricing-directory .pricing-chart-group > [data-usage-card] {
+    border-top: 0;
+    border-left: 1px solid var(--border-light);
+    padding: 20px 0 14px 20px;
+    margin: 0;
+  }
+  .pricing-directory .pricing-chart-group .usage-chart {
+    height: 370px;
+  }
+  .pricing-chart-group .price-chart-metric {
+    flex: 0 1 12%;
+  }
+  .pricing-chart-group .price-chart-selection {
+    gap: 12px 16px;
+  }
+}
+@media (max-width: 650px) {
+  .pricing-chart-group .price-chart-metric {
+    flex: 1 1 40%;
+  }
+}

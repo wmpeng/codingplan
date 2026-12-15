@@ -238,7 +238,7 @@
       clip: true,
       z: 0,
       data: [0],
-      renderItem: function (params, api) {
+      renderItem: function (params, api, includeLabel = false) {
         const children = [];
         const polygonPoints = zone.polygon.map((point) => api.coord(point));
         if (polygonPoints.length >= 3) {
@@ -255,20 +255,21 @@
             shape: { points: boundaryPoints },
             style: { stroke: '#22a447', lineWidth: 1.5, lineDash: [6, 4] },
           });
-          children.push({
-            type: 'text',
-            style: {
-              x: params.coordSys.x + params.coordSys.width / 2,
-              y: params.coordSys.y + 12,
-              textAlign: 'center',
-              text: attractiveZoneLabel(zone.tokenUnit),
-              fill: '#15803d',
-              font: '600 11px sans-serif',
-              backgroundColor: 'rgba(240, 253, 244, 0.9)',
-              padding: [3, 5],
-              borderRadius: 4,
-            },
-          });
+          if (includeLabel)
+            children.push({
+              type: 'text',
+              style: {
+                x: params.coordSys.x + params.coordSys.width / 2,
+                y: params.coordSys.y + 12,
+                textAlign: 'center',
+                text: attractiveZoneLabel(zone.tokenUnit),
+                fill: '#15803d',
+                font: '600 11px sans-serif',
+                backgroundColor: 'rgba(240, 253, 244, 0.9)',
+                padding: [3, 5],
+                borderRadius: 4,
+              },
+            });
         }
         return { type: 'group', children };
       },
@@ -358,9 +359,17 @@
   const escapeHtml = UI.escapeHtml;
 
   const presetLogos = {
-    claude: 'svg', codex: 'png', 'google-ai': 'svg', 'command-code': 'png',
-    'bytedance-ark-agent': 'svg', 'bytedance-ark': 'svg', 'deepseek-official': 'svg',
-    minimax: 'png', opencode: 'png', zhipu: 'png', kimi: 'png',
+    claude: 'svg',
+    codex: 'png',
+    'google-ai': 'svg',
+    'command-code': 'png',
+    'bytedance-ark-agent': 'svg',
+    'bytedance-ark': 'svg',
+    'deepseek-official': 'svg',
+    minimax: 'png',
+    opencode: 'png',
+    zhipu: 'png',
+    kimi: 'png',
   };
 
   function presetLogo(slug) {
@@ -460,10 +469,7 @@
 
   function formatSubscriptionMonthlyPrice(
     point,
-    {
-      includePeriod = true,
-      includeConversion = true,
-    } = {}
+    { includePeriod = true, includeConversion = true } = {}
   ) {
     const { original, cny } = firstMonthFee(point);
     if (original === null && cny === null) return '未知';
@@ -884,7 +890,10 @@
   function presetComparisonTableHtml(group, points, tokenUnit, platformScope, options = {}) {
     const kind = group && group.kind === 'multi' ? 'multi' : 'single';
     const columns = PRESET_TABLE_COLUMNS[kind];
-    const priceLabel = kind === 'multi' ? `单价 / ${Numbers.tokenUnit(normalizeTokenUnit(tokenUnit))} · 倍数` : '综合单价 / 倍数';
+    const priceLabel =
+      kind === 'multi'
+        ? `单价 / ${Numbers.tokenUnit(normalizeTokenUnit(tokenUnit))} · 倍数`
+        : '综合单价 / 倍数';
     const selectedModels = selectedPresetModels(group, options);
     const groupedRows = buildPresetComparisonGroups(points, group, platformScope, options);
     const modelNamesBySlug = new Map(

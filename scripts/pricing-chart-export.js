@@ -86,7 +86,7 @@
       if (zone) {
         const renderZone = zone.renderItem;
         zone.renderItem = (params, api) => {
-          const group = renderZone(params, api);
+          const group = renderZone(params, api, true);
           const label = group.children.find((child) => child.type === 'text');
           if (label) label.style.font = `600 21px ${font}`;
           return group;

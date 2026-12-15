@@ -178,7 +178,7 @@
         const scoreSort = root.BenchmarkScores.keys.includes(sort.value) ? sort.value : '';
         host.classList.toggle('is-score-sorted', !!scoreSort);
         host.classList.toggle('is-token-sorted', sort.value === 'tokenConsumptionRate');
-        compare.setPins(pins);
+        compare.setDirectory(pins, selection);
         const nextKey = JSON.stringify([
           view,
           scoreSort,

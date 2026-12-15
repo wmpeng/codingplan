@@ -13,20 +13,20 @@
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Command Code：套餐价格、模型 Credits 与接入指南 - Coding Plan</title>
-  <meta name="description" content="比较 Command Code Go、GOAT、Pro 与 Max 10×/20× 订阅价格、模型美元 Credits 额度、客户端限制与个人选档建议。">
+  <title>Command Code GOAT 与 Go 对比：套餐价格、模型 Credits 与接入指南 - Coding Plan</title>
+  <meta name="description" content="比较 Command Code Go（$1/月）、Command Code GOAT（$10/月）、Pro（$20/月）与 Max 10×/20× 订阅套餐价格、模型美元 Credits 额度、各模型可用 Token 数量估算、共享额度扣减规则、客户端限制与个人选档建议。">
   <link rel="canonical" href="https://codingplan.fyi/platforms/command-code/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Coding Plan">
-  <meta property="og:title" content="Command Code：套餐价格、模型 Credits 与接入指南 - Coding Plan">
-  <meta property="og:description" content="比较 Command Code Go、GOAT、Pro 与 Max 10×/20× 订阅价格、模型美元 Credits 额度、客户端限制与个人选档建议。">
+  <meta property="og:title" content="Command Code GOAT 与 Go 对比：套餐价格、模型 Credits 与接入指南 - Coding Plan">
+  <meta property="og:description" content="比较 Command Code Go（$1/月）、Command Code GOAT（$10/月）、Pro（$20/月）与 Max 10×/20× 订阅套餐价格、模型美元 Credits 额度、各模型可用 Token 数量估算、共享额度扣减规则、客户端限制与个人选档建议。">
   <meta property="og:url" content="https://codingplan.fyi/platforms/command-code/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Command Code：套餐价格、模型 Credits 与接入指南 - Coding Plan">
-  <meta name="twitter:description" content="比较 Command Code Go、GOAT、Pro 与 Max 10×/20× 订阅价格、模型美元 Credits 额度、客户端限制与个人选档建议。">
+  <meta name="twitter:title" content="Command Code GOAT 与 Go 对比：套餐价格、模型 Credits 与接入指南 - Coding Plan">
+  <meta name="twitter:description" content="比较 Command Code Go（$1/月）、Command Code GOAT（$10/月）、Pro（$20/月）与 Max 10×/20× 订阅套餐价格、模型美元 Credits 额度、各模型可用 Token 数量估算、共享额度扣减规则、客户端限制与个人选档建议。">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/command-code/","url":"https://codingplan.fyi/platforms/command-code/","name":"Command Code：套餐价格、模型 Credits 与接入指南 - Coding Plan","description":"比较 Command Code Go、GOAT、Pro 与 Max 10×/20× 订阅价格、模型美元 Credits 额度、客户端限制与个人选档建议。","inLanguage":"zh-CN","datePublished":"2026-09-17","dateModified":"2026-12-12","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Command Code","item":"https://codingplan.fyi/platforms/command-code/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/command-code/","url":"https://codingplan.fyi/platforms/command-code/","name":"Command Code GOAT 与 Go 对比：套餐价格、模型 Credits 与接入指南 - Coding Plan","description":"比较 Command Code Go（$1/月）、Command Code GOAT（$10/月）、Pro（$20/月）与 Max 10×/20× 订阅套餐价格、模型美元 Credits 额度、各模型可用 Token 数量估算、共享额度扣减规则、客户端限制与个人选档建议。","inLanguage":"zh-CN","datePublished":"2026-09-17","dateModified":"2026-12-15","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Command Code","item":"https://codingplan.fyi/platforms/command-code/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
@@ -98,7 +98,7 @@
         <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">$1/月起</span><span class="guide-fact" data-guide-fact="models">107 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">Command Code 是按模型 Token 价格扣减美元 Credits 的多模型编程订阅，覆盖 Go（$1/月）至 Max 20×（$200/月）五档，支持 Claude、GPT、Gemini 与国产主力模型。选档时需同时核对模型月额度、客户端限制与地区可用性。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=command-code">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=command-code">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpcommandcode">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-12-05">2026-12-05</time><span>·</span>套餐与模型记录 <time datetime="2026-12-12">2026-12-12</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-12-15">2026-12-15</time><span>·</span>套餐与模型记录 <time datetime="2026-12-12">2026-12-12</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 5.0 星">★ 5.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">Go 仅 $1/月并含 $10 Credits；各档套餐包含额度高于订阅价格，优惠模型还能进一步放大可用量。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">不同套餐支持名单独立；上下文阶梯、免费请求限制与地区条件需逐项比较。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">3<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">实际价格和可用性可能随上游变化；Go 套餐只能在 Command Code 客户端内使用，稳定性较弱。</p></li></ul></aside>
     </header>
@@ -180,10 +180,11 @@
     <div class="guide-model-footer"><button type="button" class="tool-button" data-guide-quota-expand aria-expanded="false" aria-controls="guideQuotaBoard" hidden>展开全部模型</button></div>
 
     <p class="guide-muted guide-quota-footnote">月额度固定为每月上限（不是订阅价）；参考 Token 按输入 99.5%、缓存命中 95%、输出 0.5% 的统一工作负载估算，可在顶部“显示设置”切换亿 / M / B 单位。倍数相对每行首个已勾选套餐计算。</p>
-  </div><ul>
-<li><strong>按比例扣减共享套餐池</strong>：套餐内付费模型共享同一套餐池，按各模型月额度的<strong>已用比例</strong>累计扣减——使用一个模型时，其余模型的剩余可用量同步按比例降低。例如在 GOAT 上，用掉月额 $80 模型的 $8（10%）再加月额 $100 模型的 $10（10%），合计消耗整池的 20%。</li>
+  </div><h3>Command Code Credits 怎么扣？多个模型共享额度怎么算？</h3>
+<p>套餐内付费模型<strong>按比例扣减共享套餐池</strong>。例如在 GOAT 上，先用掉月额 $80 模型的 $8（10%），再用掉月额 $100 模型的 $10（10%），合计消耗整池的 20%。此时切换到月额 $70 的模型，按月池算还能用约 $56，实际还受短窗口限制。</p>
+<ul>
 <li><strong>基准池与活动模型价值</strong>：GOAT、Pro 共享月池基准为 70、80 Credits，部分优惠模型对应的使用价值可达 $100、$110，具体以各模型当期月额度为准。</li>
-<li><strong>三层时间窗口</strong>：平台同时存在 5 小时、每周和每月窗口；Go 档短窗口官方资料存在 $2/$5 与 $3/$6 两种口径，当前保持待确认；GOAT、Pro、Max 按各自套餐规则缩放。</li>
+<li><strong>三层时间窗口</strong>：订阅额度同时受 5 小时、每周和每月窗口限制。Go 档的短窗口曾有不同说法，现行<a href="https://commandcode.ai/docs/resources/usage-limits">官方用量说明</a>列为每 5 小时 3 Credits、每周 6 Credits。各模型的抵扣比例不同，每个窗口能用多少 Token 还要看模型和具体任务。</li>
 <li><strong>参考用量口径</strong>：本站 Token 估算基于输入缓存命中率约 95%、输出占比约 0.5% 的统一工作负载，用于横向比较量级；实际任务消耗、免费日限与地区限制以<a href="https://commandcode.ai/docs/resources/pricing-limits">官方价格与额度总表</a>为准。</li>
 </ul>
 </section>
@@ -193,10 +194,49 @@
 </ul>
 <p>调用失败时，按<strong>套餐支持名单 → 客户端限制（Go 档）→ 地区与模型 ID → 窗口余量与上游波动</strong>的顺序排查。</p>
 </section>
-<section id="before-buying" class="guide-section"><h2>使用建议</h2><h3>Go 档只作试水，主力直接看 GOAT 起步</h3>
-<p>Go 虽然只要 $1/月并含 $10 Credits，但受限于官方客户端绑定、短窗口口径不稳和较高波动风险；只要确定要接入自己常用的外部智能体框架或日常开发，直接上 GOAT（$10/月）更省心。</p>
-<h3>升档前先核对目标模型所在档位与阶梯价</h3>
-<p>Command Code 的 Pro 与 Max 核心区别不仅是加量，还直接决定 GPT-6.2 Sol / Astra、GPT-6.1 Terra、Gemini 4 Neon 等高阶型号的可用资格；同时留意 272K 等长上下文阶梯价与缓存写入成本，避免单次大上下文快速吃空共享池。</p>
+<section id="before-buying" class="guide-section"><h2>使用建议</h2><h3>Command Code Go 和 GOAT 有什么区别？</h3>
+<p>先看你在哪个工具里写代码。只在官方客户端里偶尔使用，Go 通常就够了。需要在其他编程工具里消耗订阅额度，从 GOAT 起选。</p>
+<div class="guide-table-wrap" tabindex="0" role="region" aria-label="补充资料表"><table>
+<thead>
+<tr>
+<th>选购条件</th>
+<th>Go</th>
+<th>GOAT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>月费</td>
+<td>$1</td>
+<td>$10</td>
+</tr>
+<tr>
+<td>模型范围</td>
+<td>可用 Kimi、DeepSeek 等</td>
+<td>选择更多，含 GLM-5.4</td>
+</tr>
+<tr>
+<td>每月 Credits</td>
+<td>按模型最高可用 $10</td>
+<td>基准 70 Credits，部分模型可用价值达 $100</td>
+</tr>
+<tr>
+<td>外部接入</td>
+<td>订阅额度仅限官方客户端</td>
+<td>支持兼容的第三方工具</td>
+</tr>
+<tr>
+<td>使用限制</td>
+<td>每 5 小时 3、每周 6 Credits</td>
+<td>每 5 小时 14、每周 35 Credits</td>
+</tr>
+<tr>
+<td>适合谁</td>
+<td>低成本体验、偶尔写代码</td>
+<td>日常开发、跨工具切换模型</td>
+</tr>
+</tbody></table>
+</div><h3>Command Code GOAT 和 Pro 怎么选？</h3>
+<p>如果常用模型都在 GOAT 里，先按上表核算用量。升到 Pro（$20/月）月费翻倍，模型月额度未必翻倍。需要 GPT-6.2 Sol、GPT-6.1 Terra 或 Gemini 4 Neon 时再看 Pro。GPT-6.2 Astra 等型号仍需 Max。处理长上下文任务时还要核对 272K 等阶梯价和缓存写入费用。</p>
 <h3>区分免费入口与限时额度，按常规预算规划</h3>
 <p>免费模型的每日请求上限与部分模型的限时月额度都可能随价格表调整；做月度预算时以常规额度和你实际高频使用的模型为准，不要把临时活动当作长期固定配额。</p>
 </section>

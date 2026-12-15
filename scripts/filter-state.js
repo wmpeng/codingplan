@@ -226,6 +226,7 @@
       config,
       tokenUnit
     );
+    state.budgetCny = { min: null, max: 1000 };
     const platformSlugs = context.featuredPlatformSlugs || [];
     state.planSlugs = context.plans
       .filter(

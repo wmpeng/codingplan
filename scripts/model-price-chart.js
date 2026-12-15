@@ -13,12 +13,15 @@
 
   function configurePriceAxis(axis, series, width) {
     if (axis.type !== 'log') return;
-    const values = [axis.min, axis.max, ...series
-      .filter((item) => item.type === 'scatter')
-      .flatMap((item) => item.data.map((point) => point.value[0]))]
-      .filter((value) => Number.isFinite(value) && value > 0);
+    const values = [
+      axis.min,
+      axis.max,
+      ...series
+        .filter((item) => item.type === 'scatter')
+        .flatMap((item) => item.data.map((point) => point.value[0])),
+    ].filter((value) => Number.isFinite(value) && value > 0);
     const ticks = [];
-    const dense = width >= 800;
+    const dense = width >= 480;
     if (values.length) {
       // Cover automatic decade padding; ECharts clips ticks to the actual extent.
       const first = Math.floor(Math.log10(Math.min(...values))) - 1;
@@ -140,7 +143,8 @@
               : `${point.modelName}\n${point.platformName}`,
           position: 'top',
           distance: 9,
-          color: '#506178',
+          color: '#344b69',
+          backgroundColor: 'rgba(255,255,255,.95)',
           fontSize: 11,
           lineHeight: 15,
           fontWeight: onFrontier ? 600 : 400,
@@ -156,7 +160,7 @@
         silent: true,
         symbol: 'none',
         z: 1,
-        lineStyle: { color: '#7c8da2', type: 'dotted', width: 1.7, opacity: selected ? 0.5 : 0.9 },
+        lineStyle: { color: '#386dc4', type: 'dashed', width: 1.7, opacity: selected ? 0.5 : 0.9 },
         data: frontier.map((group) => [group.price * Numbers.tokenFactor(tokenUnit), group.score]),
       },
       ...[...byColor.entries()].map(([key, data]) => ({
@@ -170,7 +174,12 @@
           length2: 0,
           lineStyle: { color: '#7c8da2', width: 0.8, opacity: 0.55 },
         },
-        emphasis: { scale: 1.4, label: { show: true }, itemStyle: { opacity: 1 } },
+        emphasis: {
+          focus: 'series',
+          scale: 1.25,
+          label: { show: true },
+          itemStyle: { opacity: 1 },
+        },
       })),
     ];
   }
@@ -318,6 +327,17 @@
     };
   }
 
+  function summaryHtml(point, benchmark, tokenUnit, actions) {
+    return (
+      `<div class="price-chart-selection"><div class="price-chart-identity"><strong>${esc(point.relationLabel || point.modelName)}</strong><span>${esc(point.platformName)} · ${esc(point.planName)} · ${point.billingMode === 'payg' ? '按量 API' : '订阅参考折算'}</span>${point.planStatus !== 'open' ? `<span class="plan-status" data-price-status="${esc(point.planStatus)}">${esc(UI.statusLabels[point.planStatus] || point.planStatus)}</span>` : ''}</div>` +
+      `<div class="price-chart-metric"><small>综合单价 / ${Numbers.tokenUnit(tokenUnit)} Token</small><strong>${Numbers.tokenPrice(point.unitPriceCnyPerM, tokenUnit)}</strong></div>` +
+      `<div class="price-chart-metric"><small>${esc(Scores.definitions[benchmark].short)} 评分</small><strong>${esc(Scores.format(point.scores[benchmark], benchmark))}</strong></div>` +
+      `<div class="price-chart-metric"><small>首月价格</small><strong>${point.billingMode === 'payg' ? '按量' : Numbers.monthlyFee(point.monthlyFeeCny)}</strong></div>` +
+      `<div class="price-chart-metric"><small>月额度 / ${Numbers.tokenUnit(tokenUnit)} Token</small><strong>${Numbers.tokenAmount(point.monthlyTokenInM, tokenUnit)}</strong></div>` +
+      `${actions}</div>`
+    );
+  }
+
   function detailHtml(groups, selectedSlug, options) {
     const group = groups.find((item) => item.members.some((point) => point.slug === selectedSlug));
     const point = group?.members.find((item) => item.slug === selectedSlug);
@@ -328,10 +348,13 @@
         ? `<div class="price-chart-members">此位置共 ${group.members.length} 个方案<select data-custom-select data-chart-member aria-label="查看重合报价">${group.members.map((member) => `<option value="${esc(member.slug)}"${member.slug === selectedSlug ? ' selected' : ''}>${esc(`${member.platformName} · ${member.planName} · ${member.relationLabel}`)}</option>`).join('')}</select></div>`
         : '';
     return (
-      `<div class="price-chart-selection"><div class="price-chart-identity"><strong>${esc(point.relationLabel || point.modelName)}</strong><span>${esc(point.platformName)} · ${esc(point.planName)} · ${point.billingMode === 'payg' ? '按量 API' : '订阅参考折算'}</span>${point.planStatus !== 'open' ? `<span class="plan-status" data-price-status="${esc(point.planStatus)}">${esc(UI.statusLabels[point.planStatus] || point.planStatus)}</span>` : ''}</div>` +
-      `<div class="price-chart-metric"><small>综合单价 / ${Numbers.tokenUnit(tokenUnit)} Token</small><strong>${Numbers.tokenPrice(point.unitPriceCnyPerM, tokenUnit)}</strong></div>` +
-      `<div class="price-chart-metric"><small>${esc(Scores.definitions[benchmark].short)} 评分</small><strong>${esc(Scores.format(point.scores[benchmark], benchmark))}</strong></div>` +
-      `<div class="price-chart-actions"><button type="button" class="tool-button" data-chart-locate="${esc(point.slug)}">查看价格明细 ↓</button><button type="button" class="price-chart-clear" data-chart-clear>取消高亮</button></div></div>${members}` +
+      summaryHtml(
+        point,
+        benchmark,
+        tokenUnit,
+        `<div class="price-chart-actions"><button type="button" class="tool-button" data-chart-locate="${esc(point.slug)}">查看价格明细 ↓</button><button type="button" class="price-chart-clear" data-chart-clear>取消高亮</button></div>`
+      ) +
+      members +
       `<details class="price-chart-offer-note"><summary>价格、额度与适用条件</summary>${tooltipHtml(point)}${point.note ? `<p>${UI.formatInlineMarkdown(point.note)}</p>` : ''}<p>评分来自对应模型的基准评测，平台实际配置与体验可能不同；优势前沿仅比较当前条件下的综合单价和评分。</p></details>`
     );
   }
@@ -344,6 +367,7 @@
     buildSeries,
     placeLabels,
     labelLayout,
+    summaryHtml,
     detailHtml,
   };
 });

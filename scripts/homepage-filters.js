@@ -161,10 +161,10 @@
       groupsReady && featuredPlatforms().length > 0 && presetSlugs('featured').length > 0;
     function applyDefaultSelection() {
       if (pricing) {
-        const { platformSlugs, planSlugs, modelSlugs } = Filters.createPricingDefaultState(
+        const { platformSlugs, planSlugs, modelSlugs, budgetCny } = Filters.createPricingDefaultState(
           context, config, state.tokenUnit
         );
-        Object.assign(state, { platformSlugs, planSlugs, modelSlugs });
+        Object.assign(state, { platformSlugs, planSlugs, modelSlugs, budgetCny });
       } else {
         state.platformSlugs = featuredPlatforms();
         state.modelSlugs = presetSlugs('featured');

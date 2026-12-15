@@ -150,7 +150,7 @@ test('目录全选模型与不限等价，严格同时支持和部分选择不�
   }
 });
 
-test('价格页静态快照、默认筛选和临时精选保持逐条一致', () => {
+test('价格页静态快照与默认筛选一致，清除千元上限后与临时精选一致', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const E = require('./entity-data');
@@ -170,7 +170,11 @@ test('价格页静态快照、默认筛选和临时精选保持逐条一致', ()
     Filters.createFeaturedState(context, config, 'pricing'),
     options
   );
-  assert.deepEqual(browserMatched, temporaryFeatured);
+  assert.deepEqual(browserDefault.budgetCny, { min: null, max: 1000 });
+  assert.deepEqual(
+    Filters.filterPoints(snapshot.points, { ...browserDefault, budgetCny: null }, options),
+    temporaryFeatured
+  );
   assert.deepEqual(
     snapshot.matched,
     require('./model-comparison-core').preferredServiceRows(browserMatched)

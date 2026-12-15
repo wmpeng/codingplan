@@ -230,7 +230,7 @@
         : Scores.keys.includes(state.sort)
           ? (model) => Catalog.score(model, state.sort)
           : null;
-    visible.sort((a, b) => {
+    const compareModels = (a, b) => {
       const priority = rank(a) - rank(b);
       if (priority) return priority;
       if (state.sort === 'name')
@@ -252,16 +252,30 @@
       if (defaultSort && !pinned.has(a.slug) && featured.has(a.slug))
         return featuredOrder.get(a.slug) - featuredOrder.get(b.slug);
       return order.get(a.slug) - order.get(b.slug);
-    });
+    };
     return {
-      visible,
+      visible: visible.sort(compareModels),
+      compareModels,
       featured,
       pinned,
       seriesCounts,
+      matchedIds,
       matchedCount: matched.length,
       featuredMode: !!modeSlugs,
       extraPinnedCount: [...pinned].filter((slug) => !matchedIds.has(slug)).length,
     };
+  }
+  // 从第一款的在售订阅反查同套餐的模型，同一套餐下多个计费档只计一次。
+  function commonPlanCounts(model, context) {
+    const counts = new Map();
+    for (const plan of Catalog.modelOffers(model, context)) {
+      if (plan.billingMode === 'payg') continue;
+      const relations = context.relationsByPlanSlug.get(plan.slug);
+      for (const slug of new Set(relations.map((relation) => relation.modelSlug))) {
+        if (slug !== model.slug) counts.set(slug, (counts.get(slug) || 0) + 1);
+      }
+    }
+    return counts;
   }
   function compareChannels(models, context) {
     const columns = models.map((model) => {
@@ -337,6 +351,8 @@
   }
   return {
     select,
+    seriesKey,
+    commonPlanCounts,
     seriesCatalog,
     seriesIcon,
     matchesQuery,
