@@ -13,20 +13,20 @@
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cursor：新旧套餐、第三方模型费用与接入指南 - Coding Plan</title>
-  <meta name="description" content="比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。">
+  <title>Cursor（现为 Grok Build）：新旧套餐价格、第三方模型费用与接入指南 - Coding Plan</title>
+  <meta name="description" content="Cursor 已更名为 Grok Build。比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案的差异，了解 Grok/Composer 共享周额度、第三方模型费用及编辑器、CLI、SDK 使用方式。">
   <link rel="canonical" href="https://codingplan.fyi/platforms/cursor/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Coding Plan">
-  <meta property="og:title" content="Cursor：新旧套餐、第三方模型费用与接入指南 - Coding Plan">
-  <meta property="og:description" content="比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。">
+  <meta property="og:title" content="Cursor（现为 Grok Build）：新旧套餐价格、第三方模型费用与接入指南 - Coding Plan">
+  <meta property="og:description" content="Cursor 已更名为 Grok Build。比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案的差异，了解 Grok/Composer 共享周额度、第三方模型费用及编辑器、CLI、SDK 使用方式。">
   <meta property="og:url" content="https://codingplan.fyi/platforms/cursor/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Cursor：新旧套餐、第三方模型费用与接入指南 - Coding Plan">
-  <meta name="twitter:description" content="比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。">
+  <meta name="twitter:title" content="Cursor（现为 Grok Build）：新旧套餐价格、第三方模型费用与接入指南 - Coding Plan">
+  <meta name="twitter:description" content="Cursor 已更名为 Grok Build。比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案的差异，了解 Grok/Composer 共享周额度、第三方模型费用及编辑器、CLI、SDK 使用方式。">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/cursor/","url":"https://codingplan.fyi/platforms/cursor/","name":"Cursor：新旧套餐、第三方模型费用与接入指南 - Coding Plan","description":"比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案差异，了解 Grok/Composer 周共享池、第三方模型另付费规则及编辑器、CLI、SDK 使用方式。","inLanguage":"zh-CN","datePublished":"2026-10-13","dateModified":"2026-12-12","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Cursor","item":"https://codingplan.fyi/platforms/cursor/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/cursor/","url":"https://codingplan.fyi/platforms/cursor/","name":"Cursor（现为 Grok Build）：新旧套餐价格、第三方模型费用与接入指南 - Coding Plan","description":"Cursor 已更名为 Grok Build。比较 Cursor X Subscription（Free 至 Ultra）与旧 Pro 存量方案的差异，了解 Grok/Composer 共享周额度、第三方模型费用及编辑器、CLI、SDK 使用方式。","inLanguage":"zh-CN","datePublished":"2026-10-13","dateModified":"2026-12-15","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"Cursor","item":"https://codingplan.fyi/platforms/cursor/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
@@ -98,7 +98,7 @@
         <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 4.0 星">★ 4.0</span><span class="guide-fact" data-guide-fact="price">含免费档 · $8/月起</span><span class="guide-fact" data-guide-fact="models">27 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="需境外网络或境外支付条件，购买前请确认所在地与结算方式">需境外网络或支付</span></div>
         <p class="guide-lead">Cursor 将 AI 编程编辑器与本地/云端 Agent 深度集成在同一工作流中。新 X Subscription 按周共享 Grok 与 Composer 额度，Claude、GPT、Gemini 等第三方模型从首个请求起另付费，不包含在订阅月费内。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=cursor">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=cursor">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqcursor">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-11-27">2026-11-27</time><span>·</span>套餐与模型记录 <time datetime="2026-12-12">2026-12-12</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-12-15">2026-12-15</time><span>·</span>套餐与模型记录 <time datetime="2026-12-12">2026-12-12</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 4.0 星">★ 4.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">Super、Ultra 的 Grok 共享周额度分别为 Plus 的 15 倍、50 倍，适合 Grok 用量较大的用户；固定 Token 容量未公开，第三方模型另付费。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">支持 Grok 及多种第三方模型；当前 Grok 综合能力与国际顶尖模型仍有差距，Claude、GPT 等第三方模型须 Premium 及以上并另付费；Composer 2.5 使用旧套餐模型池。</p></li></ul></aside>
     </header>

@@ -14,19 +14,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenCode Go：订阅价格、套餐对比、模型额度与接入指南 - Coding Plan</title>
-  <meta name="description" content="OpenCode Go每月10美元、Go Plus每月40美元，比较M4、GLM、Kimi、DeepSeek等模型的价格、共享使用额度、窗口与地区限制。">
+  <meta name="description" content="OpenCode Go 每月 10 美元，支持 MiniMax M4、Kimi、GLM、DeepSeek 等 30 个模型。Go Plus 每月 40 美元，额度最高可达 Go 的 4 倍。对比各模型可用 Token 数量、共享额度与使用限制">
   <link rel="canonical" href="https://codingplan.fyi/platforms/opencode/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Coding Plan">
   <meta property="og:title" content="OpenCode Go：订阅价格、套餐对比、模型额度与接入指南 - Coding Plan">
-  <meta property="og:description" content="OpenCode Go每月10美元、Go Plus每月40美元，比较M4、GLM、Kimi、DeepSeek等模型的价格、共享使用额度、窗口与地区限制。">
+  <meta property="og:description" content="OpenCode Go 每月 10 美元，支持 MiniMax M4、Kimi、GLM、DeepSeek 等 30 个模型。Go Plus 每月 40 美元，额度最高可达 Go 的 4 倍。对比各模型可用 Token 数量、共享额度与使用限制">
   <meta property="og:url" content="https://codingplan.fyi/platforms/opencode/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="OpenCode Go：订阅价格、套餐对比、模型额度与接入指南 - Coding Plan">
-  <meta name="twitter:description" content="OpenCode Go每月10美元、Go Plus每月40美元，比较M4、GLM、Kimi、DeepSeek等模型的价格、共享使用额度、窗口与地区限制。">
+  <meta name="twitter:description" content="OpenCode Go 每月 10 美元，支持 MiniMax M4、Kimi、GLM、DeepSeek 等 30 个模型。Go Plus 每月 40 美元，额度最高可达 Go 的 4 倍。对比各模型可用 Token 数量、共享额度与使用限制">
   <link rel="icon" href="/favicon.ico?v=260924a">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/opencode/","url":"https://codingplan.fyi/platforms/opencode/","name":"OpenCode Go：订阅价格、套餐对比、模型额度与接入指南 - Coding Plan","description":"OpenCode Go每月10美元、Go Plus每月40美元，比较M4、GLM、Kimi、DeepSeek等模型的价格、共享使用额度、窗口与地区限制。","inLanguage":"zh-CN","datePublished":"2026-09-15","dateModified":"2026-12-08","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"OpenCode Go","item":"https://codingplan.fyi/platforms/opencode/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://codingplan.fyi/platforms/opencode/","url":"https://codingplan.fyi/platforms/opencode/","name":"OpenCode Go：订阅价格、套餐对比、模型额度与接入指南 - Coding Plan","description":"OpenCode Go 每月 10 美元，支持 MiniMax M4、Kimi、GLM、DeepSeek 等 30 个模型。Go Plus 每月 40 美元，额度最高可达 Go 的 4 倍。对比各模型可用 Token 数量、共享额度与使用限制","inLanguage":"zh-CN","datePublished":"2026-09-15","dateModified":"2026-12-15","isPartOf":{"@type":"WebSite","name":"Coding Plan","url":"https://codingplan.fyi/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coding Plan","item":"https://codingplan.fyi/"},{"@type":"ListItem","position":2,"name":"平台介绍","item":"https://codingplan.fyi/platforms/"},{"@type":"ListItem","position":3,"name":"OpenCode Go","item":"https://codingplan.fyi/platforms/opencode/"}]}]}</script>
 
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/change-notices.css?v=1e069269a7">
@@ -98,7 +98,7 @@
         <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">$10/月起</span><span class="guide-fact" data-guide-fact="models">32 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">OpenCode Go 是面向个人与小团队的多模型编程订阅：Go 每月 10 美元、Go Plus 每月 40 美元，可在 Kimi、GLM、DeepSeek 等多家模型间切换。各模型对应不同月美元额度，例如 Go 档下 DeepSeek V4.1 Flash 为 $100/月、GLM-5.3 为 $200/月，个人入门性价比突出。</p>
         <div class="guide-actions"><a class="guide-button" href="/plans/?platform=opencode">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=opencode">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqopencode">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
-        <p class="guide-dates">介绍更新 <time datetime="2026-12-08">2026-12-08</time><span>·</span>套餐与模型记录 <time datetime="2026-12-08">2026-12-08</time></p>
+        <p class="guide-dates">介绍更新 <time datetime="2026-12-15">2026-12-15</time><span>·</span>套餐与模型记录 <time datetime="2026-12-08">2026-12-08</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 5.0 星">★ 5.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">Go $10/月、Go Plus $40/月，各模型有不同月额度与短窗口；当前额度和活动依模型不同，不统一按四倍计算。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">各模型的Go Plus额度增幅不同，不能统一按四倍算。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">4<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">各模型基本都是官方通道，稳定性强，较少出现不可用。</p></li></ul></aside>
     </header>

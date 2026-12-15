@@ -397,11 +397,11 @@
 
 ### 近期变更预告
 
-- [GitHub Copilot 六个模型将于 12 月 14 日下线](https://codingplan.fyi/updates/#change-github-copilot-model-retirement-20261214)（计划生效 2026-12-14） — GitHub Copilot 将下线 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3。个人年付用户仍可使用 Claude Haiku 4.5。
 - [Qoder 国内版 常规账号下线 Kimi K2.8 Preview](https://codingplan.fyi/updates/#change-qoder-cn-k28-retirement-20261215)（计划生效 2026-12-15） — 常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。
 - [Qoder 国际版 常规账号下线 Kimi K2.8 Preview](https://codingplan.fyi/updates/#change-qoder-intl-k28-retirement-20261215)（计划生效 2026-12-15） — 常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。
 - [腾讯12月指定模型积分优惠将结束](https://codingplan.fyi/updates/#change-tencent-december-model-discounts-end-20261215)（计划生效 2026-12-15） — 腾讯通用Token Plan自12月4日00:00至12月15日12:00（北京时间）对指定模型提供3至9折积分优惠，Hy Token Plan的Hy4五折、Hy4 Flash八八折。原厂直供DeepSeek不套用标准路由折扣；套餐月积分池不变。
 - [腾讯 Kimi K3.1 Pro 六五折将结束](https://codingplan.fyi/updates/#change-tencent-k31-pro-discount-end-20261215)（计划生效 2026-12-15） — 腾讯通用Token Plan的Kimi K3.1 Pro自12月4日00:00至12月15日12:00（北京时间）六五折；输入/缓存读取/输出169/16.9/884积分每百万Token，活动结束恢复260/26/1360，缓存写入另计。
+- [讯飞星辰 MiniMax-M2.5 预告下线](https://codingplan.fyi/updates/#change-iflytek-minimax-m25-retirement-20261216)（计划生效 2026-12-16） — 讯飞星辰 MaaS 公告 MiniMax-M2.5 计划于2026年12月16日10:00（北京时间）下线，影响列有该调用名的 Coding Plan 和 Token Plan；实际生效待确认。
 
 完整限时活动、变更预告与全站更新历史见[在线预告与更新](https://codingplan.fyi/updates/)。
 
