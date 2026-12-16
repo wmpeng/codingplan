@@ -121,6 +121,13 @@ test('official monthly value uses the matched quote and plan currency independen
     EntityData.comparisonValueMultiple(monthly) * 2
   );
   assert.equal(JSON.stringify(context.planModels), before);
+  // A cost share is already applied in the published unit price, never in the token cap.
+  context.planModels[0].usage.unitPriceCnyPerM /= 2;
+  for (const original of [monthly, firstMonth]) {
+    const shared = read(6.8, original === monthly ? 'monthly' : 'firstMonth');
+    assert.equal(shared.officialMonthlyValue, original.officialMonthlyValue);
+    assert.equal(EntityData.comparisonValueMultiple(shared), EntityData.comparisonValueMultiple(original) * 2);
+  }
   plan.currency = '¥';
   assert.equal(read().officialMonthlyValue, 680);
   plan.firstMonthPrice = plan.monthlyPrice = '不适用';

@@ -19,7 +19,9 @@
   function matches(target, scope) {
     // Platform summaries include their plans; a plan/point never inherits a sibling's notice.
     if (scope.type === 'platform')
-      return target.platformSlug === scope.platformSlug && target.type !== 'model';
+      return target.type !== 'model' && (Array.isArray(scope.platformSlug)
+        ? scope.platformSlug.includes(target.platformSlug)
+        : target.platformSlug === scope.platformSlug);
     if (target.type === 'model')
       return scope.type === 'point' && target.modelSlug === scope.modelSlug;
     if (target.platformSlug !== scope.platformSlug) return false;

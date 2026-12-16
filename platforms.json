@@ -83,16 +83,16 @@
       "slug": "minimax",
       "name": "MiniMax",
       "rating": 5,
-      "summary": "M Plan四档支持M4与M3.1 Flash；M4仅受周限额，Scale全模型无五小时限额。",
-      "detail": "Go/Explore/Build/Scale为49/119/469/1299元每月，额度相对Go为1/3/12/33；付费档含MiniMax Code及订阅API Key，跨工具与模态共享周额度。M4精确Token用量未知，Flash参考量为社区估算。",
+      "summary": "M Plan 四档支持 M4、M3.1 Flash 和 DeepSeek V4.1 Flash，Scale 所有模型均无五小时限额。",
+      "detail": "Go/Explore/Build/Scale为49/119/469/1299元每月，额度相对Go为1/3/12/33；付费档含MiniMax Code及订阅API Key，跨工具与模态共享周额度。各模型 Token 用量为社区估算，DeepSeek V4.1 Flash 闲时按高峰的一半扣减。",
       "dimensions": {
         "value": {
           "score": 5,
-          "reason": "Go月费49元，四档按相对用量扩容；M4精确额度未知，Flash参考量为社区估算。"
+          "reason": "Go 月费49元，四档按相对用量扩容，各模型共享周额度，Token 用量为社区估算。"
         },
         "models": {
           "score": 5,
-          "reason": "支持M4与M3.1 Flash；M4仅周限额，Scale所有模型无五小时限额。"
+          "reason": "M4 和 DeepSeek V4.1 Flash 仅受周限额，M3.1 Flash 在 Scale 以外另有五小时限额。"
         },
         "stability": {
           "score": 5,
@@ -101,7 +101,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-16",
       "action": "https://api.dreamfree.space/c/s/cpyqminimax",
       "supportsDomestic": true
     },
@@ -815,24 +815,24 @@
       "slug": "iflytek",
       "name": "讯飞·星火",
       "rating": 3,
-      "summary": "个人Coding Plan分高效版与速通版，当前均需加入等候名单。",
+      "summary": "星辰 MaaS 可按模型开通后付费 API。个人 Coding Plan 高效版和速通版均需加入等候名单。",
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "高效版199元/月、538元/季；速通版999元/月、2997元/季，当前需等候购买。"
+          "reason": "个人高效版每月 199 元，速通版每月 999 元。按量 API 无需订阅，费用随模型和缓存命中情况变化。"
         },
         "models": {
           "score": 4,
-          "reason": "高效版提供GLM、Kimi、千问等模型；速通版名单较少，部分DeepSeek调用名的日期版本尚未明确。"
+          "reason": "按量 API 提供 DeepSeek V4.1 Flash、GLM-5.4、MiniMax M4 和 Kimi K3.1 Pro 等模型。个人订阅的可用型号较少。"
         },
         "stability": {
           "score": 3,
-          "reason": "当前需加入等候名单；历史使用存在高峰期拥挤，当前持续可用性仍待确认。"
+          "reason": "个人订阅需排队购买，历史高峰期有拥挤情况。按量 API 的高峰可用性待确认。"
         }
       },
-      "platformStatus": "restricted",
+      "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-16",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
       "supportsDomestic": true
     },
@@ -1269,7 +1269,7 @@
         },
         "models": {
           "score": 3,
-          "reason": "支持Spark-X2.6、GLM-5.2、Kimi-K2.6等13款模型；旧Spark-X2.5及无日期DeepSeek Pro调用名已下线。"
+          "reason": "提供 Spark-X2.6、GLM-5.2、Kimi-K2.6 等。MiniMax-M2.5 和 Spark-X2-Flash 已有下线公告，团队套餐能否继续调用待确认。"
         },
         "stability": {
           "score": null,
@@ -1278,7 +1278,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-16",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
       "supportsDomestic": true
     }

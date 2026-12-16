@@ -7361,6 +7361,257 @@
         }
       ],
       "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-api-discount-end-20261231",
+      "title": "讯飞星辰按量 API 六款模型优惠到期",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "10:00 截止，官方未注明时区。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "按量 API 限时价",
+          "before": "DeepSeek V4.1 Flash 1214 和 1017 五折，Spark-X2.6 与 Qwen3.6-35B-A3B 六折，Spark-X2.6 的 4B、1.7B 版免费。",
+          "after": "12 月 31 日 10:00，两个版本的 DeepSeek V4.1 Flash、Spark-X2.6 和 Qwen3.6-35B-A3B 折扣到期，Spark-X2.6 的 4B、1.7B 版限免到期。后续价格待确认。"
+        }
+      ],
+      "summary": "12 月 31 日 10:00，两个版本的 DeepSeek V4.1 Flash、Spark-X2.6 和 Qwen3.6-35B-A3B 折扣到期，Spark-X2.6 的 4B、1.7B 版限免到期。后续价格待确认。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-api",
+          "planModelSlug": "iflytek-api--deepseek-v4-1-flash-1214",
+          "label": "讯飞·星火 · 按量 API · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-api",
+          "planModelSlug": "iflytek-api--deepseek-v4-1-flash-1017",
+          "label": "讯飞·星火 · 按量 API · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-api",
+          "planModelSlug": "iflytek-api--spark-x2-6",
+          "label": "讯飞·星火 · 按量 API · Spark-X2.6"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-api",
+          "planModelSlug": "iflytek-api--spark-x2-6-4b",
+          "label": "讯飞·星火 · 按量 API · Spark-X2.6-4B"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-api",
+          "planModelSlug": "iflytek-api--spark-x2-6-1-7b",
+          "label": "讯飞·星火 · 按量 API · Spark-X2.6-1.7B"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-api",
+          "planModelSlug": "iflytek-api--qwen3-6-35b-a3b",
+          "label": "讯飞·星火 · 按量 API · Qwen3.6-35B-A3B"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/modelSquare/base/2635027885850640"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare/base/2634334336877584"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare/base/2628905721051136"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare/base/2629472627539996"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare/base/2631407350724635"
+        },
+        {
+          "url": "https://maas.xfyun.cn/modelSquare/base/2611305318918153"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-retirement-review-20261216",
+      "title": "讯飞个人高效版两款模型的下线情况待确认",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-16",
+        "description": "北京时间 10:00 起。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "订阅模型可用性",
+          "before": "订阅名单包含 MiniMax-M2.5 和 Spark-X2-Flash。",
+          "after": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，个人高效版仍列出这两款模型，当前能否调用待确认。"
+        }
+      ],
+      "summary": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，个人高效版仍列出这两款模型，当前能否调用待确认。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-coding-plan-plan-79",
+          "planModelSlug": "iflytek-coding-plan-plan-79--minimax-m2-5",
+          "label": "讯飞·星火 · 高效版 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek",
+          "planSlug": "iflytek-coding-plan-plan-79",
+          "planModelSlug": "iflytek-coding-plan-plan-79--spark-x2-flash",
+          "label": "讯飞·星火 · 高效版 · Spark-X2-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.6%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.7%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/packageSubscription"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-token-retirement-review-20261216",
+      "title": "讯飞团队 Token Plan两款模型的下线情况待确认",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-16",
+        "description": "北京时间 10:00 起。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "订阅模型可用性",
+          "before": "订阅名单包含 MiniMax-M2.5 和 Spark-X2-Flash。",
+          "after": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，团队 Token Plan仍列出这两款模型，当前能否调用待确认。"
+        }
+      ],
+      "summary": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，团队 Token Plan仍列出这两款模型，当前能否调用待确认。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--spark-x2-flash--peak",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--spark-x2-flash--valley",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--minimax-m2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "planModelSlug": "iflytek-token-standard--minimax-m2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--spark-x2-flash--peak",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--spark-x2-flash--valley",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--minimax-m2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "planModelSlug": "iflytek-token-advanced--minimax-m2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--spark-x2-flash--peak",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--spark-x2-flash--valley",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--minimax-m2-5--peak",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "planModelSlug": "iflytek-token-premium--minimax-m2-5--valley",
+          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.6%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/document/guide/0%E3%80%81%E5%85%AC%E5%91%8A/0.7%20%E8%80%81%E6%97%A7%E6%A8%A1%E5%9E%8B%E4%B8%8B%E7%BA%BF%E9%80%9A%E7%9F%A5%EF%BC%88261216%EF%BC%89.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/tokenPlan/subscription"
+        }
+      ],
+      "relatedChanges": []
     }
   ]
 }

@@ -42,7 +42,7 @@
     "deepSWEScores": 28,
     "liveBenchScores": 43,
     "arenaScores": 61,
-    "multimodalKnown": 188
+    "multimodalKnown": 190
   },
   "models": [
     {
@@ -6971,9 +6971,38 @@
           "confidenceUpperExact": 0.1849761113400777
         }
       },
+      "officialPricing": {
+        "defaultTierId": "peak",
+        "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "tiers": [
+          {
+            "id": "peak",
+            "name": "高峰：周一至周五09:00—12:00、14:00—18:00（北京时间，排除中国法定节假日）",
+            "timeTier": "峰",
+            "pricing": {
+              "inputPerM": 2.0,
+              "cachePerM": 0.04,
+              "outputPerM": 8.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.1773100000000001
+          },
+          {
+            "id": "off-peak",
+            "name": "空闲：高峰以外时段（北京时间，含周末及中国法定节假日）",
+            "timeTier": "谷",
+            "pricing": {
+              "inputPerM": 1.0,
+              "cachePerM": 0.02,
+              "outputPerM": 4.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.08865500000000005
+          }
+        ]
+      },
       "tokenConsumptionRate": 1.3306663224078055,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "deepseek-v4-1-flash-1214",
@@ -8459,9 +8488,25 @@
           "confidenceUpperExact": 2.6550135703490185
         }
       },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://bigmodel.cn/pricing",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 8.0,
+              "cachePerM": 2.0,
+              "outputPerM": 28.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 2.4285
+          }
+        ]
+      },
       "tokenConsumptionRate": 0.760056831647991,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
     },
     {
       "slug": "mai-code-2",
@@ -9145,9 +9190,101 @@
           "confidenceUpperExact": -14.558717357106623
         }
       },
+      "officialPricing": {
+        "defaultTierId": "promotion",
+        "sourceUrl": "https://maas.xfyun.cn/modelSquare/base/2628905721051136",
+        "tiers": [
+          {
+            "id": "promotion",
+            "name": "限时六折（截至 2026-12-31 10:00，时区未注明）",
+            "pricing": {
+              "inputPerM": 0.9,
+              "cachePerM": 0.08,
+              "outputPerM": 3.6,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.13839500000000005
+          }
+        ]
+      },
       "tokenConsumptionRate": null,
-      "supportsDomestic": true,
-      "officialPricing": null
+      "supportsDomestic": true
+    },
+    {
+      "slug": "spark-x2-6-4b",
+      "name": "Spark-X2.6-4B",
+      "multimodal": false,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "officialPricing": {
+        "defaultTierId": "promotion",
+        "sourceUrl": "https://maas.xfyun.cn/modelSquare/base/2629472627539996",
+        "tiers": [
+          {
+            "id": "promotion",
+            "name": "限时免费（截至 2026-12-31 10:00，时区未注明）",
+            "pricing": {
+              "inputPerM": 0.0,
+              "cachePerM": 0.0,
+              "outputPerM": 0.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.0
+          }
+        ]
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true
+    },
+    {
+      "slug": "spark-x2-6-1-7b",
+      "name": "Spark-X2.6-1.7B",
+      "multimodal": false,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "officialPricing": {
+        "defaultTierId": "promotion",
+        "sourceUrl": "https://maas.xfyun.cn/modelSquare/base/2631407350724635",
+        "tiers": [
+          {
+            "id": "promotion",
+            "name": "限时免费（截至 2026-12-31 10:00，时区未注明）",
+            "pricing": {
+              "inputPerM": 0.0,
+              "cachePerM": 0.0,
+              "outputPerM": 0.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.0
+          }
+        ]
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true
     }
   ]
 }

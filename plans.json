@@ -1507,7 +1507,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 40.0,
             "weeklyTokenInM": 300.0,
@@ -1523,7 +1523,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 8.0,
             "weeklyTokenInM": 60.0,
@@ -1539,7 +1539,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 40.0,
             "weeklyTokenInM": 300.0,
@@ -1555,7 +1555,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 80.0,
             "weeklyTokenInM": 600.0,
@@ -1571,7 +1571,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 10.0,
             "weeklyTokenInM": 75.0,
@@ -1587,7 +1587,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 3.6363636363636362,
             "weeklyTokenInM": 27.272727272727273,
@@ -1603,7 +1603,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 3.6363636363636362,
             "weeklyTokenInM": 27.272727272727273,
@@ -1619,7 +1619,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 40.0,
             "weeklyTokenInM": 300.0,
@@ -1635,7 +1635,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 3.6363636363636362,
             "weeklyTokenInM": 27.272727272727273,
@@ -1651,7 +1651,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 19.047619047619047,
             "weeklyTokenInM": 142.85714285714286,
@@ -1667,7 +1667,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 16.666666666666668,
             "weeklyTokenInM": 125.0,
@@ -1683,7 +1683,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 8.0,
             "weeklyTokenInM": 60.0,
@@ -1699,7 +1699,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "measured",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 4.545454545454545,
             "weeklyTokenInM": 34.090909090909086,
@@ -1733,7 +1733,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 200.0,
             "weeklyTokenInM": 1500.0,
@@ -1749,7 +1749,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 40.0,
             "weeklyTokenInM": 300.0,
@@ -1765,7 +1765,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 200.0,
             "weeklyTokenInM": 1500.0,
@@ -1781,7 +1781,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 400.0,
             "weeklyTokenInM": 3000.0,
@@ -1797,7 +1797,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 50.0,
             "weeklyTokenInM": 375.0,
@@ -1813,9 +1813,9 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 18.18181818181818,
+            "fiveHourTokenInM": 18.181818181818183,
             "weeklyTokenInM": 136.36363636363637,
             "monthlyTokenInM": 272.72727272727275,
             "unitPriceCnyPerM": 0.7333333333333333
@@ -1829,9 +1829,9 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 18.18181818181818,
+            "fiveHourTokenInM": 18.181818181818183,
             "weeklyTokenInM": 136.36363636363637,
             "monthlyTokenInM": 272.72727272727275,
             "unitPriceCnyPerM": 0.7333333333333333
@@ -1845,7 +1845,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 200.0,
             "weeklyTokenInM": 1500.0,
@@ -1861,9 +1861,9 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 18.18181818181818,
+            "fiveHourTokenInM": 18.181818181818183,
             "weeklyTokenInM": 136.36363636363637,
             "monthlyTokenInM": 272.72727272727275,
             "unitPriceCnyPerM": 0.7333333333333333
@@ -1877,12 +1877,12 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 95.23809523809524,
-            "weeklyTokenInM": 714.2857142857143,
-            "monthlyTokenInM": 1428.5714285714287,
-            "unitPriceCnyPerM": 0.13999999999999999
+            "weeklyTokenInM": 714.2857142857142,
+            "monthlyTokenInM": 1428.5714285714284,
+            "unitPriceCnyPerM": 0.14
           },
           "pricing": null,
           "note": "当前活动截至2027年1月31日23:59:59"
@@ -1893,7 +1893,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 83.33333333333334,
             "weeklyTokenInM": 625.0,
@@ -1909,7 +1909,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 40.0,
             "weeklyTokenInM": 300.0,
@@ -1925,7 +1925,7 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "multiplied",
+          "method": "calculated",
           "usage": {
             "fiveHourTokenInM": 22.727272727272727,
             "weeklyTokenInM": 170.45454545454544,
@@ -2592,7 +2592,7 @@
         "包含MiniMax Code及订阅API Key",
         "包含图片、语音及联网等能力"
       ],
-      "note": "• M4、DeepSeek V4.1 Flash、图片和视频仅消耗7天共享额度；M3.1 Flash、声音同时受5小时及7天窗口限制；各模态及工具共享额度，不结转。\n• M4精确Token用量与抵扣系数未公布；M3.1 Flash参考量沿用社区估算，不能套用于M4。\n• MiniMax Code内每日23:00至次日09:00（UTC+8）语言模型订阅额度按0.5倍扣除；结束时间未公布，外部工具API与积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
+      "note": "• M4、DeepSeek V4.1 Flash、图片和视频仅消耗7天共享额度；M3.1 Flash、声音同时受5小时及7天窗口限制；各模态及工具共享额度，不结转。\n• 各模型用量按单独使用估算，共享同一周额度，不能相加。DeepSeek V4.1 Flash 闲时按高峰的一半扣减，订阅 API 和积分包也适用。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。\n• M4 和 M3.1 Flash 在 MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
       "planStatus": "open",
       "featured": true,
       "quota": {
@@ -2630,25 +2630,83 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 37.02988150437919,
+            "monthlyTokenInM": 148.11952601751676,
+            "unitPriceCnyPerM": 0.33081391304347824
           },
-          "pricing": null,
-          "note": "M4不受5小时限额，仅消耗周共享额度；具体Token用量未知，不能沿用M3.1 Flash社区系数。闲时0.5倍扣减仅限MiniMax Code内订阅额度，外部API不参加"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 115000000,
+            "monthly": 460000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 12000000.0,
+            "cachePerM": 2400000.0,
+            "outputPerM": 48000000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 12×、缓存读取 2.4×、输出 48×；该模型适用额度：5小时 不限量、每周 115M Token、每月 460M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 12 倍估算加权 Token 消耗。按常规时段估算，MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加"
         },
         {
-          "slug": "minimax-mplan-go--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
-          "timeTier": null,
+          "slug": "minimax-mplan-go--deepseek-v4-1-flash-1214--feng",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 158.69949216162505,
+            "monthlyTokenInM": 634.7979686465002,
+            "unitPriceCnyPerM": 0.07718991304347828
           },
-          "pricing": null,
-          "note": "与其他模型共享周额度，无独立五小时窗口。具体日期版本、抵扣系数与 Token 额度未公布"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 115000000,
+            "monthly": 460000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 2800000.0,
+            "cachePerM": 560000.0,
+            "outputPerM": 11200000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 2.8×、缓存读取 0.56×、输出 11.2×；该模型适用额度：5小时 不限量、每周 115M Token、每月 460M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 2.8 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
+        },
+        {
+          "slug": "minimax-mplan-go--deepseek-v4-1-flash-1214--gu",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 317.3989843232501,
+            "monthlyTokenInM": 1269.5959372930004,
+            "unitPriceCnyPerM": 0.03859495652173914
+          },
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 115000000,
+            "monthly": 460000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1400000.0,
+            "cachePerM": 280000.0,
+            "outputPerM": 5600000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1.4×、缓存读取 0.28×、输出 5.6×；该模型适用额度：5小时 不限量、每周 115M Token、每月 460M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 1.4 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
         }
       ]
     },
@@ -2668,7 +2726,7 @@
         "包含MiniMax Code及订阅API Key",
         "包含图片、视频、语音及联网等能力"
       ],
-      "note": "• M4、DeepSeek V4.1 Flash、图片和视频仅消耗7天共享额度；M3.1 Flash、声音同时受5小时及7天窗口限制；各模态及工具共享额度，不结转。\n• M4精确Token用量与抵扣系数未公布；M3.1 Flash参考量沿用社区估算，不能套用于M4。\n• MiniMax Code内每日23:00至次日09:00（UTC+8）语言模型订阅额度按0.5倍扣除；结束时间未公布，外部工具API与积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
+      "note": "• M4、DeepSeek V4.1 Flash、图片和视频仅消耗7天共享额度；M3.1 Flash、声音同时受5小时及7天窗口限制；各模态及工具共享额度，不结转。\n• 各模型用量按单独使用估算，共享同一周额度，不能相加。DeepSeek V4.1 Flash 闲时按高峰的一半扣减，订阅 API 和积分包也适用。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。\n• M4 和 M3.1 Flash 在 MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
       "planStatus": "open",
       "featured": true,
       "quota": {
@@ -2706,25 +2764,83 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 111.08964451313756,
+            "monthlyTokenInM": 444.35857805255023,
+            "unitPriceCnyPerM": 0.26780173913043476
           },
-          "pricing": null,
-          "note": "M4不受5小时限额，仅消耗周共享额度；具体Token用量未知，不能沿用M3.1 Flash社区系数。闲时0.5倍扣减仅限MiniMax Code内订阅额度，外部API不参加"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 345000000,
+            "monthly": 1380000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 12000000.0,
+            "cachePerM": 2400000.0,
+            "outputPerM": 48000000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 12×、缓存读取 2.4×、输出 48×；该模型适用额度：5小时 不限量、每周 345M Token、每月 1,380M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 12 倍估算加权 Token 消耗。按常规时段估算，MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加"
         },
         {
-          "slug": "minimax-mplan-explore--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
-          "timeTier": null,
+          "slug": "minimax-mplan-explore--deepseek-v4-1-flash-1214--feng",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 476.09847648487516,
+            "monthlyTokenInM": 1904.3939059395007,
+            "unitPriceCnyPerM": 0.062487072463768126
           },
-          "pricing": null,
-          "note": "与其他模型共享周额度，无独立五小时窗口。具体日期版本、抵扣系数与 Token 额度未公布"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 345000000,
+            "monthly": 1380000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 2800000.0,
+            "cachePerM": 560000.0,
+            "outputPerM": 11200000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 2.8×、缓存读取 0.56×、输出 11.2×；该模型适用额度：5小时 不限量、每周 345M Token、每月 1,380M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 2.8 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
+        },
+        {
+          "slug": "minimax-mplan-explore--deepseek-v4-1-flash-1214--gu",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 952.1969529697503,
+            "monthlyTokenInM": 3808.7878118790013,
+            "unitPriceCnyPerM": 0.031243536231884063
+          },
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 345000000,
+            "monthly": 1380000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1400000.0,
+            "cachePerM": 280000.0,
+            "outputPerM": 5600000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1.4×、缓存读取 0.28×、输出 5.6×；该模型适用额度：5小时 不限量、每周 345M Token、每月 1,380M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 1.4 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
         }
       ]
     },
@@ -2744,7 +2860,7 @@
         "包含MiniMax Code及订阅API Key",
         "包含图片、视频、语音及联网等能力"
       ],
-      "note": "• M4、DeepSeek V4.1 Flash、图片和视频仅消耗7天共享额度；M3.1 Flash、声音同时受5小时及7天窗口限制；各模态及工具共享额度，不结转。\n• M4精确Token用量与抵扣系数未公布；M3.1 Flash参考量沿用社区估算，不能套用于M4。\n• MiniMax Code内每日23:00至次日09:00（UTC+8）语言模型订阅额度按0.5倍扣除；结束时间未公布，外部工具API与积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
+      "note": "• M4、DeepSeek V4.1 Flash、图片和视频仅消耗7天共享额度；M3.1 Flash、声音同时受5小时及7天窗口限制；各模态及工具共享额度，不结转。\n• 各模型用量按单独使用估算，共享同一周额度，不能相加。DeepSeek V4.1 Flash 闲时按高峰的一半扣减，订阅 API 和积分包也适用。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。\n• M4 和 M3.1 Flash 在 MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
       "planStatus": "open",
       "featured": true,
       "quota": {
@@ -2782,25 +2898,83 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 444.35857805255023,
+            "monthlyTokenInM": 1777.434312210201,
+            "unitPriceCnyPerM": 0.2638634782608696
           },
-          "pricing": null,
-          "note": "M4不受5小时限额，仅消耗周共享额度；具体Token用量未知，不能沿用M3.1 Flash社区系数。闲时0.5倍扣减仅限MiniMax Code内订阅额度，外部API不参加"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 1380000000,
+            "monthly": 5520000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 12000000.0,
+            "cachePerM": 2400000.0,
+            "outputPerM": 48000000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 12×、缓存读取 2.4×、输出 48×；该模型适用额度：5小时 不限量、每周 1,380M Token、每月 5,520M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 12 倍估算加权 Token 消耗。按常规时段估算，MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加"
         },
         {
-          "slug": "minimax-mplan-build--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
-          "timeTier": null,
+          "slug": "minimax-mplan-build--deepseek-v4-1-flash-1214--feng",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 1904.3939059395007,
+            "monthlyTokenInM": 7617.575623758003,
+            "unitPriceCnyPerM": 0.06156814492753624
           },
-          "pricing": null,
-          "note": "与其他模型共享周额度，无独立五小时窗口。具体日期版本、抵扣系数与 Token 额度未公布"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 1380000000,
+            "monthly": 5520000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 2800000.0,
+            "cachePerM": 560000.0,
+            "outputPerM": 11200000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 2.8×、缓存读取 0.56×、输出 11.2×；该模型适用额度：5小时 不限量、每周 1,380M Token、每月 5,520M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 2.8 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
+        },
+        {
+          "slug": "minimax-mplan-build--deepseek-v4-1-flash-1214--gu",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 3808.7878118790013,
+            "monthlyTokenInM": 15235.151247516005,
+            "unitPriceCnyPerM": 0.03078407246376812
+          },
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 1380000000,
+            "monthly": 5520000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1400000.0,
+            "cachePerM": 280000.0,
+            "outputPerM": 5600000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1.4×、缓存读取 0.28×、输出 5.6×；该模型适用额度：5小时 不限量、每周 1,380M Token、每月 5,520M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 1.4 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
         }
       ]
     },
@@ -2821,7 +2995,7 @@
         "包含MiniMax Code及订阅API Key",
         "包含图片、视频、语音及联网等能力"
       ],
-      "note": "• 所有模型仅消耗7天共享额度，无5小时限额；各模态及工具共享额度，不结转。\n• M4精确Token用量与抵扣系数未公布；M3.1 Flash参考量沿用社区估算，不能套用于M4。\n• MiniMax Code内每日23:00至次日09:00（UTC+8）语言模型订阅额度按0.5倍扣除；结束时间未公布，外部工具API与积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
+      "note": "• 所有模型仅消耗7天共享额度，无5小时限额；各模态及工具共享额度，不结转。\n• 各模型用量按单独使用估算，共享同一周额度，不能相加。DeepSeek V4.1 Flash 闲时按高峰的一半扣减，订阅 API 和积分包也适用。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。\n• M4 和 M3.1 Flash 在 MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加。\n• 额外积分包为30元/4489积分、150元/22460积分、500元/74900积分，自购买日起1年有效；先用套餐额度再用积分，不自动扣普通账户余额。",
       "planStatus": "open",
       "featured": false,
       "quota": {
@@ -2859,25 +3033,83 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 1221.9860896445132,
+            "monthlyTokenInM": 4887.944358578053,
+            "unitPriceCnyPerM": 0.2657558893280632
           },
-          "pricing": null,
-          "note": "M4仅受周共享额度限制；精确Token额度及抵扣系数未公布，不能用Flash估算替代"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 3795000000,
+            "monthly": 15180000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 12000000.0,
+            "cachePerM": 2400000.0,
+            "outputPerM": 48000000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 12×、缓存读取 2.4×、输出 48×；该模型适用额度：5小时 不限量、每周 3,795M Token、每月 15,180M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 12 倍估算加权 Token 消耗。按常规时段估算，MiniMax Code 内每日23:00至次日09:00（北京时间）订阅额度减半扣除，外部 API 和积分包不参加"
         },
         {
-          "slug": "minimax-mplan-scale--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
-          "timeTier": null,
+          "slug": "minimax-mplan-scale--deepseek-v4-1-flash-1214--feng",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "calculated",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 5237.083241333627,
+            "monthlyTokenInM": 20948.332965334506,
+            "unitPriceCnyPerM": 0.06200970750988144
           },
-          "pricing": null,
-          "note": "与其他模型共享周额度，无独立五小时窗口。具体日期版本、抵扣系数与 Token 额度未公布"
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 3795000000,
+            "monthly": 15180000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 2800000.0,
+            "cachePerM": 560000.0,
+            "outputPerM": 11200000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 2.8×、缓存读取 0.56×、输出 11.2×；该模型适用额度：5小时 不限量、每周 3,795M Token、每月 15,180M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 2.8 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
+        },
+        {
+          "slug": "minimax-mplan-scale--deepseek-v4-1-flash-1214--gu",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 10474.166482667253,
+            "monthlyTokenInM": 41896.66593066901,
+            "unitPriceCnyPerM": 0.03100485375494072
+          },
+          "quota": {
+            "fiveHours": "unlimited",
+            "weekly": 3795000000,
+            "monthly": 15180000000,
+            "unit": "Token"
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1400000.0,
+            "cachePerM": 280000.0,
+            "outputPerM": 5600000.0,
+            "unit": "Token"
+          },
+          "note": "消耗倍率：输入 1.4×、缓存读取 0.28×、输出 5.6×；该模型适用额度：5小时 不限量、每周 3,795M Token、每月 15,180M Token；是否共享及能否叠加以套餐说明为准；社区样本推算，非官方固定Token配额；采用输入/输出/缓存读取1/4/0.2的加权扣减假设，按输入缓存命中率95%、输出占比0.5%估算；月参考量按四周换算，不是独立月额度池。文本与其他模态共享额度，实际可用Token数随上下文、缓存和思考输出变化；仅消耗共享周额度，无五小时限额。按 M3.1 Flash 的 1.4 倍估算加权 Token 消耗。北京时间周一至周五09:00–12:00、14:00–18:00为高峰，法定节假日及其余时段为闲时。闲时扣减减半，含订阅 API 和积分包。样本较少，实际用量可能偏差较大"
         }
       ]
     },
@@ -9573,10 +9805,10 @@
             "fiveHourTokenInM": 67.67807794258641,
             "weeklyTokenInM": 254.92076025040882,
             "monthlyTokenInM": 1019.6830410016353,
-            "unitPriceCnyPerM": 0.6668738938053099
+            "unitPriceCnyPerM": 0.33343694690265496
           },
           "pricing": null,
-          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；按历史模型权重外推；Fable 系列合计最多消耗共享周额度的 50%，不是额外额度。共享 token 权重为估算假设"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；用量按历史消耗比例估算。Fable 系列合计最多使用共享周额度的 50%，单价按一半月费折算，剩余额度可供其他模型使用"
         },
         {
           "slug": "claude-max5--claude-fable-5",
@@ -9589,10 +9821,10 @@
             "fiveHourTokenInM": 67.67807794258641,
             "weeklyTokenInM": 254.92076025040882,
             "monthlyTokenInM": 1019.6830410016353,
-            "unitPriceCnyPerM": 0.6668738938053099
+            "unitPriceCnyPerM": 0.33343694690265496
           },
           "pricing": null,
-          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；按与 Fable 5.1 相同容量估算，非本版本独立测量；Fable 系列合计最多消耗共享周额度的 50%"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；用量按 Fable 5.1 估算，未经独立实测。Fable 系列合计最多使用共享周额度的 50%，单价按一半月费折算，剩余额度可供其他模型使用"
         },
         {
           "slug": "claude-max5--claude-opus-5",
@@ -9726,12 +9958,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": 96.5950748816915,
+            "weeklyTokenInM": 363.841448721038,
+            "monthlyTokenInM": 1455.365794884152,
+            "unitPriceCnyPerM": 0.23361824305281562
           },
           "pricing": null,
-          "note": "Fable 系列合计最多消耗共享周额度的 50%；Fable 5.2 的固定 Token 额度未知"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；用量根据社区实测和缓存命中率估算，实际消耗因任务而异。Fable 系列合计最多使用共享周额度的 50%，单价按一半月费折算，剩余额度可供其他模型使用"
         }
       ]
     },
@@ -9827,10 +10062,10 @@
             "fiveHourTokenInM": "unlimited",
             "weeklyTokenInM": 509.84152050081764,
             "monthlyTokenInM": 2039.3660820032705,
-            "unitPriceCnyPerM": 0.6668738938053099
+            "unitPriceCnyPerM": 0.33343694690265496
           },
           "pricing": null,
-          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；按历史模型权重外推；Fable 系列合计最多消耗共享周额度的 50%，不是额外额度。共享 token 权重为估算假设。 已验证 Ultra 账号无独立五小时限制；未验证账号仍有临时限制"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；用量按历史消耗比例估算。Fable 系列合计最多使用共享周额度的 50%，单价按一半月费折算，剩余额度可供其他模型使用。已验证 Ultra 账号无独立五小时限制；未验证账号仍有临时限制"
         },
         {
           "slug": "claude-max20--claude-fable-5",
@@ -9843,10 +10078,10 @@
             "fiveHourTokenInM": "unlimited",
             "weeklyTokenInM": 509.84152050081764,
             "monthlyTokenInM": 2039.3660820032705,
-            "unitPriceCnyPerM": 0.6668738938053099
+            "unitPriceCnyPerM": 0.33343694690265496
           },
           "pricing": null,
-          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；按与 Fable 5.1 相同容量估算，非本版本独立测量；Fable 系列合计最多消耗共享周额度的 50%。 已验证 Ultra 账号无独立五小时限制；未验证账号仍有临时限制"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；用量按 Fable 5.1 估算，未经独立实测。Fable 系列合计最多使用共享周额度的 50%，单价按一半月费折算，剩余额度可供其他模型使用。已验证 Ultra 账号无独立五小时限制；未验证账号仍有临时限制"
         },
         {
           "slug": "claude-max20--claude-opus-5",
@@ -9980,12 +10215,15 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 727.682897442076,
+            "monthlyTokenInM": 2910.731589768304,
+            "unitPriceCnyPerM": 0.23361824305281562
           },
           "pricing": null,
-          "note": "Fable 系列合计最多消耗共享周额度的 50%；Fable 5.2 的固定 Token 额度未知。已验证 Ultra 账号无独立五小时限制；未验证账号仍有临时限制"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；用量根据社区实测和缓存命中率估算，实际消耗因任务而异。Fable 系列合计最多使用共享周额度的 50%，单价按一半月费折算，剩余额度可供其他模型使用。已验证 Ultra 账号无独立五小时限制；未验证账号仍有临时限制"
         }
       ]
     },
@@ -60118,7 +60356,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": null
+          "note": "讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-coding-plan-plan-79--kimi-k2-5",
@@ -60144,7 +60382,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": null
+          "note": "讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-coding-plan-plan-79--qwen-3-5-397b-a17b",
@@ -60262,6 +60500,440 @@
           },
           "pricing": null,
           "note": null
+        }
+      ]
+    },
+    {
+      "slug": "iflytek-api",
+      "platformSlug": "iflytek",
+      "name": "按量 API",
+      "billingMode": "payg",
+      "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
+      "rating": 4,
+      "firstMonthPrice": "不适用",
+      "monthlyPrice": "不适用",
+      "quarterlyPrice": "不适用",
+      "yearlyPrice": "不适用",
+      "currency": "¥",
+      "benefits": [],
+      "note": "进入讯飞星辰后，选择「模型广场」→ 具体模型 →「API调用」，为 API Key 开通后付费。无需购买 Coding Plan。\n限时优惠截至 2026 年 12 月 31 日 10:00，官方未注明时区。原价按输入、缓存命中、输出排列，单位为元/百万 Token。",
+      "planStatus": "open",
+      "planModels": [
+        {
+          "slug": "iflytek-api--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.08865500000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.0,
+            "cachePerM": 0.02,
+            "outputPerM": 4.0,
+            "inputCnyPerM": 1.0,
+            "cacheCnyPerM": 0.02,
+            "outputCnyPerM": 4.0
+          },
+          "note": "上下文 1M。限时五折，原价 2 / 0.04 / 8"
+        },
+        {
+          "slug": "iflytek-api--deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1017",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.08865500000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.0,
+            "cachePerM": 0.02,
+            "outputPerM": 4.0,
+            "inputCnyPerM": 1.0,
+            "cacheCnyPerM": 0.02,
+            "outputCnyPerM": 4.0
+          },
+          "note": "上下文 1M。限时五折，原价 2 / 0.04 / 8"
+        },
+        {
+          "slug": "iflytek-api--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 2.4285
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 8.0,
+            "cachePerM": 2.0,
+            "outputPerM": 28.0,
+            "inputCnyPerM": 8.0,
+            "cacheCnyPerM": 2.0,
+            "outputCnyPerM": 28.0
+          },
+          "note": "上下文 1M"
+        },
+        {
+          "slug": "iflytek-api--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.6323250000000001
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 5.0,
+            "cachePerM": 0.3,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 5.0,
+            "cacheCnyPerM": 0.3,
+            "outputCnyPerM": 20.0
+          },
+          "note": "上下文 1M"
+        },
+        {
+          "slug": "iflytek-api--kimi-k3-1-pro",
+          "modelSlug": "kimi-k3-1-pro",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 2.2155750000000007
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 13.0,
+            "cachePerM": 1.3,
+            "outputPerM": 68.0,
+            "inputCnyPerM": 13.0,
+            "cacheCnyPerM": 1.3,
+            "outputCnyPerM": 68.0
+          },
+          "note": "上下文 1M"
+        },
+        {
+          "slug": "iflytek-api--spark-x2-6",
+          "modelSlug": "spark-x2-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.13839500000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 0.9,
+            "cachePerM": 0.08,
+            "outputPerM": 3.6,
+            "inputCnyPerM": 0.9,
+            "cacheCnyPerM": 0.08,
+            "outputCnyPerM": 3.6
+          },
+          "note": "上下文 1M。限时六折，原价 1.5 / 0.14 / 6"
+        },
+        {
+          "slug": "iflytek-api--spark-x2-6-4b",
+          "modelSlug": "spark-x2-6-4b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.0
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 0.0,
+            "cachePerM": 0.0,
+            "outputPerM": 0.0,
+            "inputCnyPerM": 0.0,
+            "cacheCnyPerM": 0.0,
+            "outputCnyPerM": 0.0
+          },
+          "note": "上下文 1M。限时免费"
+        },
+        {
+          "slug": "iflytek-api--spark-x2-6-1-7b",
+          "modelSlug": "spark-x2-6-1-7b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.0
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 0.0,
+            "cachePerM": 0.0,
+            "outputPerM": 0.0,
+            "inputCnyPerM": 0.0,
+            "cacheCnyPerM": 0.0,
+            "outputCnyPerM": 0.0
+          },
+          "note": "上下文 1M。限时免费"
+        },
+        {
+          "slug": "iflytek-api--glm-5-3",
+          "modelSlug": "glm-5-3",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 2.4285
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 8.0,
+            "cachePerM": 2.0,
+            "outputPerM": 28.0,
+            "inputCnyPerM": 8.0,
+            "cacheCnyPerM": 2.0,
+            "outputCnyPerM": 28.0
+          },
+          "note": "上下文 1M"
+        },
+        {
+          "slug": "iflytek-api--deepseek-v4-pro-0813",
+          "modelSlug": "deepseek-v4-pro-0813",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.8663250000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 9.0,
+            "cachePerM": 0.3,
+            "outputPerM": 27.0,
+            "inputCnyPerM": 9.0,
+            "cacheCnyPerM": 0.3,
+            "outputCnyPerM": 27.0
+          },
+          "note": "上下文 1M"
+        },
+        {
+          "slug": "iflytek-api--deepseek-v4-flash-0731",
+          "modelSlug": "deepseek-v4-flash-0731",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.2887750000000001
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 3.0,
+            "cachePerM": 0.1,
+            "outputPerM": 9.0,
+            "inputCnyPerM": 3.0,
+            "cacheCnyPerM": 0.1,
+            "outputCnyPerM": 9.0
+          },
+          "note": "上下文 1M"
+        },
+        {
+          "slug": "iflytek-api--kimi-k2-7-code",
+          "modelSlug": "kimi-k2-7-code",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 1.6872000000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 6.5,
+            "cachePerM": 1.3,
+            "outputPerM": 27.0,
+            "inputCnyPerM": 6.5,
+            "cacheCnyPerM": 1.3,
+            "outputCnyPerM": 27.0
+          },
+          "note": "上下文 256K"
+        },
+        {
+          "slug": "iflytek-api--glm-5-2",
+          "modelSlug": "glm-5-2",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 2.4285
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 8.0,
+            "cachePerM": 2.0,
+            "outputPerM": 28.0,
+            "inputCnyPerM": 8.0,
+            "cacheCnyPerM": 2.0,
+            "outputCnyPerM": 28.0
+          },
+          "note": "上下文 1M"
+        },
+        {
+          "slug": "iflytek-api--kimi-k2-6",
+          "modelSlug": "kimi-k2-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 1.6872000000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 6.5,
+            "cachePerM": 1.3,
+            "outputPerM": 27.0,
+            "inputCnyPerM": 6.5,
+            "cacheCnyPerM": 1.3,
+            "outputCnyPerM": 27.0
+          },
+          "note": "上下文 256K"
+        },
+        {
+          "slug": "iflytek-api--qwen3-6-35b-a3b",
+          "modelSlug": "qwen3-6-35b-a3b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "unitPriceCnyPerM": "unknown"
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.08,
+            "cachePerM": null,
+            "outputPerM": 6.48,
+            "inputCnyPerM": 1.08,
+            "outputCnyPerM": 6.48
+          },
+          "note": "上下文 128K。限时六折，原价 1.8 / 未知 / 10.8。缓存命中价未公布"
+        },
+        {
+          "slug": "iflytek-api--glm-5-1",
+          "modelSlug": "glm-5-1",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 2.0504000000000002
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 8.0,
+            "cachePerM": 1.6,
+            "outputPerM": 28.0,
+            "inputCnyPerM": 8.0,
+            "cacheCnyPerM": 1.6,
+            "outputCnyPerM": 28.0
+          },
+          "note": "上下文 200K"
+        },
+        {
+          "slug": "iflytek-api--qwen-3-5-397b-a17b",
+          "modelSlug": "qwen-3-5-397b-a17b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "unitPriceCnyPerM": "unknown"
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.2,
+            "cachePerM": null,
+            "outputPerM": 7.2,
+            "inputCnyPerM": 1.2,
+            "outputCnyPerM": 7.2
+          },
+          "note": "上下文 256K。缓存命中价未公布"
+        },
+        {
+          "slug": "iflytek-api--glm-5",
+          "modelSlug": "glm-5",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 1.5428000000000002
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 6.0,
+            "cachePerM": 1.2,
+            "outputPerM": 22.0,
+            "inputCnyPerM": 6.0,
+            "cacheCnyPerM": 1.2,
+            "outputCnyPerM": 22.0
+          },
+          "note": "上下文 200K"
+        },
+        {
+          "slug": "iflytek-api--kimi-k2-5",
+          "modelSlug": "kimi-k2-5",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "unitPriceCnyPerM": "unknown"
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 4.0,
+            "cachePerM": null,
+            "outputPerM": 21.0,
+            "inputCnyPerM": 4.0,
+            "outputCnyPerM": 21.0
+          },
+          "note": "上下文 128K。缓存命中价未公布"
+        },
+        {
+          "slug": "iflytek-api--glm-4-7-flash",
+          "modelSlug": "glm-4-7-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "unitPriceCnyPerM": "unknown"
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.0,
+            "cachePerM": null,
+            "outputPerM": 1.5,
+            "inputCnyPerM": 1.0,
+            "outputCnyPerM": 1.5
+          },
+          "note": "上下文 128K。缓存命中价未公布"
         }
       ]
     },
@@ -68869,7 +69541,7 @@
             "outputPerM": 200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文256K"
+          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文256K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-standard--spark-x2-flash--valley",
@@ -68891,7 +69563,7 @@
             "outputPerM": 160.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 80 积分/M Token、缓存读取 16 积分/M Token、输出 160 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文256K"
+          "note": "抵扣单价：输入 80 积分/M Token、缓存读取 16 积分/M Token、输出 160 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文256K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-standard--glm-5-2--peak",
@@ -69133,7 +69805,7 @@
             "outputPerM": 840.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文128K"
+          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文128K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-standard--minimax-m2-5--valley",
@@ -69155,7 +69827,7 @@
             "outputPerM": 672.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 168 积分/M Token、缓存读取 33.60 积分/M Token、输出 672 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文128K"
+          "note": "抵扣单价：输入 168 积分/M Token、缓存读取 33.60 积分/M Token、输出 672 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文128K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-standard--qwen-3-5-397b-a17b--peak",
@@ -69469,7 +70141,7 @@
             "outputPerM": 200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文256K"
+          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文256K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-advanced--spark-x2-flash--valley",
@@ -69491,7 +70163,7 @@
             "outputPerM": 160.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 80 积分/M Token、缓存读取 16 积分/M Token、输出 160 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文256K"
+          "note": "抵扣单价：输入 80 积分/M Token、缓存读取 16 积分/M Token、输出 160 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文256K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-advanced--glm-5-2--peak",
@@ -69733,7 +70405,7 @@
             "outputPerM": 840.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文128K"
+          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文128K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-advanced--minimax-m2-5--valley",
@@ -69755,7 +70427,7 @@
             "outputPerM": 672.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 168 积分/M Token、缓存读取 33.60 积分/M Token、输出 672 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文128K"
+          "note": "抵扣单价：输入 168 积分/M Token、缓存读取 33.60 积分/M Token、输出 672 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文128K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-advanced--qwen-3-5-397b-a17b--peak",
@@ -70069,7 +70741,7 @@
             "outputPerM": 200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文256K"
+          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文256K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-premium--spark-x2-flash--valley",
@@ -70091,7 +70763,7 @@
             "outputPerM": 160.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 80 积分/M Token、缓存读取 16 积分/M Token、输出 160 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文256K"
+          "note": "抵扣单价：输入 80 积分/M Token、缓存读取 16 积分/M Token、输出 160 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文256K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-premium--glm-5-2--peak",
@@ -70333,7 +71005,7 @@
             "outputPerM": 840.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文128K"
+          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数1；思考Token按输出同价计入输出负载；最大上下文128K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-premium--minimax-m2-5--valley",
@@ -70355,7 +71027,7 @@
             "outputPerM": 672.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 168 积分/M Token、缓存读取 33.60 积分/M Token、输出 672 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文128K"
+          "note": "抵扣单价：输入 168 积分/M Token、缓存读取 33.60 积分/M Token、输出 672 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；峰谷系数0.8；思考Token按输出同价计入输出负载；最大上下文128K。讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-token-premium--qwen-3-5-397b-a17b--peak",

@@ -9,6 +9,10 @@
     "title": "阿里·百炼 Token Plan",
     "url": "/platforms/aliyun-bailian/"
   },
+  "baidu-qianfan": {
+    "title": "百度千帆 Token Plan",
+    "url": "/platforms/baidu-qianfan/"
+  },
   "bytedance-ark-agent": {
     "title": "字节·方舟 Agent Plan",
     "url": "/platforms/bytedance-ark-agent/"
@@ -16,6 +20,10 @@
   "bytedance-ark": {
     "title": "字节·方舟 Coding Plan",
     "url": "/platforms/bytedance-ark/"
+  },
+  "chaosuan-token": {
+    "title": "超算互联网 Token Plan",
+    "url": "/platforms/chaosuan-token/"
   },
   "claude": {
     "title": "Claude Code",
@@ -40,6 +48,10 @@
   "google-ai": {
     "title": "Google Antigravity",
     "url": "/platforms/google-ai/"
+  },
+  "iflytek": {
+    "title": "讯飞星火与星辰 MaaS",
+    "url": "/platforms/iflytek/"
   },
   "kimi": {
     "title": "Kimi Code",
@@ -85,9 +97,25 @@
     "title": "小米 MiMo Token Plan",
     "url": "/platforms/xiaomi-mimo/"
   },
+  "youyun": {
+    "title": "优云智算 Agent Plan",
+    "url": "/platforms/youyun/"
+  },
   "zhipu": {
     "title": "智谱 GLM Coding Plan",
     "url": "/platforms/zhipu/"
+  },
+  "baidu-qianfan-credits": {
+    "title": "百度千帆 Token Plan",
+    "url": "/platforms/baidu-qianfan/#companion"
+  },
+  "chaosuan": {
+    "title": "超算互联网 Token Plan",
+    "url": "/platforms/chaosuan-token/#companion"
+  },
+  "iflytek-token": {
+    "title": "讯飞星火与星辰 MaaS",
+    "url": "/platforms/iflytek/#companion"
   }
 };
   const api = { pages, getUrl: slug => Object.prototype.hasOwnProperty.call(pages, slug) ? pages[slug].url : null };

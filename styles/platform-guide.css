@@ -686,6 +686,10 @@ body
 .guide-section th[scope='row'] {
   font-weight: 550;
 }
+#companion :is(th, td) {
+  min-width: 0;
+  padding-inline: clamp(6px, 2vw, 14px);
+}
 .guide-section tbody tr:last-child > * {
   border-bottom: none;
 }
