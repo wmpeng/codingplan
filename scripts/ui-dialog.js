@@ -55,7 +55,12 @@
       if (!top) return;
       if (event.key === 'Escape' && top.onClose) {
         // Close an inner information popover before dismissing its containing dialog.
-        if (top.dialog.querySelector(':popover-open')) return;
+        if (
+          top.dialog.querySelector('[data-ui-help-open]') ||
+          (window.CSS?.supports?.('selector(:popover-open)') &&
+            top.dialog.querySelector(':popover-open'))
+        )
+          return;
         event.preventDefault();
         event.stopImmediatePropagation();
         top.onClose();

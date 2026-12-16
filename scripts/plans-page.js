@@ -14,8 +14,12 @@
         );
         const compare = host.querySelector('[data-plan-compare]');
         const modelFocus = () => document.getElementById('toolFilters').filterController.getModelFocus();
-        const platformCompareLink = (slug) =>
-          root.PlatformDetail.platformCompareLink(context.platformBySlug.get(slug), allPlans, modelFocus());
+        const price = document.querySelector('[data-plan-pricing]');
+        const scope = document.createElement('div');
+        scope.className = 'plan-scope';
+        scope.innerHTML = '<b></b><button class="tool-button table-guide-action" type="button" data-guide-destination="plans"></button>';
+        const scopeButton = scope.querySelector('button');
+        compare.after(scope);
         root.PlatformDetail.init({
           getPlans: () => allPlans,
           getEntityContext: () => context,
@@ -39,6 +43,7 @@
           featuredOnly = false;
         const Url = root.CodingPlanFilterUrl,
           urlSchema = {
+            backTo: Url.choice('backTo', context.platforms.map((p) => p.slug), ''),
             query: Url.text('q'),
             extraColumns: Url.flag('extraColumns'),
             key: Url.choice(
@@ -52,6 +57,12 @@
             direction: Url.choice('direction', ['asc', 'desc'], 'asc'),
           };
         const saved = Url.read(urlSchema);
+        let backTo = saved.backTo;
+        scopeButton.addEventListener('click', () => {
+          const target = backTo ? [backTo] : [];
+          backTo = backTo ? '' : state.platformSlugs[0];
+          document.getElementById('toolFilters').filterController.setState({ platformSlugs: target }, 'manual');
+        });
         search.value = saved.query || '';
         sort = { key: saved.key || 'platformOrder', direction: saved.direction || 'asc' };
         const colsToggle = host.querySelector('[data-plan-columns]');
@@ -124,6 +135,43 @@
             );
           });
         }
+        function syncActions({ single, compareIds, expandCount, pricing }) {
+          const trigger = expandCount || backTo;
+          scope.hidden = !trigger;
+          if (trigger) {
+            const model = state.modelSlugs?.length === 1 && context.modelBySlug.get(state.modelSlugs[0]);
+            const budget = state.budgetCny;
+            scope.querySelector('b').textContent = [
+              model?.name,
+              budget?.min != null && '≥¥' + budget.min,
+              budget?.max != null && '≤¥' + budget.max,
+            ].filter(Boolean).join(' · ');
+            scopeButton.dataset.guidePosition = single ? 'plans_expand' : 'plans_back';
+            scopeButton.textContent = single ? `看全部 ${expandCount} 个平台 →`
+              : `只看 ${context.platformBySlug.get(backTo).name} →`;
+          }
+          if (pricing) {
+            const url = Url.update(new URL(UI.route('pricing'), location.href),
+              Url.sharedSchema(context, { pricing: true }), pricing);
+            url.hash = 'pricingDetails';
+            price.href = url.href;
+            price.textContent = pricing.planSlugs.length ? '看匹配套餐价格 →' : '按当前条件看价格 →';
+            price.dataset.guidePosition = 'plans_price';
+            price.dataset.guideDestination = 'pricing';
+          } else {
+            price.href = UI.route('pricing');
+            price.textContent = '价格与额度 →';
+            delete price.dataset.guidePosition;
+            delete price.dataset.guideDestination;
+          }
+          if (compareIds.length) {
+            compare.dataset.guidePosition = 'plans_compare';
+            compare.dataset.guideDestination = 'compare';
+          } else {
+            delete compare.dataset.guidePosition;
+            delete compare.dataset.guideDestination;
+          }
+        }
         function apply(meta = {}) {
           if (
             sort.key.startsWith('token:') &&
@@ -134,7 +182,9 @@
             if (sort.key === 'monthlyToken') sort.key = 'token:' + state.modelSlugs[0];
             if (sort.key === 'modelLabels') sort = { key: 'platformOrder', direction: 'asc' };
           }
+          if (state.platformSlugs?.length || meta.source === 'reset') backTo = '';
           Url.replace(urlSchema, {
+            backTo,
             query: search.value,
             extraColumns: !!colsToggle?.checked,
             ...sort,
@@ -157,15 +207,22 @@
             featuredOnly,
             searchMatches: (query) => Directory.hasSearchMatch(allPlans, query),
           });
+          const actions = Directory.actions(selection, search.value);
+          syncActions(actions);
+          const { compareIds, single } = actions;
+          const platformCompareLink = (slug) => root.PlatformDetail.platformCompareLink(
+            context.platformBySlug.get(slug), allPlans, modelFocus(), false,
+            slug === single ? compareIds : null
+          );
           if (compare) {
             compare.querySelector('[data-plan-compare-label]').textContent = pins.length
               ? '对比套餐'
-              : '选择套餐对比';
+              : compareIds.length ? `对比这 ${compareIds.length} 档` : '选择套餐对比';
             const badge = compare.querySelector('[data-plan-compare-count]');
             badge.textContent = pins.length;
             badge.hidden = !pins.length;
             const focus = modelFocus();
-            const params = new URLSearchParams({ plans: pins.join(',') });
+            const params = new URLSearchParams({ plans: (pins.length ? pins : compareIds).join(',') });
             for (const [key, value] of Object.entries(UI.modelParams(focus.modelSlugs, focus.modelMatch)))
               if (value) params.set(key, value);
             compare.href = UI.route('plans/compare') + '?' + params;

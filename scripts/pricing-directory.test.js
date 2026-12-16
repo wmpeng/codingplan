@@ -324,3 +324,19 @@ test('分页只限制明细DOM，完整结果不丢失，置顶在每页保留�
   assert.equal(D.paginate(rows, pins, 1, { locateSlug: 'missing' }).page, 1);
   assert.deepEqual(D.paginate([], [], 0), { page: 0, pages: 1, rows: [] });
 });
+
+test('单模型报价按全量匹配平台去重，定位忽略额外置顶、保留排序并跨页', () => {
+  const origin = 'https://example.org';
+  assert.equal(D.sourcePlatform(origin + '/platforms/b/?foo=1', origin), 'b');
+  assert.equal(D.sourcePlatform('https://external.org/platforms/b/', origin), null);
+  assert.equal(D.sourcePlatform(origin + '/platforms/', origin), null);
+  const rows = ['a', 'a', 'b', 'b'].map((platformSlug, i) => ({ platformSlug, slug: String(i) }));
+  const sorted = [{ platformSlug: 'c', slug: 'other' }, ...rows];
+  const result = D.quoteSummary(['model'], rows, sorted, 'b');
+  assert.equal(result.count, 2);
+  assert.equal(result.target.slug, '2');
+  assert.equal(D.paginate(sorted, ['other'], 0, { size: 2, locateSlug: result.target.slug }).page, 1);
+  assert.equal(D.quoteSummary(['model'], rows, sorted, 'c').target, undefined);
+  assert.equal(D.quoteSummary(['a', 'b'], rows, sorted, 'b'), null);
+  assert.equal(D.quoteSummary(['a'], [], sorted, 'b'), null);
+});

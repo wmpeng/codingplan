@@ -196,6 +196,7 @@
     });
     return {
       visible: rows.filter((row) => !row.noSubscription),
+      matchedIds,
       rows,
       pinned,
       featured,
@@ -206,6 +207,38 @@
       alternatives: matched.length ? [] : Filters.singleRelaxations(state, match),
       pickerCounts: options.includeCounts ? pickerCounts(searched, state, filterOptions) : null,
       totalCount: plans.length,
+    };
+  }
+  function actions(selection, query) {
+    const state = selection.effectiveState;
+    const single = state.platformSlugs?.length === 1 ? state.platformSlugs[0] : null;
+    const matched = selection.visible.filter((plan) => selection.matchedIds.has(plan.slug));
+    const auto = single && !selection.pinned.size && matched.length > 1 &&
+      matched.every((plan) => plan.planStatus !== 'delisted');
+    const exact = selection.featuredOnly || !!query.trim() || state.harnessApiRequired;
+    const restricted = state.excludedPlanStatuses?.includes('restricted') || false;
+    const history = !!state.includeDiscontinued;
+    const hasNeeds = state.modelSlugs?.length || state.budgetCny || state.monthlyTokenRange ||
+      state.harnessApiRequired;
+    const filtered = hasNeeds || state.platformSlugs?.length || exact || restricted || history;
+    const platforms = selection.pickerCounts?.platformSlugs;
+    return {
+      single,
+      compareIds: auto ? matched.map((plan) => plan.slug) : [],
+      expandCount: single && hasNeeds && platforms?.size > 1 ? platforms.size : 0,
+      pricing: filtered && matched.length ? {
+        snapshot: true,
+        modelSlugs: state.modelSlugs?.length ? state.modelSlugs : null,
+        modelMatch: state.modelMatch,
+        budgetCny: state.budgetCny,
+        monthlyTokenRange: state.monthlyTokenRange,
+        billingMode: 'subscription',
+        restricted,
+        history,
+        // Whole platforms and specific plans are alternatives on the pricing page.
+        platformSlugs: exact ? [] : state.platformSlugs?.length ? state.platformSlugs : null,
+        planSlugs: exact ? [...selection.matchedIds] : [],
+      } : null,
     };
   }
   function countLabel(selection) {
@@ -227,6 +260,7 @@
     modelSuggestions,
     orderedModels,
     select,
+    actions,
     countLabel,
   };
 });

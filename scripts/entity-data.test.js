@@ -314,16 +314,16 @@ test('real official references distinguish DeepSeek valley, GPT long context and
     JSON.parse(fs.readFileSync(path.join(__dirname, '..', `${name}.json`), 'utf8'))
   );
   const context = EntityData.buildContext(...docs);
-  const deepseek = context.modelBySlug.get('deepseek-v4-1-flash-1017');
+  const deepseek = context.modelBySlug.get('deepseek-v4-1-flash-1214');
   const valley = EntityData.officialReferenceTier(deepseek, { timeTier: '谷' });
   assert.equal(valley.timeTier, '谷');
   const points = EntityData.buildComparisonPoints(context, 6.8, {
     includeUnknown: true,
     priceBasis: 'firstMonth',
   });
-  const goat = points.find((point) => point.slug === 'commandcode-goat--deepseek-v4-1-flash--gu');
-  assert.equal(goat.officialUnitPriceCnyPerM, valley.unitPriceCnyPerM);
-  assert.equal(EntityData.comparisonValueMultiple(goat).toFixed(2), '9.80');
+  const go = points.find((point) => point.slug === 'opencode-go--deepseek-v4-1-flash--gu');
+  assert.equal(go.officialUnitPriceCnyPerM, valley.unitPriceCnyPerM);
+  assert.equal(EntityData.comparisonValueMultiple(go).toFixed(2), '9.80');
   const official = points.find(
     (point) =>
       point.platformSlug === 'deepseek-official' &&

@@ -29,11 +29,8 @@
       pending = false;
       const bottom = footer.getBoundingClientRect();
       const footerVisible = bottom.top < innerHeight && bottom.bottom > 0;
-      const expandedTableVisible = [
-        ...document.querySelectorAll(
-          '.preset-footer:has([data-preset-expand][aria-expanded="true"])'
-        ),
-      ].some((node) => {
+      const expandedTableVisible = [...document.querySelectorAll('.preset-footer')].some((node) => {
+        if (!node.querySelector('[data-preset-expand][aria-expanded="true"]')) return false;
         const rect = node.getBoundingClientRect();
         return rect.top < innerHeight && rect.bottom > 0;
       });

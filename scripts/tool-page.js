@@ -35,12 +35,12 @@
   function loadPreset() {
     return loadJson('featured-catalog.json');
   }
-  function load() {
+  function load({ includeChanges = true } = {}) {
     if (!pending)
       pending = Promise.all([
         ...['platforms.json', 'plans.json', 'models.json', 'config.json'].map(loadJson),
         loadPreset().catch(() => null),
-        root.ChangeNotices ? loadJson('changes.json').catch(() => null) : null,
+        includeChanges && root.ChangeNotices ? loadJson('changes.json').catch(() => null) : null,
       ])
         .then(([platforms, plans, models, config, preset, changes]) => {
           root.appConfig = config;

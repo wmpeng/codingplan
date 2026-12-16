@@ -96,12 +96,12 @@
                 <section class="pricing-chart-group" aria-label="价格与额度图表">
                 <div class="tool-legend"><div class="usage-color-legend"><div data-color-legend></div></div></div>
                 <article class="usage-chart-card price-intelligence-card">
-                    <div class="usage-chart-head"><div><h3>模型能力与价格</h3><span class="price-chart-frontier" title="当前筛选下，不存在另一个价格不高、评分不低且至少一项更好的方案。仅比较综合单价与评分。">价格与能力优势前沿</span></div>${exportButton('intelligence')}</div>
-                    <div class="usage-chart-stage"><div class="usage-chart" data-chart="intelligence" role="img" aria-label="模型能力和综合单价散点图"></div><div class="usage-empty" data-empty="intelligence" hidden>当前条件下没有可绘制的评分与价格；请调整上方筛选或坐标轴。</div></div>
+                    <div class="usage-chart-head"><div><h3>模型能力与价格</h3><span class="price-chart-frontier" title="当前筛选下，不存在另一个价格不高、评分不低且至少一项更好的方案。仅比较综合单价与评分。">优势前沿</span></div>${exportButton('intelligence')}</div>
+                    <div class="chart-y-caption"></div><div class="usage-chart-stage"><div class="usage-chart" data-chart="intelligence" role="img" aria-label="模型能力和综合单价散点图"></div><div class="usage-empty" data-empty="intelligence" hidden>当前条件下没有可绘制的评分与价格；请调整上方筛选或坐标轴。</div></div>
                 </article>
                 <article class="usage-chart-card" data-usage-card>
                     <div class="usage-chart-head"><div><h3 data-usage-title>首月价格与月额度</h3><span class="usage-zone-key"></span></div>${exportButton('usage')}</div>
-                    <div class="usage-chart-stage"><div class="usage-chart" data-chart="usage" role="img" aria-label="首月价格和月 Token 散点图"></div><div class="usage-empty" data-empty="usage" hidden>当前条件下没有可绘制的首月价格与月额度。<button type="button" class="price-chart-clear" data-chart-reset>重置筛选</button></div></div>
+                    <div class="chart-y-caption"></div><div class="usage-chart-stage"><div class="usage-chart" data-chart="usage" role="img" aria-label="首月价格和月 Token 散点图"></div><div class="usage-empty" data-empty="usage" hidden>当前条件下没有可绘制的首月价格与月额度。<button type="button" class="price-chart-clear" data-chart-reset>重置筛选</button></div></div>
                 </article>
                 <div class="price-chart-detail" data-chart-detail></div>
                 </section>
@@ -117,7 +117,16 @@
       animation: !(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches),
       animationDuration: 250,
       grid: { left: 76, right: 28, top: 28, bottom: 58, containLabel: false },
-      tooltip: { trigger: 'item', confine: true, appendToBody: false, formatter: tooltipFormatter },
+      tooltip: {
+        borderColor: '#d9e3f0',
+        borderWidth: 1,
+        padding: 12,
+        extraCssText: 'border-radius:10px;box-shadow:0 6px 24px #1d41641c;',
+        trigger: 'item',
+        confine: true,
+        appendToBody: false,
+        formatter: tooltipFormatter,
+      },
       textStyle: {
         fontFamily: '"Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
       },
@@ -192,11 +201,11 @@
       type: 'scatter',
       symbolSize: 11,
       data: group.data,
-      itemStyle: { color: colors[key], opacity: 0.82, borderColor: '#fff', borderWidth: 1 },
+      itemStyle: { color: colors[key], opacity: 0.88, borderColor: '#fff', borderWidth: 1 },
       emphasis: {
         focus: 'series',
         blurScope: 'coordinateSystem',
-        scale: 1.5,
+        scale: 1.25,
         itemStyle: { opacity: 1, borderWidth: 2 },
       },
       blur: { itemStyle: { opacity: 0.1 } },
@@ -243,22 +252,21 @@
         const show = selected.has(point);
         point.symbolSize = show ? 12 : 11;
         point.labelPriority = show ? 2 : 0;
+        if (!show) {
+          point.label = { show: false };
+          continue;
+        }
         point.label = {
           show,
-          formatter:
-            `{plan|${point.meta.platformName} · ${point.meta.planName}}\n` +
-            `{model|${point.meta.relationLabel || point.meta.modelName}}`,
+          formatter: `${point.meta.platformName} · ${point.meta.planName}`,
           position: 'top',
           distance: 9,
-          fontSize: 11,
-          lineHeight: 17,
-          rich: {
-            plan: { fontSize: compact ? 10 : 11, fontWeight: 600, color: '#334155' },
-            model: { fontSize: compact ? 10 : 11, color: '#78879a' },
-          },
-          backgroundColor: 'rgba(255,255,255,.94)',
-          padding: [3, 5],
-          borderRadius: 3,
+          fontSize: compact ? 11 : 12,
+          fontWeight: 600,
+          color: '#193856',
+          lineHeight: 16,
+          textBorderColor: 'rgba(255,255,255,.94)',
+          textBorderWidth: 3,
         };
       }
     }
@@ -301,7 +309,7 @@
       });
       let priceBasis = root.EntityData.displayPriceBasis();
       let points = root.EntityData.withComparisonPriceBasis(originalPoints, context, priceBasis);
-      let pins = Directory ? Directory.readPins(root.localStorage, points) : [];
+      let savedPins = Directory ? Directory.readPins(root.localStorage, points) : [];
       let tableRenderKey = '',
         tableScaleType = null,
         selectionKey = '',
@@ -376,7 +384,8 @@
         state.benchmark = button.dataset.benchmark;
         if (Scores.keys.includes(tableSortState.comparison.key))
           tableSortState.comparison.key = state.benchmark;
-        render();
+        // Only the rating, table and shared readout depend on the benchmark.
+        render({ reuseQuota: true });
       }
       benchmarkControl.addEventListener('click', onBenchmarkClick);
       const scaleControl = container.querySelector('.usage-scale-control');
@@ -491,6 +500,7 @@
         const toggle = list.querySelector('[data-legend-toggle]');
         if (!toggle || !list.clientWidth) return;
         const items = [...list.querySelectorAll('[data-color-key]')];
+        const all = list.querySelector('[data-legend-all]');
         items.forEach((item) => {
           item.hidden = false;
           item.style.maxWidth = '';
@@ -502,7 +512,10 @@
         const cssGap = parseFloat(root.getComputedStyle(list).columnGap) || 0;
         const scale = available / list.clientWidth;
         const gap = cssGap * scale;
+        if (all) all.hidden = root.innerWidth <= 650;
+        const reserved = all?.offsetWidth ? all.getBoundingClientRect().width + gap : 0;
         const total =
+          reserved +
           items.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0) +
           Math.max(0, items.length - 1) * gap;
         if (total <= available) {
@@ -510,7 +523,10 @@
           return;
         }
         if (state.legendExpanded) return;
-        const spaceForItems = Math.max(0, available - toggle.getBoundingClientRect().width - gap);
+        const spaceForItems = Math.max(
+          0,
+          available - reserved - toggle.getBoundingClientRect().width - gap
+        );
         let used = 0;
         let filled = false;
         items.forEach((item, index) => {
@@ -534,6 +550,9 @@
             ? UI.prioritizeFeaturedModels(entries, presetConfig.groups)
             : entries;
         container.querySelector('[data-color-legend]').innerHTML =
+          (ordered.length
+            ? `<button type="button" class="usage-legend-item" data-legend-all aria-pressed="${!state.selectedColorKeys.size}">全部${state.colorMode === 'model' ? '模型' : '平台'}</button>`
+            : '') +
           ordered
             .map(({ slug: key, name: label }) => {
               const selected = state.selectedColorKeys.has(key);
@@ -567,6 +586,17 @@
         const sort = tableSortState[tableName];
         const retainSlugs = [mountOptions.focusRelationSlug, locatedRelationSlug];
         if (container.__usageMounted) syncUrl();
+        // 地区限制也适用于置顶例外，关闭开关后恢复原置顶记录。
+        const pins = state.filters.mainlandRequired
+          ? savedPins.filter((slug) => {
+              const point = points.find((item) => item.slug === slug);
+              return (
+                point &&
+                root.CodingPlanFilters.isMainlandPlatform(context.platformBySlug.get(point.platformSlug)) &&
+                root.CodingPlanFilters.isMainlandModel(context.modelBySlug.get(point.modelSlug))
+              );
+            })
+          : savedPins;
         let sorted = Directory
           ? Directory.tableRows(rows, points, pins, sortComparisonRows, sort, {
               priceBasis,
@@ -587,6 +617,10 @@
             pageIndex = 0;
             selectionKey = nextSelectionKey;
           }
+          const matchedRows = Core.preferredServiceRows(rows, retainSlugs);
+          mountOptions.updateSummary?.(Directory.quoteSummary(
+            state.filters.modelSlugs, matchedRows, sorted, mountOptions.sourcePlatform
+          ));
           const pagination = Directory.paginate(
             sorted,
             [...pins, ...focusRelationSlugs],
@@ -619,7 +653,6 @@
             state.benchmark,
             featuredStyleKey,
           ]);
-          const matchedRows = Core.preferredServiceRows(rows, retainSlugs);
           const totalRows = Core.preferredServiceRows(points, retainSlugs).length;
           const label = `${state.featuredOnly ? '精选 ' + matchedRows.length + ' 条明细' : matchedRows.length + ' / ' + totalRows + ' 条明细'}${pins.length ? ' · 置顶 ' + pins.length + ' 条' : ''}`;
           mountOptions.count.textContent = label;
@@ -745,35 +778,55 @@
         );
         onPinStorage = (event) => {
           if (event.key === Directory.pinKey || event.key === null) {
-            pins = Directory.readPins(root.localStorage, points);
+            savedPins = Directory.readPins(root.localStorage, points);
             renderDataTable('comparison', latestTableRows.comparison);
           }
         };
         root.addEventListener('storage', onPinStorage);
       }
 
-      const compactLayouts = new Map();
-      function fitScatterLayout(chart, usage) {
-        const compact = chart.getWidth() < 480;
-        if (compactLayouts.get(chart) === compact) return;
-        compactLayouts.set(chart, compact);
-        chart.setOption({
-          grid: { left: compact ? 62 : 76, right: compact ? 16 : 28, top: 28, bottom: 58 },
-          xAxis: { axisLabel: { hideOverlap: true, fontSize: compact ? 10 : 12 } },
-          yAxis: {
-            nameGap: compact ? 44 : usage ? 55 : 45,
-            axisLabel: { hideOverlap: true, fontSize: compact ? 10 : 12 },
-          },
-        });
-      }
-
       function setScatterOptions(chart, option, usage) {
         const compact = chart.getWidth() < 480;
-        compactLayouts.set(chart, compact);
-        option.grid = { left: compact ? 62 : 76, right: compact ? 16 : 28, top: 28, bottom: 58 };
-        Object.assign(option.xAxis.axisLabel, { hideOverlap: true, fontSize: compact ? 10 : 12 });
-        Object.assign(option.yAxis.axisLabel, { hideOverlap: true, fontSize: compact ? 10 : 12 });
-        option.yAxis.nameGap = compact ? 44 : usage ? 55 : 45;
+        const axis = option.yAxis;
+        chart.getDom().closest('.usage-chart-card').querySelector('.chart-y-caption').textContent =
+          (usage ? `月额度（${Numbers.tokenUnit(state.tokenUnit)} Token）` : axis.name) + ' ↑';
+        // Keep the axis name in the option for standalone PNG exports.
+        axis.nameTextStyle = { opacity: 0 };
+        option.grid = { left: compact ? 35 : 42, right: compact ? 21 : 27, top: 30, bottom: 50 };
+        for (const current of [axis, option.xAxis]) {
+          current.axisLine = { show: false };
+          current.axisTick = { show: false };
+          Object.assign(current.axisLabel, {
+            hideOverlap: true,
+            fontSize: compact ? 10 : 11.5,
+            margin: 10,
+            color: '#576c86',
+          });
+        }
+        option.xAxis.nameTextStyle = { color: '#4b627e', fontSize: 12 };
+        option.xAxis.nameGap = 34;
+        option.xAxis.splitLine.lineStyle = { type: 'dashed', color: '#dbe6f2' };
+        axis.splitLine.lineStyle = { color: '#e4ebf4' };
+        if (axis.type === 'log' && !compact) {
+          const ticks = [];
+          for (
+            let power = Math.floor(Math.log10(axis.min));
+            power <= Math.ceil(Math.log10(axis.max));
+            power++
+          )
+            for (const factor of [1, 3]) {
+              const tick = Number((factor * 10 ** power).toPrecision(12));
+              if (tick >= axis.min && tick <= axis.max) ticks.push(tick);
+            }
+          axis.axisLabel.customValues = ticks;
+          axis.splitLine.customValues = ticks;
+        }
+        if (!usage && option.xAxis.type === 'log') {
+          const prices = option.series
+            .filter((s) => s.type === 'scatter')
+            .flatMap((s) => s.data.map((d) => d.value[0]));
+          Object.assign(option.xAxis, Core.getChartAxisBounds(prices, 'log'));
+        }
         PriceChart.configurePriceAxis(option.xAxis, option.series, chart.getWidth());
         // Both scatter charts use actual label bounds, including hidden labels
         // that appear on hover. Keep names inside the canvas without moving data.
@@ -813,22 +866,27 @@
             for (const point of item.members || [item.meta])
               linked.positions.set(point.slug, item.value);
         }
+        if (linked.positions.size > 500) {
+          option.animation = false;
+          option.stateAnimation = { duration: 0 };
+        }
         chart.setOption(option, true);
       }
 
-      function intelligenceSeries(compact) {
+      function intelligenceSeries(compact, overview = true) {
         return PriceChart.buildSeries(latestPriceGroups, {
           benchmark: state.benchmark,
           colors: state.colorMode === 'model' ? modelColors : platformColors,
           colorMode: state.colorMode,
           tokenUnit: state.tokenUnit,
           compact,
+          overview,
           selectedSlug: state.selectedChartSlug,
         });
       }
 
       let analyticsSource;
-      function render() {
+      function render({ reuseQuota = false } = {}) {
         const priceLabel = '首月价格';
         container.querySelector('[data-usage-title]').textContent = `${priceLabel}与月额度`;
         container
@@ -967,66 +1025,67 @@
 
         const tokenUnitLabel = Numbers.tokenUnit(state.tokenUnit);
         const zoneKey = container.querySelector('.usage-zone-key');
-        zoneKey.textContent = Core.attractiveZoneLabel(state.tokenUnit);
+        zoneKey.textContent = `绿色区域 ${Core.attractiveZoneLabel(state.tokenUnit)}`;
         zoneKey.hidden = usagePoints.length === 0;
-        const usageZone = buildUsageAttractiveZone(usagePoints, state.tokenUnit, state.axisScale);
-        setScatterOptions(
-          usageChart,
-          Object.assign(
-            chartBase((params) =>
-              tooltipHtml(
-                params.data.meta,
-                state.benchmark,
-                state.colorMode,
-                state.tokenUnit,
-                priceBasis
-              )
-            ),
-            {
-              xAxis: {
-                type: state.axisScale,
-                name: `${priceLabel}（人民币）`,
-                nameLocation: 'middle',
-                nameGap: 38,
-                min: usageZone.xBounds.min,
-                max: usageZone.xBounds.max,
-                logBase: 10,
-                axisLabel: { formatter: (v) => Numbers.monthlyFee(v) },
-                splitLine: { lineStyle: { color: '#e5e7eb' } },
-              },
-              yAxis: {
-                type: state.axisScale,
-                name: `月 Token（${tokenUnitLabel}）`,
-                nameLocation: 'middle',
-                nameGap: 55,
-                min: usageZone.yBounds.min,
-                max: usageZone.yBounds.max,
-                logBase: 10,
-                axisLabel: { formatter: (v) => Numbers.tokens(v) },
-                splitLine: { lineStyle: { color: '#e5e7eb' } },
-              },
-              series: [
-                buildUsageAttractiveZoneSeries(usageZone),
-                ...seriesByColor(
-                  usagePoints,
+        if (!reuseQuota) {
+          const usageZone = buildUsageAttractiveZone(usagePoints, state.tokenUnit, state.axisScale);
+          setScatterOptions(
+            usageChart,
+            Object.assign(
+              chartBase((params) =>
+                tooltipHtml(
+                  params.data.meta,
+                  state.benchmark,
                   state.colorMode,
-                  color.colors,
-                  (point) => ({
-                    value: [
-                      point.monthlyFeeCny,
-                      tokenAmountInUnit(point.monthlyTokenInM, state.tokenUnit),
-                    ],
-                    meta: point,
-                  }),
-                  'usage',
-                  pointLabelField
-                ),
-              ],
-            }
-          ),
-          true
-        );
-
+                  state.tokenUnit,
+                  priceBasis
+                )
+              ),
+              {
+                xAxis: {
+                  type: state.axisScale,
+                  name: `${priceLabel}（人民币）`,
+                  nameLocation: 'middle',
+                  nameGap: 38,
+                  min: usageZone.xBounds.min,
+                  max: usageZone.xBounds.max,
+                  logBase: 10,
+                  axisLabel: { formatter: (v) => Numbers.monthlyFee(v) },
+                  splitLine: { lineStyle: { color: '#e5e7eb' } },
+                },
+                yAxis: {
+                  type: state.axisScale,
+                  name: `月 Token（${tokenUnitLabel}）`,
+                  nameLocation: 'middle',
+                  nameGap: 55,
+                  min: usageZone.yBounds.min,
+                  max: usageZone.yBounds.max,
+                  logBase: 10,
+                  axisLabel: { formatter: (v) => Numbers.tokens(v) },
+                  splitLine: { lineStyle: { color: '#e5e7eb' } },
+                },
+                series: [
+                  buildUsageAttractiveZoneSeries(usageZone),
+                  ...seriesByColor(
+                    usagePoints,
+                    state.colorMode,
+                    color.colors,
+                    (point) => ({
+                      value: [
+                        point.monthlyFeeCny,
+                        tokenAmountInUnit(point.monthlyTokenInM, state.tokenUnit),
+                      ],
+                      meta: point,
+                    }),
+                    'usage',
+                    pointLabelField
+                  ),
+                ],
+              }
+            ),
+            true
+          );
+        }
         setScatterOptions(
           intelligenceChart,
           Object.assign(
@@ -1146,19 +1205,19 @@
           selectedFromUsage = chart === usageChart;
           state.selectedChartSlug = data.meta.slug;
           chart.dispatchAction({ type: 'hideTip' });
-          render();
+          render({ reuseQuota: true });
         });
         chart.getZr().on('click', (event) => {
           if (event.target || !state.selectedChartSlug) return;
           state.selectedChartSlug = null;
-          render();
+          render({ reuseQuota: true });
         });
       }
       container.addEventListener('change', (event) => {
         const target = event.target;
         if (target.matches('[data-chart-member]')) {
           state.selectedChartSlug = target.value;
-          render();
+          render({ reuseQuota: true });
           const select = container.querySelector('[data-chart-member]');
           if (select)
             root.CodingPlanSingleSelect.mount(select, select.getAttribute('aria-label'), {
@@ -1209,38 +1268,26 @@
         root.removeEventListener('codingplan:price-basis-changed', onPriceBasisChange);
         if (onPinStorage) root.removeEventListener('storage', onPinStorage);
       };
-      function setChartSeriesHighlight(chart, targetIds, active) {
-        const series = (chart.getOption().series || []).filter(
-          (item) => item && item.id && !String(item.id).includes('attractive-zone')
-        );
-        const targets = new Set(targetIds);
-        // A whole-series highlight must not reveal every overlapping label.
+      function setChartSeriesHighlight(chart, id, active) {
+        // Use the live series instead of cloning every quotation on each pointer event.
+        const model = chart
+          .getModel()
+          .getSeries()
+          .find((series) => series.id === id);
+        if (!model) return;
         if (chart === intelligenceChart)
-          chart.getModel().eachSeries((model) => {
-            if (!targets.has(model.id)) return;
-            model.getData().eachItemGraphicEl((group) =>
-              group.traverse((element) => {
-                const text = element.getTextContent();
-                if (text) text.ensureState('emphasis').ignore = active && text.ignore;
-              })
-            );
-          });
-        chart.dispatchAction({
-          type: 'downplay',
-          batch: series.map((item) => ({ seriesId: item.id })),
-        });
-        if (!active) return;
-        const matched = series.filter((item) => targets.has(item.id));
-        if (!matched.length) return;
-        chart.dispatchAction({
-          type: 'highlight',
-          batch: matched.map((item) => ({ seriesId: item.id })),
-        });
+          model.getData().eachItemGraphicEl((group) =>
+            group.traverse((element) => {
+              const text = element.getTextContent();
+              if (text) text.ensureState('emphasis').ignore = active && text.ignore;
+            })
+          );
+        chart.dispatchAction({ type: active ? 'highlight' : 'downplay', seriesId: id });
       }
 
       function setColorHighlight(key, active) {
-        setChartSeriesHighlight(usageChart, [`usage:${key}`], active);
-        setChartSeriesHighlight(intelligenceChart, [`intelligence:${key}`], active);
+        setChartSeriesHighlight(usageChart, `usage:${key}`, active);
+        setChartSeriesHighlight(intelligenceChart, `intelligence:${key}`, active);
       }
       container.addEventListener('mouseover', (event) => {
         const item = event.target.closest('[data-color-key]');
@@ -1259,7 +1306,7 @@
         if (event.target.closest('[data-lock-quote]') && previewPoint) {
           selectedFromUsage = !linkedCharts[0].positions.has(previewPoint.slug);
           state.selectedChartSlug = previewPoint.slug;
-          render();
+          render({ reuseQuota: true });
           container.querySelector('.price-chart-offer-note').open = true;
           return;
         }
@@ -1270,14 +1317,14 @@
         if (event.target.closest('[data-chart-clear]')) {
           state.selectedChartSlug = null;
           locatedRelationSlug = null;
-          render();
+          render({ reuseQuota: true });
           return;
         }
         const exportButton = event.target.closest('[data-chart-export]');
         if (exportButton) {
           const usage = exportButton.dataset.chartExport === 'usage';
           const option = (usage ? usageChart : intelligenceChart).getOption();
-          if (!usage) option.series = intelligenceSeries(false);
+          if (!usage) option.series = intelligenceSeries(false, false);
           const basis = priceBasis === 'monthly' ? '每月价格' : '首月价格';
           const title = usage ? `首月价格与月额度` : '模型能力与价格';
           const link = document.createElement('a');
@@ -1298,11 +1345,11 @@
           });
           return;
         }
-        const locate = event.target.closest('[data-chart-locate]');
+        const locate = event.target.closest('[data-chart-locate], [data-source-locate]');
         if (locate) {
-          const slug = locate.dataset.chartLocate;
+          const slug = locate.dataset.chartLocate || locate.dataset.sourceLocate;
           if (Directory) {
-            locatedRelationSlug = slug;
+            if (locate.dataset.chartLocate) locatedRelationSlug = slug;
             renderDataTable('comparison', latestTableRows.comparison, slug);
           }
           const row = [...container.querySelectorAll('[data-point-id]')].find(
@@ -1315,7 +1362,9 @@
             row.classList.add('price-chart-focus-row');
             row.tabIndex = -1;
             row.focus({ preventScroll: true });
-            row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            row.scrollIntoView({ block: 'center', behavior: locate.dataset.sourceLocate ? 'instant' : 'smooth' });
+            if (locate.dataset.sourceLocate)
+              setTimeout(() => row.classList.remove('price-chart-focus-row'), 2200);
           }
           return;
         }
@@ -1336,8 +1385,10 @@
         const pin = event.target.closest('[data-price-pin]');
         if (Directory && pin) {
           const slug = pin.dataset.pricePin;
-          pins = pins.includes(slug) ? pins.filter((id) => id !== slug) : [slug, ...pins];
-          Directory.writePins(root.localStorage, pins);
+          savedPins = savedPins.includes(slug)
+            ? savedPins.filter((id) => id !== slug)
+            : [slug, ...savedPins];
+          Directory.writePins(root.localStorage, savedPins);
           renderDataTable('comparison', latestTableRows.comparison);
           [...container.querySelectorAll('[data-price-pin]')]
             .find((button) => button.dataset.pricePin === slug)
@@ -1370,6 +1421,12 @@
             const delta = group.getBoundingClientRect().top - top - 12;
             if (delta < 0) root.scrollBy({ top: delta, behavior: 'instant' });
           }
+          return;
+        }
+        if (event.target.closest('[data-legend-all]')) {
+          state.selectedColorKeys.clear();
+          render();
+          container.querySelector('[data-legend-all]')?.focus({ preventScroll: true });
           return;
         }
         const colorLegendItem = event.target.closest('[data-color-key]');
@@ -1410,7 +1467,7 @@
         resizeFrame = requestAnimationFrame(() => {
           resizeFrame = 0;
           if (!container.__usageMounted) return;
-          [usageChart, intelligenceChart].forEach((chart, index) => {
+          [usageChart, intelligenceChart].forEach((chart) => {
             const element = chart.getDom();
             if (
               element.clientWidth === chart.getWidth() &&
@@ -1418,7 +1475,6 @@
             )
               return;
             chart.resize();
-            fitScatterLayout(chart, index === 0);
           });
           const nextCompact = intelligenceChart.getWidth() < 480;
           const nextUsageCompact = usageChart.getWidth() < 600;

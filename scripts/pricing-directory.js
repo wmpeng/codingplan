@@ -73,5 +73,22 @@
     const page = Math.max(0, Math.min(pages - 1, targetPage));
     return { page, pages, rows: [...fixed, ...normal.slice(page * size, (page + 1) * size)] };
   }
-  return { pinKey, previews, cycleSort, sanitizePins, readPins, writePins, search, tableRows, paginate };
+  function sourcePlatform(referrer, origin) {
+    if (!referrer) return null;
+    const previous = new URL(referrer);
+    return previous.origin === origin
+      ? previous.pathname.match(/^\/platforms\/([\w-]+)\/$/)?.[1] || null
+      : null;
+  }
+  function quoteSummary(models, matched, sorted, source) {
+    if (models?.length !== 1 || !matched.length) return null;
+    const count = new Set(matched.map((point) => point.platformSlug)).size;
+    const ids = new Set(matched.map((point) => point.slug));
+    const target = source && count > 1
+      ? sorted.find((point) => point.platformSlug === source && ids.has(point.slug))
+      : null;
+    return { model: models[0], count, target };
+  }
+  return { pinKey, previews, cycleSort, sanitizePins, readPins, writePins, search, tableRows, paginate,
+    sourcePlatform, quoteSummary };
 });

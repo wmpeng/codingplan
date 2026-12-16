@@ -133,8 +133,8 @@
       const button = wrap.querySelector('.ui-help-button'),
         content = wrap.querySelector('.ui-help-content');
       if (!visible.length) {
-        if (content?.matches(':popover-open')) content.hidePopover();
-        button?.setAttribute('aria-expanded', 'false');
+        if (content?.hasAttribute('data-ui-help-open'))
+          content.dispatchEvent(new Event('codingplan:close-help', { bubbles: true }));
       } else {
         const label =
           visible.length === 1

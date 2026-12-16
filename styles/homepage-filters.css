@@ -1731,12 +1731,12 @@ body.models-page [data-select-fallback] {
   gap: 8px;
 }
 
-body #homePlatformPicker [data-picker-action='default'] {
+body #homePlatformPicker :is([data-picker-action='default'], [data-picker-action='featured-plans']) {
   border-color: var(--featured-border);
   background: var(--featured-background);
   color: var(--featured-color);
 }
-body #homePlatformPicker [data-picker-action='default']:hover:not(:disabled) {
+body #homePlatformPicker :is([data-picker-action='default'], [data-picker-action='featured-plans']):hover:not(:disabled) {
   border-color: var(--featured-edge);
   background: var(--featured-hover);
 }

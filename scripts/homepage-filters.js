@@ -31,6 +31,7 @@
     const opts = options || {},
       policy = Filters.createViewPolicy(opts);
     const { full, pricing, plansPage, planStatusOnly, platformHub, purchaseTool } = policy;
+    const hasDomesticSwitch = platformHub || pricing;
     const featuredCatalog = platformHub || plansPage || pricing;
     const Url = root.CodingPlanFilterUrl;
     const host = opts.element || document.getElementById('homepageUnifiedFiltersMount');
@@ -159,11 +160,10 @@
       );
     const canRestoreDefaults = () =>
       groupsReady && featuredPlatforms().length > 0 && presetSlugs('featured').length > 0;
+    const pricingDefaults = () => Filters.createPricingDefaultState(context, config, state.tokenUnit);
     function applyDefaultSelection() {
       if (pricing) {
-        const { platformSlugs, planSlugs, modelSlugs, budgetCny } = Filters.createPricingDefaultState(
-          context, config, state.tokenUnit
-        );
+        const { platformSlugs, planSlugs, modelSlugs, budgetCny } = pricingDefaults();
         Object.assign(state, { platformSlugs, planSlugs, modelSlugs, budgetCny });
       } else {
         state.platformSlugs = featuredPlatforms();
@@ -176,7 +176,7 @@
       state = Filters.cloneControlState(defaults);
       if (featuredCatalog) featuredOnly = false;
       if (featured) applyDefaultSelection();
-      resetModelList();
+      resetPickerSearches();
       resetUrl = !full || featured || featuredCatalog;
       publish(platformHub || plansPage ? 'reset' : 'manual');
       return true;
@@ -220,16 +220,15 @@
         .sort((a, b) => rank(a.querySelector('input').value) - rank(b.querySelector('input').value))
         .forEach((option) => list.append(option));
     }
-    function resetModelList() {
-      const picker = host.querySelector('[data-picker="modelSlugs"]');
-      picker.querySelector('[data-picker-search]').value = '';
-      picker.querySelectorAll('[data-filter-option]').forEach((option) => {
-        option.hidden = false;
-      });
-      picker.querySelector('.filter-search-empty').hidden = true;
-      const list = picker.querySelector('[data-picker-options]');
-      list.scrollTop = 0;
-      sortPickerOptions('modelSlugs');
+    function resetPickerSearches() {
+      for (const search of host.querySelectorAll('[data-picker-search]')) {
+        if (search.value) {
+          search.value = '';
+          // 复用普通名单和平台/套餐两级名单各自的搜索与展开逻辑。
+          search.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        search.closest('[data-picker]').querySelector('[data-picker-options]').scrollTop = 0;
+      }
     }
     function selectModelPreset(id, source = 'manual') {
       if (id !== 'all' && !groupsReady) return false;
@@ -238,7 +237,7 @@
       state.modelSlugs = slugs;
 
       state.modelMatch = 'any';
-      resetModelList();
+      sortPickerOptions('modelSlugs');
       publish(source);
       return true;
     }
@@ -278,7 +277,7 @@
         : [];
       if (planStatusOnly) state.includeDiscontinued = history === true;
       else state.platformStatusMax = history ? 'delisted' : 'restricted';
-      if (platformHub) state.mainlandRequired = domestic === true;
+      if (hasDomesticSwitch) state.mainlandRequired = domestic === true;
       featuredOnly = featuredCatalog && featured === true;
       if (!state.modelSlugs || state.modelSlugs.length < 2) state.modelMatch = 'any';
     } else {
@@ -335,7 +334,7 @@
           patch = { ...patch, planSlugs: [] };
         state = Filters.cloneControlState({ ...state, ...patch });
         if (!state.modelSlugs || state.modelSlugs.length < 2) state.modelMatch = 'any';
-        if (Object.hasOwn(patch, 'modelSlugs')) resetModelList();
+        if (Object.hasOwn(patch, 'modelSlugs')) sortPickerOptions('modelSlugs');
         publish(source);
       },
       reset: () => resetFilters(!full),
@@ -375,12 +374,10 @@
           selected = state[key];
         if (!picker) continue;
         if (!picker.open) sortPickerOptions(key);
-        picker.querySelector('[data-picker-count]').textContent = Controls.pickerSummary(
-          key,
-          state,
-          context,
-          { platformPlans: pricing && key === 'platformSlugs' }
-        );
+        const summary = picker.querySelector('[data-picker-count]');
+        const platformPlans = pricing && key === 'platformSlugs';
+        summary.textContent = Controls.pickerSummary(key, state, context, { platformPlans });
+        if (platformPlans) summary.title = Controls.platformPlanTitle(summary.textContent);
         picker.querySelectorAll('[data-filter-option] input').forEach((el) => {
           el.checked = selected === null || selected.includes(el.value);
         });
@@ -395,6 +392,10 @@
         platformPicker.querySelector('[data-picker-action="default"]').disabled = !Array.isArray(
           context.featuredPlatformSlugs
         );
+        if (pricing) {
+          platformPicker.querySelector('[data-picker-action="featured-plans"]').disabled =
+            !featuredPlatforms().length || !pricingDefaults().planSlugs.length;
+        }
         platformPicker.querySelectorAll('[data-platform-shortcut]').forEach((button) => {
           button.textContent = platformShortcutAction(button.dataset.platformShortcut).label;
         });
@@ -403,7 +404,7 @@
         platformNotice.textContent = platformShortcutNotice;
       }
       if (featuredCatalog) {
-        if (platformHub)
+        if (hasDomesticSwitch)
           host.querySelector('[data-platform-domestic]').checked = state.mainlandRequired;
         const available = platformHub ? featuredPlatforms().length > 0 : canRestoreDefaults();
         const toggle = host.querySelector('[data-catalog-featured]');
@@ -558,7 +559,7 @@
               history: planStatusOnly
                 ? state.includeDiscontinued
                 : state.platformStatusMax === 'delisted',
-              domestic: platformHub && state.mainlandRequired,
+              domestic: hasDomesticSwitch && state.mainlandRequired,
             },
             { remove, delay: source === 'range' }
           );
@@ -617,7 +618,7 @@
     });
     host.addEventListener('change', (event) => {
       const el = event.target;
-      if (platformHub && el.matches('[data-platform-domestic]')) {
+      if (hasDomesticSwitch && el.matches('[data-platform-domestic]')) {
         state.mainlandRequired = el.checked;
         publish();
       } else if (el.matches('[data-status-exclude]')) {
@@ -705,6 +706,14 @@
           selectModelPreset('featured');
           return;
         }
+        if (pricing && el.dataset.pickerAction === 'featured-plans') {
+          const { planSlugs } = pricingDefaults();
+          if (!planSlugs.length) return;
+          state.platformSlugs = [];
+          state.planSlugs = planSlugs;
+          publish();
+          return;
+        }
         if (key === 'platformSlugs' && el.dataset.pickerAction === 'default') {
           const slugs = featuredPlatforms();
           if (!slugs.length) return;
@@ -723,7 +732,7 @@
             : el.dataset.pickerAction === 'all'
               ? null
               : defaults[key];
-        if (key === 'modelSlugs') resetModelList();
+        if (key === 'modelSlugs') sortPickerOptions('modelSlugs');
       } else if (el.dataset.rangeKnot || el.dataset.rangeClear) {
         const key = el.dataset.rangeKnot || el.dataset.rangeClear;
         const value = el.dataset.rangeClear ? null : Number(el.dataset.knotValue);
@@ -781,7 +790,6 @@
     host.querySelector('[data-picker="modelSlugs"]').addEventListener('toggle', (event) => {
       if (event.target.open) sortPickerOptions('modelSlugs');
       if (!event.target.open) {
-        resetModelList();
         if (pendingAll) {
           pendingAll = false;
           render();
@@ -807,7 +815,6 @@
     root.addEventListener('codingplan:price-basis-changed', () => publish('display'));
     host.dataset.mounted = '1';
     document.body.classList.add(full ? 'tool-unified-active' : 'homepage-unified-active');
-    resetModelList();
     publish('init');
     function refreshGroups() {
       host.querySelectorAll('[data-retry-model-presets]').forEach((button) => {
@@ -816,7 +823,7 @@
       loadGroups(context)
         .then(() => {
           groupsReady = true;
-          if (applyInitialPreset()) resetModelList();
+          applyInitialPreset();
           host.querySelector('[data-model-preset-error]').hidden = true;
           if (!platformHub) host.querySelector('[data-platform-preset-error]').hidden = true;
           publish('catalog');

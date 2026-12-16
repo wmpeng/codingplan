@@ -37,8 +37,8 @@
     axis.splitLine = {
       ...axis.splitLine,
       customValues: ticks,
-      // Both price axes have decade bounds, so the first visible line is major.
-      lineStyle: { ...lineStyle, color: dense ? [major, '#f1f4f8', '#f1f4f8'] : major },
+      // The visible range can start at any intermediate tick.
+      lineStyle: { ...lineStyle, color: major },
     };
   }
 
@@ -135,21 +135,34 @@
           borderWidth: active ? 2 : 1.3,
         },
         label: {
-          show: active || (!selected && !compact && labels.has(group.key)),
+          show:
+            active ||
+            (!selected && !compact && labels.has(group.key) && (!options.overview || onFrontier)),
           formatter: active
             ? `${selected.modelName}\n${selected.platformName}`
-            : labels.has(group.key)
-              ? labels.get(group.key).join('\n')
-              : `${point.modelName}\n${point.platformName}`,
+            : options.overview
+              ? [...new Set(group.members.map((m) => m.modelName))].join('\n')
+              : labels.has(group.key)
+                ? labels.get(group.key).join('\n')
+                : `${point.modelName}\n${point.platformName}`,
           position: 'top',
           distance: 9,
           color: '#344b69',
-          backgroundColor: 'rgba(255,255,255,.95)',
-          fontSize: 11,
+          textBorderColor: '#fff',
+          textBorderWidth: 3,
+          fontSize: 12,
           lineHeight: 15,
           fontWeight: onFrontier ? 600 : 400,
         },
-        emphasis: { label: { show: true, formatter: `${point.modelName}\n${point.platformName}` } },
+        emphasis: {
+          label: {
+            show: true,
+            formatter:
+              options.overview && !active
+                ? point.modelName
+                : `${point.modelName}\n${point.platformName}`,
+          },
+        },
       });
     }
     return [
@@ -199,7 +212,9 @@
     const candidates = (label) => {
       const { x, y, width: w, height: h, radius = 6 } = label;
       const boxes = [];
-      for (const gap of [9, 17, 25]) {
+      for (const gap of label.priority === 2 && bounds.frontier?.length
+        ? [9, 17, 25, 36, 48, 60]
+        : [9, 17, 25]) {
         const d = radius + gap;
         for (const [left, top] of [
           [x - w / 2, y - d - h],
@@ -236,15 +251,40 @@
       width: p.radius * 2,
       height: p.radius * 2,
     }));
+    // The price frontier goes up and right. Prefer a clear line, but keep
+    // a readable label if all nearby positions touch a segment.
+    const crossesLine = (box) =>
+      bounds.frontier?.some(([x, y], i, path) => {
+        if (!i) return false;
+        const [x0, y0] = path[i - 1];
+        if (x < box.x || x0 > box.x + box.width || y0 < box.y || y > box.y + box.height)
+          return false;
+        if (x === x0) return true;
+        const slope = (y - y0) / (x - x0);
+        return (
+          y0 + slope * (box.x - x0) >= box.y &&
+          y0 + slope * (box.x + box.width - x0) <= box.y + box.height
+        );
+      });
     const sorted = [...labels].sort((a, b) => b.priority - a.priority || a.y - b.y || a.x - b.x);
     for (const label of sorted) {
-      const box = candidates(label).find(
-        (box) =>
-          !placed.some((other) => intersects(box, other)) &&
-          !obstacles.some((point) => intersects(box, point, 2))
-      );
+      // Hidden labels only need a bounded hover anchor, never collision search.
+      const choices = label.priority ? candidates(label) : [];
+      let box;
+      for (const candidate of choices) {
+        if (
+          placed.some((other) => intersects(candidate, other)) ||
+          obstacles.some((p) => intersects(candidate, p, 2))
+        )
+          continue;
+        box ??= candidate;
+        if (!crossesLine(candidate)) {
+          box = candidate;
+          break;
+        }
+      }
       // Even a suppressed label needs an on-canvas hover position.
-      const fallback = candidates(label)[0] || {
+      const fallback = choices[0] || {
         x: Math.max(
           4,
           Math.min(Math.max(leftEdge, label.x - label.width / 2), bounds.width - label.width - 4)
@@ -301,7 +341,14 @@
           });
         });
         const grid = chart.getModel().getComponent('grid').coordinateSystem.getRect();
+        const frontier = chart
+          .getModel()
+          .getSeries()
+          .find((s) => s.id === 'intelligence-frontier');
         positions = placeLabels(labels, points, {
+          frontier: frontier?.option.data.map((pair) =>
+            chart.convertToPixel({ gridIndex: 0 }, pair)
+          ),
           width: chart.getWidth(),
           height: chart.getHeight(),
           bottom: grid.y + grid.height - 4,

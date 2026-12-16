@@ -938,6 +938,28 @@ body.tool-page {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.pricing-access {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.directory-control-menu .pricing-access {
+  display: grid;
+  grid-template-columns: auto auto;
+}
+.directory-control-menu .pricing-access .model-image-input-help {
+  display: contents;
+}
+.directory-control-menu .pricing-access .model-image-input-tooltip {
+  position: static;
+  grid-column: 1 / -1;
+  width: 0;
+  min-width: 100%;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
 .platform-featured-control {
   display: flex;
   align-items: center;
@@ -987,4 +1009,24 @@ body.platform-hub-page .platform-card.is-pinned {
 #plansPage th[aria-sort='descending'] .table-sort-button:not(.is-active-sort)::after {
   content: ' ↕';
   opacity: 0.45;
+}
+
+/* 目录表头里的次要操作，窄屏优先给筛选摘要留空间。 */
+.tool-page .tool-button.table-guide-action {
+  --button-background: transparent;
+  --button-border-color: transparent;
+  --button-color: var(--accent-primary);
+  --button-height: var(--control-compact-height);
+  --button-padding: 4px 8px;
+  --button-font-size: 13px;
+  --button-font-weight: 500;
+}
+.tool-page .tool-button.table-guide-action[hidden] {
+  display: none;
+}
+@media (max-width: 800px) {
+  .tool-page .tool-button.table-guide-action {
+    --button-font-size: 12px;
+    --button-padding: 2px 0;
+  }
 }

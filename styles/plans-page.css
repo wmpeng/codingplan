@@ -494,3 +494,35 @@
 #plansPage .plan-focus-row > td {
   background: #eaf3ff;
 }
+
+.plan-scope:not([hidden]) {
+  display: flex;
+  margin-right: auto;
+  align-items: center;
+  gap: 12px;
+}
+.plan-scope b {
+  display: none;
+}
+@media (max-width: 800px) {
+  .plan-scope:not([hidden]) {
+    order: -1;
+    flex: 0 0 100%;
+  }
+  .plan-scope b {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .plan-scope button {
+    margin-left: auto;
+  }
+  #plansPage .table-pin-identity .plan-tier-link {
+    font-size: 12px;
+    gap: 3px;
+  }
+  #plansPage .plan-tier-link span {
+    display: none;
+  }
+}

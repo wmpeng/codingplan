@@ -6,7 +6,7 @@
       Directory = root.ModelDirectory;
     try {
       const [{ context, config }, preset] = await Promise.all([
-        root.CodingPlanToolPage.load(),
+        root.CodingPlanToolPage.load({ includeChanges: false }),
         root.CodingPlanToolPage.loadPreset(),
       ]);
       Catalog.validate(preset, context);

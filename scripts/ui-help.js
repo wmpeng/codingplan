@@ -77,7 +77,10 @@
       cancelClose();
       if (active) {
         const tip = content(active);
-        if (tip?.matches(':popover-open')) tip.hidePopover();
+        if (tip?.hasAttribute('data-ui-help-open')) {
+          tip.removeAttribute('data-ui-help-open');
+          tip.hidePopover?.();
+        }
         if (isHarness(active)) active.removeAttribute('aria-describedby');
         else active.setAttribute('aria-expanded', 'false');
       }
@@ -100,7 +103,14 @@
         button.setAttribute('aria-expanded', 'true');
       }
       active = button;
-      if (!tip.matches(':popover-open')) tip.showPopover();
+      if (!tip.hasAttribute('data-ui-help-open')) {
+        if (typeof tip.showPopover === 'function') tip.showPopover();
+        else {
+          tip.setAttribute('data-ui-help-fallback', '');
+          tip.removeAttribute('popover');
+        }
+        tip.setAttribute('data-ui-help-open', '');
+      }
       place();
     };
     doc.addEventListener('pointerover', (event) => {
@@ -159,9 +169,12 @@
       if (event.key === 'Escape' && active) {
         event.preventDefault();
         const button = active;
-        if (content(button).contains(doc.activeElement)) button.focus({ preventScroll: true });
+        if (content(button)?.contains(doc.activeElement)) button.focus({ preventScroll: true });
         close();
       }
+    });
+    doc.addEventListener('codingplan:close-help', (event) => {
+      if (active && event.target === content(active)) close();
     });
     doc.addEventListener(
       'toggle',

@@ -64,6 +64,17 @@ body :is(.ui-help-button, .model-image-input-info):focus-visible {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+@supports not selector(:popover-open) {
+  .ui-help-content[popover]:not([data-ui-help-open]) {
+    display: none;
+  }
+}
+.ui-help-content[data-ui-help-fallback] {
+  z-index: 10000;
+}
+.ui-help-content[data-ui-help-fallback]:not([data-ui-help-open]) {
+  display: none;
+}
 @media (max-width: 800px), (pointer: coarse) {
   body .ui-help-button {
     width: var(--help-touch-size, 44px);

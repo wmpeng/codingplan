@@ -147,6 +147,8 @@
     const minValue = Math.min(...valid);
     const maxValue = Math.max(...valid);
     if (scale === 'log') {
+      // Leave room for edge markers without wasting almost an entire decade.
+      if (maxValue / minValue >= 10) return { min: minValue / 1.25, max: maxValue * 1.25 };
       let min = Math.pow(10, Math.floor(Math.log10(minValue)));
       let max = Math.pow(10, Math.ceil(Math.log10(maxValue)));
       if (max <= min) max = min * 10;
@@ -518,6 +520,8 @@
         const bPriceMissing = bPrice === null || bPrice === '';
         if (aPriceMissing !== bPriceMissing) return aPriceMissing ? 1 : -1;
         if (!aPriceMissing && !bPriceMissing && aPrice !== bPrice) return aPrice - bPrice;
+        const priority = options?.compareEqualPrices?.(left, right);
+        if (priority) return priority;
       }
       return String(left.slug || '').localeCompare(String(right.slug || ''), 'zh-CN');
     });
@@ -776,19 +780,26 @@
   }
 
   function buildPresetComparisonRows(points, group, platformScope, platformSlugs) {
-    const modelSlugs = new Set(group && Array.isArray(group.modelSlugs) ? group.modelSlugs : []);
+    const modelOrder = new Map((group?.modelSlugs || []).map((slug, i) => [slug, i]));
+    const platformOrder = new Map((platformSlugs || []).map((slug, i) => [slug, i]));
+    const platformRank = (point) => platformOrder.get(point.platformSlug) ?? platformOrder.size;
     const scope = normalizePresetPlatformScope(platformScope);
     return sortComparisonRows(
       (points || []).filter(
         (point) =>
           (point.billingMode === 'subscription' || point.billingMode === 'payg') &&
           (scope === 'all' || EntityData.isFeaturedOffer(point, platformSlugs)) &&
-          modelSlugs.has(point.modelSlug) &&
+          modelOrder.has(point.modelSlug) &&
           point.planStatus !== 'delisted' &&
           point.available !== false
       ),
       'unitPriceCnyPerM',
-      'asc'
+      'asc',
+      {
+        compareEqualPrices: (a, b) =>
+          modelOrder.get(a.modelSlug) - modelOrder.get(b.modelSlug) ||
+          platformRank(a) - platformRank(b),
+      }
     );
   }
 

@@ -40,9 +40,9 @@
   "coverage": {
     "artificialAnalysisScores": 63,
     "deepSWEScores": 28,
-    "liveBenchScores": 42,
+    "liveBenchScores": 43,
     "arenaScores": 61,
-    "multimodalKnown": 187
+    "multimodalKnown": 188
   },
   "models": [
     {
@@ -6971,6 +6971,36 @@
           "confidenceUpperExact": 0.1849761113400777
         }
       },
+      "tokenConsumptionRate": 1.3306663224078055,
+      "supportsDomestic": true,
+      "officialPricing": null
+    },
+    {
+      "slug": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": {
+          "score": 72.6,
+          "scoreExact": 72.5611111111111,
+          "configuration": "DeepSeek V4.1 Flash 1214 (max)",
+          "modelName": "deepseek-v4.1-flash-1214",
+          "sourceUrl": "https://livebench.ai/",
+          "publishedAt": "2026-11-11"
+        },
+        "arena": null
+      },
       "officialPricing": {
         "defaultTierId": "peak",
         "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
@@ -7001,7 +7031,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.3306663224078055,
+      "tokenConsumptionRate": null,
       "supportsDomestic": true
     },
     {

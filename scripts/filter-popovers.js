@@ -2,7 +2,7 @@
   'use strict';
   function bindSelectionHelp(host) {
     const helpSelector =
-      '[data-image-input-help], [data-model-mainland-help], [data-platform-help]';
+      '[data-image-input-help], [data-model-mainland-help], [data-pricing-access-help], [data-platform-help]';
     const wrapSelector = '.model-image-input-help, .platform-shortcut-help';
     const triggers = () => [...host.querySelectorAll(helpSelector)];
     let closeTimer = null;
@@ -26,6 +26,7 @@
         tooltip.style.top = '';
         tooltip.style.bottom = '';
         tooltip.style.maxHeight = '';
+        if (getComputedStyle(tooltip).position === 'static') return;
         const viewport = root.visualViewport;
         const viewportTop = viewport?.offsetTop || 0;
         const viewportBottom = viewportTop + (viewport?.height || root.innerHeight);

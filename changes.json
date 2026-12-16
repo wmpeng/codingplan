@@ -208,56 +208,56 @@
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--hy4-preview",
-          "label": "腾讯云 · Lite · Hy4-preview"
+          "label": "腾讯云 · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-standard",
           "planModelSlug": "tencent-cloud-token-plan-standard--hy4-preview",
-          "label": "腾讯云 · Standard · Hy4-preview"
+          "label": "腾讯云 · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--hy4-preview",
-          "label": "腾讯云 · Pro · Hy4-preview"
+          "label": "腾讯云 · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-max",
           "planModelSlug": "tencent-cloud-token-plan-max--hy4-preview",
-          "label": "腾讯云 · Max · Hy4-preview"
+          "label": "腾讯云 · Max · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy4-preview",
-          "label": "腾讯云 · Hy · Lite · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy4-preview",
-          "label": "腾讯云 · Hy · Standard · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy4-preview",
-          "label": "腾讯云 · Hy · Pro · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy4-preview",
-          "label": "腾讯云 · Hy · Max · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Max · Hy4 Preview"
         }
       ],
       "sources": [
@@ -1088,8 +1088,8 @@
     },
     {
       "slug": "ark-k2-8-discount-end-20261214",
-      "title": "方舟 Kimi K2.8 优惠结束",
-      "officialStatus": "announced",
+      "title": "方舟 Kimi K2.8 优惠改为长期",
+      "officialStatus": "withdrawn",
       "effectiveTime": {
         "type": "unknown",
         "description": "现行优惠改为长期，未公布结束时间。"
@@ -1102,7 +1102,7 @@
           "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。Coding Plan Token额度为实测参考，Pro按Lite的5倍换算。",
+      "summary": "Agent Plan 的 Kimi K2.8 Preview 长期六折，每万 Token 4.8 AFP；Coding Plan 按对应优惠用量执行。结束时间未公布。",
       "archiveOn": "2027-01-19",
       "targets": [
         {
@@ -1154,6 +1154,9 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount"
         }
       ],
       "relatedChanges": []
@@ -1770,56 +1773,56 @@
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--hy4-preview",
-          "label": "腾讯云 · Lite · Hy4-preview"
+          "label": "腾讯云 · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-standard",
           "planModelSlug": "tencent-cloud-token-plan-standard--hy4-preview",
-          "label": "腾讯云 · Standard · Hy4-preview"
+          "label": "腾讯云 · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--hy4-preview",
-          "label": "腾讯云 · Pro · Hy4-preview"
+          "label": "腾讯云 · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-max",
           "planModelSlug": "tencent-cloud-token-plan-max--hy4-preview",
-          "label": "腾讯云 · Max · Hy4-preview"
+          "label": "腾讯云 · Max · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy4-preview",
-          "label": "腾讯云 · Hy · Lite · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy4-preview",
-          "label": "腾讯云 · Hy · Standard · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy4-preview",
-          "label": "腾讯云 · Hy · Pro · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy4-preview",
-          "label": "腾讯云 · Hy · Max · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Max · Hy4 Preview"
         }
       ],
       "sources": [
@@ -2687,56 +2690,56 @@
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--hy4-preview",
-          "label": "腾讯云 · Lite · Hy4-preview"
+          "label": "腾讯云 · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-standard",
           "planModelSlug": "tencent-cloud-token-plan-standard--hy4-preview",
-          "label": "腾讯云 · Standard · Hy4-preview"
+          "label": "腾讯云 · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--hy4-preview",
-          "label": "腾讯云 · Pro · Hy4-preview"
+          "label": "腾讯云 · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-max",
           "planModelSlug": "tencent-cloud-token-plan-max--hy4-preview",
-          "label": "腾讯云 · Max · Hy4-preview"
+          "label": "腾讯云 · Max · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy4-preview",
-          "label": "腾讯云 · Hy · Lite · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy4-preview",
-          "label": "腾讯云 · Hy · Standard · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy4-preview",
-          "label": "腾讯云 · Hy · Pro · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy4-preview",
-          "label": "腾讯云 · Hy · Max · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Max · Hy4 Preview"
         },
         {
           "type": "plan_model",
@@ -3888,21 +3891,22 @@
     },
     {
       "slug": "tencent-hy4-preview-retirement-20261207",
-      "title": "腾讯Hy4 Preview预告12月7日下线",
-      "officialStatus": "announced",
+      "title": "腾讯 Hy4 Preview 已下线",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-07"
+        "date": "2026-12-07",
+        "description": "00:00（北京时间）。"
       },
       "changes": [
         {
           "type": "model_support",
-          "label": "腾讯Hy4 Preview预告12月7日下线",
+          "label": "Hy4 Preview 下线",
           "before": "当前仍提供Hy4 Preview。",
-          "after": "腾讯通用与Hy Token Plan预告Hy4 Preview于2026年12月7日下线，具体时刻未公布；其他模型不受此预告自动影响。"
+          "after": "12月7日00:00（北京时间）起停用 Hy4 Preview；符合条件的 Token Plan 用户由平台切换至 Hy4。"
         }
       ],
-      "summary": "腾讯通用与Hy Token Plan预告Hy4 Preview于2026年12月7日下线，具体时刻未公布；其他模型不受此预告自动影响。",
+      "summary": "12月7日00:00（北京时间）起停用 Hy4 Preview；符合条件的 Token Plan 用户由平台切换至 Hy4。",
       "archiveOn": null,
       "targets": [
         {
@@ -3910,61 +3914,64 @@
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--hy4-preview",
-          "label": "腾讯云 · Lite · Hy4-preview"
+          "label": "腾讯云 · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-standard",
           "planModelSlug": "tencent-cloud-token-plan-standard--hy4-preview",
-          "label": "腾讯云 · Standard · Hy4-preview"
+          "label": "腾讯云 · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--hy4-preview",
-          "label": "腾讯云 · Pro · Hy4-preview"
+          "label": "腾讯云 · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-max",
           "planModelSlug": "tencent-cloud-token-plan-max--hy4-preview",
-          "label": "腾讯云 · Max · Hy4-preview"
+          "label": "腾讯云 · Max · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy4-preview",
-          "label": "腾讯云 · Hy · Lite · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Lite · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy4-preview",
-          "label": "腾讯云 · Hy · Standard · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Standard · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy4-preview",
-          "label": "腾讯云 · Hy · Pro · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Pro · Hy4 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy4-preview",
-          "label": "腾讯云 · Hy · Max · Hy4-preview"
+          "label": "腾讯云 Hy Token Plan · Max · Hy4 Preview"
         }
       ],
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/130060"
+        },
+        {
+          "url": "https://cloud.tencent.com/announce/detail/2559"
         }
       ],
       "relatedChanges": []
@@ -5044,8 +5051,8 @@
     },
     {
       "slug": "tencent-k31-pro-discount-end-20261215",
-      "title": "腾讯 Kimi K3.1 Pro 六五折将结束",
-      "officialStatus": "announced",
+      "title": "腾讯 Kimi K3.1 Pro 六五折已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-15",
@@ -5054,12 +5061,12 @@
       "changes": [
         {
           "type": "price",
-          "label": "腾讯Kimi K3.1 Pro九折结束",
+          "label": "Kimi K3.1 Pro 六五折结束",
           "before": "2026年12月4日00:00至12月15日12:00（北京时间）六五折，输入/缓存读取/输出169/16.9/884积分每百万Token，缓存写入另计。",
           "after": "结束后恢复输入/缓存读取/输出260/26/1360积分每百万Token，5分钟/1小时缓存写入260/520积分每百万Token。"
         }
       ],
-      "summary": "腾讯通用Token Plan的Kimi K3.1 Pro自12月4日00:00至12月15日12:00（北京时间）六五折；输入/缓存读取/输出169/16.9/884积分每百万Token，活动结束恢复260/26/1360，缓存写入另计。",
+      "summary": "12月15日12:00（北京时间）恢复每百万输入、缓存读取、输出260、26、1360积分；5分钟和1小时缓存写入分别260、520积分。",
       "archiveOn": null,
       "targets": [
         {
@@ -5094,14 +5101,17 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []
     },
     {
       "slug": "baidu-ernie55-preview-discount-end-20261130",
-      "title": "千帆 ERNIE 5.5 Flash Preview 时段优惠延至12月7日",
-      "officialStatus": "announced",
+      "title": "千帆 ERNIE 5.5 Flash Preview 时段优惠已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-08",
@@ -5115,7 +5125,7 @@
           "after": "优惠截至2026年12月7日23:59；后续系数未知，官方未明确时区。"
         }
       ],
-      "summary": "百度积分制ERNIE 5.5 Flash Preview日间08:00至22:00五折、夜间22:00至次日08:00两五折，优惠延至2026年12月7日23:59；后续系数与时区尚未明确。",
+      "summary": "积分制 ERNIE 5.5 Flash Preview 的日间五折、夜间两五折已结束，现行积分扣减系数未公布。",
       "archiveOn": null,
       "targets": [
         {
@@ -5157,6 +5167,9 @@
       "sources": [
         {
           "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+        },
+        {
+          "url": "https://cloud.baidu.com/product/codingplan.html"
         }
       ],
       "relatedChanges": []
@@ -6229,8 +6242,8 @@
     },
     {
       "slug": "tencent-december-model-discounts-end-20261215",
-      "title": "腾讯12月指定模型积分优惠将结束",
-      "officialStatus": "announced",
+      "title": "腾讯 12 月首批模型积分优惠已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-15",
@@ -6245,7 +6258,7 @@
         }
       ],
       "audience": "通用Token Plan指定模型；Hy Token Plan仅Hy4及Hy4 Flash。Kimi K3.1 Pro单独记录；原厂直供DeepSeek不参加标准路由折扣。",
-      "summary": "腾讯通用Token Plan自12月4日00:00至12月15日12:00（北京时间）对指定模型提供3至9折积分优惠，Hy Token Plan的Hy4五折、Hy4 Flash八八折。原厂直供DeepSeek不套用标准路由折扣；套餐月积分池不变。",
+      "summary": "12月15日12:00（北京时间），通用和 Hy Token Plan 的首批指定模型优惠结束，恢复刊例积分价，套餐月积分不变。",
       "archiveOn": null,
       "targets": [
         {
@@ -6300,6 +6313,9 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []
@@ -6358,7 +6374,7 @@
     },
     {
       "slug": "tencent-direct-deepseek-retirement-20261210",
-      "title": "腾讯旧DeepSeek原厂直供入口计划下线",
+      "title": "腾讯旧 DeepSeek V4 Pro 原厂直供可用性待确认",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -6370,33 +6386,19 @@
           "type": "model_support",
           "label": "模型支持",
           "before": "当前资料仍列相关入口。",
-          "after": "计划下线，实际状态须到期确认。"
+          "after": "旧 V4 Flash 原厂直供已从当前通用套餐目录移除。旧 V4 Pro 原厂直供仍列在官方目录与抵扣表，实际可用性待确认。"
         }
       ],
-      "audience": "腾讯通用Token Plan的旧DeepSeek V4 Flash/Pro原厂直供入口计划2026年12月10日下线；标准路由和Flash 1017原厂直供独立，具体时刻未公布。",
-      "summary": "腾讯通用Token Plan的旧DeepSeek V4 Flash/Pro原厂直供入口计划2026年12月10日下线；标准路由和Flash 1017原厂直供独立，具体时刻未公布。",
+      "audience": "腾讯通用 Token Plan 的旧 DeepSeek V4 Pro 原厂直供入口。",
+      "summary": "旧 V4 Flash 原厂直供已从当前通用套餐目录移除。旧 V4 Pro 原厂直供仍列在官方目录与抵扣表，实际可用性待确认。",
       "archiveOn": null,
       "targets": [
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
-          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-flash-0731",
-          "label": "腾讯云 · Lite · DeepSeek-V4-Flash-0731"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-pro-0813",
           "label": "腾讯云 · Lite · DeepSeek-V4-Pro-0813"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-standard",
-          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-flash-0731",
-          "label": "腾讯云 · Standard · DeepSeek-V4-Flash-0731"
         },
         {
           "type": "plan_model",
@@ -6409,22 +6411,8 @@
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
-          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-flash-0731",
-          "label": "腾讯云 · Pro · DeepSeek-V4-Flash-0731"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-pro-0813",
           "label": "腾讯云 · Pro · DeepSeek-V4-Pro-0813"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-max",
-          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-flash-0731",
-          "label": "腾讯云 · Max · DeepSeek-V4-Flash-0731"
         },
         {
           "type": "plan_model",
@@ -6953,8 +6941,8 @@
     },
     {
       "slug": "qoder-cn-m4-free-end-20261213",
-      "title": "Qoder 国内版 MiniMax M4 每日限免结束",
-      "officialStatus": "announced",
+      "title": "Qoder 国内版 MiniMax M4 每日限免已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-13",
@@ -6968,7 +6956,7 @@
           "after": "限免结束后的实际费率未明确。"
         }
       ],
-      "summary": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。限免结束后的实际费率未明确。",
+      "summary": "MiniMax M4 每日限免已于12月13日00:00（UTC+8）结束。之后需有可用 Credits，实际扣减系数未确认。",
       "archiveOn": null,
       "targets": [
         {
@@ -7002,8 +6990,8 @@
     },
     {
       "slug": "qoder-cn-k28-retirement-20261215",
-      "title": "Qoder 国内版 常规账号下线 Kimi K2.8 Preview",
-      "officialStatus": "announced",
+      "title": "Qoder 国内版常规账号下线 Kimi K2.8 Preview",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-15",
@@ -7017,7 +7005,7 @@
           "after": "2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。"
         }
       ],
-      "summary": "常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。",
+      "summary": "12月15日00:00起常规账号无法选择或调用；服务账号（SA）保留至2027年1月15日00:00，公告未注明时区。",
       "archiveOn": null,
       "targets": [
         {
@@ -7025,21 +7013,21 @@
           "platformSlug": "qoder-cn",
           "planSlug": "qoder-cn-pro",
           "planModelSlug": "qoder-cn-pro--kimi-k2-8-preview",
-          "label": "Qoder 国内版 · Pro · Kimi-K2.8-Preview"
+          "label": "Qoder 国内版 · Pro · Kimi K2.8 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "qoder-cn",
           "planSlug": "qoder-cn-pro-plus",
           "planModelSlug": "qoder-cn-pro-plus--kimi-k2-8-preview",
-          "label": "Qoder 国内版 · Pro+ · Kimi-K2.8-Preview"
+          "label": "Qoder 国内版 · Pro+ · Kimi K2.8 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "qoder-cn",
           "planSlug": "qoder-cn-ultra",
           "planModelSlug": "qoder-cn-ultra--kimi-k2-8-preview",
-          "label": "Qoder 国内版 · Ultra · Kimi-K2.8-Preview"
+          "label": "Qoder 国内版 · Ultra · Kimi K2.8 Preview"
         }
       ],
       "sources": [
@@ -7047,12 +7035,14 @@
           "url": "https://docs.qoder.cn/product-overview/kimi-k2-8-preview-retirement"
         }
       ],
-      "relatedChanges": []
+      "relatedChanges": [
+        "qoder-cn-k28-sa-retirement-20270115"
+      ]
     },
     {
       "slug": "qoder-intl-m4-free-end-20261213",
-      "title": "Qoder 国际版 MiniMax M4 每日限免结束",
-      "officialStatus": "announced",
+      "title": "Qoder 国际版 MiniMax M4 每日限免已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-13",
@@ -7066,7 +7056,7 @@
           "after": "限免结束后的实际费率未明确。"
         }
       ],
-      "summary": "2026年12月8日01:00至12月13日00:00（UTC+8），新注册用户和个人付费老用户可跨端共享 MiniMax M4 每日免费额度，用完后需有 Credits，按限时 0.16× 扣减。限免结束后的实际费率未明确。",
+      "summary": "MiniMax M4 每日限免已于12月13日00:00（UTC+8）结束。之后需有可用 Credits，实际扣减系数未确认。",
       "archiveOn": null,
       "targets": [
         {
@@ -7107,8 +7097,8 @@
     },
     {
       "slug": "qoder-intl-k28-retirement-20261215",
-      "title": "Qoder 国际版 常规账号下线 Kimi K2.8 Preview",
-      "officialStatus": "announced",
+      "title": "Qoder 国际版常规账号下线 Kimi K2.8 Preview",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-15",
@@ -7122,7 +7112,7 @@
           "after": "2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。"
         }
       ],
-      "summary": "常规账号可在下线前切换到其他模型。2026年12月15日00:00 起，常规账号无法再选择或调用 Kimi K2.8 Preview。服务账号（SA）延至2027年1月15日00:00，公告未注明时区。",
+      "summary": "12月15日00:00起常规账号无法选择或调用；服务账号（SA）保留至2027年1月15日00:00，公告未注明时区。",
       "archiveOn": null,
       "targets": [
         {
@@ -7130,33 +7120,244 @@
           "platformSlug": "qoder-intl",
           "planSlug": "qoder-intl-lite",
           "planModelSlug": "qoder-intl-lite--kimi-k2-8-preview",
-          "label": "Qoder 国际版 · Lite · Kimi-K2.8-Preview"
+          "label": "Qoder 国际版 · Lite · Kimi K2.8 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "qoder-intl",
           "planSlug": "qoder-intl-pro",
           "planModelSlug": "qoder-intl-pro--kimi-k2-8-preview",
-          "label": "Qoder 国际版 · Pro · Kimi-K2.8-Preview"
+          "label": "Qoder 国际版 · Pro · Kimi K2.8 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "qoder-intl",
           "planSlug": "qoder-intl-pro-plus",
           "planModelSlug": "qoder-intl-pro-plus--kimi-k2-8-preview",
-          "label": "Qoder 国际版 · Pro+ · Kimi-K2.8-Preview"
+          "label": "Qoder 国际版 · Pro+ · Kimi K2.8 Preview"
         },
         {
           "type": "plan_model",
           "platformSlug": "qoder-intl",
           "planSlug": "qoder-intl-ultra",
           "planModelSlug": "qoder-intl-ultra--kimi-k2-8-preview",
-          "label": "Qoder 国际版 · Ultra · Kimi-K2.8-Preview"
+          "label": "Qoder 国际版 · Ultra · Kimi K2.8 Preview"
         }
       ],
       "sources": [
         {
           "url": "https://docs.qoder.com/release-notes/kimi-k2-8-preview-retirement"
+        }
+      ],
+      "relatedChanges": [
+        "qoder-intl-k28-sa-retirement-20270115"
+      ]
+    },
+    {
+      "slug": "qoder-cn-k28-sa-retirement-20270115",
+      "title": "Qoder 国内版服务账号下线 Kimi K2.8 Preview",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-15",
+        "description": "00:00，公告未注明时区。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "服务账号模型支持",
+          "before": "服务账号可继续调用。",
+          "after": "服务账号也停止提供 Kimi K2.8 Preview。"
+        }
+      ],
+      "audience": "仅服务账号（SA）。",
+      "summary": "服务账号（SA）可继续使用 Kimi K2.8 Preview 至2027年1月15日00:00；公告未注明时区。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro",
+          "label": "Qoder 国内版 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-pro-plus",
+          "label": "Qoder 国内版 · Pro+"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-cn",
+          "planSlug": "qoder-cn-ultra",
+          "label": "Qoder 国内版 · Ultra"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.cn/product-overview/kimi-k2-8-preview-retirement"
+        }
+      ],
+      "relatedChanges": [
+        "qoder-cn-k28-retirement-20261215"
+      ]
+    },
+    {
+      "slug": "qoder-intl-k28-sa-retirement-20270115",
+      "title": "Qoder 国际版服务账号下线 Kimi K2.8 Preview",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-15",
+        "description": "00:00，公告未注明时区。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "服务账号模型支持",
+          "before": "服务账号可继续调用。",
+          "after": "服务账号也停止提供 Kimi K2.8 Preview。"
+        }
+      ],
+      "audience": "仅服务账号（SA）。",
+      "summary": "服务账号（SA）可继续使用 Kimi K2.8 Preview 至2027年1月15日00:00；公告未注明时区。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-lite",
+          "label": "Qoder 国际版 · Lite"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro",
+          "label": "Qoder 国际版 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-pro-plus",
+          "label": "Qoder 国际版 · Pro+"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "qoder-intl",
+          "planSlug": "qoder-intl-ultra",
+          "label": "Qoder 国际版 · Ultra"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.qoder.com/release-notes/kimi-k2-8-preview-retirement"
+        }
+      ],
+      "relatedChanges": [
+        "qoder-intl-k28-retirement-20261215"
+      ]
+    },
+    {
+      "slug": "tencent-k28-discount-end-20261231",
+      "title": "腾讯通用 Token Plan 的 Kimi K2.8 Preview 八折结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "12:00（北京时间）。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "模型抵扣优惠",
+          "before": "八折期间，每百万输入、缓存读取、输出分别为104、27.2、432积分。",
+          "after": "12月31日12:00（北京时间）八折结束，恢复每百万输入、缓存读取、输出130、34、540积分。"
+        }
+      ],
+      "summary": "12月31日12:00（北京时间）八折结束，恢复每百万输入、缓存读取、输出130、34、540积分。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--kimi-k2-8-preview",
+          "label": "腾讯云 · Lite · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--kimi-k2-8-preview",
+          "label": "腾讯云 · Standard · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--kimi-k2-8-preview",
+          "label": "腾讯云 · Pro · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--kimi-k2-8-preview",
+          "label": "腾讯云 · Max · Kimi-K2.8-Preview"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-agent-flash-1214-discount-end-20270201",
+      "title": "方舟 Agent Plan 的 DeepSeek Flash 1214 三折优惠结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-02-01",
+        "description": "优惠截至1月31日23:59:59，官方未注明时区。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "模型抵扣优惠",
+          "before": "Medium、Large、Max 的 1214 每万 Token 抵扣0.75 AFP。",
+          "after": "1月31日23:59:59后保留长期五折，Medium、Large、Max 的 1214 每万 Token 抵扣1.25 AFP。官方未注明时区。"
+        }
+      ],
+      "summary": "1月31日23:59:59后保留长期五折，Medium、Large、Max 的 1214 每万 Token 抵扣1.25 AFP。官方未注明时区。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--deepseek-v4-1-flash-1214",
+          "label": "字节·方舟 Agent Plan · Medium · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--deepseek-v4-1-flash-1214",
+          "label": "字节·方舟 Agent Plan · Large · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--deepseek-v4-1-flash-1214",
+          "label": "字节·方舟 Agent Plan · Max · DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount"
         }
       ],
       "relatedChanges": []

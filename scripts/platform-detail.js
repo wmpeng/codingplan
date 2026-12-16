@@ -242,7 +242,7 @@
       return plans.filter((plan) => plan && plan.planStatus !== 'delisted');
     }
 
-    function platformCompareLink(platform, plans, focus = {}, primary = false) {
+    function platformCompareLink(platform, plans, focus = {}, primary = false, currentIds = null) {
       const ids = plans
         .filter((p) => p.platformSlug === platform.slug && p.planStatus !== 'delisted' && p.billingMode !== 'payg')
         .map((p) => p.slug);
@@ -252,7 +252,9 @@
         ...UI.modelParams(focus.modelSlugs, focus.modelMatch),
       });
       const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/><path d="M6 9h1m10 0h1M6 13h1m10 0h1"/></svg>';
-      return `<a class="plan-tier-link${primary ? ' tool-button primary' : ''}" href="${esc(href)}" aria-label="对比 ${esc(platform.name)} 的 ${ids.length} 档套餐">${icon}对比 ${ids.length} 档</a>`;
+      if (currentIds?.length === ids.length && ids.every((id) => currentIds.includes(id))) return '';
+      const label = currentIds ? '<span>对比</span>全部' : '对比';
+      return `<a class="plan-tier-link${primary ? ' tool-button primary' : ''}" href="${esc(href)}" aria-label="对比 ${esc(platform.name)} 的 ${ids.length} 档套餐">${icon}${label} ${ids.length} 档</a>`;
     }
 
     function buildModelTagsHtml(labels, ariaLabel, highlightCount) {

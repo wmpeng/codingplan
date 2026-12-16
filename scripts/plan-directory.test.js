@@ -473,3 +473,19 @@ test('价值按当前模型范围的最大倍数排序，口径切换重算且�
   assert.deepEqual(sorted(['m2'], 'monthly'), ['a', 'b', 'unknown']);
   assert.deepEqual(sorted(['m2'], 'monthly', 'asc'), ['b', 'a', 'unknown']);
 });
+
+test('单平台按当前顺序对比；置顶优先，定向比价只取真正匹配的套餐', () => {
+  const filters = { ...state, platformSlugs: ['z'], budgetCny: { min: null, max: 100 } };
+  const selection = Directory.select(plans, filters, options);
+  const actions = Directory.actions(selection, '');
+  assert.deepEqual(actions.compareIds, ['free', 'usd']);
+  assert.deepEqual(actions.pricing.platformSlugs, ['z']);
+  assert.deepEqual(actions.pricing.budgetCny, filters.budgetCny);
+  assert.equal(actions.pricing.billingMode, 'subscription');
+  const pinned = Directory.select(plans, filters, { ...options, pins: ['cny'], query: '标准' });
+  const exact = Directory.actions(pinned, '标准');
+  assert.deepEqual(exact.compareIds, []);
+  assert.deepEqual(exact.pricing.planSlugs, ['usd']);
+  assert.deepEqual(exact.pricing.platformSlugs, []);
+  assert.equal(Directory.actions(Directory.select(plans, state, options), '').pricing, null);
+});

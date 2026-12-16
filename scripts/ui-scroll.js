@@ -67,7 +67,7 @@
     const locks = lockedPanels();
     const containing = locks.findLast((panel) => panel.contains(target));
     const region = target.closest(regionSelector) || containing;
-    if (locks.length && !containing && !target.closest('.ui-help-content:popover-open')) {
+    if (locks.length && !containing && !target.closest('.ui-help-content[data-ui-help-open]')) {
       event.preventDefault();
       return;
     }

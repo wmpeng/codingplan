@@ -107,23 +107,30 @@ test('首页、平台、套餐与价格单模型摘要显示名称，保留分�
   assert.equal(JSON.stringify(context), before);
 });
 
-test('价格页摘要分开统计整平台与单独套餐，避免父项重复计数且不改其他页', () => {
+test('价格页摘要统计所选平台和套餐的覆盖范围，父子混选去重且不改其他页', () => {
   const controls = loadControls();
   const context = {
     platforms: [{ slug: 'p1' }, { slug: 'p2' }],
     plans: [
       { slug: 'a', platformSlug: 'p1' },
       { slug: 'b', platformSlug: 'p2' },
+      { slug: 'c', platformSlug: 'p2', billingMode: 'payg' },
+      { slug: 'old', platformSlug: 'p1', planStatus: 'delisted' },
     ],
   };
   const summary = (platformSlugs, planSlugs) =>
     controls.pickerSummary('platformSlugs', { platformSlugs, planSlugs }, context, {
       platformPlans: true,
     });
-  assert.equal(summary(['p1'], ['a', 'b']), '1·1');
-  assert.equal(summary([], ['b']), '0·1');
+  assert.equal(summary(['p1'], ['a', 'b']), '2·2');
+  assert.equal(summary([], ['b']), '1·1');
   assert.equal(summary([], []), '0·0');
-  assert.equal(summary(null, ['a', 'b']), '2·0');
+  assert.equal(summary(null, ['a', 'b']), '2·3');
+  assert.equal(summary([], ['b', 'c']), '1·2');
+  assert.equal(summary([], ['old']), '0·0');
+  assert.equal(controls.pickerSummary('platformSlugs', {
+    platformSlugs: ['p1'], includeDiscontinued: true,
+  }, context, { platformPlans: true }), '1·2');
   assert.equal(controls.pickerSummary('platformSlugs', { platformSlugs: null }, context), '全部');
 });
 
@@ -149,8 +156,9 @@ test('共享筛选模板保留各页控件范围、状态对象和不可信目�
       assert.equal((html.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1);
     }
     assert.equal(html.includes('id="homePlatformPicker"'), view !== 'platforms');
+    assert.equal(html.includes('data-picker-action="featured-plans"'), view === 'pricing');
     assert.equal(html.includes('data-budget-billing="api"'), view !== 'plans');
-    assert.equal(html.includes('data-platform-domestic'), view === 'platforms');
+    assert.equal(html.includes('data-platform-domestic'), view === 'platforms' || view === 'pricing');
     for (const bound of ['min', 'max']) {
       assert.ok(html.includes(`data-budget-part="${bound}"`));
       assert.ok(html.includes(`data-budget-handle="${bound}"`));
@@ -238,6 +246,7 @@ test('目录精选入口按页面标注范围，展示分段保留独立分组',
   const element = {};
   const selectors = new Set([
     '.platform-access-filter',
+    '.pricing-access',
     '.platform-featured-control',
     '.usage-color-control',
     '.usage-benchmark-control',
@@ -252,7 +261,7 @@ test('目录精选入口按页面标注范围，展示分段保留独立分组',
   const pricing = controls.directoryControls(host(false), 'pricing', () => ({}));
   const platforms = controls.directoryControls(host(true), 'platforms', () => ({}));
   assert.equal(
-    pricing.some((spec) => spec.label === '中国大陆可用'),
+    pricing.find((spec) => spec.label === '中国大陆可用').paused,
     false
   );
   assert.equal(

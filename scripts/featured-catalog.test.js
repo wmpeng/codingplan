@@ -15,6 +15,28 @@ const config = read('config'),
 const ctx = E.buildContext(read('platforms'), read('plans'), read('models'));
 ctx.modelGroups = preset.groups;
 
+test('精选表同单价和首月价时依次按模型、平台和关系排序，不改变普通明细', () => {
+  const row = (slug, modelSlug, platformSlug, monthlyFeeCny = 10, unitPriceCnyPerM = 1) => ({
+    slug, modelSlug, platformSlug, monthlyFeeCny, unitPriceCnyPerM,
+    billingMode: 'subscription', featured: true, planStatus: 'open',
+  });
+  const rows = [
+    row('a', 'old', 'first'),
+    row('b', 'new', 'second'),
+    row('d', 'new', 'first'),
+    row('c', 'new', 'first'),
+    row('e', 'old', 'second', 9),
+    row('f', 'old', 'second', 20, 0.9),
+  ];
+  const group = { modelSlugs: ['new', 'old'] };
+  const platforms = ['first', 'second'];
+  const slugs = (points) => points.map((point) => point.slug);
+  assert.deepEqual(slugs(M.buildPresetComparisonRows(rows, group, 'featured', platforms)),
+    ['f', 'e', 'c', 'd', 'b', 'a']);
+  assert.deepEqual(slugs(M.sortComparisonRows(rows, 'unitPriceCnyPerM', 'asc')),
+    ['f', 'e', 'a', 'b', 'c', 'd']);
+});
+
 test('下载图片逐套餐配对费用和额度，保留原币、零、未知与按量状态', () => {
   const point = {
     platformSlug: 'test-platform',
@@ -290,7 +312,7 @@ test('订阅精选变更同步报价表与价格精选，API 沿用平台名单�
   assert.ok(F.filterPoints(after, state, options).some((p) => p.planSlug === plan.slug));
   assert.ok(!F.filterFeaturedPoints(after, state, options).some((p) => p.planSlug === plan.slug));
   assert.ok(F.filterFeaturedPoints(after, state, options).some((p) => p.slug === api.slug));
-  const tableRows = preset.groups.flatMap((g) =>
+  const tableRows = context.modelGroups.flatMap((g) =>
     M.buildPresetComparisonRows(after, g, 'featured', preset.platformSlugs)
   );
   assert.ok(!tableRows.some((p) => p.planSlug === plan.slug));

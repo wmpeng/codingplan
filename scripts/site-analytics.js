@@ -10,6 +10,7 @@
     'plan_compare',
     'model_compare',
     'guide_entry',
+    'tool_entry',
     'tool_status',
     'purchase_guide',
     'catalog_action',
@@ -61,6 +62,76 @@
   function guideEntry(destination, action) {
     trackOnce('guide_entry', destination + ':' + action, { destination, action });
   }
+  // 同一位置的多行链接共享分母；只上报受控枚举，不传型号、URL、预算或搜索词。
+  const toolEntries = new Set([
+    'score/selection', 'score/platforms', 'plans/compare', 'plans/plans',
+    'models/models', 'models/picker', 'model_row/pricing', 'picker_option/pricing',
+    'footer/featured', 'plans_compare/compare', 'plans_expand/plans', 'plans_back/plans',
+    'plans_price/pricing', 'pricing_source/locate', 'plans_toolbar/compare', 'platform_row/compare',
+  ]);
+  function toolEntryKey(el) {
+    if (el.disabled || el.getAttribute('aria-disabled') === 'true') return '';
+    if (el.hasAttribute('data-guide-position')) {
+      const key = el.dataset.guidePosition + '/' + el.dataset.guideDestination;
+      return toolEntries.has(key) ? key : '';
+    }
+    if (!el.closest('#plansPage[data-mounted="1"]')) return '';
+    if (el.matches('[data-plan-compare]')) return 'plans_toolbar/compare';
+    return el.matches('.plan-tier-link') ? 'platform_row/compare' : '';
+  }
+  function toolEntry(key, action) {
+    const [position, destination] = key.split('/');
+    trackOnce('tool_entry', key + ':' + action, { position, destination, action });
+  }
+  function observeToolEntries() {
+    const doc = root.document;
+    if (!root.IntersectionObserver || !doc?.querySelector(
+      '[data-guide-version], #plansPage, #pricingPage'
+    )) return;
+    const selector = '[data-guide-position], #plansPage [data-plan-compare], #plansPage .plan-tier-link';
+    const watching = new Map();
+    const observer = new root.IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const key = watching.get(entry.target);
+        if (!key || !entry.isIntersecting || entry.intersectionRatio < 0.5 ||
+            !entry.intersectionRect.width || !entry.intersectionRect.height ||
+            !entry.target.isConnected || toolEntryKey(entry.target) !== key) continue;
+        toolEntry(key, 'impression');
+        for (const [el, name] of watching) {
+          if (name !== key) continue;
+          observer.unobserve(el);
+          watching.delete(el);
+        }
+      }
+    }, { threshold: 0.5 });
+    // 目录会替换结果行、原地更改按钮用途，选择器的弹层则挂在 body 下。
+    let frame;
+    function sync() {
+      frame = null;
+      for (const [el, key] of watching) {
+        if (el.isConnected && toolEntryKey(el) === key) continue;
+        observer.unobserve(el);
+        watching.delete(el);
+      }
+      for (const el of doc.querySelectorAll(selector)) {
+        const key = toolEntryKey(el);
+        if (!key || watching.has(el) || recorded.has('tool_entry:' + key + ':impression')) continue;
+        watching.set(el, key);
+        observer.observe(el);
+      }
+    }
+    sync();
+    if (root.MutationObserver) new root.MutationObserver((changes) => {
+      if (frame || !changes.some((change) => change.type === 'attributes' ||
+          [...change.addedNodes, ...change.removedNodes].some((el) =>
+            el.nodeType === 1 && (watching.has(el) || el.matches(selector) || el.querySelector(selector))
+          ))) return;
+      frame = root.requestAnimationFrame(sync);
+    }).observe(doc.body, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ['data-guide-position', 'data-guide-destination', 'data-mounted'],
+    });
+  }
   function observeGuideEntries() {
     if (!root.IntersectionObserver || !root.location.pathname.startsWith('/platforms/')) return;
     const observer = new root.IntersectionObserver(
@@ -104,6 +175,10 @@
   function click(event) {
     const target = event.target?.closest?.('a,button');
     if (!target || event.defaultPrevented) return;
+    if (event.button === 0 || (event.button === 1 && target.tagName === 'A')) {
+      const key = toolEntryKey(target);
+      if (key) toolEntry(key, 'click');
+    }
     const pin = ['platform', 'plan', 'model', 'price'].find((kind) =>
       target.hasAttribute(`data-${kind}-pin`)
     );
@@ -471,6 +546,7 @@
   };
   if (root.document?.querySelector('[data-static-fallback]')) toolStatus('fallback');
   observeGuideEntries();
+  observeToolEntries();
   for (const type of ['click', 'auxclick'])
     root.document?.addEventListener(
       type,

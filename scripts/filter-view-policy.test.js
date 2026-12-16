@@ -116,7 +116,7 @@ test('每次更新重施页面限制，不能通过控制器打开不适用的�
     assert.equal(result.includeDiscontinued, !['home', 'platforms'].includes(view.name));
     assert.equal(result.billingMode, view.name === 'plans' ? 'subscription' : 'payg');
     assert.equal(result.harnessApiRequired, view.name === 'plans');
-    assert.equal(result.mainlandRequired, view.name === 'platforms');
+    assert.equal(result.mainlandRequired, view.name === 'platforms' || view.name === 'pricing');
     assert.deepEqual(result.platformSlugs, view.name === 'platforms' ? null : ['p']);
     assert.deepEqual(result.modelSlugs, ['m']);
     assert.deepEqual(result.budgetCny, { min: null, max: 25 });
@@ -125,14 +125,14 @@ test('每次更新重施页面限制，不能通过控制器打开不适用的�
   }
 });
 
-test('价格页始终关闭大陆条件，克隆和约束保留原有平台与模型勾选', () => {
+test('价格页保留大陆条件，克隆和约束保留原有平台与模型勾选', () => {
   const policy = Filters.createViewPolicy({ mode: 'full', view: 'pricing' });
   const state = policy.createDefaults({});
   state.platformSlugs = ['opencode', 'codex'];
   state.modelSlugs = ['glm-5-3', 'gpt-6-luna'];
   state.mainlandRequired = true;
   const normalized = policy.constrain(Filters.cloneControlState(state));
-  assert.equal(normalized.mainlandRequired, false);
+  assert.equal(normalized.mainlandRequired, true);
   assert.deepEqual(normalized.platformSlugs, state.platformSlugs);
   assert.deepEqual(normalized.modelSlugs, state.modelSlugs);
   assert.equal(policy.createDefaults({}).mainlandRequired, false, '进入和恢复默认均不启用大陆条件');

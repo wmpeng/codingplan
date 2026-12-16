@@ -895,10 +895,64 @@
       render();
     });
   }
+  function mountPricePicker() {
+    const overlay = document.getElementById('guidePricePicker');
+    const trigger = document.querySelector('[aria-controls="guidePricePicker"]');
+    if (!overlay || !trigger || !window.CodingPlanDialogs) return;
+    const search = overlay.querySelector('input');
+    const list = overlay.querySelector('#guidePriceOptions');
+    const empty = list.querySelector('[role="status"]');
+    // 矩阵折叠和筛选会将部分行移出 DOM，先保留完整名单。
+    const rows = document.querySelectorAll('#guideModelMatrix tr[data-quote-count]');
+    const choices = [];
+    function buildChoices() {
+      const template = list.querySelector('template');
+      for (const row of rows) {
+        const link = template.content.firstElementChild.cloneNode(true);
+        const slug = row.dataset.guideModelSlug;
+        const name = row.querySelector('.guide-matrix-model-name').textContent;
+        link.href = window.CodingPlanUI.route('pricing', { model: slug }) + '#pricingDetails';
+        link.dataset.quoteModel = slug;
+        link.firstElementChild.textContent = name;
+        link.lastElementChild.textContent = row.dataset.quoteCount + ' 个平台报价 →';
+        choices.push({ link, name: name.toLowerCase() });
+        list.append(link);
+      }
+    }
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      for (const { link, name } of choices) link.hidden = !name.includes(query);
+      empty.hidden = choices.some(({ link }) => !link.hidden);
+      list.scrollTop = 0;
+    }
+    let release;
+    function close() {
+      overlay.hidden = true;
+      release();
+    }
+    search.addEventListener('input', filter);
+    overlay.querySelector('button').addEventListener('click', close);
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) close();
+    });
+    trigger.addEventListener('click', () => {
+      if (!choices.length) buildChoices();
+      search.value = '';
+      overlay.hidden = false;
+      filter();
+      release = window.CodingPlanDialogs.activate(overlay, {
+        trigger,
+        initialFocus: search,
+        onClose: close,
+      });
+    });
+    trigger.hidden = false;
+  }
   // 共享顶栏脚本最后加载；等它建立显示设置后再读取已保存的单位。
   function init() {
     syncTocOffset();
     mountGuideToc();
+    mountPricePicker();
     mountModelMatrices();
     mountQuotaBoards();
     updateUnits();

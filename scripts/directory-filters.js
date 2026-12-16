@@ -277,7 +277,10 @@
         // Small boolean controls remain directly available in the wrapped mobile layout.
         setOriginal(
           entry,
-          !compact && (!dense || entry.control.matches('label:has(input[type="checkbox"])'))
+          !compact &&
+            (!dense ||
+              (entry.control.matches('label') &&
+                Boolean(entry.control.querySelector('input[type="checkbox"]'))))
         );
         if (!entry.isPicker) entry.trigger.setAttribute('aria-expanded', 'false');
       }

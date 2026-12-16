@@ -1401,3 +1401,146 @@ body
     padding-inline: 10px;
   }
 }
+/* 平台介绍中的选购入口。 */
+.platform-guide .guide-next:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--control-compact-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-primary);
+  font: 500 14px/1.45 var(--font-ui);
+  text-decoration: none;
+  cursor: pointer;
+}
+.platform-guide .guide-next:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.platform-guide .guide-next:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+.guide-score-actions,
+.guide-plan-actions,
+.guide-model-heading,
+.guide-model-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.guide-score-actions {
+  justify-content: space-between;
+  padding-top: 9px;
+  margin: 13px 0 -7px;
+  border-top: 1px solid var(--border-light);
+}
+.guide-score-actions .guide-next:not([hidden]) {
+  font-size: 13px;
+}
+.guide-plan-actions {
+  margin-top: 16px;
+  gap: 12px 22px;
+}
+.guide-model-heading {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.guide-section .guide-model-heading h2 {
+  margin: 0;
+}
+.guide-model-actions {
+  column-gap: 18px;
+}
+.guide-matrix-model-main:has(.guide-quote) {
+  row-gap: 2px;
+}
+.guide-matrix-model-main .guide-quote:not([hidden]) {
+  flex-basis: 100%;
+  font-size: 12px;
+  min-height: 18px;
+}
+.guide-price-overlay:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  background: #0d203b5c;
+}
+.guide-price-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(480px, calc(100vw - 32px));
+  height: min(500px, 78dvh);
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-secondary);
+  box-shadow: 0 22px 66px #112e6330;
+  overflow: auto;
+}
+.guide-price-picker > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.guide-price-picker .ui-icon-button {
+  font-size: 22px;
+}
+.guide-price-picker input {
+  min-width: 0;
+}
+#guidePriceOptions {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 48px;
+}
+#guidePriceOptions .guide-quote:not([hidden]) {
+  width: 100%;
+  padding: 12px 4px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+}
+#guidePriceOptions .guide-quote:focus-visible {
+  outline-offset: -2px;
+}
+#guidePriceOptions .guide-quote span:first-child {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+#guidePriceOptions .guide-quote span:last-child {
+  flex: none;
+}
+@media (max-width: 800px) {
+  .platform-guide .guide-next:not([hidden]) {
+    font-size: 13px;
+  }
+  .guide-matrix-model-main .guide-quote:not([hidden]) {
+    font-size: 12px;
+    min-height: 26px;
+  }
+  .guide-score-actions {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .guide-score-actions svg {
+    width: 15px;
+    height: 15px;
+  }
+  .guide-model-actions {
+    column-gap: 12px;
+  }
+  .guide-plan-actions {
+    column-gap: 15px;
+  }
+}
+@media (max-width: 370px) {
+  .guide-score-actions svg,
+  .guide-plan-actions svg {
+    display: none;
+  }
+}

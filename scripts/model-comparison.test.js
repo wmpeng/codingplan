@@ -134,7 +134,12 @@ test('15 yuan per yi attractive zones keep the unit-price boundary consistent', 
   assert.equal(ATTRACTIVE_UNIT_PRICE_CNY_PER_YI, 15);
   assert.equal(getAttractiveUnitPriceThreshold('M'), 0.15);
   assert.equal(getAttractiveUnitPriceThreshold('yi'), 15);
-  assert.deepEqual(getChartAxisBounds([39, 1360], 'log'), { min: 10, max: 10000 });
+  const bounds = getChartAxisBounds([39, 1360], 'log');
+  assert.ok(bounds.min < 39 && bounds.min > 19 && bounds.max > 1360 && bounds.max < 2720);
+  assert.deepEqual(getChartAxisBounds([390, 13600], 'log'), {
+    min: bounds.min * 10,
+    max: bounds.max * 10,
+  });
 
   const xBounds = { min: 10, max: 10000 };
   const yBounds = { min: 10, max: 100000 };

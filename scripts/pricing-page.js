@@ -27,9 +27,17 @@
       root.CodingPlanToolPage.mountSearch(search, count);
       host.insertAdjacentHTML(
         'beforebegin',
-        root.CodingPlanUI.columnsControl({ attribute: 'data-price-columns' })
+        `<div class="price-table-actions" data-table-header-tools>
+          <div class="price-model-summary" hidden>
+            <b></b><span></span>
+            <button class="tool-button table-guide-action" type="button" data-guide-position="pricing_source" data-guide-destination="locate"></button>
+          </div>
+          ${root.CodingPlanUI.columnsControl({ attribute: 'data-price-columns' })}
+        </div>`
       );
       columns = host.previousElementSibling;
+      const summary = columns.querySelector('.price-model-summary');
+      const locate = summary.querySelector('button');
       const params = new URLSearchParams(location.search);
       const relation = params.get('relation');
       const plan = data.context.planBySlug.get(params.get('plan'));
@@ -46,7 +54,11 @@
           state.tokenUnit
         );
         const featuredOnly = filterController.isFeaturedOnly();
-        return { state: featuredOnly ? featured : state, featuredOnly, featuredState: featured };
+        return {
+          state: featuredOnly ? { ...featured, mainlandRequired: state.mainlandRequired } : state,
+          featuredOnly,
+          featuredState: featured,
+        };
       }
       const method = document.createElement('details');
       method.className = 'tool-secondary';
@@ -74,6 +86,18 @@
         search,
         count,
         columns: columns.querySelector('input'),
+        sourcePlatform: root.PricingDirectory.sourcePlatform(document.referrer, location.origin),
+        updateSummary(info) {
+          summary.hidden = !info;
+          if (!info) return;
+          summary.querySelector('b').textContent = data.context.modelBySlug.get(info.model).name;
+          summary.querySelector('span').textContent = info.count + ' 个平台';
+          locate.hidden = !info.target;
+          if (info.target) {
+            locate.dataset.sourceLocate = info.target.slug;
+            locate.textContent = '定位 ' + info.target.platformName + ' ↓';
+          }
+        },
       });
       root.CodingPlanToolPage.mountDirectoryFilters('pricing', search, count);
       host.append(method);

@@ -182,7 +182,7 @@
         state.platformStatusMax = 'delisted';
         state.excludedPlatformStatuses = [];
       } else state.excludedPlanStatuses = [];
-      if (!platformHub) state.mainlandRequired = false;
+      if (!platformHub && !pricing) state.mainlandRequired = false;
       if (plansPage) state.billingMode = 'subscription';
       if (!plansPage) state.harnessApiRequired = false;
       if (full) state.usageEntry = 'any';

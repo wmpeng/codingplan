@@ -1109,7 +1109,7 @@
       "slug": "tencent-cloud-hy",
       "name": "腾讯云 · Hy",
       "rating": 3,
-      "summary": "Hy3、Hy4、Hy4 preview及Hy4 Flash专属订阅，与通用套餐可并存。",
+      "summary": "Hy3、Hy4及Hy4 Flash专属订阅，与通用套餐可并存。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1117,7 +1117,7 @@
         },
         "models": {
           "score": 3,
-          "reason": "主要提供 Hy3、Hy4、Hy4 preview 和 Hy4 Flash，模型选择集中在 Hy 系列。"
+          "reason": "主要提供 Hy3、Hy4 和 Hy4 Flash，模型选择集中在 Hy 系列。"
         },
         "stability": {
           "score": null,

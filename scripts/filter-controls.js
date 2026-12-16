@@ -40,6 +40,11 @@
     return state[key] === null ? null : Array.isArray(state[key]) ? state[key] : [];
   }
 
+  function platformPlanTitle(value) {
+    const [platforms, plans] = value.split('·');
+    return `已选 ${platforms} 个平台，${plans} 个套餐`;
+  }
+
   function pickerSummary(key, state, context, { platformPlans = false } = {}) {
     const selected = valuesFor(state, key);
     if (platformPlans && key === 'platformSlugs') {
@@ -47,10 +52,15 @@
         selected === null ? context.platforms.map((p) => p.slug) : selected
       );
       const plans = new Set(state.planSlugs || []);
-      const planCount = (context.plans || []).filter(
-        (plan) => plans.has(plan.slug) && !platforms.has(plan.platformSlug)
-      ).length;
-      return `${platforms.size}·${planCount}`;
+      const covered = new Set(platforms);
+      let planCount = 0;
+      for (const plan of context.plans || []) {
+        if (!state.includeDiscontinued && plan.planStatus === 'delisted') continue;
+        if (!platforms.has(plan.platformSlug) && !plans.has(plan.slug)) continue;
+        covered.add(plan.platformSlug);
+        planCount++;
+      }
+      return `${covered.size}·${planCount}`;
     }
     if (selected === null) return '全部';
     if (!selected.length) return '不限';
@@ -170,10 +180,10 @@
           .join('');
     const searchLabel = platformPlans ? '平台或套餐' : label;
     return `<details class="filter-picker${platformPlans ? ' platform-plan-picker' : ''}" data-picker="${escapeHtml(key)}" id="${escapeHtml(id)}">
-      <summary><span>${escapeHtml(label)}</span><span class="filter-picker-count filter-picker-value" ${platformPlans ? 'title="整个平台数·单独套餐数" ' : ''}${summary}>${escapeHtml(countText)}</span>${model ? '<span class="model-match-warning" data-model-match-warning hidden>需要同时包含</span>' : ''}</summary>
+      <summary><span>${escapeHtml(label)}</span><span class="filter-picker-count filter-picker-value" ${platformPlans ? `title="${platformPlanTitle(countText)}" ` : ''}${summary}>${escapeHtml(countText)}</span>${model ? '<span class="model-match-warning" data-model-match-warning hidden>需要同时包含</span>' : ''}</summary>
       <div class="filter-picker-menu" role="group" aria-label="选择${escapeHtml(label)}">
         <input type="search" data-picker-search placeholder="搜索${escapeHtml(searchLabel)}" aria-label="搜索${escapeHtml(searchLabel)}">
-        <div class="filter-picker-tools"><button type="button" data-picker-action="clear">清空</button><button type="button" data-picker-action="all">全选</button>${model ? '' : '<button type="button" data-picker-action="default" disabled>精选平台</button>'}<span class="picker-selection-count" role="status" aria-live="polite" aria-atomic="true">已选 <strong ${model ? 'data-model-selected-count' : 'data-platform-selected-count'}>${selected.length}</strong><span class="picker-count-divider"> / </span>共 ${items.length}</span></div>
+        <div class="filter-picker-tools"><button type="button" data-picker-action="clear">清空</button><button type="button" data-picker-action="all">全选</button>${model ? '' : '<button type="button" data-picker-action="default" disabled>精选平台</button>'}${platformPlans ? '<button type="button" data-picker-action="featured-plans" disabled>精选套餐</button>' : ''}<span class="picker-selection-count" role="status" aria-live="polite" aria-atomic="true">已选 <strong ${model ? 'data-model-selected-count' : 'data-platform-selected-count'}>${selected.length}</strong><span class="picker-count-divider"> / </span>共 ${items.length}</span></div>
         ${model ? `<div class="model-preset-options" role="group" aria-label="精选模型"><div class="model-preset-segments"><button type="button" data-model-preset="featured" data-picker-action="default" aria-label="全部精选模型" aria-pressed="false" disabled>全部精选模型</button><span class="model-preset-divider" aria-hidden="true"></span><button type="button" data-model-preset="sota-models" aria-label="${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'sota-models'))}" aria-pressed="false" disabled>${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'sota-models'))}</button><button type="button" data-model-preset="high-volume-models" aria-label="${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'high-volume-models'))}" aria-pressed="false" disabled>${escapeHtml(root.CodingPlanUI.modelGroupLabel(groups, 'high-volume-models'))}</button></div></div><p class="model-preset-error" data-model-preset-error hidden>精选名单暂时无法加载。<button type="button" data-retry-model-presets>重试</button></p>` : ''}
         ${model ? `<div class="model-shortcut-tools">${imageInputControls(id)}${mainlandModelControls(id)}</div><p class="model-image-input-notice" data-mainland-model-notice role="status" hidden></p>` : `${platformShortcutControls(id)}<p class="model-preset-error" data-platform-preset-error hidden>精选名单暂时无法加载。<button type="button" data-retry-model-presets>重试</button></p>`}
         <div data-picker-options>${options}</div><p class="filter-search-empty" role="status" hidden>没有匹配结果，试试其他关键词。</p>
@@ -205,6 +215,10 @@
   function render({ policy, state, context }) {
     const { full, pricing, plansPage, planStatusOnly, platformHub, purchaseTool } = policy;
     const featuredCatalog = platformHub || plansPage || pricing;
+    const domesticSwitch = `<label class="platform-access-filter"><span class="filter-control-text">${mainlandLabel}</span><span class="toggle-switch"><input type="checkbox" role="switch" data-platform-domestic><span class="toggle-slider" aria-hidden="true"></span></span></label>`;
+    const pricingAccess = pricing
+      ? `<div class="pricing-access">${domesticSwitch}<span class="model-image-input-help"><button type="button" class="model-image-input-info" data-pricing-access-help aria-label="中国大陆可用筛选说明" aria-expanded="false" aria-controls="pricingAccessHelp" aria-describedby="pricingAccessHelp"><span aria-hidden="true">?</span></button><span class="model-image-input-tooltip" id="pricingAccessHelp" role="tooltip" hidden>仅展示支持中国大陆网络和支付方式的平台，且模型须符合本站的大陆可用规则。</span></span></div>`
+      : '';
     const { platforms, models } = context;
     return `<section class="filter-state-bar surface-panel${full ? '' : ' home-filter-panel'}${platformHub ? ' platform-hub-filters' : plansPage ? ' plan-featured-filters' : pricing ? ' pricing-featured-filters' : ''}" aria-label="统一筛选">
       ${featuredCatalog ? `<div class="platform-filter-row"><fieldset class="platform-filter-fields" data-featured-filter-fields ${platformHub ? 'data-platform-filter-fields' : plansPage ? 'data-plan-filter-fields' : 'data-pricing-filter-fields'}><legend class="sr-only">${platformHub ? '平台' : plansPage ? '套餐' : '价格与额度'}筛选条件</legend>` : ''}
@@ -214,8 +228,8 @@
       ${buildRangePicker('budget', state, plansPage)}${buildRangePicker('token', state, plansPage)}
       ${buildStatusPicker(purchaseTool, planStatusOnly)}
       ${full ? '' : `<div class="usage-entry-control"><span>使用方式</span><select id="homeUsageEntry" data-custom-select data-filter-field="usageEntry" aria-label="使用方式">${root.PurchaseGuide.entryOptions.map((option) => `<option value="${option.value}">${escapeHtml(option.label)}</option>`).join('')}</select></div>`}
-      ${platformHub ? `<label class="platform-access-filter"><span class="filter-control-text">${mainlandLabel}</span><span class="toggle-switch"><input type="checkbox" role="switch" data-platform-domestic><span class="toggle-slider" aria-hidden="true"></span></span></label>` : ''}${plansPage ? '<label class="plan-harness-filter"><span class="filter-control-text">可接入到其他工具</span><span class="toggle-switch"><input type="checkbox" role="switch" data-filter-field="harnessApiRequired"><span class="toggle-slider" aria-hidden="true"></span></span></label>' : ''}</div>
-      ${featuredCatalog ? `<\/fieldset><div class="platform-featured-control"><button type="button" class="platform-featured-button" data-catalog-featured ${platformHub ? 'data-platform-featured' : plansPage ? 'data-plan-featured' : 'data-pricing-featured'} aria-pressed="false">${featuredLabels[platformHub ? 'platforms' : plansPage ? 'plans' : 'pricing']}</button><button type="button" data-hub-retry-featured hidden>重试精选名单</button></div></div>` : ''}
+      ${platformHub ? domesticSwitch : ''}${plansPage ? '<label class="plan-harness-filter"><span class="filter-control-text">可接入到其他工具</span><span class="toggle-switch"><input type="checkbox" role="switch" data-filter-field="harnessApiRequired"><span class="toggle-slider" aria-hidden="true"></span></span></label>' : ''}</div>
+      ${featuredCatalog ? `<\/fieldset>${pricingAccess}<div class="platform-featured-control"><button type="button" class="platform-featured-button" data-catalog-featured ${platformHub ? 'data-platform-featured' : plansPage ? 'data-plan-featured' : 'data-pricing-featured'} aria-pressed="false">${featuredLabels[platformHub ? 'platforms' : plansPage ? 'plans' : 'pricing']}</button><button type="button" data-hub-retry-featured hidden>重试精选名单</button></div></div>` : ''}
       <div class="filter-state-footer">
       ${full ? '' : `<div class="filter-state-controls home-sort-control"><span>排序</span><select id="homeSort" data-custom-select data-home-sort aria-label="排序">${root.PurchaseGuide.sortOptions.map((option) => `<option value="${option.value}" ${state.sort === option.value ? 'selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}</select></div>`}
       <div class="filter-state-actions">${pricing ? '' : `<button type="button" data-filter-action="reset"${purchaseTool && !platformHub && !plansPage ? ' title="显示全部平台与模型，已下架内容需单独勾选"' : ''}>${platformHub || plansPage ? '重置筛选' : full ? '显示全部' : '恢复默认'}</button>`}${full && !platformHub && !plansPage ? `<button type="button" data-filter-action="restore-defaults" title="${pricing ? '恢复精选模型、精选订阅套餐及精选平台的按量 API' : '选择精选平台与精选模型，已下架内容需单独勾选'}">${pricing ? '恢复默认' : '显示精选'}</button>` : ''}</div>${full ? '</div>' : '</div></div>'}
@@ -245,7 +259,7 @@
                     view !== 'plans') ||
                   state()[key] != null
                 : state()[key] != null;
-          return [active, platformPlans ? value.replace('·', ' 个平台，') + ' 个单独套餐' : value];
+          return [active, platformPlans ? platformPlanTitle(value) : value];
         },
         { picker: true }
       );
@@ -273,7 +287,8 @@
         options
       );
     }
-    checkbox('.platform-access-filter', mainlandLabel);
+    if (view === 'pricing') checkbox('.pricing-access', mainlandLabel, { paused: false });
+    else checkbox('.platform-access-filter', mainlandLabel);
     checkbox('.plan-harness-filter', '可接入到其他工具');
     add(
       '.platform-featured-control',
@@ -332,6 +347,7 @@
     updateCounts,
     render,
     pickerSummary,
+    platformPlanTitle,
     directoryControls,
     imageInputControls,
     platformShortcutControls,

@@ -701,6 +701,66 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
     flex: none;
   }
 }
+/* 价格页速览比首页有更宽的阅读区。 */
+#pricingPresets {
+  --preset-detail: 13px;
+}
+#pricingPresets :is(.usage-platform-link strong, .usage-preset-model) {
+  font-size: calc(var(--preset-detail) + 1px);
+  line-height: 1.35;
+}
+#pricingPresets :is(th, .usage-preset-plan-option, .usage-preset-plan, .usage-preset-price,
+    .usage-preset-quota, .value-multiple-button, .usage-preset-value-unknown) {
+  font-size: var(--preset-detail);
+  line-height: 1.45;
+}
+#pricingPresets .usage-preset-unit-amount {
+  font-size: calc(var(--preset-detail) + 2px);
+}
+#pricingPresets .usage-preset-platform > span {
+  min-width: 0;
+  text-wrap: balance;
+}
+#pricingPresets .usage-preset-metric-primary {
+  justify-self: end;
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  #pricingPresets {
+    --preset-detail: 12px;
+  }
+}
+@container (min-width: 570px) {
+  #pricingPresets .usage-preset-table {
+    --columns: 38fr 29fr 14fr 19fr;
+  }
+  #pricingPresets .usage-preset-identity-grid {
+    grid-template-columns: fit-content(57%) minmax(0, 1fr);
+  }
+  #pricingPresets .usage-preset-metric-primary {
+    flex-flow: row wrap;
+    justify-content: end;
+    align-items: center;
+    gap: 0 5px;
+  }
+  #pricingPresets .value-multiple-button {
+    font-size: 12px;
+  }
+  #pricingPresets td:last-child {
+    padding-right: 6px;
+  }
+  /* 为甜品级长型号及峰谷后缀留足一行，额外空间优先给型号。 */
+  #pricingPresets [data-preset-id='high-volume-models'] .usage-preset-table {
+    --metrics-width: clamp(110px, 18.8cqw, 126px);
+    --model-width: 207px;
+    --quota-width: 78px;
+    --columns: min(38%, 100% - var(--model-width) - var(--quota-width) - var(--metrics-width))
+      minmax(var(--model-width), 1fr) var(--quota-width) var(--metrics-width);
+  }
+  #pricingPresets [data-preset-id='high-volume-models'] .usage-preset-identity-grid {
+    grid-template-columns: fit-content(65%) minmax(0, 1fr);
+  }
+}
 .usage-explorer-heading {
   padding: 6px 4px 0;
 }
@@ -1525,15 +1585,17 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
   display: none;
 }
 .pricing-chart-group .usage-color-legend > div {
-  gap: 2px 6px;
+  gap: 4px 3px;
 }
 .pricing-chart-group .usage-color-legend .usage-legend-item {
-  --button-padding: 4px 5px;
+  --button-padding: 4px 7px;
+  font-size: 13px;
+  color: #253e5b;
   gap: 6px;
 }
 .pricing-chart-group > .tool-legend {
   margin: 0;
-  padding: 6px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--border-light);
 }
 .pricing-chart-group > .tool-legend.is-sticky {
@@ -1577,28 +1639,8 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
 .price-intelligence-card .usage-chart {
   height: 430px;
 }
-.price-chart-key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 18px;
-  font-size: 11px;
-  color: var(--text-tertiary);
-}
-.price-chart-key {
-  margin: 14px 0 6px;
-}
 .price-chart-frontier {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
   cursor: help;
-}
-.price-chart-frontier::before {
-  content: '';
-  width: 25px;
-  border-top: 2px dotted #7c8da2;
 }
 .price-chart-detail {
   margin-top: 12px;
@@ -1723,8 +1765,13 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
 .usage-data-table :is(.price-focus-row, .price-chart-focus-row):focus {
   outline: none;
 }
-.usage-data-table .price-chart-focus-row > td {
-  background: #edf3fc;
+#pricingDetails .price-chart-focus-row {
+  --located-row: #dceaff;
+  --featured-row-background: var(--located-row);
+  --featured-hover: var(--located-row);
+}
+#pricingDetails .usage-data-table .price-chart-focus-row > td {
+  background: var(--located-row);
   box-shadow:
     inset 0 1px #b9ceeb,
     inset 0 -1px #b9ceeb;
@@ -1802,8 +1849,17 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
   justify-content: space-between;
   gap: 6px 12px;
 }
+.pricing-chart-group .usage-chart-head {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.chart-y-caption {
+  font-size: 13px;
+  color: #586e88;
+  margin: 2px 0 8px;
+}
 .pricing-chart-group .usage-chart-head h3 {
-  font-size: 18px;
+  font-size: clamp(17px, 1.45vw, 20px);
 }
 .pricing-chart-group .price-chart-frontier,
 .usage-zone-key {
@@ -1843,11 +1899,26 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
   border-radius: 0 0 12px 12px;
   min-width: 0;
 }
+.pricing-chart-group .usage-color-legend .usage-legend-item:is(:hover, [aria-pressed='true']) {
+  background: #eaf2ff;
+  color: #2059ab;
+  box-shadow: none;
+  border-color: transparent;
+}
+.pricing-chart-group .usage-color-legend i {
+  width: 10px;
+  height: 10px;
+}
+.pricing-chart-group .price-chart-metric small {
+  font-size: 13px;
+  color: #586d86;
+  margin-bottom: 4px;
+}
 .pricing-chart-group .price-chart-metric strong {
-  font-size: 18px;
+  font-size: 20px;
 }
 .pricing-chart-group .price-chart-identity strong {
-  font-size: 16px;
+  font-size: 17px;
 }
 .price-chart-identity strong::before {
   content: '';
@@ -1887,7 +1958,53 @@ body .usage-preset-card--multi .usage-preset-platform .usage-platform-link stron
   }
 }
 @media (max-width: 650px) {
+  .pricing-chart-group [data-legend-all] {
+    display: none;
+  }
+  .pricing-chart-group .usage-color-legend .usage-legend-item {
+    --button-padding: 4px 5px;
+  }
   .pricing-chart-group .price-chart-metric {
     flex: 1 1 40%;
+  }
+}
+
+.price-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+}
+.price-model-summary:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-right: auto;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.price-model-summary span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.price-model-summary .tool-button.table-guide-action {
+  --button-background: #eaf3ff;
+}
+@media (max-width: 800px) {
+  .price-model-summary:not([hidden]) {
+    gap: 3px 7px;
+    line-height: 1.32;
+    font-size: 13px;
+  }
+  .price-model-summary span {
+    font-size: 12px;
+  }
+  .price-model-summary .tool-button.table-guide-action {
+    --button-background: transparent;
+    text-align: left;
   }
 }
