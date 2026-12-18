@@ -51,7 +51,7 @@
     plan,
     context,
     state,
-    { notesOpen = false, sort = null, usdToCnyRate, priceBasis } = {}
+    { notesOpen = false, sort = null, usdToCnyRate, priceBasis, evidence = '' } = {}
   ) {
     const items = rows(plan, context, state, sort);
     const values = new Map(
@@ -107,7 +107,7 @@
           `<div><strong>${esc(names.join('、'))}</strong><p>${UI.formatInlineMarkdown(note)}</p></div>`
       ),
     ].join('');
-    return `${requestQuota ? `<div class="plan-quota-requests"><span>请求额度</span>${requestQuota}</div>` : ''}${table}<div class="plan-quota-footer">${items.length ? '<span>各模型参考额度不相加。</span>' : ''}<a href="${esc(UI.route('pricing', { platform: plan.platformSlug, plan: plan.slug }))}">完整价格与额度 →</a></div>${explanation ? `<details class="plan-quota-notes" data-plan-quota-notes="${esc(plan.slug)}"${notesOpen ? ' open' : ''}><summary>额度说明与限制</summary><div>${explanation}</div></details>` : ''}`;
+    return `${requestQuota ? `<div class="plan-quota-requests"><span>请求额度</span>${requestQuota}</div>` : ''}${table}<div class="plan-quota-footer">${items.length ? '<span>各模型参考额度不相加。</span>' : ''}<a href="${esc(UI.route('pricing', { platform: plan.platformSlug, plan: plan.slug }))}">完整价格与额度 →</a>${evidence}</div>${explanation ? `<details class="plan-quota-notes" data-plan-quota-notes="${esc(plan.slug)}"${notesOpen ? ' open' : ''}><summary>额度说明与限制</summary><div>${explanation}</div></details>` : ''}`;
   }
   return { rows, render, cycleSort };
 });

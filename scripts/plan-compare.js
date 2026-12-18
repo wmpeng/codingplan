@@ -415,10 +415,8 @@
   function pickerRows(plans, selectedIds, query = '') {
     const selected = new Set(cleanIds(selectedIds, plans));
     const search = UI.searchKey(query);
-    const matches = plans.filter(
-      (plan) =>
-        UI.searchKey(planLabel(plan)).includes(search) || UI.searchKey(plan.slug).includes(search)
-    );
+    const matches = plans.filter((plan) => UI.platformMatch(plan, search, 'plan'));
+    globalThis.CodingPlanAnalytics?.platformSearch?.('plan_compare', query, matches, 'plan');
     return matches.length
       ? matches
           .sort(EntityData.delistedPlansLast)

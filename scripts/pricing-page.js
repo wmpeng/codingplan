@@ -100,6 +100,9 @@
         },
       });
       root.CodingPlanToolPage.mountDirectoryFilters('pricing', search, count);
+      const evidence = document.createElement('p');
+      evidence.innerHTML = '<strong>额度实测：</strong>' + root.CodingPlanToolPage.quotaEvidence();
+      method.append(evidence);
       host.append(method);
       root.FeaturedCatalog.mountTables(presets, preset, data.context, data.config, {
         pricing: true,

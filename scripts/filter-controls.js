@@ -305,28 +305,6 @@
     segments('.usage-scale-control', '坐标轴', true);
     return controls;
   }
-  function mountRelaxations(host, noun, unit) {
-    const box = document.createElement('div');
-    box.className = 'plan-relax';
-    box.hidden = true;
-    host.prepend(box);
-    let choices;
-    box.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-relax]');
-      if (!button) return;
-      const { patch } = choices[button.dataset.relax];
-      document.getElementById('toolFilters').filterController.setState(patch, 'manual');
-    });
-    return (items) => {
-      choices = items;
-      box.hidden = !items.length;
-      box.innerHTML = box.hidden ? '' : '暂无符合全部条件的' + noun +
-        items.map(({ label, count }, index) =>
-          `<button type="button" class="tool-button" data-relax="${index}">${escapeHtml(label)} · ${count} ${unit}</button>`
-        ).join('');
-    };
-  }
-
   function updateCounts(host, counts, unit) {
     for (const [key, totals] of Object.entries(counts)) {
       const selector = key === 'planSlugs' ? '[data-plan-option]' :
@@ -343,7 +321,6 @@
   }
 
   root.CodingPlanFilterControls = {
-    mountRelaxations,
     updateCounts,
     render,
     pickerSummary,

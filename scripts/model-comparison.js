@@ -319,7 +319,7 @@
       const search = mountOptions.search;
       let lastPreviewKey;
       const showRelaxations =
-        Directory && root.CodingPlanFilterControls.mountRelaxations(container, '报价', '条明细');
+        Directory && root.CodingPlanToolPage.mountRelaxations(container, '报价', '条明细');
       let renderFrame = 0;
       const platformMap = new Map();
       points.forEach((point) => {
@@ -656,6 +656,7 @@
           const totalRows = Core.preferredServiceRows(points, retainSlugs).length;
           const label = `${state.featuredOnly ? '精选 ' + matchedRows.length + ' 条明细' : matchedRows.length + ' / ' + totalRows + ' 条明细'}${pins.length ? ' · 置顶 ' + pins.length + ' 条' : ''}`;
           mountOptions.count.textContent = label;
+          root.CodingPlanAnalytics?.platformSearch?.('price_details', mountOptions.search.value, matchedRows, 'price');
           root.CodingPlanAnalytics?.results(
             mountOptions.getFilterView().state,
             matchedRows.length,
@@ -761,7 +762,16 @@
         card.querySelector('.usage-chart-head').append(topPager);
         search.addEventListener('input', () => {
           cancelAnimationFrame(renderFrame);
-          renderFrame = requestAnimationFrame(render);
+          renderFrame = requestAnimationFrame(() => {
+            renderFrame = 0;
+            render();
+          });
+        });
+        search.addEventListener('codingplan:flush-search', () => {
+          if (!renderFrame) return;
+          cancelAnimationFrame(renderFrame);
+          renderFrame = 0;
+          render();
         });
         document.getElementById('toolFilters').addEventListener(
           'click',

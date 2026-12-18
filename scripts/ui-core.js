@@ -11,6 +11,31 @@
       .toLowerCase();
     return text.replace(/[\s._‐‑–—-]+/g, '') || text;
   }
+  // text 已由 searchKey 归一化。先检查原有字段，别名只记新增的命中。
+  function platformMatch(row, text, scope = 'platform') {
+    const platform = row.searchPlatform || row;
+    const name = row.platformName || platform.name;
+    const slug = row.platformSlug || platform.slug;
+    if (!text || searchKey(name).includes(text)) return { kind: 'name' };
+    if (scope === 'price') {
+      if (searchKey(`${name} ${row.planName} ${row.modelName} ${row.relationLabel}`).includes(text))
+        return { kind: 'other' };
+    } else if (scope === 'plan' &&
+      (searchKey(`${name} ${row.name}`).includes(text) || searchKey(row.slug).includes(text))) {
+      return { kind: 'other' };
+    }
+    if (searchKey(slug).includes(text)) return { kind: 'slug' };
+    const exact = (word) => searchKey(word) === text;
+    const latin = /[a-z]/.test(text);
+    const alias =
+      platform.aliases?.find(exact) ||
+      (scope !== 'price' && platform.modelAliases?.find(exact)) ||
+      (text.length >= (latin ? 3 : 2) &&
+        platform.aliases?.find((word) =>
+          latin ? searchKey(word).startsWith(text) : searchKey(word).includes(text)
+        ));
+    return alias ? { kind: 'alias', alias, slug } : null;
+  }
   const escapeHtml = (value) =>
     String(value ?? '').replace(
       /[&<>"']/g,
@@ -380,6 +405,7 @@
   }
   return {
     searchKey,
+    platformMatch,
     escapeHtml,
     escapeHtmlPreserveBreaks,
     formatInlineMarkdown,

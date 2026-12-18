@@ -119,6 +119,16 @@
         seriesPicker.open = false;
         if (returnFocus) seriesPicker.querySelector('summary').focus({ preventScroll: true });
       };
+      const showRelaxations = root.CodingPlanToolPage.mountRelaxations(host, '模型', '个模型', (patch) => {
+        if (patch.series) series = [];
+        if ('featuredMode' in patch) featuredMode = '';
+        if ('aa' in patch) metricFilters[0].reset();
+        if ('consumption' in patch) metricFilters[1].reset();
+        if ('imageInput' in patch) imageInput.checked = false;
+        if ('mainland' in patch) mainlandInput.checked = false;
+        if ('onSale' in patch) onSaleInput.checked = false;
+        render();
+      });
       function render() {
         const selectedSeries = new Set(series);
         seriesOptions.querySelectorAll('[data-model-series-option]').forEach((input) => {
@@ -147,14 +157,34 @@
           series,
         };
         Url.replace(urlSchema, state, { remove: ['multimodal'] });
-        const selection = Directory.select(
+        const select = (next) => Directory.select(
           context.models,
           preset.groups,
-          state,
+          next,
           pins,
           platformCounts,
           seriesCatalog.bySlug
         );
+        const selection = select(state);
+        const alternatives = [];
+        if (!selection.matchedCount && state.query.trim()) {
+          for (const [key, value, label] of [
+            ['series', [], '不限系列'],
+            ['featuredMode', '', '取消精选限制'],
+            ['aa', '', '不限 AA 评分'],
+            ['consumption', '', '不限 Token 消耗'],
+            ['imageInput', false, '不限图片输入'],
+            ['mainland', false, '取消大陆可用限制'],
+            ['onSale', false, '包含未在售模型'],
+          ]) {
+            if (key === 'series' ? !series.length : !state[key]) continue;
+            const patch = { [key]: value };
+            const count = select({ ...state, ...patch }).matchedCount;
+            if (count) alternatives.push({ patch, count, label });
+          }
+        }
+        showRelaxations(alternatives);
+        host.hidden = !selection.visible.length && alternatives.length > 0;
         for (const input of seriesOptions.querySelectorAll('[data-model-series-option]')) {
           input.parentElement.querySelector('.model-series-count').textContent =
             selection.seriesCounts.get(input.value) || 0;

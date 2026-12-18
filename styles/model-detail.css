@@ -1071,3 +1071,6 @@ span.model-series-icon {
     }
   }
 }
+
+#modelDirectory[hidden] { display: none; }
+#modelDirectory > .tool-empty { grid-column: 1 / -1; }

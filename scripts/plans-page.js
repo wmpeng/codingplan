@@ -87,7 +87,7 @@
         resizeQuota();
         let selection,
           columns = [];
-        const showRelaxations = root.CodingPlanFilterControls.mountRelaxations(host, '套餐', '个套餐');
+        const showRelaxations = root.CodingPlanToolPage.mountRelaxations(host, '套餐', '个套餐');
         function syncPreviews() {
           root.CodingPlanFilterControls.updateCounts(
             document.getElementById('toolFilters'), selection.pickerCounts, '个套餐'
@@ -116,6 +116,7 @@
         }
         const quotaContent = (plan) =>
           root.PlanQuota.render(plan, context, selection.effectiveState, {
+            evidence: plan.platformSlug && root.CodingPlanToolPage.quotaEvidence(plan.platformSlug),
             notesOpen: expandedNotes.has(plan.slug),
             sort: quotaSorts.get(plan.slug),
             usdToCnyRate: config.usdToCnyRate,
@@ -199,8 +200,9 @@
             includeCounts: true,
             priceBasis: root.EntityData.displayPriceBasis(),
           });
-          showSuggestions();
+          showSuggestions(selection.matchedCount);
           count.textContent = Directory.countLabel(selection);
+          root.CodingPlanAnalytics?.platformSearch?.('plan_directory', search.value, selection.matched, 'plan');
           root.CodingPlanAnalytics?.results(state, selection.matchedCount, {
             source: meta.source,
             query: search.value,

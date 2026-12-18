@@ -53,10 +53,9 @@
           beforeSearch = null;
         }
       }
+      const matches = [];
       for (const group of groups) {
-        const platformMatch = root.CodingPlanUI.searchKey(
-          `${group.platform.name} ${group.slug}`
-        ).includes(q);
+        const platformMatch = root.CodingPlanUI.platformMatch(group.platform, q);
         const full = state.platformSlugs === null || state.platformSlugs.includes(group.slug);
         // Search narrows the list, not the scope of the parent checkbox.
         let total = 0;
@@ -82,6 +81,11 @@
         }
         const visible = group.options.filter(({ label }) => !label.hidden);
         group.element.hidden = !!q && !platformMatch && !visible.length;
+        if (!group.element.hidden) {
+          const planHit = visible.some(({ plan }) =>
+            root.CodingPlanUI.searchKey(`${plan.name} ${plan.slug}`).includes(q));
+          matches.push(planHit ? { planHit: true } : group.platform);
+        }
         group.parent.checked = full || (total > 0 && checked === total);
         group.parent.indeterminate = checked > 0 && checked < total;
         group.parent.closest('label').classList.toggle('is-partial', group.parent.indeterminate);
@@ -98,6 +102,7 @@
           );
         }
       }
+      root.CodingPlanAnalytics?.platformSearch?.('platform_picker', search.value, matches);
       picker.querySelector('.filter-search-empty').hidden = groups.some(
         (group) => !group.element.hidden
       );

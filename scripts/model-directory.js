@@ -51,7 +51,7 @@
       mimo: 'xiaomimimo',
     })
   );
-  const seriesKey = (model) => model.slug.split('-')[0].replace(/\d+$/, '').toLowerCase();
+  const { seriesKey, seriesCatalog } = EntityData;
   function seriesIcon(model) {
     const icon = seriesIcons.get(seriesKey(model));
     return icon
@@ -127,38 +127,6 @@
         return `<section class="featured-model-group"><div class="section-heading"><div class="featured-model-group-title"><h3>${esc(g.title)}</h3><span class="featured-model-group-description">${desc}</span>${helpHtml}</div><span>${g.modelSlugs.length} 个模型</span></div><div class="model-grid">${g.modelSlugs.map((s) => cardHtml(context.modelBySlug.get(s), context, { showPin: false })).join('')}</div></section>`;
       })
       .join('');
-  }
-  function seriesCatalog(models) {
-    const families = new Map();
-    for (const model of models) {
-      const key = seriesKey(model);
-      const namePart = String(model.name || '')
-        .trim()
-        .split(/[-\s]/)[0];
-      const label = namePart.replace(/[\d.]+$/, '') || key;
-      const hasDigits = /\d/.test(namePart);
-      let family = families.get(key);
-      if (!family) {
-        family = { key, label, hasDigits, slugs: [] };
-        families.set(key, family);
-      } else if (family.hasDigits && !hasDigits) {
-        family.label = label;
-        family.hasDigits = false;
-      }
-      family.slugs.push(model.slug);
-    }
-    const bySlug = new Map(),
-      options = [];
-    let otherCount = 0;
-    for (const family of families.values()) {
-      const single = family.slugs.length === 1;
-      for (const slug of family.slugs) bySlug.set(slug, single ? 'other' : family.key);
-      if (single) otherCount++;
-      else options.push({ key: family.key, label: family.label, count: family.slugs.length });
-    }
-    options.sort((a, b) => b.count - a.count);
-    if (otherCount) options.push({ key: 'other', label: '其他', count: otherCount });
-    return { options, bySlug };
   }
   function matchesQuery(model, query) {
     return (

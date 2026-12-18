@@ -328,6 +328,7 @@
       getPlatformShortcutNotice: () => platformShortcutNotice,
       setState: (patch, source = 'guide') => {
         budgetControl?.resetDraft();
+        if ((plansPage || platformHub) && patch.featuredOnly === false) featuredOnly = false;
         if (Object.hasOwn(patch, 'apiOnly') && !Object.hasOwn(patch, 'billingMode'))
           patch = { ...patch, billingMode: patch.apiOnly ? 'payg' : 'all' };
         if (Object.hasOwn(patch, 'platformSlugs') && !Object.hasOwn(patch, 'planSlugs'))
@@ -583,11 +584,16 @@
       }
       if (el.matches('[data-picker-search]')) {
         const q = root.CodingPlanUI.searchKey(el.value);
-        el.closest('.filter-picker-menu')
-          .querySelectorAll('[data-filter-option]')
-          .forEach(
-            (x) => (x.hidden = !root.CodingPlanUI.searchKey(x.dataset.searchText).includes(q))
-          );
+        const platformPicker = el.closest('[data-picker="platformSlugs"]');
+        const matches = [];
+        for (const option of el.closest('.filter-picker-menu').querySelectorAll('[data-filter-option]')) {
+          const platform = platformPicker && context.platformBySlug.get(option.querySelector('input').value);
+          option.hidden = platform
+            ? !root.CodingPlanUI.platformMatch(platform, q)
+            : !root.CodingPlanUI.searchKey(option.dataset.searchText).includes(q);
+          if (platform && !option.hidden) matches.push(platform);
+        }
+        if (platformPicker) root.CodingPlanAnalytics?.platformSearch?.('platform_picker', el.value, matches);
         const menu = el.closest('.filter-picker-menu');
         menu.querySelector('.filter-search-empty').hidden = [
           ...menu.querySelectorAll('[data-filter-option]'),

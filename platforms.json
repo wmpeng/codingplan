@@ -4,6 +4,19 @@
     {
       "slug": "bytedance-ark-agent",
       "name": "字节·方舟 Agent Plan",
+      "aliases": [
+        "火山引擎",
+        "火山方舟",
+        "Volcengine",
+        "huoshanyinqing",
+        "huoshanfangzhou",
+        "fangzhou",
+        "zijie"
+      ],
+      "modelAliases": [
+        "豆包",
+        "Doubao"
+      ],
       "rating": 5,
       "summary": "四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。",
       "detail": "当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。",
@@ -30,6 +43,19 @@
     {
       "slug": "bytedance-ark",
       "name": "字节·方舟 Coding Plan",
+      "aliases": [
+        "火山引擎",
+        "火山方舟",
+        "Volcengine",
+        "huoshanyinqing",
+        "huoshanfangzhou",
+        "fangzhou",
+        "zijie"
+      ],
+      "modelAliases": [
+        "豆包",
+        "Doubao"
+      ],
       "rating": 5,
       "summary": "支持多模型与Auto接入；提供Token实测参考用量。",
       "detail": "Coding与Agent活动日期和系数不同，不能互套。",
@@ -56,6 +82,14 @@
     {
       "slug": "zhipu",
       "name": "智谱AI",
+      "aliases": [
+        "BigModel",
+        "智谱清言",
+        "zhipuqingyan"
+      ],
+      "modelAliases": [
+        "GLM"
+      ],
       "rating": 5,
       "summary": "模型强，新发布GLM-5.4国产头部模型梯队。",
       "dimensions": {
@@ -82,6 +116,10 @@
     {
       "slug": "minimax",
       "name": "MiniMax",
+      "aliases": [
+        "稀宇科技",
+        "xiyukeji"
+      ],
       "rating": 5,
       "summary": "M Plan 四档支持 M4、M3.1 Flash 和 DeepSeek V4.1 Flash，Scale 所有模型均无五小时限额。",
       "detail": "Go/Explore/Build/Scale为49/119/469/1299元每月，额度相对Go为1/3/12/33；付费档含MiniMax Code及订阅API Key，跨工具与模态共享周额度。各模型 Token 用量为社区估算，DeepSeek V4.1 Flash 闲时按高峰的一半扣减。",
@@ -108,6 +146,11 @@
     {
       "slug": "kimi",
       "name": "Kimi",
+      "aliases": [
+        "月之暗面",
+        "Moonshot",
+        "yuezhianmian"
+      ],
       "rating": 4,
       "summary": "当前Go/Plus/Pro/Max/Ultra订阅；Plus起支持Coding，旧四档仅老用户续费。",
       "dimensions": {
@@ -134,6 +177,10 @@
     {
       "slug": "deepseek-official",
       "name": "DeepSeek",
+      "aliases": [
+        "深度求索",
+        "shenduqiusuo"
+      ],
       "rating": 5,
       "summary": "官方 DeepSeek 按量通道，适合不想抢套餐，和想主要使用DeepSeek模型的用户。",
       "detail": "官方DeepSeek按量通道，当前Flash实际版本为DeepSeek-V4.1-Flash-1017，原生图片理解、1M上下文；V4 Pro继续提供服务，按峰谷价格计费。",
@@ -186,6 +233,13 @@
     {
       "slug": "codex",
       "name": "Codex",
+      "aliases": [
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "modelAliases": [
+        "GPT"
+      ],
       "rating": 5,
       "summary": "Codex Plus 和 Pro 均支持 GPT-6.3 Astra，订阅内用量为 GPT-6.2 Astra 的 3 倍。",
       "detail": "GPT-6.3 Astra 支持标准档和 Fast，Fast 消耗 2 倍额度，不支持 Ultrafast。Token 数为估算值，实际用量随任务变化。",
@@ -212,6 +266,9 @@
     {
       "slug": "claude",
       "name": "Claude",
+      "aliases": [
+        "Anthropic"
+      ],
       "rating": 4,
       "summary": "Claude Code 官方 Pro / Max / Ultra 订阅；已验证 Ultra 无五小时限制，Token 容量为估算。",
       "detail": "支持 Claude 5.5 系列；容量按历史社区参数及模型/套餐倍率估算，非官方固定 Token 配额。Haiku 5.5 与部分跨型号、跨套餐关系含外推假设。",
@@ -238,6 +295,15 @@
     {
       "slug": "google-ai",
       "name": "Google Antigravity",
+      "aliases": [
+        "谷歌",
+        "反重力",
+        "guge",
+        "fanzhongli"
+      ],
+      "modelAliases": [
+        "Gemini"
+      ],
       "rating": 5,
       "summary": "Google 官方编程智能体；免费个人版提供基础额度，Pro 与 Ultra 提升模型权限和编程额度。",
       "detail": "Gemini网页端与Antigravity分别限额；编程支持应用、CLI、IDE扩展与SDK。Pro与Ultra额度按实测与推算提供参考，Gemini共享池与Claude池分别限额；订阅不等于通用API余额。",
@@ -290,6 +356,14 @@
     {
       "slug": "zhipu-coding-legacy",
       "name": "智谱AI Coding Plan（已下架）",
+      "aliases": [
+        "BigModel",
+        "智谱清言",
+        "zhipuqingyan"
+      ],
+      "modelAliases": [
+        "GLM"
+      ],
       "rating": 5,
       "summary": "旧 Coding Plan 已下架，仅保留历史套餐信息。",
       "detail": "该产品线已下架，仅保留历史套餐信息供查询。",
@@ -301,6 +375,10 @@
     {
       "slug": "minimax-coding-legacy",
       "name": "MiniMax Coding Plan（已下架）",
+      "aliases": [
+        "稀宇科技",
+        "xiyukeji"
+      ],
       "rating": 5,
       "summary": "旧 Token Plan 仅存量用户可自动续费；新型号的精确 Token 额度未知。",
       "detail": "该产品线已下架，仅保留历史套餐信息供查询。",
@@ -313,6 +391,14 @@
     {
       "slug": "zhipu-intl",
       "name": "智谱国际版",
+      "aliases": [
+        "BigModel",
+        "智谱清言",
+        "zhipuqingyan"
+      ],
+      "modelAliases": [
+        "GLM"
+      ],
       "rating": 5,
       "summary": "国内版的替代，无需抢购。",
       "detail": "支持 GLM-5.4、GLM-5.3 与 GLM-5.3-Flash，按峰谷积分抵扣。",
@@ -340,6 +426,14 @@
     {
       "slug": "zhipu-intl-coding-legacy",
       "name": "智谱国际版 Coding Plan（已下架）",
+      "aliases": [
+        "BigModel",
+        "智谱清言",
+        "zhipuqingyan"
+      ],
+      "modelAliases": [
+        "GLM"
+      ],
       "rating": 5,
       "summary": "旧 Coding Plan 已下架，仅保留历史套餐信息。",
       "detail": "该产品线已下架，仅保留历史套餐信息供查询。",
@@ -351,6 +445,9 @@
     {
       "slug": "gongji",
       "name": "共绩算力",
+      "aliases": [
+        "gongjisuanli"
+      ],
       "rating": 5,
       "summary": "GLM、Kimi、Qwen、DeepSeek等模型的按量API，本站合作渠道享8折。",
       "detail": "提供Kimi K3.1 Pro、GLM、Qwen与DeepSeek等模型，所示合作价已含8折优惠。DeepSeek V4.1 Flash与1017入口并存；部分旧型号已公告下线，但当前目录仍可见，实际停服情况未确认。",
@@ -377,6 +474,9 @@
     {
       "slug": "youyun",
       "name": "优云智算",
+      "aliases": [
+        "youyunzhisuan"
+      ],
       "rating": 4,
       "summary": "六档请求制Coding Plan，当前九个LLM各按明确次数扣减。",
       "detail": "模型的请求扣减倍率与并发上限不同；Token 量按统一请求负载估算。",
@@ -429,6 +529,17 @@
     {
       "slug": "aliyun-bailian",
       "name": "阿里·百炼 Token Plan",
+      "aliases": [
+        "阿里云",
+        "Alibaba",
+        "aliyunbailian",
+        "bailian"
+      ],
+      "modelAliases": [
+        "通义千问",
+        "Qwen",
+        "tongyiqianwen"
+      ],
       "rating": 4,
       "summary": "百炼Token Plan现为四档Credits订阅，与旧Coding Plan产品分开。",
       "detail": "模型参考量部分按API报价估算Credits，不能视作官方已公开的实际抵扣系数。",
@@ -455,6 +566,9 @@
     {
       "slug": "xiaomi-mimo",
       "name": "小米·MiMo",
+      "aliases": [
+        "小米大模型"
+      ],
       "rating": 4,
       "summary": "MiMo文本Credits订阅，当前2个LLM，夜间00–08点UTC+8享0.8消耗。",
       "detail": "V2.5系列旧入口已失效，使用V2.6-Pro或V2.6-Flash；年池和月池分开理解。",
@@ -481,6 +595,17 @@
     {
       "slug": "baidu-qianfan",
       "name": "百度·千帆",
+      "aliases": [
+        "百度云",
+        "百度智能云",
+        "baiduzhinengyun",
+        "qianfan"
+      ],
+      "modelAliases": [
+        "文心",
+        "ERNIE",
+        "wenxin"
+      ],
       "rating": 3,
       "summary": "Token计量与积分计量产品并存，统一品牌下按独立计费套餐比较。",
       "dimensions": {
@@ -507,6 +632,17 @@
     {
       "slug": "baidu-qianfan-coding-legacy",
       "name": "百度·千帆 Coding Plan（已下架）",
+      "aliases": [
+        "百度云",
+        "百度智能云",
+        "baiduzhinengyun",
+        "qianfan"
+      ],
+      "modelAliases": [
+        "文心",
+        "ERNIE",
+        "wenxin"
+      ],
       "rating": 3,
       "summary": "旧 Coding Plan 已下架，仅保留历史套餐信息。",
       "detail": "该产品线已下架，仅保留历史套餐信息供查询。",
@@ -518,6 +654,9 @@
     {
       "slug": "huawei-cloud",
       "name": "华为云",
+      "aliases": [
+        "huaweiyun"
+      ],
       "rating": 3,
       "dimensions": {
         "value": {
@@ -544,6 +683,14 @@
     {
       "slug": "tencent-cloud",
       "name": "腾讯云",
+      "aliases": [
+        "tengxunyun",
+        "tengxun"
+      ],
+      "modelAliases": [
+        "混元",
+        "Hunyuan"
+      ],
       "rating": 3,
       "summary": "通用Token Plan与Hy专属产品线分开；DeepSeek标准与原厂直供路由有不同抵扣价。",
       "dimensions": {
@@ -569,6 +716,14 @@
     {
       "slug": "tencent-cloud-coding-legacy",
       "name": "腾讯云 Coding Plan（已下架）",
+      "aliases": [
+        "tengxunyun",
+        "tengxun"
+      ],
+      "modelAliases": [
+        "混元",
+        "Hunyuan"
+      ],
       "rating": 3,
       "summary": "旧 Coding Plan 已下架，仅保留历史套餐信息。",
       "detail": "该产品线已下架，仅保留历史套餐信息供查询。",
@@ -580,6 +735,11 @@
     {
       "slug": "qoder-cn",
       "name": "Qoder 国内版",
+      "aliases": [
+        "阿里",
+        "Alibaba",
+        "ali"
+      ],
       "rating": 3,
       "summary": "Qoder全家桶个人订阅，主客户端支持Qwen4-Max；Qwen3.8-Flash按时段抵扣Credits。",
       "detail": "订阅Credits跨全家桶共享；Qwen专属赠额另计，具体Token额度未知。",
@@ -606,6 +766,11 @@
     {
       "slug": "qoder-intl",
       "name": "Qoder 国际版",
+      "aliases": [
+        "阿里",
+        "Alibaba",
+        "ali"
+      ],
       "rating": 3,
       "summary": "Qoder国际个人订阅，Pro起提供完整模型名单，Lite限精选型号；具体Token额度未知。",
       "detail": "月付首购及续费有Credits加赠；Qwen3.8-Flash夜间参考系数0.04×、其他时段0.1×。",
@@ -632,6 +797,11 @@
     {
       "slug": "workbuddy",
       "name": "WorkBuddy / CodeBuddy",
+      "aliases": [
+        "腾讯",
+        "Tencent",
+        "tengxun"
+      ],
       "rating": 3,
       "summary": "体验版与三档付费个人订阅，WorkBuddy与CodeBuddy共享积分。",
       "detail": "标准版及以上支持 CodeBuddy CLI；各模型共用月积分，5 小时和每周均无独立额度限制。",
@@ -658,6 +828,11 @@
     {
       "slug": "trae-cn",
       "name": "TRAE 国内版",
+      "aliases": [
+        "字节跳动",
+        "ByteDance",
+        "zijietiaodong"
+      ],
       "rating": 3,
       "summary": "TRAE统一积分会员，31天一个周期；Lite首月39元，模型权限按档位区分。",
       "detail": "Seed Evolving仅Pro/Pro+/Ultra及历史Express可用；GLM-5.4当前仅Pro+和Ultra开放。内置模型另列Qwen4-Max与Kimi-K3.1-Pro-Highspeed，可用范围依会员档位和账号而异。四档会员使用Seed-2.1-Turbo和Seed-Code享2.5折。",
@@ -684,6 +859,11 @@
     {
       "slug": "trae-intl",
       "name": "TRAE 国际版",
+      "aliases": [
+        "字节跳动",
+        "ByteDance",
+        "zijietiaodong"
+      ],
       "rating": 3,
       "summary": "Free仅Auto；新Lite/Pro/Pro+/Ultra与老套餐并存，按模型Token价扣减月Usage。",
       "detail": "新Lite有地区限制，旧档停止新购，按各用户周期迁移；新旧套餐额度不同。",
@@ -736,6 +916,17 @@
     {
       "slug": "aliyun-bailian-coding",
       "name": "阿里·百炼 Coding Plan",
+      "aliases": [
+        "阿里云",
+        "Alibaba",
+        "aliyunbailian",
+        "bailian"
+      ],
+      "modelAliases": [
+        "通义千问",
+        "Qwen",
+        "tongyiqianwen"
+      ],
       "rating": 4,
       "summary": "Pro 套餐性价比高，但供应有限。",
       "detail": "Coding Plan Pro 性价比较高，但供应有限；具体开放情况以官方页面为准。",
@@ -762,6 +953,9 @@
     {
       "slug": "github",
       "name": "GitHub",
+      "aliases": [
+        "Copilot"
+      ],
       "rating": 3,
       "summary": "Copilot个人方案现按AI Credits计费，新增Max；免费与学生档仅Auto选择。",
       "dimensions": {
@@ -788,6 +982,9 @@
     {
       "slug": "jd-cloud",
       "name": "京东云 Coding Plan（已下架）",
+      "aliases": [
+        "jingdongyun"
+      ],
       "rating": 2,
       "summary": "旧Coding Plan已停售，仅保留历史套餐；当前Credits订阅为独立的京东云Token Plan。",
       "dimensions": {
@@ -814,6 +1011,12 @@
     {
       "slug": "iflytek",
       "name": "讯飞·星火",
+      "aliases": [
+        "科大讯飞",
+        "kedaxunfei",
+        "xunfei",
+        "xinghuo"
+      ],
       "rating": 3,
       "summary": "星辰 MaaS 可按模型开通后付费 API。个人 Coding Plan 高效版和速通版均需加入等候名单。",
       "dimensions": {
@@ -839,6 +1042,10 @@
     {
       "slug": "unicom-cloud",
       "name": "联通云",
+      "aliases": [
+        "中国联通",
+        "liantongyun"
+      ],
       "rating": 2,
       "summary": "个人版按Token额度、团队版按Credits计量；当前成交价、库存及DeepSeek精确版本待确认。",
       "dimensions": {
@@ -865,6 +1072,10 @@
     {
       "slug": "unicom-cloud-coding-legacy",
       "name": "联通云 Coding Plan（已下架）",
+      "aliases": [
+        "中国联通",
+        "liantongyun"
+      ],
       "rating": 2,
       "summary": "旧 Coding Plan 已下架，仅保留历史套餐信息。",
       "detail": "该产品线已下架，仅保留历史套餐信息供查询。",
@@ -876,6 +1087,11 @@
     {
       "slug": "cmcc-cloud",
       "name": "移动云",
+      "aliases": [
+        "中国移动",
+        "ChinaMobile",
+        "yidongyun"
+      ],
       "rating": 2,
       "dimensions": {
         "value": {
@@ -902,6 +1118,9 @@
     {
       "slug": "stepfun",
       "name": "阶跃星辰",
+      "aliases": [
+        "jieyuexingchen"
+      ],
       "rating": 2,
       "dimensions": {
         "value": {
@@ -928,6 +1147,9 @@
     {
       "slug": "taotoken",
       "name": "TaoToken",
+      "aliases": [
+        "淘Token"
+      ],
       "rating": 3,
       "summary": "双Flash Coding Plan，支持GLM5.3 Flash与DeepSeek V4.1 Flash 1017；Lite月付和季付名额售罄。",
       "dimensions": {
@@ -953,6 +1175,10 @@
     {
       "slug": "chaosuan",
       "name": "超算",
+      "aliases": [
+        "国家超算互联网",
+        "SCNet"
+      ],
       "rating": 2,
       "summary": "旧 Coding Plan 支持两个模型，与新 Credits Token Plan 为独立产品。",
       "dimensions": {
@@ -979,6 +1205,10 @@
     {
       "slug": "sensetime",
       "name": "商汤·日日新",
+      "aliases": [
+        "shangtang",
+        "ririxin"
+      ],
       "rating": 2,
       "dimensions": {
         "value": {
@@ -1005,6 +1235,9 @@
     {
       "slug": "moorethreads",
       "name": "摩尔线程",
+      "aliases": [
+        "moerxiancheng"
+      ],
       "rating": 2,
       "dimensions": {
         "value": {
@@ -1030,6 +1263,10 @@
     {
       "slug": "infrafun",
       "name": "无问芯穹",
+      "aliases": [
+        "Infinigence",
+        "wuwenxinqiong"
+      ],
       "rating": 1,
       "dimensions": {
         "value": {
@@ -1056,6 +1293,11 @@
     {
       "slug": "ctyun-glm",
       "name": "天翼云 · 旧 GLM 套餐",
+      "aliases": [
+        "中国电信",
+        "tianyiyun",
+        "dianxin"
+      ],
       "rating": 1,
       "dimensions": {
         "value": {
@@ -1082,6 +1324,11 @@
     {
       "slug": "ctyun",
       "name": "天翼云 · 旧 Token 套餐",
+      "aliases": [
+        "中国电信",
+        "tianyiyun",
+        "dianxin"
+      ],
       "rating": 1,
       "dimensions": {
         "value": {
@@ -1108,6 +1355,14 @@
     {
       "slug": "tencent-cloud-hy",
       "name": "腾讯云 · Hy",
+      "aliases": [
+        "tengxunyun",
+        "tengxun"
+      ],
+      "modelAliases": [
+        "混元",
+        "Hunyuan"
+      ],
       "rating": 3,
       "summary": "Hy3、Hy4及Hy4 Flash专属订阅，与通用套餐可并存。",
       "dimensions": {
@@ -1133,6 +1388,17 @@
     {
       "slug": "baidu-qianfan-credits",
       "name": "百度千帆 · 积分制",
+      "aliases": [
+        "百度云",
+        "百度智能云",
+        "baiduzhinengyun",
+        "qianfan"
+      ],
+      "modelAliases": [
+        "文心",
+        "ERNIE",
+        "wenxin"
+      ],
       "rating": 3,
       "summary": "按模型与Token类型抵扣积分，可与Token制区分选购。",
       "dimensions": {
@@ -1158,6 +1424,11 @@
     {
       "slug": "ctyun-token",
       "name": "天翼云 · 积分制",
+      "aliases": [
+        "中国电信",
+        "tianyiyun",
+        "dianxin"
+      ],
       "rating": 2,
       "dimensions": {
         "value": {
@@ -1184,6 +1455,9 @@
     {
       "slug": "jd-cloud-token",
       "name": "京东云 · Token Plan",
+      "aliases": [
+        "jingdongyun"
+      ],
       "rating": 2,
       "summary": "个人Credits订阅，按模型和输入长度计费，可与Coding Plan同时订阅。",
       "dimensions": {
@@ -1210,6 +1484,9 @@
     {
       "slug": "taotoken-token",
       "name": "淘Token · Token Plan",
+      "aliases": [
+        "TaoToken"
+      ],
       "rating": 3,
       "summary": "多模型Credits月订阅，独立/token入口；与双Flash Coding Plan分开抵扣。",
       "dimensions": {
@@ -1235,6 +1512,10 @@
     {
       "slug": "chaosuan-token",
       "name": "超算 · Token Plan",
+      "aliases": [
+        "国家超算互联网",
+        "SCNet"
+      ],
       "rating": 3,
       "summary": "19个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。",
       "dimensions": {
@@ -1260,6 +1541,12 @@
     {
       "slug": "iflytek-token",
       "name": "讯飞 · Astron Token Plan",
+      "aliases": [
+        "科大讯飞",
+        "kedaxunfei",
+        "xunfei",
+        "xinghuo"
+      ],
       "rating": 2,
       "summary": "面向企业/团队的成员积分订阅；活动已结束，现按常规月价购买。",
       "dimensions": {

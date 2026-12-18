@@ -2,6 +2,17 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const UI = require('./ui-core');
 
+test('平台原名优先，模型关联不扩大价格结果，短词不会误中全拼', () => {
+  const codex = { name: 'Codex', slug: 'codex', aliases: ['OpenAI', 'ChatGPT'], modelAliases: ['GPT'] };
+  const quote = { platformName: 'Codex', searchPlatform: codex, modelName: 'Other' };
+  assert.equal(UI.platformMatch(codex, 'code').kind, 'name');
+  assert.equal(UI.platformMatch(codex, 'gpt').alias, 'GPT');
+  assert.equal(UI.platformMatch(quote, 'gpt', 'price'), null);
+  assert.equal(UI.platformMatch(quote, 'openai', 'price').kind, 'alias');
+  assert.equal(UI.platformMatch(codex, 'op'), null);
+  assert.equal(UI.platformMatch({ ...quote, modelName: 'GPT-6' }, 'gpt', 'price').kind, 'other');
+});
+
 test('字段开关共享结构，静态套餐等待接管，动态价格开关默认可用且未选中', () => {
   const plans = UI.columnsControl({ attribute: 'data-plan-columns', staticDisabled: true });
   const pricing = UI.columnsControl({ attribute: 'data-price-columns' });

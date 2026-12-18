@@ -33,6 +33,7 @@
         search.disabled = false;
         const grid = host.querySelector('[data-hub-grid]');
         const empty = host.querySelector('[data-hub-empty]');
+        const showRelaxations = root.CodingPlanToolPage.mountRelaxations(host, '平台', '个平台');
         const showing = host.querySelector('[data-hub-showing]');
         const pinned = root.PlatformCatalog.readPinnedIdsFromStorage(root.localStorage);
         let pinnedIds = root.PlatformCatalog.sanitizePinnedIds(pinned, platforms);
@@ -54,13 +55,28 @@
           filterOptions.priceBasis = root.EntityData.displayPriceBasis();
           Url.replace(searchSchema, { query: search.value });
           const featuredSlugs = context.featuredPlatformSlugs || [];
-          const selection = root.PlatformHub.select(platforms, state, {
-            featuredOnly,
+          const select = (next, pins = pinnedIds) => root.PlatformHub.select(platforms, next, {
+            featuredOnly: next.featuredOnly ?? featuredOnly,
             featuredSlugs,
-            pinnedIds,
+            pinnedIds: pins,
             query: search.value,
             filterOptions,
           });
+          const selection = select(state);
+          let alternatives = [];
+          if (!selection.matchedCount && search.value.trim()) {
+            alternatives = root.CodingPlanFilters.singleRelaxations(state, (next) => select(next, []).results);
+            for (const [enabled, patch, label] of [
+              [featuredOnly, { featuredOnly: false }, '取消精选限制'],
+              [state.mainlandRequired, { mainlandRequired: false }, '取消大陆可用限制'],
+              [state.billingMode !== 'all', { billingMode: 'all' }, '不限计费方式'],
+            ]) {
+              if (!enabled) continue;
+              const count = select({ ...state, ...patch }).matchedCount;
+              if (count) alternatives.push({ patch, count, label });
+            }
+          }
+          showRelaxations(alternatives);
           const cardHtml = (platform) => {
             const apiGroups = root.EntityData.buildApiPricingGroups(context, platform.slug);
             const { models, highlightCount } = root.CodingPlanUI.orderedModels(
@@ -81,16 +97,17 @@
           grid.innerHTML = selection.visible.map(cardHtml).join('');
           root.StaticContent?.ready(host);
           modelRows.refresh();
-          showSuggestions();
+          showSuggestions(selection.matchedCount);
           root.CodingPlanFilterControls.updateCounts(
             document.getElementById('toolFilters'),
             { modelSlugs: root.PlatformHub.modelCounts(state, filterOptions, search.value) },
             '个平台'
           );
           host.setAttribute('aria-busy', 'false');
-          empty.hidden = selection.visible.length > 0;
+          empty.hidden = selection.visible.length > 0 || alternatives.length > 0;
           showing.innerHTML = root.PlatformHub.countHtml(selection, featuredOnly);
           if (root.PlatformDetail && root.PlatformDetail.syncPinUi) root.PlatformDetail.syncPinUi();
+          root.CodingPlanAnalytics?.platformSearch?.('platform_directory', search.value, selection.matched, 'platform');
           root.CodingPlanAnalytics?.results(
             { ...state, platformSlugs: null, featuredOnly },
             selection.matchedCount,

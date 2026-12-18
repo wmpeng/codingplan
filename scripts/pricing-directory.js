@@ -17,11 +17,7 @@
   function search(points, query) {
     const text = UI.searchKey(query);
     return text
-      ? points.filter((point) =>
-          UI.searchKey(
-            `${point.platformName} ${point.planName} ${point.modelName} ${point.relationLabel}`
-          ).includes(text)
-        )
+      ? points.filter((point) => UI.platformMatch(point, text, 'price'))
       : points;
   }
   function previews(points, state, query, options, empty) {

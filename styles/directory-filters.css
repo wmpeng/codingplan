@@ -523,6 +523,9 @@ body
   text-align: left;
   overflow-wrap: anywhere;
 }
+.plan-model-suggestions button[data-series] {
+  background: var(--accent-soft);
+}
 .plan-model-suggestions span {
   color: var(--text-secondary);
   white-space: nowrap;

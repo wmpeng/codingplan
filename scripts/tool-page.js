@@ -122,29 +122,56 @@
     suggestions.setAttribute('role', 'group');
     suggestions.setAttribute('aria-label', '按模型筛选');
     search.setAttribute('aria-controls', suggestions.id);
-    function showSuggestions() {
+    const area = search.hasAttribute('data-plan-search') ? 'plan_directory' : 'platform_directory';
+    const track = (action, props) =>
+      root.CodingPlanAnalytics?.track('model_suggestion', { area, action, ...props });
+    let shown = false;
+    let resultCount;
+    let choices;
+    function showSuggestions(count = resultCount) {
+      resultCount = count;
+      if (!search.value.trim()) shown = false;
       suggestions.hidden = true;
       if (search.disabled || document.activeElement !== search || !search.value.trim()) return;
       const { matches, replacing } = getSuggestions(search.value);
       if (!matches.length) return;
       const label = replacing ? '将模型改为' : '按模型筛选';
+      choices = matches;
       suggestions.innerHTML = matches
         .map(
-          ({ name, slug, count }) =>
-            `<button type="button" data-model-choice="${root.CodingPlanUI.escapeHtml(slug)}">${label} ${root.CodingPlanUI.escapeHtml(name)}<span>${count} 个${unit}</span></button>`
+          ({ name, slug, series, count }) => {
+            const title = root.CodingPlanUI.escapeHtml(name);
+            const text = series
+              ? `<strong>${replacing ? '将模型改为 ' : ''}${title} 系列 · 任一型号</strong>`
+              : `${label} ${title}`;
+            return `<button type="button" data-model-choice="${root.CodingPlanUI.escapeHtml(series || slug)}"${series ? ' data-series' : ''}>${text}<span>${count} 个${unit}</span></button>`;
+          }
         )
         .join('');
       // The directory toolbar moves the input between the footer and a compact menu.
       search.after(suggestions);
       suggestions.hidden = false;
+      if (!shown && suggestions.getClientRects().length) {
+        shown = true;
+        track('show', { suggestion_count: matches.length, result_count: resultCount });
+      }
     }
     function chooseModel(button) {
+      const index = [...suggestions.children].indexOf(button);
+      const { series, slug, modelSlugs } = choices[index];
+      const choice = {
+        ...(series ? { model_series: series, model_count: modelSlugs.length } : { model_slug: slug }),
+        position: index + 1,
+      };
+      track('select', { ...choice, result_count: resultCount });
       suggestions.hidden = true;
       search.value = '';
       search.focus({ preventScroll: true });
       document
         .getElementById('toolFilters')
-        .filterController.setState({ modelSlugs: [button.dataset.modelChoice] }, 'manual');
+        .filterController.setState({ modelSlugs: modelSlugs || [slug], modelMatch: 'any' }, 'manual');
+      // setState synchronously renders the actual matches, excluding extra pins.
+      track('apply', { ...choice, result_count: resultCount });
       if (search.closest('#directorySearchMenu'))
         document.querySelector('.directory-search-toggle').click();
     }
@@ -155,8 +182,10 @@
       if (button) chooseModel(button);
     });
     function leaveSuggestions(event) {
-      if (event.relatedTarget !== search && !suggestions.contains(event.relatedTarget))
+      if (event.relatedTarget !== search && !suggestions.contains(event.relatedTarget)) {
         suggestions.hidden = true;
+        shown = false;
+      }
     }
     function suggestionKey(event) {
       if (event.isComposing || suggestions.hidden) return;
@@ -172,8 +201,8 @@
         choices[(next + choices.length) % choices.length].focus();
       }
     }
-    search.addEventListener('focus', showSuggestions);
-    search.addEventListener('click', showSuggestions);
+    search.addEventListener('focus', () => showSuggestions());
+    search.addEventListener('click', () => showSuggestions());
     for (const el of [suggestions, search]) {
       el.addEventListener('focusout', leaveSuggestions);
       el.addEventListener('keydown', suggestionKey);
@@ -181,7 +210,47 @@
 
     return showSuggestions;
   }
+  function mountRelaxations(host, noun, unit, apply) {
+    const box = document.createElement('div');
+    box.className = 'plan-relax';
+    box.hidden = true;
+    if (apply) host.before(box);
+    else host.prepend(box);
+    let choices;
+    box.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-relax]');
+      if (!button) return;
+      const { patch } = choices[button.dataset.relax];
+      if (apply) apply(patch);
+      else document.getElementById('toolFilters').filterController.setState(patch, 'manual');
+    });
+    return (items) => {
+      choices = items;
+      box.hidden = !items.length;
+      box.innerHTML = box.hidden ? '' : '暂无符合全部条件的' + noun +
+        items.map(({ label, count }, index) =>
+          `<button type="button" class="tool-button" data-relax="${index}">${root.CodingPlanUI.escapeHtml(label)} · ${count} ${unit}</button>`
+        ).join('');
+    };
+  }
+
   root.CodingPlanToolPage = {
+    quotaEvidence(platform) {
+      const articles = new Map([
+        ['bytedance-ark', '字节方舟'],
+        ['google-ai', 'Antigravity'],
+        ['qoder-cn', 'Qoder 国内版'],
+        ['workbuddy', 'WorkBuddy'],
+      ]);
+      const links = [];
+      for (const [slug, label] of articles) {
+        if (platform && platform !== slug) continue;
+        const text = platform ? '查看平台额度实测' : label;
+        links.push(`<a href="/articles/quota_tests/${slug}/" data-guide-position="${platform ? 'plan_quota' : 'pricing_method'}" data-guide-destination="quota_${slug}">${text}</a>`);
+      }
+      return links.join(' · ');
+    },
+    mountRelaxations,
     mountModelSearch,
     capturePreview,
     load,

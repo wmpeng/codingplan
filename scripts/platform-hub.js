@@ -11,7 +11,7 @@
   'use strict';
   function matchesName(platform, query) {
     const key = UI.searchKey(query);
-    return UI.searchKey(platform.name).includes(key) || UI.searchKey(platform.slug).includes(key);
+    return !!UI.platformMatch(platform, key);
   }
   const prioritizeFeaturedModels = UI.prioritizeFeaturedModels;
   function modelCounts(state, options, query = '') {
@@ -71,6 +71,7 @@
     // Stable partition: preserve the source order inside featured and ordinary groups.
     results.sort((a, b) => Number(featured.has(b.slug)) - Number(featured.has(a.slug)));
     return {
+      matched,
       pinned,
       results,
       visible: [...pinned, ...results],

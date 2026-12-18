@@ -6,6 +6,7 @@
   else root.PlanDirectory = api;
 })(globalThis, function (Filters) {
   'use strict';
+  const EntityData = globalThis.EntityData || require('./entity-data.js');
   const UI = globalThis.CodingPlanUI || require('./ui-core.js');
   const pinKey = 'codingplanPinnedPlans';
   const sortOptions = [
@@ -37,10 +38,7 @@
     return plan[key];
   }
   function matchesText(plan, text) {
-    return (
-      UI.searchKey(`${plan.platformName} ${plan.name}`).includes(text) ||
-      UI.searchKey(plan.slug).includes(text)
-    );
+    return !!UI.platformMatch(plan, text, 'plan');
   }
   function hasSearchMatch(plans, query) {
     const text = UI.searchKey(query);
@@ -51,13 +49,26 @@
   }
   function modelSuggestions(plans, state, query, options) {
     const candidates = options.featuredOnly ? plans.filter(isFeatured) : plans;
-    return Filters.modelSuggestions(options.context.models, query, (slug) =>
+    const models = options.context.models;
+    const countFor = (modelSlugs) =>
       Filters.filterPlans(
         candidates,
-        { ...state, billingMode: 'subscription', modelSlugs: [slug], modelMatch: 'any' },
+        { ...state, billingMode: 'subscription', modelSlugs, modelMatch: 'any' },
         options
-      ).length
+      ).length;
+    const matches = Filters.modelSuggestions(models, query, (slug) => countFor([slug]));
+    const text = UI.searchKey(query);
+    if (!text) return matches;
+    const { bySlug, options: families } = EntityData.seriesCatalog(models);
+    const family = families.find(({ key, label }) =>
+      key !== 'other' && (key === text || UI.searchKey(label) === text)
     );
+    if (family) {
+      const modelSlugs = models.map((m) => m.slug).filter((slug) => bySlug.get(slug) === family.key);
+      const count = countFor(modelSlugs);
+      if (count) matches.unshift({ series: family.key, name: family.label, modelSlugs, count });
+    }
+    return matches;
   }
 
   function pickerCounts(plans, state, options) {
@@ -102,9 +113,19 @@
     const text = UI.searchKey(query);
     const candidates = options.featuredOnly ? featuredPlans : plans;
     const searched = text ? candidates.filter((plan) => matchesText(plan, text)) : candidates;
-    const match = (filters) =>
-      Filters.filterPlans(searched, { ...filters, billingMode: 'subscription' }, filterOptions);
+    const match = (filters, source = searched) =>
+      Filters.filterPlans(source, { ...filters, billingMode: 'subscription' }, filterOptions);
     const matched = match(state);
+    const alternatives = matched.length ? [] : Filters.singleRelaxations(state, match);
+    if (!matched.length && text && state.platformSlugs?.length) {
+      const patch = { platformSlugs: [] };
+      const count = match({ ...state, ...patch }).length;
+      if (count) alternatives.push({ patch, count, label: '不限平台' });
+    }
+    if (!matched.length && text && options.featuredOnly) {
+      const count = match(state, plans.filter((plan) => matchesText(plan, text))).length;
+      if (count) alternatives.push({ patch: { featuredOnly: false }, count, label: '取消精选限制' });
+    }
     const matchedIds = new Set(matched.map((plan) => plan.slug));
     const visible = plans.filter((plan) => matchedIds.has(plan.slug) || pinned.has(plan.slug));
     // Platform-only rows describe the catalog, not a purchasable or matching plan.
@@ -114,7 +135,7 @@
         !options.featuredOnly &&
         !subscribedPlatforms.has(platform.slug) &&
         (!state.platformSlugs?.length || state.platformSlugs.includes(platform.slug)) &&
-        (UI.searchKey(platform.name).includes(text) || UI.searchKey(platform.slug).includes(text)) &&
+        UI.platformMatch(platform, text) &&
         (platform.platformStatus !== 'delisted' || state.includeDiscontinued)
     );
     const rows = visible.concat(
@@ -196,6 +217,7 @@
     });
     return {
       visible: rows.filter((row) => !row.noSubscription),
+      matched,
       matchedIds,
       rows,
       pinned,
@@ -204,7 +226,7 @@
       featuredOnly: !!options.featuredOnly,
       extraPinnedCount: [...pinned].filter((slug) => !matchedIds.has(slug)).length,
       matchedCount: matched.length,
-      alternatives: matched.length ? [] : Filters.singleRelaxations(state, match),
+      alternatives,
       pickerCounts: options.includeCounts ? pickerCounts(searched, state, filterOptions) : null,
       totalCount: plans.length,
     };

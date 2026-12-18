@@ -60,6 +60,16 @@ const plans = [
 const options = { context: { platforms }, config: { usdToCnyRate: 7 } };
 const ids = (selection) => selection.visible.map((plan) => plan.slug);
 
+test('搜索无匹配时只建议能恢复结果的条件，额外置顶不计入数量', () => {
+  const search = { ...options, query: 'A平台', pins: ['usd'] };
+  const filtered = { ...state, platformSlugs: ['z'], budgetCny: { max: 60 } };
+  const { alternatives } = Directory.select(plans, filtered, search);
+  assert.deepEqual(alternatives, [{ patch: { platformSlugs: [] }, count: 1, label: '不限平台' }]);
+  assert.deepEqual(Directory.select(plans, filtered, { ...search, query: '无此平台' }).alternatives, []);
+  const featured = Directory.select(plans, state, { ...search, featuredOnly: true });
+  assert.deepEqual(featured.alternatives, [{ patch: { featuredOnly: false }, count: 2, label: '取消精选限制' }]);
+});
+
 test('模型建议优先完整名称，替换模型时仍按平台、预算和状态计数', () => {
   const models = [
     { slug: 'demo-pro', name: 'Demo 2.0 Pro' },
@@ -488,4 +498,28 @@ test('单平台按当前顺序对比；置顶优先，定向比价只取真正�
   assert.deepEqual(exact.pricing.planSlugs, ['usd']);
   assert.deepEqual(exact.pricing.platformSlugs, []);
   assert.equal(Directory.actions(Directory.select(plans, state, options), '').pricing, null);
+});
+
+test('完整系列名按任一型号统计，跨型号套餐只计一次，保留精选限制', () => {
+  const models = [
+    { slug: 'qwen3-max', name: 'Qwen3 Max' },
+    { slug: 'qwen-plus', name: 'Qwen Plus' },
+    { slug: 'single', name: 'Single' },
+  ];
+  const catalog = plans.slice(0, 2).map((plan, i) => ({
+    ...plan, featured: i === 1, modelSlugs: i ? ['qwen-plus'] : ['qwen3-max', 'qwen-plus'],
+  }));
+  const suggest = (text, featuredOnly = false) => Directory.modelSuggestions(
+    catalog, { ...state, modelSlugs: ['single'], modelMatch: 'all' }, text,
+    { context: { platforms, models }, featuredOnly, usdToCnyRate: 7 }
+  );
+  const [family, ...items] = suggest(' QWEN ');
+  assert.equal(family.series, 'qwen');
+  assert.deepEqual(family.modelSlugs, ['qwen3-max', 'qwen-plus']);
+  assert.equal(family.count, 2);
+  assert.equal(items.length, 2);
+  assert.equal(suggest('qwen', true)[0].count, 1);
+  for (const text of ['qw', 'qwen3', '其他', 'single']) {
+    assert.ok(!suggest(text).some((item) => item.series));
+  }
 });

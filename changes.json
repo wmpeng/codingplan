@@ -3468,8 +3468,8 @@
     },
     {
       "slug": "github-copilot-model-retirement-20261214",
-      "title": "GitHub Copilot 六个模型将于 12 月 14 日下线",
-      "officialStatus": "announced",
+      "title": "GitHub Copilot 12 月 14 日模型调整",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-14",
@@ -3478,13 +3478,13 @@
       "changes": [
         {
           "type": "model_support",
-          "label": "GitHub Copilot 六个模型将于 12 月 14 日下线",
+          "label": "GitHub Copilot 12 月 14 日模型调整",
           "before": "相关模型在当前支持的 Copilot 套餐中仍可使用。",
-          "after": "GitHub Copilot 将下线 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3。个人年付用户仍可使用 Claude Haiku 4.5。"
+          "after": "GitHub Copilot 已下线 Claude Fable 5、Gemini 3.8 Flash、Gemini 4 Argon 和 Grok 4.6。Claude Haiku 4.5 仅个人年付 Pro 和 Pro+ 用户可继续使用。Kimi K3 仍可用。"
         }
       ],
       "announcedOn": "2026-11-13",
-      "summary": "GitHub Copilot 将下线 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3。个人年付用户仍可使用 Claude Haiku 4.5。",
+      "summary": "GitHub Copilot 已下线 Claude Fable 5、Gemini 3.8 Flash、Gemini 4 Argon 和 Grok 4.6。Claude Haiku 4.5 仅个人年付 Pro 和 Pro+ 用户可继续使用。Kimi K3 仍可用。",
       "archiveOn": null,
       "targets": [
         {
@@ -3492,28 +3492,28 @@
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro",
           "planModelSlug": "github-token-plan-pro--claude-haiku-4-5",
-          "label": "GitHub · Pro · Claude Haiku 4.5"
+          "label": "GitHub Copilot · Pro · Claude Haiku 4.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro",
           "planModelSlug": "github-token-plan-pro--gemini-3-8-flash",
-          "label": "GitHub · Pro · Gemini-3.8-Flash"
+          "label": "GitHub Copilot · Pro · Gemini-3.8-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro",
           "planModelSlug": "github-token-plan-pro--grok-4-6--ctx-200k",
-          "label": "GitHub · Pro · Grok-4.6"
+          "label": "GitHub Copilot · Pro · Grok-4.6 ≤200K"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro",
           "planModelSlug": "github-token-plan-pro--grok-4-6--ctx-200k-long",
-          "label": "GitHub · Pro · Grok-4.6"
+          "label": "GitHub Copilot · Pro · Grok-4.6 >200K"
         },
         {
           "type": "plan_model",
@@ -3527,35 +3527,35 @@
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro-2",
           "planModelSlug": "github-token-plan-pro-2--claude-haiku-4-5",
-          "label": "GitHub · Pro+ · Claude Haiku 4.5"
+          "label": "GitHub Copilot · Pro+ · Claude Haiku 4.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro-2",
           "planModelSlug": "github-token-plan-pro-2--claude-fable-5",
-          "label": "GitHub · Pro+ · Claude Fable 5"
+          "label": "GitHub Copilot · Pro+ · Claude Fable 5"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro-2",
           "planModelSlug": "github-token-plan-pro-2--gemini-3-8-flash",
-          "label": "GitHub · Pro+ · Gemini-3.8-Flash"
+          "label": "GitHub Copilot · Pro+ · Gemini-3.8-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro-2",
           "planModelSlug": "github-token-plan-pro-2--grok-4-6--ctx-200k",
-          "label": "GitHub · Pro+ · Grok-4.6"
+          "label": "GitHub Copilot · Pro+ · Grok-4.6 ≤200K"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro-2",
           "planModelSlug": "github-token-plan-pro-2--grok-4-6--ctx-200k-long",
-          "label": "GitHub · Pro+ · Grok-4.6"
+          "label": "GitHub Copilot · Pro+ · Grok-4.6 >200K"
         },
         {
           "type": "plan_model",
@@ -3569,42 +3569,42 @@
           "platformSlug": "github",
           "planSlug": "github-token-plan-pro-2",
           "planModelSlug": "github-token-plan-pro-2--gemini-4-argon",
-          "label": "GitHub · Pro+ · Gemini 4 Argon"
+          "label": "GitHub Copilot · Pro+ · Gemini 4 Argon"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-max",
           "planModelSlug": "github-token-plan-max--claude-haiku-4-5",
-          "label": "GitHub · Max · Claude Haiku 4.5"
+          "label": "GitHub Copilot · Max · Claude Haiku 4.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-max",
           "planModelSlug": "github-token-plan-max--claude-fable-5",
-          "label": "GitHub · Max · Claude Fable 5"
+          "label": "GitHub Copilot · Max · Claude Fable 5"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-max",
           "planModelSlug": "github-token-plan-max--gemini-3-8-flash",
-          "label": "GitHub · Max · Gemini-3.8-Flash"
+          "label": "GitHub Copilot · Max · Gemini-3.8-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-max",
           "planModelSlug": "github-token-plan-max--grok-4-6--ctx-200k",
-          "label": "GitHub · Max · Grok-4.6"
+          "label": "GitHub Copilot · Max · Grok-4.6 ≤200K"
         },
         {
           "type": "plan_model",
           "platformSlug": "github",
           "planSlug": "github-token-plan-max",
           "planModelSlug": "github-token-plan-max--grok-4-6--ctx-200k-long",
-          "label": "GitHub · Max · Grok-4.6"
+          "label": "GitHub Copilot · Max · Grok-4.6 >200K"
         },
         {
           "type": "plan_model",
@@ -3618,12 +3618,15 @@
           "platformSlug": "github",
           "planSlug": "github-token-plan-max",
           "planModelSlug": "github-token-plan-max--gemini-4-argon",
-          "label": "GitHub · Max · Gemini 4 Argon"
+          "label": "GitHub Copilot · Max · Gemini 4 Argon"
         }
       ],
       "sources": [
         {
           "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
         }
       ],
       "relatedChanges": []
@@ -7609,6 +7612,93 @@
         },
         {
           "url": "https://maas.xfyun.cn/tokenPlan/subscription"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-flash-1214-discount-end-20261231",
+      "title": "腾讯通用 Token Plan 的 DeepSeek V4.1 Flash 1214 标准路由三折结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "12:00（北京时间）。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "模型抵扣优惠",
+          "before": "每百万输入、缓存读取、输出谷时 6、0.12、24 积分，峰时 12、0.24、48 积分。",
+          "after": "恢复谷时 20、0.4、80 积分，峰时 40、0.8、160 积分。"
+        }
+      ],
+      "summary": "DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash-1214--standard-offpeak",
+          "label": "腾讯云 · Lite · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash-1214--standard-peak",
+          "label": "腾讯云 · Lite · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash-1214--standard-offpeak",
+          "label": "腾讯云 · Standard · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash-1214--standard-peak",
+          "label": "腾讯云 · Standard · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash-1214--standard-offpeak",
+          "label": "腾讯云 · Pro · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash-1214--standard-peak",
+          "label": "腾讯云 · Pro · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash-1214--standard-offpeak",
+          "label": "腾讯云 · Max · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash-1214--standard-peak",
+          "label": "腾讯云 · Max · DeepSeek-V4.1-Flash-1214"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []

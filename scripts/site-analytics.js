@@ -4,6 +4,7 @@
     'outbound_click',
     'filter_results',
     'search_intent',
+    'model_suggestion',
     'pin_toggle',
     'display_settings',
     'image_export',
@@ -73,6 +74,7 @@
     if (el.disabled || el.getAttribute('aria-disabled') === 'true') return '';
     if (el.hasAttribute('data-guide-position')) {
       const key = el.dataset.guidePosition + '/' + el.dataset.guideDestination;
+      if (/^(plan_quota|pricing_method)\/quota_(bytedance-ark|google-ai|qoder-cn|workbuddy)$/.test(key)) return key;
       return toolEntries.has(key) ? key : '';
     }
     if (!el.closest('#plansPage[data-mounted="1"]')) return '';
@@ -318,7 +320,7 @@
   const searches = [
     ['#modelSearch', 'model_directory', '#modelDirectory [data-model-slug]'],
     ['#modelCompareSearch', 'model_picker', '#modelCompare [data-add-model]'],
-    ['[data-hub-search]', 'platform_directory', '#platformHubApp [data-platform-id]'],
+    ['[data-hub-search]', 'platform_directory', '#platformHubApp [data-platform-id], [data-model-choice]'],
     ['[data-plan-search]', 'plan_directory', '[data-plan-row], [data-model-choice]'],
     ['[data-price-search]', 'price_details', '.usage-data-card [data-point-id]'],
     [
@@ -353,9 +355,31 @@
     },
     true
   );
+  // 只看当前搜索真正匹配的行，排除额外置顶。一次编辑只累计一次。
+  function platformSearch(area, query, rows, scope) {
+    if (!editing || editing.area !== area || editing.value !== query) return;
+    const text = root.CodingPlanUI.searchKey(query);
+    const hits = rows.map((row) =>
+      row.planHit ? { kind: 'other' } : root.CodingPlanUI.platformMatch(row, text, scope)
+    );
+    const aliases = hits.filter((hit) => hit?.kind === 'alias');
+    const kinds = new Set(hits.map((hit) => hit?.kind || 'other'));
+    const props = { search_match: kinds.size > 1 ? 'mixed' : hits[0]?.kind || 'none' };
+    if (aliases.length) {
+      props.alias_effect = aliases.length === rows.length ? 'only' : 'additional';
+      if (aliases.every((hit) => hit.alias === aliases[0].alias))
+        props.platform_alias = aliases[0].alias;
+      if (aliases.every((hit) => hit.slug === aliases[0].slug))
+        props.alias_platform = aliases[0].slug;
+    }
+    editing.platformProps = props;
+  }
   function finishSearch(action) {
     if (!editing) return;
-    const { area, time, outcome, composing, value, blurred, blocked } = editing;
+    // 价格明细按帧渲染，快速回车可能先于下一帧。
+    if (action === 'enter' && editing.area === 'price_details' && !editing.platformProps)
+      editing.field.dispatchEvent(new Event('codingplan:flush-search'));
+    const { area, time, outcome, platformProps, composing, value, blurred, blocked } = editing;
     editing = null;
     root.clearTimeout(blurTimer);
     let status = 'unfinished';
@@ -365,7 +389,11 @@
     }
     const props = { area, action, status };
     if (status !== 'unfinished') {
-      Object.assign(props, searchEntity(value, area));
+      Object.assign(props, searchEntity(value, area), platformProps);
+      if (props.alias_effect === 'only' && props.platform_alias) {
+        props.entity_type = 'platform_alias';
+        props.entity_slug = props.platform_alias;
+      }
       if (!props.entity_slug && !blocked) {
         const prefix = searchPrefix(value);
         if (prefix) props.search_prefix = prefix;
@@ -391,6 +419,7 @@
         time: Date.now(),
         composing: event.isComposing,
         blocked: blockedPaste === field || editing?.blocked,
+        platformProps: editing?.value === field.value ? editing.platformProps : null,
         outcome,
       };
       return;
@@ -539,6 +568,7 @@
   root.CodingPlanAnalytics = {
     track,
     results,
+    platformSearch,
     toolStatus,
     purchaseGuide,
     catalogAction,

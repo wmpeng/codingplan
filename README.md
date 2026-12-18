@@ -8,7 +8,7 @@
 
 > 更新日期 2026.12.15 | DeepSeek Flash 1214、腾讯积分价和 MiniMax 套餐模型
 
-当前展示 **43 个平台、150 个在售订阅套餐、3 个按量 API、213 个模型和 3000 条套餐模型关系**。
+当前展示 **43 个平台、150 个在售订阅套餐、3 个按量 API、213 个模型和 3001 条套餐模型关系**。
 
 [在线官网 codingplan.fyi](https://codingplan.fyi/) · [国内访问入口](https://vibecoding.dreamfree.space/) · [平台中心](https://codingplan.fyi/platforms/) · [模型目录](https://codingplan.fyi/models/) · [价格与额度](https://codingplan.fyi/pricing/) · [套餐对比](https://codingplan.fyi/plans/) · [预告与更新](https://codingplan.fyi/updates/) · [评测文章](https://codingplan.fyi/articles/)
 
@@ -151,7 +151,7 @@
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | 入¥10.4 / 缓存¥1.04 / 出¥54.4 | - | - | - | ¥1.7725/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | 入¥13 / 缓存¥1.3 / 出¥68 | - | - | - | ¥2.2156/M |
 
-还有 32 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
+还有 35 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
 
 ### MiniMax-M4
 
@@ -230,14 +230,14 @@
 |---|---|---|---:|---:|---:|---:|
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | [谷] | $10/首月 | 1,503.96M | 3,759.89M | 7,519.79M | ¥0.009/M |
 | [OpenCode · Go Teams](https://api.dreamfree.space/c/s/cpyqopencode) | [谷] | $20/首月 | 1,579.16M | 3,947.89M | 7,895.78M | ¥0.0172/M |
+| [腾讯云 · Lite](https://api.dreamfree.space/c/s/cpyqtengxunt) | [标准路由] [谷] | ¥39/首月 | 1,466.36M | 1,466.36M | 1,466.36M | ¥0.0266/M |
+| [腾讯云 · Standard](https://api.dreamfree.space/c/s/cpyqtengxunt) | [标准路由] [谷] | ¥99/首月 | 3,722.29M | 3,722.29M | 3,722.29M | ¥0.0266/M |
 | [MiniMax · M Plan Build](https://api.dreamfree.space/c/s/cpyqminimax) | [谷] | ¥469/首月 | 3,808.79M | 3,808.79M | 15,235.15M | ¥0.0308/M |
 | [MiniMax · M Plan Scale](https://api.dreamfree.space/c/s/cpyqminimax) | [谷] | ¥1,299/首月 | 10,474.17M | 10,474.17M | 41,896.67M | ¥0.031/M |
-| [腾讯云 · Pro](https://api.dreamfree.space/c/s/cpyqtengxunt) | [原厂直供] [谷] | ¥299/首月 | 3,372.62M | 3,372.62M | 3,372.62M | ¥0.0887/M |
-| [腾讯云 · Max](https://api.dreamfree.space/c/s/cpyqtengxunt) | [原厂直供] [谷] | ¥599/首月 | 6,756.53M | 6,756.53M | 6,756.53M | ¥0.0887/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | 入¥1 / 缓存¥0.02 / 出¥4 | - | - | - | ¥0.0887/M |
 | [DeepSeek · 按量 API](https://api.dreamfree.space/c/s/cpyqdeepseek) | [谷] | 入¥1 / 缓存¥0.02 / 出¥4 | - | - | - | ¥0.0887/M |
 
-还有 20 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
+还有 34 个可比较选项，见[在线价格与额度](https://codingplan.fyi/pricing/)。
 
 ### DeepSeek-V4.1-Flash-1017
 
@@ -382,7 +382,7 @@
 | TRAE 国际版 | 5 | $0–$200/月 | GPT-6.2-Sol、GPT-6.1-Terra、DeepSeek-V4-Flash-0731、DeepSeek-V4-Pro-0813、等 30 个 |
 | Cursor | 5 | $0–$200/月 | Claude Fable 5.2、Claude Opus 5.5、GPT-6.3-Astra、GPT-6.2-Sol、等 27 个 |
 | 阿里·百炼 Coding Plan | 1 | ¥200/月 | GLM-5、Kimi-K2.5、MiniMax-M2.5、Qwen-3.5-Plus、等 6 个 |
-| GitHub | 5 | $0–$100/月 | Claude Fable 5.2、Claude Opus 5.5、GPT-6.3-Astra、GPT-6.2-Sol、等 32 个 |
+| GitHub | 5 | $0–$100/月 | Claude Fable 5.2、Claude Opus 5.5、GPT-6.3-Astra、GPT-6.2-Sol、等 28 个 |
 | 讯飞·星火 | 3 | ¥199–¥999/月 / 含按量 API | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1214、等 24 个 |
 | 联通云 | 6 | ¥15–¥1,398/月 | DeepSeek-V4-Flash-0731、DeepSeek-V4-Pro-0813、MiniMax-M2.5 |
 | 移动云 | 2 | ¥40–¥200/月 | MiniMax-M2.5 |
@@ -414,11 +414,11 @@
 
 ### 近期变更预告
 
-- [讯飞星辰 MiniMax-M2.5 预告下线](https://codingplan.fyi/updates/#change-iflytek-minimax-m25-retirement-20261216)（计划生效 2026-12-16） — 讯飞星辰 MaaS 公告 MiniMax-M2.5 计划于2026年12月16日10:00（北京时间）下线，影响列有该调用名的 Coding Plan 和 Token Plan；实际生效待确认。
-- [讯飞个人高效版两款模型的下线情况待确认](https://codingplan.fyi/updates/#change-iflytek-retirement-review-20261216)（计划生效 2026-12-16） — 讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，个人高效版仍列出这两款模型，当前能否调用待确认。
-- [讯飞团队 Token Plan两款模型的下线情况待确认](https://codingplan.fyi/updates/#change-iflytek-token-retirement-review-20261216)（计划生效 2026-12-16） — 讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，团队 Token Plan仍列出这两款模型，当前能否调用待确认。
 - [方舟 Agent Plan MiniMax M4 八折将结束](https://codingplan.fyi/updates/#change-ark-agent-m4-discount-end-20261222)（计划生效 2026-12-22） — Agent Plan Small / Medium / Large / Max 已支持 MiniMax M4。2026年12月8日00:00:00至12月21日23:59:59，每万Token抵扣1.6 AFP，活动后恢复2 AFP；官方未明确时区。
 - [百度积分制首购与续费活动延至12月21日](https://codingplan.fyi/updates/#change-baidu-token-double-eleven-end-20261123)（计划生效 2026-12-22） — 双十二活动截至2026年12月21日23:59；Lite/Standard/Pro/Max首购19.9/49.9/99.9/299.9元，后三区分首月赠1760/4500/19800积分。常规月价39/100/200/600元，活动后赠额及续费优惠另以当时规则为准。
+- [Codex 旧会话 GPT-5.6 Sol 与 Terra 计划切换](https://codingplan.fyi/updates/#change-codex-gpt56-existing-chats-migration-20261223)（计划生效 2026-12-23） — 多数用户已无法在 Codex 新选 GPT-5.6 Sol / Terra；官方计划自 2026-12-23 起在受影响的旧会话下次发送消息时切换至 GPT-6.2 Sol / GPT-6.1 Terra。Daybreak Blue 的 Sol 和阿联酋推理驻留工作区的 Terra 有例外。
+- [智谱国内及国际版Flash五折结束](https://codingplan.fyi/updates/#change-zhipu-flash-half-credits-end-20261224)（计划生效 2026-12-24） — 11月24日至12月24日GLM-5.3-Flash抵扣五折，活动结束后恢复常规峰谷系数；具体截止时刻未公布。
+- [腾讯Hy3计划下线](https://codingplan.fyi/updates/#change-tencent-hy3-retirement-20261230)（计划生效 2026-12-30） — 腾讯Hy Token Plan的Hy3计划2026年12月30日下线，具体时刻未公布；Hy4系列独立。
 
 完整限时活动、变更预告与全站更新历史见[在线预告与更新](https://codingplan.fyi/updates/)。
 
