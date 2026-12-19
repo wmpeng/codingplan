@@ -386,6 +386,7 @@
         }
       });
       render();
+      document.documentElement.classList.remove('model-filters-pending');
       root.DirectoryFilters.mount(
         document.getElementById('modelControls'),
         search,

@@ -368,6 +368,36 @@
     const attr = attrName ? ` ${attrName}="${escapeHtml(attrValue ?? '')}"` : '';
     return `<div class="usage-note-preview${expanded ? ' is-expanded' : ' is-clamped'}" data-note-preview${attr}><div class="usage-note-text">${formatInlineMarkdown(text)}</div><button type="button" class="usage-note-toggle" data-note-toggle aria-expanded="${expanded}" hidden>${expanded ? '收起' : '展开'}</button></div>`;
   }
+  // Keep only the current render. Each entry is a complete, unique <tr> including its identity.
+  const renderedRows = new WeakMap();
+  function updateTableRows(body, rows) {
+    const previous = renderedRows.get(body);
+    if (!previous || !rows.length) {
+      body.innerHTML = rows.join('');
+      renderedRows.set(body, new Map(rows.map((html, index) => [html, body.rows[index]])));
+      return;
+    }
+    const next = new Map();
+    const fresh = body.ownerDocument.createElement('tbody');
+    fresh.innerHTML = rows.filter((html) => !previous.has(html)).join('');
+    let cursor = body.firstElementChild;
+    for (const html of rows) {
+      const row = previous.get(html) || fresh.firstElementChild;
+      if (row !== cursor) body.insertBefore(row, cursor);
+      else cursor = cursor.nextElementSibling;
+      next.set(html, row);
+    }
+    while (cursor) {
+      const stale = cursor;
+      cursor = cursor.nextElementSibling;
+      stale.remove();
+    }
+    renderedRows.set(body, next);
+  }
+  // In-place edits (e.g. expanded quotas or a new chart scale) invalidate the old markup.
+  function invalidateTableRows(body) {
+    renderedRows.delete(body);
+  }
   function syncNotePreviews(container) {
     if (!container) return;
     const items = [];
@@ -376,20 +406,23 @@
       const button = box.querySelector('[data-note-toggle]');
       if (!text || !button) return;
       const expanded = box.classList.contains('is-expanded');
-      box.classList.remove('is-expanded');
-      box.classList.add('is-clamped');
+      if (expanded) box.classList.remove('is-expanded');
+      box.classList.toggle('is-clamped', true);
       items.push({ box, text, button, expanded, overflow: false });
     });
     items.forEach((item) => {
-      item.overflow =
-        item.text.clientHeight > 0 && item.text.scrollHeight > item.text.clientHeight + 1;
+      const height = item.text.clientHeight;
+      item.overflow = height > 0 && item.text.scrollHeight > height + 1;
     });
     items.forEach(({ box, button, expanded, overflow }) => {
       box.classList.toggle('is-clamped', overflow);
       box.classList.toggle('is-expanded', overflow && expanded);
-      button.hidden = !overflow;
-      button.setAttribute('aria-expanded', String(overflow && expanded));
-      button.textContent = overflow && expanded ? '收起' : '展开';
+      if (button.hidden === overflow) button.hidden = !overflow;
+      const open = overflow && expanded;
+      if (button.getAttribute('aria-expanded') !== String(open))
+        button.setAttribute('aria-expanded', String(open));
+      const label = open ? '收起' : '展开';
+      if (button.textContent !== label) button.textContent = label;
     });
   }
   function toggleNotePreview(event) {
@@ -433,6 +466,8 @@
     observeModelTagRows,
     notePreview,
     syncNotePreviews,
+    updateTableRows,
+    invalidateTableRows,
     toggleNotePreview,
   };
 });

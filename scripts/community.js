@@ -36,7 +36,7 @@
       });
       const busy = [
         ...document.querySelectorAll(
-          '#platformDetailOverlay, #purchaseGuide, .filter-picker[open], #settingsPanel'
+          '#platformDetailOverlay, .filter-picker[open], #settingsPanel'
         ),
       ].some(visible);
       const keyboard =
@@ -103,7 +103,6 @@
     const observer = new MutationObserver(schedule);
     for (const selector of [
       '#platformDetailOverlay',
-      '#purchaseGuide',
       '#homepageUnifiedFiltersMount',
       '#settingsMount',
       '#featuredComparisons',

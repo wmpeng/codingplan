@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a3ff1242c6"></script>
-<script src="/scripts/site-analytics.js?v=467bb27b8d" defer></script>
+<script src="/scripts/ui-core.js?v=be947d2515"></script>
+<script src="/scripts/site-analytics.js?v=cbde39e661" defer></script>
 <script src="/scripts/ui-help.js?v=56de0c30c4"></script>
 <script src="/scripts/ui-dialog.js?v=3cc8663925" defer></script>
 <script src="/scripts/section-navigation.js?v=4f28aef846" defer></script>
@@ -12,27 +12,27 @@
 <!-- ASSETS_HEAD_END -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</title>
-  <meta name="description" content="保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。" />
+  <title>Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？</title>
+  <meta name="description" content="免费个人版与 Pro 的 Gemini 周额度相差多少？14 笔免费版实测对照 Helium 和 Hydrogen 的输入、缓存与输出扣量，另附 Pro 五小时参考量、Ultra 推算及 Claude 对照。" />
   <link rel="canonical" href="https://codingplan.fyi/articles/quota_tests/google-ai/">
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Coding Plan" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="https://codingplan.fyi/articles/quota_tests/google-ai/" />
-  <meta property="og:title" content="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算" />
-  <meta property="og:description" content="保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。" />
+  <meta property="og:title" content="Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？" />
+  <meta property="og:description" content="免费个人版与 Pro 的 Gemini 周额度相差多少？14 笔免费版实测对照 Helium 和 Hydrogen 的输入、缓存与输出扣量，另附 Pro 五小时参考量、Ultra 推算及 Claude 对照。" />
   <meta property="article:published_time" content="2026-12-02" />
-  <meta property="article:modified_time" content="2026-12-05" />
+  <meta property="article:modified_time" content="2026-12-19" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算" />
-  <meta name="twitter:description" content="保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/#article", "url": "https://codingplan.fyi/articles/quota_tests/google-ai/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/"}, "headline": "Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算", "description": "保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-05"}</script>
+  <meta name="twitter:title" content="Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？" />
+  <meta name="twitter:description" content="免费个人版与 Pro 的 Gemini 周额度相差多少？14 笔免费版实测对照 Helium 和 Hydrogen 的输入、缓存与输出扣量，另附 Pro 五小时参考量、Ultra 推算及 Claude 对照。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/#article", "url": "https://codingplan.fyi/articles/quota_tests/google-ai/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://codingplan.fyi/articles/quota_tests/google-ai/"}, "headline": "Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？", "description": "免费个人版与 Pro 的 Gemini 周额度相差多少？14 笔免费版实测对照 Helium 和 Hydrogen 的输入、缓存与输出扣量，另附 Pro 五小时参考量、Ultra 推算及 Claude 对照。", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-19"}</script>
   <link rel="icon" href="/favicon.ico?v=260924a" type="image/x-icon" />
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
 <link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
-<link rel="stylesheet" href="/styles/design-system.css?v=0bdcdab5af">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b0dd85113">
+<link rel="stylesheet" href="/styles/design-system.css?v=4c0caa6ac4">
+<link rel="stylesheet" href="/styles/ui-components.css?v=8d1a9b31bf">
 <link rel="stylesheet" href="/styles/ui-help.css?v=21a980dced">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -68,7 +68,7 @@
         </div>
         <div class="settings-unit-section">
           <div class="settings-unit-heading" id="priceBasisLabel">单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="切换口径会改变综合单价、价值倍数和价格指数。订阅主价、预算筛选和默认价格排序仍按首月价。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -89,13 +89,13 @@
     <nav class="guide-breadcrumb article-breadcrumb" aria-label="面包屑">
       <a href="/">Coding Plan</a><span aria-hidden="true">/</span>
       <a href="/articles/">文章列表</a><span aria-hidden="true">/</span>
-      <span aria-current="page" title="Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算">Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</span>
+      <span aria-current="page" title="Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？">Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？</span>
     </nav>
     <div class="doc-layout">
       <aside class="doc-toc-aside doc-toc-aside--desktop"><nav class="doc-toc" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#proultra-geminitoken">Pro／Ultra 的五小时参考量：三款Gemini能处理多少Token</a><ul>
-<li><a href="#pro">Pro周额度：另列窗口推算</a></li>
+<li><a href="#proultra-gemini-token">Pro／Ultra 的五小时参考量：Gemini 能处理多少 Token</a><ul>
+<li><a href="#pro">免费个人版与 Pro 的周额度对比</a></li>
 </ul>
 </li>
 <li><a href="#_1">分项扣减与换算公式</a><ul>
@@ -103,6 +103,8 @@
 <li><a href="#_2">参考量的计算方法</a></li>
 </ul>
 </li>
+<li><a href="#1219-14">免费个人版：12月19日的 14 笔实测</a></li>
+<li><a href="#pro-gemini-helium-high1219">Pro 的 Gemini Helium High：12月19日实测</a></li>
 <li><a href="#claude-sonnet-55-opus-55125">Claude Sonnet 5.5 / Opus 5.5：12月5日小量实测</a><ul>
 <li><a href="#claudetoken">Claude的逐笔Token与扣减</a></li>
 <li><a href="#_3">缓存创建费用为何仍保留未知</a></li>
@@ -138,11 +140,11 @@
       <article class="doc">
 
         <p class="doc-kicker">额度实测</p>
-        <h1>Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</h1>
+        <h1>Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？</h1>
         <details class="article-toc-disclosure"><summary>本页内容</summary><nav class="doc-toc doc-toc--inline" aria-label="本页内容"><div class="toc">
 <ul>
-<li><a href="#proultra-geminitoken">Pro／Ultra 的五小时参考量：三款Gemini能处理多少Token</a><ul>
-<li><a href="#pro">Pro周额度：另列窗口推算</a></li>
+<li><a href="#proultra-gemini-token">Pro／Ultra 的五小时参考量：Gemini 能处理多少 Token</a><ul>
+<li><a href="#pro">免费个人版与 Pro 的周额度对比</a></li>
 </ul>
 </li>
 <li><a href="#_1">分项扣减与换算公式</a><ul>
@@ -150,6 +152,8 @@
 <li><a href="#_2">参考量的计算方法</a></li>
 </ul>
 </li>
+<li><a href="#1219-14">免费个人版：12月19日的 14 笔实测</a></li>
+<li><a href="#pro-gemini-helium-high1219">Pro 的 Gemini Helium High：12月19日实测</a></li>
 <li><a href="#claude-sonnet-55-opus-55125">Claude Sonnet 5.5 / Opus 5.5：12月5日小量实测</a><ul>
 <li><a href="#claudetoken">Claude的逐笔Token与扣减</a></li>
 <li><a href="#_3">缓存创建费用为何仍保留未知</a></li>
@@ -182,11 +186,12 @@
 </ul>
 </div>
 </nav></details>
-        <div class="article-body"><p>2026年12月5日，我们在同一个已登录的 Google AI Pro 账号上复测 Neon High、Carbon Medium 和 Hydrogen Low，共21笔请求；同日再以极短提示测Sonnet 5.5 Low四笔、Opus 5.5 Low四笔，其中Opus最后一笔单独补测。加上11月25日的24笔，本文共保留54笔成功生成的计量数据。</p>
-<p><strong>当前基础扣减参考关系是 Hydrogen∶Neon∶Carbon ≈ 1∶2∶8。</strong> Neon与Hydrogen的对照样本维持原基准，Carbon在普通输入、缓存和较长输出负载中复现了此前约两倍的扣减，现约为Neon的4倍、Hydrogen的8倍。这里比较相同Token数与相同输入输出配比，不代表完成同一任务一定消耗这个倍数。</p>
+        <div class="article-body"><p><strong>免费个人版的 Gemini 周额度约为 Pro 同模型的 1/48。</strong> 2026年12月19日，我们用 Antigravity CLI 在免费个人版上测了 14 笔。按输入缓存命中率 95%、输出占总 Token 的 0.5% 换算，Helium High 和 Hydrogen Low 共用约 <strong>1366 万 Token／周</strong>，按四周约 <strong>5464 万 Token</strong>。免费版只显示周上限。</p>
+<p>当天还在 Google AI Pro 上测了 5 笔 Gemini Helium High。<strong>按相同 Token 构成比较，Helium High 的扣量与 Hydrogen Low 相当。</strong> 沿用本文的统一负载，Pro 约为 <strong>1.64 亿 Token／五小时、6.56 亿 Token／周</strong>。完成同一任务的总扣量还取决于各模型实际用了多少输入和输出，这次没有做同任务对照。</p>
+<p><strong>相同 Token 构成下，当前基础扣减参考为 Helium∶Hydrogen∶Neon∶Carbon ≈ 1∶1∶2∶8。</strong> 12月5日的复测中，Neon 和 Hydrogen 维持原基准，Carbon 在普通输入、缓存和较长输出场景下复现了此前约两倍的扣减。</p>
 <p>Claude的小量对照显示，<strong>相同Token组成下Opus约消耗Sonnet两倍，五小时扣减约为周的两倍</strong>。写入计数缺失，仍不能独立还原完整费率，后文公开原7笔与追加1笔的全部计量和余额读数。</p>
-<p><strong>Gemini余额仍会持平、跳变和回退，Carbon固定时间验证没有全部通过。</strong> 下面的Token数量由基础边际扣减外推，是参考量；没有耗尽完整窗口，也没有确认整窗可用量稳定减半。前置表采用12月5日更新后的Gemini基准，后文分别公开本轮21笔Gemini、8笔Claude及11月25日24笔原始计量。Ultra沿用Pro的5倍、20倍容量假设，没有直接实测。</p>
-<h2 id="proultra-geminitoken">Pro／Ultra 的五小时参考量：三款Gemini能处理多少Token</h2>
+<p>Gemini 余额仍会持平、跳变和回退。Pro 上 Helium 的桌面端连续扣减与公式吻合，最后一次 CLI 查询仍读到另一组余额。下表以短区间扣减为依据，Ultra 沿用 Pro 的 5 倍、20 倍推算。</p>
+<h2 id="proultra-gemini-token">Pro／Ultra 的五小时参考量：Gemini 能处理多少 Token</h2>
 <p>统一采用：输入占总 Token 的99.5%，其中95%命中缓存；输出占总 Token 的0.5%，包含思考。以五小时满额100%全部用于单一模型估算：</p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
@@ -198,6 +203,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Gemini Helium（High）</td>
+<td style="text-align: right;">163.9</td>
+<td style="text-align: right;">819.6</td>
+<td style="text-align: right;">3278.4</td>
+</tr>
 <tr>
 <td>Gemini 4 Neon（High）</td>
 <td style="text-align: right;">82.0</td>
@@ -218,33 +229,43 @@
 </tr>
 </tbody>
 </table></div>
-<p>单位为<strong>百万总Token</strong>。Pro列由本账号短区间扣减换算；Ultra两列额外假设同一模型、思考档位和负载下，五小时容量分别为Pro的5倍、20倍，按未舍入值计算后取一位小数。<strong>三列都不是耗尽整窗后测得的容量；Ultra的套餐倍率也没有在本轮得到验证。</strong> 这里的倍率只用于表内三款Gemini，不自动套给Claude等其他额度池。</p>
+<p>单位为<strong>百万总 Token</strong>。Pro 列根据本账号短区间扣减估算，Ultra 两列在同一模型、思考档和负载下分别按 Pro 的 5 倍、20 倍推算。各列按未舍入值计算后取一位小数。Claude 使用另一额度池，有独立的套餐倍率。</p>
 <p><strong>95%缓存是比较条件，不是这些实测请求的平均缓存命中率。</strong> 这里的大头是反复读取的上下文，不能理解为能生成同样多的代码。缓存更少、输出更多时，可用总量都会下降。</p>
-<p>这三个模型使用同一份 Gemini 额度，每行都假设整份额度只用该模型，不能相加。余额同时有五小时和周两道限制：五小时还有剩余，也可能先碰到周限额；周额度充足，也不能一次突破五小时限制。</p>
-<h3 id="pro">Pro周额度：另列窗口推算</h3>
+<p>表内模型共用同一份 Gemini 额度，每行都假设整份额度只用该模型。五小时和每周上限同时生效。</p>
+<h3 id="pro">免费个人版与 Pro 的周额度对比</h3>
 <p>下表沿用同一负载，将Pro周额度按五小时容量的4倍推算。套餐之间的倍率与周／五小时之间的倍率是两件事，不能只凭其中一个推出另一个。</p>
-<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 2">
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 3">
 <thead>
 <tr>
 <th>模型</th>
-<th style="text-align: right;">Pro周参考量（百万Token，推算）</th>
+<th style="text-align: right;">免费个人版（百万 Token／周）</th>
+<th style="text-align: right;">Pro（百万 Token／周）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Helium</td>
+<td style="text-align: right;">13.66</td>
+<td style="text-align: right;">655.7</td>
+</tr>
+<tr>
+<td>Hydrogen</td>
+<td style="text-align: right;">13.66</td>
+<td style="text-align: right;">655.7</td>
+</tr>
+<tr>
 <td>Neon</td>
+<td style="text-align: right;">未开放</td>
 <td style="text-align: right;">327.8</td>
 </tr>
 <tr>
 <td>Carbon</td>
+<td style="text-align: right;">未开放</td>
 <td style="text-align: right;">82.0</td>
-</tr>
-<tr>
-<td>Hydrogen</td>
-<td style="text-align: right;">655.7</td>
 </tr>
 </tbody>
 </table></div>
+<p>免费版直接按周扣减估算。两个模型共享这份额度，切换模型不会多出一份。</p>
 <p><strong>周4倍并没有通过稳定结算验证。</strong> 测试中确有五小时扣减约为周扣减4倍的片段，但同时存在持平、反向修正和不符合4倍的读数。因此，两张表都用于比较量级，不保证实际账户能用到这些数量。Ultra的周参考量若继续估算，需要同时接受套餐倍率和窗口倍率这两层假设。<a href="https://antigravity.google/docs/plans">官方套餐说明</a>也提醒，额度会受任务复杂度和可用容量影响，并可能调整。</p>
 <p>套餐与使用条件可结合<a href="/platforms/google-ai/">Google AI / Antigravity 平台介绍</a>查看。</p>
 <h2 id="_1">分项扣减与换算公式</h2>
@@ -259,6 +280,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Helium</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">25</td>
+</tr>
 <tr>
 <td>Neon</td>
 <td style="text-align: right;">10</td>
@@ -280,10 +307,10 @@
 </tbody>
 </table></div>
 <p>普通输入不包含缓存命中的输入。总输出已经包含思考，不能再把思考 Token 加一次。这是本账号短区间观测得到的近似系数，<strong>不是官方公布的固定费率，也不是可花费的美元余额</strong>。</p>
-<p>三款模型的相对权重都约为普通输入∶缓存读取∶总输出 = 1∶0.05∶5。同样数量的输出约占普通输入5倍的额度，缓存读取约为普通输入的二十分之一。</p>
+<p>表内各模型的相对权重都约为普通输入∶缓存读取∶总输出 = 1∶0.05∶5。同样数量的输出约占普通输入5倍的额度，缓存读取约为普通输入的二十分之一。</p>
 <p>换成“普通输入∶输出∶缓存读取”的顺序就是<strong>1∶5∶0.05</strong>。缓存指命中的读取量；本轮没有测得额外缓存写入费率。</p>
 <h3 id="api">与当前官方API定价对照</h3>
-<p>2026年12月5日的Gemini Developer API Standard付费文本价格如下，单位为美元／百万Token。输出包含思考，仅比较三项Token价格，不含工具等额外费用。<a href="https://aistudio.google.com/docs/pricing">官方价格页</a></p>
+<p>下表为实测时查到的 Gemini Developer API 标准付费文本价格，Helium 对应 12月19日，其余型号对应 12月5日。单位为美元／百万 Token，输出包含思考，工具等额外费用另计。<a href="https://aistudio.google.com/docs/pricing">官方价格页</a></p>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 4">
 <thead>
 <tr>
@@ -294,6 +321,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Helium</td>
+<td style="text-align: right;">$1.50</td>
+<td style="text-align: right;">$7.50</td>
+<td style="text-align: right;">$0.075</td>
+</tr>
 <tr>
 <td>Hydrogen</td>
 <td style="text-align: right;">$1.50</td>
@@ -325,6 +358,211 @@
 五小时参考总量（百万 Token）= 100 ÷ 每百万总 Token 占用
 </code></pre>
 <p>周预测采用4倍容量假设；Ultra 同周期容量按5倍、20倍估算时，扣减百分点分别除以5、20。不能据此保证任意一次即时余额都与预测一致。</p>
+<h2 id="1219-14">免费个人版：12月19日的 14 笔实测</h2>
+<p>同一账号的 Pro 订阅到期后，Antigravity CLI 1.6.1 只显示 Gemini 周额度。开始时余额为 100%，首次调用后，重置时间固定在七天后的同一时刻。我们用合成文本串行测试，Helium 选 High，Hydrogen 选 Low。每笔核对本机新增的 Token 计数，并在请求前后读取余额。</p>
+<p>每百万 Token 的周额度扣减估计为<strong>普通输入 60 个百分点、缓存读取 3 个百分点、输出 300 个百分点</strong>。输出包含思考。按这组系数，读取缓存的成本约为普通输入的 5%。如果输入完全没有命中缓存，输出仍占 0.5%，一周就只能处理约 <strong>163 万 Token</strong>。</p>
+<p>下表前三个数字列单位为 Token，后两列单位为周额度百分点。「即时扣减」取调用前后相邻读数，零表示当时余额持平。</p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 6">
+<thead>
+<tr>
+<th>模型与样本</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">含思考输出</th>
+<th style="text-align: right;">公式预测</th>
+<th style="text-align: right;">即时扣减</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Helium 01</td>
+<td style="text-align: right;">15,952</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.964320</td>
+<td style="text-align: right;">0.964320</td>
+</tr>
+<tr>
+<td>Helium 02</td>
+<td style="text-align: right;">18,913</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.143780</td>
+<td style="text-align: right;">1.143760</td>
+</tr>
+<tr>
+<td>Helium 03</td>
+<td style="text-align: right;">19,769</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">1.210440</td>
+<td style="text-align: right;">1.210400</td>
+</tr>
+<tr>
+<td>Helium 04</td>
+<td style="text-align: right;">2,349</td>
+<td style="text-align: right;">17,712</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0.208176</td>
+<td style="text-align: right;">1.080000</td>
+</tr>
+<tr>
+<td>Helium 05</td>
+<td style="text-align: right;">2,317</td>
+<td style="text-align: right;">18,012</td>
+<td style="text-align: right;">4,244</td>
+<td style="text-align: right;">1.466256</td>
+<td style="text-align: right;">0.594398</td>
+</tr>
+<tr>
+<td>Helium 06</td>
+<td style="text-align: right;">26,181</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">1.581360</td>
+<td style="text-align: right;">1.581360</td>
+</tr>
+<tr>
+<td>Helium 07</td>
+<td style="text-align: right;">2,303</td>
+<td style="text-align: right;">24,124</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.217452</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr>
+<td>Helium 08</td>
+<td style="text-align: right;">15,957</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,024</td>
+<td style="text-align: right;">1.564620</td>
+<td style="text-align: right;">1.000000</td>
+</tr>
+<tr>
+<td>Hydrogen 09</td>
+<td style="text-align: right;">26,891</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">1.621860</td>
+<td style="text-align: right;">1.621840</td>
+</tr>
+<tr>
+<td>Hydrogen 10</td>
+<td style="text-align: right;">2,296</td>
+<td style="text-align: right;">24,834</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.219462</td>
+<td style="text-align: right;">0.219440</td>
+</tr>
+<tr>
+<td>Hydrogen 11</td>
+<td style="text-align: right;">2,284</td>
+<td style="text-align: right;">25,081</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.219483</td>
+<td style="text-align: right;">0.219440</td>
+</tr>
+<tr>
+<td>Hydrogen 12</td>
+<td style="text-align: right;">16,663</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">713</td>
+<td style="text-align: right;">1.213680</td>
+<td style="text-align: right;">1.213680</td>
+</tr>
+<tr>
+<td>Helium 13</td>
+<td style="text-align: right;">26,178</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">1.605480</td>
+<td style="text-align: right;">1.943040</td>
+</tr>
+<tr>
+<td>Helium 14</td>
+<td style="text-align: right;">2,384</td>
+<td style="text-align: right;">24,121</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.222903</td>
+<td style="text-align: right;">0.222880</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hydrogen 的四笔即时扣减与预测相差均不到 0.00005 个百分点。Helium 第 05 笔调用前读桌面端、调用后读 CLI，随后回到桌面端，按同一入口算扣了 1.46624 个百分点。第 04、07、08、13 笔也有明显偏差。第 14 笔续问读取了 24,121 个缓存 Token，实扣约 0.223 个百分点，与预测接近。</p>
+<p><strong>14 笔合计预测扣减 13.459272 个百分点。</strong> 停止生成后，CLI 先后显示累计扣减约 13.66352 和 13.45896 个百分点。若把每笔预测向下取到 0.00008 个百分点的整数倍，合计恰好是 13.45896。这个取整规律是看完数据后提出的猜测，仍解释不了另一组读数。以上周用量由短区间推算，未用完整周额度验证。</p>
+<h2 id="pro-gemini-helium-high1219">Pro 的 Gemini Helium High：12月19日实测</h2>
+<p>Helium 已向 Antigravity 的个人套餐开放，免费个人版、Plus 和普通 Pro 试用默认使用 Helium。这次用的是个人 Pro 账号与 Antigravity CLI 1.6.1。我们固定 High 档，依次发出 5 条合成文本提示，覆盖短答、较长输入、同会话缓存续问和较长输出。每笔使用同一个桌面会话读取调用前后的剩余额度，CLI 的续问累计用量取差后与本机逐笔计数核对。<a href="https://antigravity.google/docs/models/#gemini-helium">Antigravity 模型说明</a></p>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-comparison-table" style="--article-table-columns: 7">
+<thead>
+<tr>
+<th>模型与样本</th>
+<th style="text-align: right;">普通输入</th>
+<th style="text-align: right;">缓存读取</th>
+<th style="text-align: right;">输出含思考</th>
+<th style="text-align: right;">其中思考</th>
+<th style="text-align: right;">五小时扣减（百分点）</th>
+<th style="text-align: right;">周扣减（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短答</td>
+<td style="text-align: right;">16,074</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.080966</td>
+<td style="text-align: right;">0.020250</td>
+</tr>
+<tr>
+<td>较长输入</td>
+<td style="text-align: right;">19,042</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0.096110</td>
+<td style="text-align: right;">0.024027</td>
+</tr>
+<tr>
+<td>缓存续问</td>
+<td style="text-align: right;">2,304</td>
+<td style="text-align: right;">16,985</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.016390</td>
+<td style="text-align: right;">0.004093</td>
+</tr>
+<tr>
+<td>缓存续问增加输出</td>
+<td style="text-align: right;">2,292</td>
+<td style="text-align: right;">17,240</td>
+<td style="text-align: right;">469</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">0.027490</td>
+<td style="text-align: right;">0.006874</td>
+</tr>
+<tr>
+<td>独立较长输出</td>
+<td style="text-align: right;">16,076</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,267</td>
+<td style="text-align: right;">1,051</td>
+<td style="text-align: right;">0.112055</td>
+<td style="text-align: right;">0.028016</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">55,788</td>
+<td style="text-align: right;">34,225</td>
+<td style="text-align: right;">1,821</td>
+<td style="text-align: right;">1,495</td>
+<td style="text-align: right;">0.333011</td>
+<td style="text-align: right;">0.083260</td>
+</tr>
+</tbody>
+</table></div>
+<p>共用 91,834 Token。用 Hydrogen 的三项系数和周窗口四分之一的扣减比例预测，五笔在两个窗口的误差都小于 0.00001 个百分点。单笔最长输出是 1,267 Token，其中 1,051 用于思考。样本没有测得缓存写入费率，也没有覆盖 Helium 的其他思考档。</p>
+<p>开测前，余额曾在两组读数间切换。固定同一个桌面会话后，两窗余额在发送前稳定了约 90 秒。末笔后五次桌面强刷均为 <strong>80.674005%／63.451610%</strong>，最后一次距生成结束 4 分 13 秒。随后新启动的 CLI 查到 <strong>79.816622%／63.787764%</strong>，期间本机没有新增生成记录，两窗也没有重置。各模型的参考量据同一会话内的逐笔扣减估算，两路余额目前无法统一对账。</p>
 <h2 id="claude-sonnet-55-opus-55125">Claude Sonnet 5.5 / Opus 5.5：12月5日小量实测</h2>
 <p><strong>同Token组成对照，Opus约消耗Sonnet的两倍；五小时扣减约为周的两倍。</strong> 两款首笔均为12,710个非缓存读取输入、8,891个缓存读取、6个输出Token，Sonnet扣五小时1.303285个百分点，Opus扣2.606648，约2.00006倍。这里只比较指定Low档的Token计量，不代表完成同一任务的总用量一定翻倍。</p>
 <p>考虑Claude池较小，每款只新建一个会话，后续续聊；提示仅31～116字符，最长要求六句短文，没有填充长输入。原7笔阶段Sonnet完成4笔、Opus完成3笔，共154,429 Token，其中非缓存读取输入28,274、缓存读取125,836、输出319，思考计数均为0。达到预设Token缓冲停止线后，当时没有再发最后一笔计划中的Opus缓存续问；随后单独追加的一笔核实在下节列出。</p>
@@ -2337,7 +2575,7 @@ BQ34,20:31:03.382598,7,50.374200,74.30652400,50.6474733352661100,74.650508165359
 <p>N-07有28,960个缓存读取 Token、2304个普通输入和28个总输出，五小时预测约0.038920个百分点，实际读到0.038922。按本次系数，同量缓存读取只占普通输入约5%的额度。</p>
 <p>但第一张表的95%命中率仍是人为统一条件。新开会话、上下文变化、工具调用和输出长度都可能改变实际组成；高缓存下累积出更多 Token，也不能单独证明完成了更多任务。</p>
 <h3 id="_9">结果适合估量级，不适合承诺完整窗口容量</h3>
-<p>本文覆盖11月25日的24笔与12月5日的30笔，均为单一 Pro 账号的合成文本请求，涵盖三款Gemini各自一个思考档及Sonnet／Opus 5.5 Low。没有耗尽完整五小时或周额度，没有直接测试 Ultra，也没有验证其他账号或其他思考档位是否相同。免费档和其他未测模型不从这些样本推定额度。</p>
+<p>本文保留11月25日的24笔、12月5日的30笔及12月19日的19笔，合计73笔，均来自同一账号。其中 Pro 59笔、免费个人版14笔。覆盖四款 Gemini 各一个思考档及 Sonnet／Opus 5.5 Low。观察范围限于短区间，其他账号、Ultra 和其余思考档均未直接实测。</p>
 <p>周容量4倍的参考同时保留支持片段与不稳定反例；Ultra 的5倍、20倍则是额外外推。不同模型使用同一额度池，混用时还要把各模型的加权消耗放在一起考虑。</p>
 <p>因此，Pro与Ultra用户都可以用前表比较同条件下的模型消耗量级，但Ultra结果比Pro多一层套餐倍率假设。扩大套餐覆盖范围，不代表结算跳变已经解决，也不能将Pro观察到的缓存折扣直接称为Ultra实测结论。</p>
 <p>历史兼容计数中的缓存写入0不等于已测得零写入；本轮Claude明确缺少写入计数，写入系数仍未独立验证。图片、多模态输入、工具带来的完整任务消耗也不在这次测量范围内。选模型仍要结合回答质量、重试和完成任务所需的总用量，不能只看一张高缓存 Token 表。</p></div>

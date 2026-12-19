@@ -306,7 +306,7 @@
       ],
       "rating": 5,
       "summary": "Google 官方编程智能体；免费个人版提供基础额度，Pro 与 Ultra 提升模型权限和编程额度。",
-      "detail": "Gemini网页端与Antigravity分别限额；编程支持应用、CLI、IDE扩展与SDK。Pro与Ultra额度按实测与推算提供参考，Gemini共享池与Claude池分别限额；订阅不等于通用API余额。",
+      "detail": "Gemini网页端与Antigravity分别限额；编程支持应用、CLI、IDE扩展与SDK。免费版与Pro按实测估算，Ultra按倍率推算，Gemini共享池与Claude池分别限额；订阅不等于通用API余额。",
       "dimensions": {
         "value": {
           "score": 4,
@@ -314,7 +314,7 @@
         },
         "models": {
           "score": 5,
-          "reason": "Pro与Ultra覆盖Gemini 4 Neon、Carbon及Claude Sonnet / Opus 5.5，免费版可用Hydrogen；付费与试用权限不同。"
+          "reason": "Pro与Ultra覆盖Gemini 4 Neon、Carbon及Claude Sonnet / Opus 5.5，免费版可用Helium与Hydrogen；付费与试用权限不同。"
         },
         "stability": {
           "score": 5,
@@ -322,9 +322,9 @@
         }
       },
       "platformStatus": "open",
-      "action": "https://api.dreamfree.space/c/s/cpgoogleai",
+      "action": "https://api.dreamfree.space/c/s/cpyqgoogleai",
       "supportsHarnessApi": null,
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-19",
       "supportsDomestic": false
     },
     {
@@ -350,7 +350,7 @@
       "platformStatus": "open",
       "supportsHarnessApi": true,
       "updatedAt": "2026-12-12",
-      "action": "https://api.dreamfree.space/c/s/cpcommandcode",
+      "action": "https://api.dreamfree.space/c/s/cpyqcommandcode",
       "supportsDomestic": true
     },
     {

@@ -4,7 +4,6 @@ const F = require('./filter-state'),
   E = require('./entity-data'),
   G = require('./purchase-guide'),
   D = require('./plan-directory'),
-  Flow = require('./purchase-guide-flow'),
   Cards = require('./offer-results');
 const { fixtureContext } = require('./test-fixtures.cjs');
 function context() {
@@ -105,20 +104,6 @@ test('首页价格优先级、卡片原币和原套餐比较使用首月费用',
   assert.match(html, /\$2 \/ 首月/);
   assert.match(html, /<span>\/ 首月<\/span>/);
   assert.match(html, /offer-price-note">常规月价 \$100/);
-  const regular = result.candidates.find((o) => o.plan.slug === 'regular-cheap');
-  assert.deepEqual(
-    Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, regular, 7),
-    ['首月费用比原套餐首月多 11 元']
-  );
-  assert.deepEqual(
-    Flow.baselineSummary(
-      c,
-      { start: 'existing', plan: 'discount', pains: ['cost'] },
-      { ...regular, cost: 9.05 },
-      7
-    ),
-    ['首月费用比原套餐首月多 0.05 元']
-  );
   const budget = G.recommend(c, { budgetCny: { max: 15 } }, config, { allMatching: true });
   assert.ok(!budget.candidates.some((o) => o.plan.slug === 'unknown'));
   assert.ok(!budget.alternatives.some((o) => o.plan.slug === 'unknown'));
@@ -159,10 +144,6 @@ test('按量 API 继续按月用量估算并按同一预算筛选，不以零元
   const html = Cards.card(api, F.normalizeState({ monthlyTokenRange: { min: 10 } }));
   assert.match(html, /<span>\/ 月<\/span>/);
   assert.doesNotMatch(html, /\/ 首月/);
-  assert.deepEqual(
-    Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, api, 7),
-    ['按量 API 月支出估算比原套餐首月多 11 元']
-  );
 });
 
 test('切换单价口径不改变预算、推荐排序、原币主价和原套餐差额，明确周期列仍独立', () => {
@@ -200,10 +181,6 @@ test('切换单价口径不改变预算、推荐排序、原币主价和原套�
   assert.match(html, /\$2 \/ 首月/);
   assert.match(html, /<span>\/ 首月<\/span>/);
   assert.match(html, /常规月价 \$100/);
-  assert.deepEqual(
-    Flow.baselineSummary(c, { start: 'existing', plan: 'discount', pains: ['cost'] }, usd, 7),
-    ['首月费用比原套餐首月多 5 元']
-  );
   assert.deepEqual(
     D.select(plans, state, { context: c, config, priceBasis: 'monthly' }).visible.map(
       (p) => p.slug

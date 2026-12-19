@@ -88,6 +88,7 @@
       "visible": true,
       "endsOn": "2026-12-07",
       "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -110,12 +111,12 @@
     },
     {
       "slug": "kimi-code-k28-preview-half-quota",
-      "title": "Kimi Code：K2.8 Preview 优惠状态待确认",
-      "body": "K2.8 Preview 曾限时减半消耗订阅额度，部分老套餐用户反馈已恢复常规消耗。是否仍享优惠，请以账号用量面板为准。\n\nPlus／Pro／Max／Ultra 的参考用量与综合单价暂按常规消耗估算。K2.7 Code HighSpeed 不参与该活动。",
+      "title": "Kimi Code：K2.8 Preview 五折横幅已撤下",
+      "body": "K2.8 Preview 曾限时减半消耗订阅额度。官网已撤下原优惠横幅，部分老套餐用户反馈已于 11 月 28 日恢复常规消耗；其他账号实际扣减以用量面板为准。\n\nPlus／Pro／Max／Ultra 的参考用量与综合单价按常规消耗估算。K2.7 Code HighSpeed 不参与该活动。",
       "visible": true,
-      "ended": false,
+      "ended": true,
       "url": "https://www.kimi.com/code",
-      "archiveOn": null
+      "archiveOn": "2026-11-30"
     },
     {
       "slug": "tencent-token-plan-discounts-extended-20261102",
@@ -198,7 +199,7 @@
       "visible": true,
       "ended": false,
       "url": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
-      "archiveOn": null
+      "archiveOn": "2026-11-23"
     },
     {
       "slug": "ark-kimi-k3-half-credits-oct-2026",
@@ -218,7 +219,7 @@
       "visible": true,
       "ended": false,
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
-      "archiveOn": null
+      "archiveOn": "2026-11-23"
     },
     {
       "slug": "ark-kimi-k28-discount-2026",
@@ -227,7 +228,7 @@
       "visible": true,
       "ended": false,
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
-      "archiveOn": null
+      "archiveOn": "2026-11-23"
     },
     {
       "slug": "qoder-global-qwen38-flash-free",
@@ -242,12 +243,12 @@
     },
     {
       "slug": "opencode-glm-deepseek-free",
-      "title": "OpenCode：GLM、DeepSeek Flash 指定版本限时免费",
-      "body": "OpenCode 当前提供 **GLM-5.3-Flash Free** 和 **DeepSeek V4.1 Flash Free** 的限时免费入口。\n\n- 必须选择名称带 **Free** 的版本；同名付费入口仍按各自价格计费。\n- 官方说明这两款免费入口的供应方采用零保留政策，不用于模型训练。\n- 结束日期尚未公布；免费不等于承诺无限并发、无限用量或始终可用，实际可用性以控制台为准。",
+      "title": "OpenCode：DeepSeek V4.1 Flash 1214 等限时免费入口",
+      "body": "OpenCode 当前仍提供 **DeepSeek V4.1 Flash 1214 Free**（deepseek-v4.1-flash-free）等限时免费入口；原公告中的 **GLM-5.3-Flash Free** 已不在当前官方免费列表。\n\n- 必须选择名称带 **Free** 的版本；同名付费入口仍按各自价格计费。\n- DeepSeek V4.1 Flash 1214 Free 官方说明其供应方采用零保留政策，不用于模型训练。\n- 结束日期尚未公布；免费不等于承诺无限并发、无限用量或始终可用，实际可用性以控制台为准。",
       "visible": true,
       "ended": false,
-      "url": "https://opencode.ai/v2/docs/console/models/",
-      "archiveOn": null
+      "url": "https://opencode.ai/docs/console/models/",
+      "archiveOn": "2026-11-23"
     },
     {
       "slug": "qoder-cn-double-eleven-first-subscription-20261031",
@@ -378,9 +379,9 @@
     {
       "slug": "aliyun-token-first-subscription-half-price-20261130",
       "title": "阿里 Token Plan 新用户：Lite／Essential 首购五折",
-      "body": "阿里百炼 **Token Plan 个人版**从未购买过的账号，Lite / Essential 新用户限时价分别 **19.5 / 39.5 元每月**，常规价为 39 / 79 元每月，活动截至 **2026 年 11 月 30 日 23:59:59（UTC+8）**。\n\n两档每订阅月分别为 20,000 / 45,000 Credits。Standard / Pro 不适用这两档新用户售价；模型抵扣、使用限制及额度刷新另按对应规则。",
+      "body": "阿里百炼 **Token Plan 个人版**从未购买过的账号，Lite / Essential 新用户限时价分别 **19.5 / 39.5 元每月**，常规价为 39 / 79 元每月，有效期至 **2027 年 1 月 1 日 00:00:00（UTC+8）**。\n\n两档每订阅月分别为 20,000 / 45,000 Credits。Standard / Pro 不适用这两档新用户售价；模型抵扣、使用限制及额度刷新另按对应规则，最终资格与金额以结算页为准。",
       "visible": true,
-      "endsOn": "2026-11-30",
+      "endsOn": "2026-12-31",
       "url": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
       "archiveOn": null
     },
@@ -421,6 +422,7 @@
       "startsOn": "2026-11-09",
       "endsOn": "2026-11-15",
       "url": "https://docs.trae.cn/ide_use-trae-bao-for-free-with-no-credits-required",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -431,6 +433,7 @@
       "startsOn": "2026-11-03",
       "endsOn": "2026-11-16",
       "url": "https://docs.trae.cn/ide_discount-on-trae-paid-subscription",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -493,6 +496,7 @@
       "startsOn": "2026-12-04",
       "endsOn": "2026-12-15",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
+      "ended": true,
       "archiveOn": null
     }
   ]

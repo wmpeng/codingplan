@@ -3,13 +3,13 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a3ff1242c6"></script>
-<script src="/scripts/site-analytics.js?v=467bb27b8d" defer></script>
+<script src="/scripts/ui-core.js?v=be947d2515"></script>
+<script src="/scripts/site-analytics.js?v=cbde39e661" defer></script>
 <script src="/scripts/ui-help.js?v=56de0c30c4"></script>
 <script src="/scripts/ui-dialog.js?v=3cc8663925" defer></script>
 <script src="/scripts/section-navigation.js?v=4f28aef846" defer></script>
 <script src="/scripts/site-navigation.js?v=eca7e2595c" defer></script>
-<script src="/scripts/change-notices.js?v=48560cc3a7"></script>
+<script src="/scripts/change-notices.js?v=32cf549dcd"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,8 +33,8 @@
 <link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
 <link rel="stylesheet" href="/styles/tool-page.css?v=806669c905">
 <link rel="stylesheet" href="/styles/platform-guide.css?v=a78d1e49aa">
-<link rel="stylesheet" href="/styles/design-system.css?v=0bdcdab5af">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b0dd85113">
+<link rel="stylesheet" href="/styles/design-system.css?v=4c0caa6ac4">
+<link rel="stylesheet" href="/styles/ui-components.css?v=8d1a9b31bf">
 <link rel="stylesheet" href="/styles/ui-help.css?v=21a980dced">
 <link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
@@ -72,7 +72,7 @@
         </div>
         <div class="settings-unit-section">
           <div class="settings-unit-heading" id="priceBasisLabel">单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="切换口径会改变综合单价、价值倍数和价格指数。订阅主价、预算筛选和默认价格排序仍按首月价。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -97,7 +97,7 @@
         <div class="guide-title-row"><span class="guide-logo"><img src="/platforms/command-code/assets/official-logo.png" alt="" width="44" height="44" decoding="async"></span><h1>Command Code</h1></div>
         <div class="guide-facts" aria-label="平台速览"><span class="guide-fact guide-fact--featured" data-guide-fact="featured" title="入选全站精选对比的平台">精选平台</span><span class="guide-fact guide-fact--rating" data-guide-fact="rating" aria-label="站内评分 5.0 星">★ 5.0</span><span class="guide-fact" data-guide-fact="price">$1/月起</span><span class="guide-fact" data-guide-fact="models">107 个模型</span><span class="guide-fact" data-guide-fact="domestic" title="已确认无需境外网络且有境内支付途径；具体地区与工具账号要求以平台说明为准">中国大陆可用</span><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
         <p class="guide-lead">Command Code 是按模型 Token 价格扣减美元 Credits 的多模型编程订阅，覆盖 Go（$1/月）至 Max 20×（$200/月）五档，支持 Claude、GPT、Gemini 与国产主力模型。选档时需同时核对模型月额度、客户端限制与地区可用性。</p>
-        <div class="guide-actions"><a class="guide-button" href="/plans/?platform=command-code">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=command-code">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpcommandcode">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
+        <div class="guide-actions"><a class="guide-button" href="/plans/?platform=command-code">查看套餐对比 →</a><a class="guide-button secondary" data-guide-pricing href="/pricing/?platform=command-code">查看价格与额度 →</a><a class="guide-button secondary" data-guide-official href="https://api.dreamfree.space/c/s/cpyqcommandcode">查看官网 <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>
         <p class="guide-dates">介绍更新 <time datetime="2026-12-15">2026-12-15</time><span>·</span>套餐与模型记录 <time datetime="2026-12-12">2026-12-12</time></p>
       </div>
       <aside class="guide-score-card" aria-label="站内评价"><div class="guide-score-card-top"><span class="guide-score-card-title">站内三项评价</span><span class="guide-score-card-total" aria-label="综合评分 5.0 星">★ 5.0</span></div><ul class="guide-dim-list"><li class="guide-dim-item" data-guide-dim="value"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">性价比</span></div><p class="guide-dim-reason">Go 仅 $1/月并含 $10 Credits；各档套餐包含额度高于订阅价格，优惠模型还能进一步放大可用量。</p></li><li class="guide-dim-item" data-guide-dim="models"><div class="guide-dim-head"><span class="guide-dim-score">5<small>分</small></span><span class="guide-dim-label">模型</span></div><p class="guide-dim-reason">不同套餐支持名单独立；上下文阶梯、免费请求限制与地区条件需逐项比较。</p></li><li class="guide-dim-item" data-guide-dim="stability"><div class="guide-dim-head"><span class="guide-dim-score">3<small>分</small></span><span class="guide-dim-label">可用性</span></div><p class="guide-dim-reason">实际价格和可用性可能随上游变化；Go 套餐只能在 Command Code 客户端内使用，稳定性较弱。</p></li></ul></aside>

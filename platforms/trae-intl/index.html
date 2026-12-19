@@ -3,13 +3,13 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a3ff1242c6"></script>
-<script src="/scripts/site-analytics.js?v=467bb27b8d" defer></script>
+<script src="/scripts/ui-core.js?v=be947d2515"></script>
+<script src="/scripts/site-analytics.js?v=cbde39e661" defer></script>
 <script src="/scripts/ui-help.js?v=56de0c30c4"></script>
 <script src="/scripts/ui-dialog.js?v=3cc8663925" defer></script>
 <script src="/scripts/section-navigation.js?v=4f28aef846" defer></script>
 <script src="/scripts/site-navigation.js?v=eca7e2595c" defer></script>
-<script src="/scripts/change-notices.js?v=48560cc3a7"></script>
+<script src="/scripts/change-notices.js?v=32cf549dcd"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,8 +33,8 @@
 <link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
 <link rel="stylesheet" href="/styles/tool-page.css?v=806669c905">
 <link rel="stylesheet" href="/styles/platform-guide.css?v=a78d1e49aa">
-<link rel="stylesheet" href="/styles/design-system.css?v=0bdcdab5af">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b0dd85113">
+<link rel="stylesheet" href="/styles/design-system.css?v=4c0caa6ac4">
+<link rel="stylesheet" href="/styles/ui-components.css?v=8d1a9b31bf">
 <link rel="stylesheet" href="/styles/ui-help.css?v=21a980dced">
 <link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
@@ -72,7 +72,7 @@
         </div>
         <div class="settings-unit-section">
           <div class="settings-unit-heading" id="priceBasisLabel">单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="切换口径会改变综合单价、价值倍数和价格指数。订阅主价、预算筛选和默认价格排序仍按首月价。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -115,7 +115,7 @@
 </ul>
 </section>
 <section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan">
-    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可接入到其他工具</span></div><p class="guide-price">$8<small>/ 月</small></p>
+    <div class="guide-plan-head"><h3>Lite</h3></div><div class="guide-plan-badges"><span class="plan-status" data-plan-status="restricted">购买受限</span><span class="harness-api-badge" data-harness-api="false" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">不可接入到其他工具</span></div><p class="guide-price">$8<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>$8</dd></div><div><dt>按季支付</dt><dd>$24</dd></div><div><dt>按年支付</dt><dd>$80</dd></div></dl>
     <ul><li>$8 Dollar Usage/月</li><li>可手选模型</li><li>代码补全无限</li></ul>
     <p class="guide-plan-advice">符合指定地区资格时的低成本首选：8美元/月含8美元Usage及2个云端任务并行；只在官方指定12个国家开放，中国港澳可付费不等于可买Lite。</p>
@@ -140,7 +140,7 @@
     <ul><li>仅Auto模式，有限Dollar Usage/月</li><li>有限代码补全，2个云端任务并行</li><li>不含SOLO模式</li></ul>
     <p class="guide-plan-advice">适合零成本体验工作流：仅Auto、有限补全和未公开数值的月Usage，不含SOLO；不能据此保证某个具体型号可手选。</p>
   </article></div><p class="guide-muted">部分周期金额按月价或季价换算，仅作比较；是否提供该周期订阅以平台实际提供为准。“不适用”表示没有可用价格，0 表示免费。</p><p><strong>符合资格且轻量使用选 Lite，其余个人通常从 Pro 开始。</strong> 更高档主要增加 Dollar Usage、云端并行和部分优先权益；基础月额度始终与常规月费等额，没有高档模型用量单价更低的优势。</p>
-<p>Lite 只在官方指定的12个国家开放。付费服务名单包含中国香港、澳门，并不表示这些地区可以购买 Lite；支持支付宝、微信等支付方式也不能代替地区资格。部分地区还会加收税费，以结算金额为准。</p>
+<p>Lite 只在官方指定的12个国家开放；当前官网默认定价页仅展示 Free、Pro、Pro+ 与 Ultra，未列出 Lite，实际能否新购以所在地区结算页为准。付费服务名单包含中国香港、澳门，并不表示这些地区可以购买 Lite；支持支付宝、微信等支付方式也不能代替地区资格。部分地区还会加收税费，以结算金额为准。</p>
 <h3>老订阅保价与额度迁移</h3>
 <p>旧 Lite、Pro、Pro+、Ultra 已停止新购，原月费分别为3、10、30、100美元，原基础月额度分别为5、20、90、400美元。符合条件的老用户保持连续月付，可在升级后保留旧月费；<strong>保价不等于永远保留旧额度</strong>。</p>
 <p>旧 Pro+ 和 Ultra 月付用户的迁移按账号通知与续费日生效：主动接受升级可先获得新增模型，当期旧额度保持到周期结束，下一次续费改为新额度；等待自动迁移则按通知规定的续费日期切换。旧年付用户可保留原权益至到期，提前升级会按新套餐及退款规则处理。老用户年订阅5折活动的结束时间未公布，资格以账号和官方规则为准。</p>

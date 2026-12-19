@@ -38,11 +38,11 @@
     }
   },
   "coverage": {
-    "artificialAnalysisScores": 31,
+    "artificialAnalysisScores": 32,
     "deepSWEScores": 28,
-    "liveBenchScores": 27,
-    "arenaScores": 58,
-    "multimodalKnown": 190
+    "liveBenchScores": 28,
+    "arenaScores": 59,
+    "multimodalKnown": 191
   },
   "models": [
     {
@@ -7485,6 +7485,69 @@
         ]
       },
       "tokenConsumptionRate": 1.2478806059038314,
+      "supportsDomestic": false
+    },
+    {
+      "slug": "gemini-helium",
+      "name": "Gemini Helium",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "speech",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": {
+          "score": 55,
+          "scoreExact": 54.7610961734445,
+          "configuration": "Gemini Helium (Xhigh)",
+          "modelSlug": "gemini-helium",
+          "sourceUrl": "https://artificialanalysis.ai/models/gemini-helium"
+        },
+        "deepSWE": null,
+        "liveBench": {
+          "score": 80.9,
+          "scoreExact": 80.92222222222222,
+          "configuration": "Gemini Helium (xhigh)",
+          "modelName": "gemini-helium",
+          "sourceUrl": "https://livebench.ai/",
+          "publishedAt": "2026-12-16"
+        },
+        "arena": {
+          "score": 18.28,
+          "scoreExact": 18.278776101302533,
+          "configuration": "Gemini Helium (xHigh)",
+          "modelName": "Gemini Helium (xHigh)",
+          "sourceUrl": "https://arena.ai/leaderboard/agent",
+          "publishedAt": "2026-12-18",
+          "confidenceLowerExact": 16.03310821454858,
+          "confidenceUpperExact": 20.524443988056483
+        }
+      },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://aistudio.google.com/docs/pricing#gemini-helium",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 1.5,
+              "cachePerM": 0.075,
+              "outputPerM": 7.5,
+              "currency": "$"
+            },
+            "unitPriceCnyPerM": 1.2445275000000005
+          }
+        ]
+      },
+      "tokenConsumptionRate": null,
       "supportsDomestic": false
     },
     {

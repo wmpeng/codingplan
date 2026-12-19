@@ -315,24 +315,18 @@ test('无结果备选写明需要放宽的限制，且不修改输入', () => {
   assert.ok(r.alternatives.some((x) => x.sacrifices.includes('月价格')));
   assert.equal(JSON.stringify(s), before);
 });
-test('免费与日常使用仍进入选购流程，估算只在用户选择时应用', () => {
-  const Flow = require('./purchase-guide-flow');
+test('程序接入仅匹配按量 API，切换回不限恢复订阅套餐', () => {
   const c = fixture();
-  for (const model of c.models) model.modalities = { output: ['text'] };
-  const free = Flow.compile(c, { task: 'everyday', budgetMode: 'free', usageMode: 'unsure' });
-  assert.deepEqual(free.errors, []);
-  assert.equal(free.state.budgetCny.max, 0);
-  assert.equal(free.state.monthlyTokenRange, null);
-  assert.equal(
-    Flow.compile(c, { entry: 'program' }).state.billingMode,
-    'all',
-    '使用方式自身限制按量，不在预算控件重复留下类型条件'
+  const program = state({ usageEntry: 'program', billingMode: 'all' });
+  assert.deepEqual(
+    F.matchingOffers(c, program).map((offer) => offer.plan.slug),
+    ['api']
   );
-  const program = Flow.compile(c, { entry: 'program' }, { billingMode: 'subscription' }).state;
-  assert.equal(program.billingMode, 'all', '重新应用引导清除旧的手动计费限制');
-  assert.deepEqual(F.matchingOffers(c, program).map((offer) => offer.plan.slug), ['api']);
-  assert.ok(F.matchingOffers(c, { ...program, usageEntry: 'any' })
-    .some((offer) => offer.plan.billingMode === 'subscription'));
+  assert.ok(
+    F.matchingOffers(c, { ...program, usageEntry: 'any' }).some(
+      (offer) => offer.plan.billingMode === 'subscription'
+    )
+  );
 });
 
 test('真实目录的推荐引用完整，AA无分数不冒充零，分组模型存在', () => {

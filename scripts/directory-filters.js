@@ -370,7 +370,7 @@
         nudge.setAttribute('role', 'status');
         nudge.setAttribute('aria-live', 'polite');
         nudge.innerHTML =
-          '<span>当前已开启精选模式，筛选条件已暂停；关闭“显示精选”即可自定义筛选。</span>' +
+          '<span>已暂停自选条件和搜索，关闭精选后恢复。</span>' +
           '<button type="button" class="directory-featured-nudge-action" data-featured-nudge-exit>关闭精选</button>';
         nudge.addEventListener('click', (event) => {
           if (!event.target.closest('[data-featured-nudge-exit]')) return;
@@ -605,6 +605,10 @@
       if (nudge && nudge.contains(event.target)) return;
       if (!isPaused()) {
         clearNudge();
+        return;
+      }
+      if (event.target.closest('[data-pricing-featured]')) {
+        if (search.value.trim() || host.filterController.hasCustomPricingFilters()) showNudge();
         return;
       }
       const feat = featuredEl();

@@ -271,22 +271,22 @@
     },
     {
       "slug": "tencent-minimax-m2-7-retirement-20261117",
-      "title": "腾讯 MiniMax M2.7 即将下线",
-      "officialStatus": "announced",
+      "title": "腾讯 MiniMax M2.7 已下线",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-17",
-        "description": "官方公告为北京时间23:59:59；现行积分表仍列该模型，实际状态待确认。"
+        "description": "官方公告为北京时间23:59:59；2026年12月19日核对现行通用套餐模型表与个人版积分抵扣表，均已移除该模型。"
       },
       "changes": [
         {
           "type": "model_support",
           "label": "MiniMax M2.7",
           "before": "当前支持",
-          "after": "公告安排11月17日23:59:59（北京时间）下线，积分表仍列该模型，实际状态待确认。"
+          "after": "已从腾讯云通用 Token Plan 模型表与个人版积分抵扣表移除。"
         }
       ],
-      "summary": "公告安排MiniMax M2.7于11月17日23:59:59（北京时间）下线，但现行积分表仍列该模型，实际状态待确认。",
+      "summary": "腾讯云通用 Token Plan 现行模型表与个人版积分抵扣表均已移除 MiniMax M2.7，当前仅提供 M3 及以上型号。",
       "archiveOn": null,
       "targets": [
         {
@@ -294,28 +294,28 @@
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--minimax-m2-7",
-          "label": "腾讯云 · Lite · MiniMax-M2.7"
+          "label": "Token Plan Lite / MiniMax M2.7"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-standard",
           "planModelSlug": "tencent-cloud-token-plan-standard--minimax-m2-7",
-          "label": "腾讯云 · Standard · MiniMax-M2.7"
+          "label": "Token Plan Standard / MiniMax M2.7"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--minimax-m2-7",
-          "label": "腾讯云 · Pro · MiniMax-M2.7"
+          "label": "Token Plan Pro / MiniMax M2.7"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-max",
           "planModelSlug": "tencent-cloud-token-plan-max--minimax-m2-7",
-          "label": "腾讯云 · Max · MiniMax-M2.7"
+          "label": "Token Plan Max / MiniMax M2.7"
         }
       ],
       "sources": [
@@ -628,23 +628,23 @@
     },
     {
       "slug": "gongji-deepseek-v4-preview-routing-20261020",
-      "title": "共绩 DeepSeek V4 预览资源下架及旧入口路由调整",
-      "officialStatus": "announced",
+      "title": "共绩 DeepSeek V4 预览资源已从目录移除",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-10-20",
-        "description": "官方为12:00中午，未明确时区；不能自动切换数据或推定正式版具体版本。"
+        "description": "官方原公告于 2026 年 10 月 20 日 12:00 下架预览资源（未明确时区）；2026 年 11 月 23 日核对目录已移除两款预览资源并同步移除套餐报价。"
       },
       "changes": [
         {
           "type": "model_support",
           "label": "预览资源与旧模型入口",
           "before": "提供DeepSeek V4预览版资源",
-          "after": "预览资源下架，调用预览ID的请求自动路由正式服务；具体正式版本待确认"
+          "after": "DeepSeek V4 Flash / Pro 预览资源已从共绩模型目录与体验选择器移除，不再提供独立预览报价；旧预览 ID 后台路由的具体正式版本未公开。"
         }
       ],
       "audience": "使用共绩DeepSeek V4 Flash/Pro预览模型ID的用户。",
-      "summary": "共绩曾公告10月20日12:00下架DeepSeek V4预览资源并将旧ID路由到正式服务。当前目录已不列预览资源；旧ID实际路由与具体正式版本仍未明确。",
+      "summary": "共绩已从模型目录与体验选择器移除 DeepSeek V4 Flash / Pro 预览资源，不再提供独立预览报价；旧预览 ID 后台路由的具体正式版本未公开。",
       "archiveOn": null,
       "targets": [
         {
@@ -1056,21 +1056,21 @@
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-medium",
           "planModelSlug": "volcengine-agent-medium--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Medium · Kimi-K3"
+          "label": "Agent Plan Medium / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-large",
           "planModelSlug": "volcengine-agent-large--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Large · Kimi-K3"
+          "label": "Agent Plan Large / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-max",
           "planModelSlug": "volcengine-agent-max--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Max · Kimi-K3"
+          "label": "Agent Plan Max / Kimi K3"
         }
       ],
       "sources": [
@@ -1316,23 +1316,22 @@
     },
     {
       "slug": "ark-coding-invitation-end-20261119",
-      "title": "方舟 Coding 首次受邀优惠活动结束",
+      "title": "方舟 Coding 首次受邀 9.5 折优惠结束时间未公布",
       "officialStatus": "announced",
       "effectiveTime": {
-        "type": "date",
-        "date": "2026-11-19",
-        "description": "具体时刻及页面时区未公布。"
+        "type": "unknown",
+        "description": "说明文档仍写 2026.05.19 - 2026.11.19，但 2026 年 12 月 19 日活动页仍展示受邀首订 9.5 折入口，新的结束时间未公布。"
       },
       "changes": [
         {
           "type": "price",
           "label": "首次受邀订阅优惠",
           "before": "符合条件首次受邀订单9.5折",
-          "after": "原活动期已过，目前是否延续未明确，实际优惠以结算为准。"
+          "after": "方舟 Coding Plan 活动页仍展示邀请好友首订 9.5 折入口，但规则文档所写 11 月 19 日期限已过且未公布新截止时间，实际优惠以结算页为准。"
         }
       ],
-      "summary": "Coding Lite / Pro受邀首订9.5折原活动期截至11月19日，目前是否延续未明确，实际优惠以结算为准。",
-      "archiveOn": null,
+      "summary": "方舟 Coding Plan 活动页仍展示邀请好友首订 9.5 折入口，但规则文档所写 11 月 19 日期限已过且未公布新截止时间，实际优惠以结算页为准。",
+      "archiveOn": "2027-01-19",
       "targets": [
         {
           "type": "plan",
@@ -1350,6 +1349,9 @@
       "sources": [
         {
           "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-limited-time-invitation-event?lang=zh"
+        },
+        {
+          "url": "https://www.volcengine.com/activity/codingplan"
         }
       ],
       "relatedChanges": []
@@ -2972,22 +2974,23 @@
     },
     {
       "slug": "aliyun-token-first-subscription-discount-end-20261130",
-      "title": "阿里Token Plan新用户优惠结束时间待定",
+      "title": "阿里 Token Plan 新用户限时价延至 2027 年 1 月 1 日",
       "officialStatus": "announced",
       "effectiveTime": {
-        "type": "unknown",
-        "description": "当前结算继续提供优惠，新的结束时间未公布。"
+        "type": "date",
+        "date": "2027-01-01",
+        "description": "官方文档明确新用户限时价有效期至 2027 年 1 月 1 日 00:00:00（UTC+8）。"
       },
       "changes": [
         {
           "type": "price",
-          "label": "新用户优惠继续提供",
+          "label": "新用户限时价截止",
           "before": "从未购买个人版账号的Lite / Essential限时新用户价19.5 / 39.5元每月。",
-          "after": "Lite / Essential新用户月付优惠仍为19.5 / 39.5元；结束日期及续费优惠期限未公布，以结算资格为准。"
+          "after": "Lite / Essential 新用户月付限时价 ¥19.5 / ¥39.5 有效期至 2027 年 1 月 1 日 00:00:00（UTC+8），仅同一用户下全部账号均未购买过个人版时可享；到期后价格以官方届时公布和结算页为准。"
         }
       ],
-      "summary": "Lite / Essential新用户月付优惠仍为19.5 / 39.5元；结束日期及续费优惠期限未公布，以结算资格为准。",
-      "archiveOn": "2027-02-09",
+      "summary": "阿里百炼 Token Plan 个人版 Lite / Essential 新用户月付限时价 ¥19.5 / ¥39.5 延至 2027 年 1 月 1 日 00:00:00（UTC+8），到期后价格与资格以官方届时公布和结算页为准。",
+      "archiveOn": null,
       "targets": [
         {
           "type": "plan",
@@ -3103,8 +3106,8 @@
     },
     {
       "slug": "trae-cn-bao-free-end-20261115",
-      "title": "TRAE宝会员1000次限免结束",
-      "officialStatus": "announced",
+      "title": "TRAE 宝会员 1000 次限免活动已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-16",
@@ -3115,10 +3118,10 @@
           "type": "other",
           "label": "TRAE宝会员1000次限免结束",
           "before": "11月9日至15日会员桌面3.4.13+使用TRAE宝可限免1000次Query，超出拦截后确认继续才扣积分。",
-          "after": "TRAE宝本期限免至11月15日23:59:59；仅限活动期内，到期后以官方届时公布的规则为准，不适用于其他模式或API。"
+          "after": "原活动页已下线，现行官网定价页与套餐文档均不再提供 TRAE 宝 1000 次限免活动。"
         }
       ],
-      "summary": "11月9日至15日会员桌面3.4.13+使用TRAE宝可限免1000次Query，超出拦截后确认继续才扣积分。TRAE宝本期限免至11月15日23:59:59；仅限活动期内，到期后以官方届时公布的规则为准，不适用于其他模式或API。",
+      "summary": "TRAE 宝 11 月 9 日至 15 日的会员 1000 次限免活动已结束，原活动页已下线，现行定价页与套餐文档仅保留常规会员权益。",
       "archiveOn": null,
       "targets": [
         {
@@ -3152,14 +3155,17 @@
         },
         {
           "url": "https://www.trae.cn/pricing"
+        },
+        {
+          "url": "https://docs.trae.cn/ide_plans-and-billing"
         }
       ],
       "relatedChanges": []
     },
     {
       "slug": "trae-cn-subscription-discount-end-20261116",
-      "title": "TRAE国内版双十一订阅折扣结束",
-      "officialStatus": "announced",
+      "title": "TRAE 国内版双十一订阅折扣已结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-17",
@@ -3170,10 +3176,10 @@
           "type": "other",
           "label": "TRAE国内版双十一订阅折扣结束",
           "before": "11月3日至16日，年卡七折、连续包月九折；各档结算价及其他活动叠加条件待确认。",
-          "after": "双十一订阅优惠11月16日结束；优惠不可与现有首月优惠叠加，续费价格以官方届时公告为准。"
+          "after": "原双十一活动页已下线，现行定价页与套餐文档已按常规单月、连续包月及包年价订阅（Lite / Pro 保留付费新用户首月 ¥39 / ¥69）。"
         }
       ],
-      "summary": "11月3日至16日，年卡七折、连续包月九折；各档结算价及其他活动叠加条件待确认。双十一订阅优惠11月16日结束；优惠不可与现有首月优惠叠加，续费价格以官方届时公告为准。",
+      "summary": "TRAE 国内版 11 月 3 日至 16 日的双十一订阅折扣已结束，原活动页已下线，当前按官网常规单月、连续包月及包年价格订阅（Lite / Pro 仍提供付费新用户首月 ¥39 / ¥69）。",
       "archiveOn": null,
       "targets": [
         {
@@ -3207,6 +3213,9 @@
         },
         {
           "url": "https://www.trae.cn/pricing"
+        },
+        {
+          "url": "https://docs.trae.cn/ide_plans-and-billing"
         }
       ],
       "relatedChanges": []
@@ -3712,21 +3721,21 @@
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-medium",
           "planModelSlug": "volcengine-agent-medium--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Medium · Kimi-K3"
+          "label": "Agent Plan Medium / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-large",
           "planModelSlug": "volcengine-agent-large--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Large · Kimi-K3"
+          "label": "Agent Plan Large / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-max",
           "planModelSlug": "volcengine-agent-max--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Max · Kimi-K3"
+          "label": "Agent Plan Max / Kimi K3"
         }
       ],
       "sources": [
@@ -3743,8 +3752,8 @@
     },
     {
       "slug": "ark-kimi-k3-retirement-20261125",
-      "title": "方舟 Agent Plan Kimi K3 停服安排",
-      "officialStatus": "announced",
+      "title": "方舟 Agent Plan Kimi K3 已停服",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-25",
@@ -3755,10 +3764,10 @@
           "type": "model_support",
           "label": "Kimi K3 使用资格",
           "before": "此前使用过的订户暂可调用。",
-          "after": "停止服务。"
+          "after": "已从方舟 Agent Plan 套餐概览与模型抵扣系数表移除。"
         }
       ],
-      "summary": "Agent Plan Kimi K3原定2026年11月25日14:00（北京时间）停止服务，当前官方支持表仍列为即将下线，实际停服情况未确认；仅此前使用过该模型的Medium及以上订户可能适用，建议迁移至Kimi K3.1 Pro。",
+      "summary": "方舟 Agent Plan 个人版套餐概览与抵扣系数表均已移除 Kimi K3，建议迁移至 Kimi K3.1 Pro。",
       "archiveOn": null,
       "targets": [
         {
@@ -3766,21 +3775,21 @@
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-medium",
           "planModelSlug": "volcengine-agent-medium--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Medium · Kimi-K3"
+          "label": "Agent Plan Medium / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-large",
           "planModelSlug": "volcengine-agent-large--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Large · Kimi-K3"
+          "label": "Agent Plan Large / Kimi K3"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-max",
           "planModelSlug": "volcengine-agent-max--kimi-k3",
-          "label": "字节·方舟 Agent Plan · Max · Kimi-K3"
+          "label": "Agent Plan Max / Kimi K3"
         }
       ],
       "sources": [
@@ -4470,6 +4479,9 @@
       "sources": [
         {
           "url": "https://docs.jdcloud.com/cn/jdaip/tp-model-update"
+        },
+        {
+          "url": "https://docs.jdcloud.com/cn/jdaip/pricing"
         }
       ],
       "relatedChanges": []
@@ -4554,7 +4566,7 @@
     {
       "slug": "iflytek-minimax-m25-retirement-20261216",
       "title": "讯飞星辰 MiniMax-M2.5 预告下线",
-      "officialStatus": "announced",
+      "officialStatus": "superseded",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-16",
@@ -4569,7 +4581,7 @@
         }
       ],
       "announcedOn": "2026-11-18",
-      "summary": "讯飞星辰 MaaS 公告 MiniMax-M2.5 计划于2026年12月16日10:00（北京时间）下线，影响列有该调用名的 Coding Plan 和 Token Plan；实际生效待确认。",
+      "summary": "本项 MiniMax-M2.5 下线跟踪已并入 2026 年 12 月 16 日按个人高效版与团队 Token Plan 拆分的复查事项，请以两条关联事项为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -4630,7 +4642,10 @@
           "url": "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.2%20Tokenplan.html"
         }
       ],
-      "relatedChanges": []
+      "relatedChanges": [
+        "iflytek-retirement-review-20261216",
+        "iflytek-token-retirement-review-20261216"
+      ]
     },
     {
       "slug": "iflytek-deepseek-v4-pro-alias-retirement-20261124",
@@ -4676,21 +4691,22 @@
     },
     {
       "slug": "google-ai-legacy-models-retirement-20261130",
-      "title": "Antigravity旧第三方模型11月30日移除计划",
-      "officialStatus": "announced",
+      "title": "Antigravity 已移除旧第三方模型（Claude 4.6 与 GPT-OSS 120B）",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-11-30"
+        "date": "2026-11-30",
+        "description": "官方原公告计划于 2026 年 11 月 30 日移除（未公布具体时刻与时区）；2026 年 12 月 19 日核对官方个人及企业模型表与本机 Antigravity CLI 均已移除。"
       },
       "changes": [
         {
           "type": "model_support",
           "label": "旧第三方模型支持范围",
-          "before": "当前按各套餐模型表提供。",
-          "after": "Antigravity曾公告于2026年11月30日移除Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；当前个人套餐实际支持范围尚待确认。"
+          "before": "原按各套餐模型表提供 Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120B。",
+          "after": "官方个人与企业模型表均已移除 Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120B，当前个人付费套餐支持的第三方模型为 Claude Sonnet 5.5 与 Claude Opus 5.5。"
         }
       ],
-      "summary": "Antigravity曾公告于2026年11月30日移除Claude Sonnet 4.6、Claude Opus 4.6与GPT-OSS 120B；当前个人套餐实际支持范围尚待确认。",
+      "summary": "Antigravity 已从官方模型列表移除 Claude Sonnet 4.6、Claude Opus 4.6 与 GPT-OSS-120B，当前个人付费套餐支持的第三方模型为 Claude Sonnet 5.5 与 Claude Opus 5.5。",
       "archiveOn": null,
       "targets": [
         {
@@ -4753,6 +4769,9 @@
       "sources": [
         {
           "url": "https://antigravity.google/docs/models"
+        },
+        {
+          "url": "https://antigravity.google/docs/business/models"
         }
       ],
       "relatedChanges": [
@@ -6428,6 +6447,9 @@
       "sources": [
         {
           "url": "https://cloud.tencent.com/document/product/1823/130060"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
         }
       ],
       "relatedChanges": []

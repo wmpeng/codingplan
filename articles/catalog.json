@@ -618,10 +618,10 @@
     {
       "series": "quota_tests",
       "slug": "google-ai",
-      "title": "Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算",
+      "title": "Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？",
       "publishedAt": "2026-12-02",
-      "updatedAt": "2026-12-05",
-      "description": "保留54笔实测计量：Carbon基础扣减约翻倍，Neon／Hydrogen维持原基准；包含Sonnet与Opus 5.5 Low对照、追加一笔Opus核实、原始Token与双入口余额，并说明缓存写入未知及Pro／Ultra推算边界。",
+      "updatedAt": "2026-12-19",
+      "description": "免费个人版与 Pro 的 Gemini 周额度相差多少？14 笔免费版实测对照 Helium 和 Hydrogen 的输入、缓存与输出扣量，另附 Pro 五小时参考量、Ultra 推算及 Claude 对照。",
       "kicker": "额度实测",
       "url": "/articles/quota_tests/google-ai/",
       "archiveUrl": "/articles/quota_tests/google-ai/",

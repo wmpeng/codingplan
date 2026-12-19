@@ -666,10 +666,14 @@
   }
 
   function comparisonTableRowHtml(point, tokenUnit, visualOptions) {
+    const scope = { ...point, type: 'point' };
+    const today = visualOptions?.today ?? Notices.day();
+    const records = Notices.select(visualOptions?.changes, scope, today);
     const notice = (key) =>
-      Notices.forField(visualOptions?.changes, { ...point, type: 'point' }, key, {
+      Notices.forField(visualOptions?.changes, scope, key, {
         seen: visualOptions?.noticeSeen,
-        today: visualOptions?.today,
+        today,
+        records,
       });
     const subscription = point.billingMode === 'subscription';
     const feeInfo = firstMonthFee(point);

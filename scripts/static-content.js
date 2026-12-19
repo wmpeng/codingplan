@@ -20,6 +20,14 @@
     }
   };
   const page = root.location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+  // Reserve space only while scripts can take over. Keep native navigation on failure.
+  if (page === '/') {
+    doc.documentElement.classList.add('home-nav-pending');
+    const reveal = () => doc.documentElement.classList.remove('home-nav-pending');
+    doc.addEventListener('DOMContentLoaded', () => root.requestAnimationFrame(reveal), { once: true });
+    root.setTimeout(reveal, 5000);
+  }
+  if (page === '/models') doc.documentElement.classList.add('model-filters-pending');
   const pinKeys = {
     '/plans': 'codingplanPinnedPlans',
     '/pricing': 'codingplanPinnedPriceRows',
@@ -64,6 +72,7 @@
     }
   }
   function fail(host = doc) {
+    doc.documentElement.classList.remove('model-filters-pending');
     const status = doc.querySelector('[data-load-status]');
     const affected = nodes(host);
     if (status) {
@@ -97,11 +106,26 @@
     },
     { once: true }
   );
+  // 统计资源可能被浏览器拦截，下载失败不影响静态正文接管。
+  function isOptionalAnalytics(src) {
+    if (!src) return false;
+    try {
+      const { origin, pathname } = new URL(src, doc.baseURI);
+      if (origin === root.location.origin && pathname.startsWith('/scripts/tdem/')) return true;
+      if (origin === 'https://hm.baidu.com' && pathname === '/hm.js') return true;
+      return origin === 'https://static.cloudflareinsights.com' &&
+        (pathname === '/beacon.min.js' || pathname.startsWith('/beacon.min.js/'));
+    } catch {
+      return false;
+    }
+  }
   // 核心脚本下载失败时不能让自定义链接一直隐藏已有正文。
   root.addEventListener(
     'error',
     (event) => {
-      if (event.target !== root && event.target?.tagName !== 'SCRIPT') return;
+      if (event.target !== root) {
+        if (event.target?.tagName !== 'SCRIPT' || isOptionalAnalytics(event.target.src)) return;
+      }
       if (doc.readyState === 'loading')
         doc.addEventListener('DOMContentLoaded', () => fail(), { once: true });
       else fail();

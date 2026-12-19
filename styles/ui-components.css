@@ -23,8 +23,7 @@ body
     .directory-featured-nudge-action,
     .articles-chip,
     .community-invite-link,
-    .community-join,
-    :where(#purchaseGuide) button
+    .community-join
   ) {
   display: inline-flex;
   align-items: center;
@@ -69,8 +68,7 @@ body
     .directory-featured-nudge-action,
     .articles-chip,
     .community-invite-link,
-    .community-join,
-    :where(#purchaseGuide) button
+    .community-join
   ):hover {
   background: var(--button-hover, var(--bg-tertiary));
   border-color: var(--border-strong);
@@ -84,8 +82,7 @@ body
     .tool-button.primary,
     .filter-state-btn.primary,
     .guide-button:not(.secondary),
-    .community-join,
-    :where(#purchaseGuide) .guide-primary
+    .community-join
   ) {
   color: white;
   background: var(--accent-primary);
@@ -97,8 +94,7 @@ body
     .tool-button.primary,
     .filter-state-btn.primary,
     .guide-button:not(.secondary),
-    .community-join,
-    :where(#purchaseGuide) .guide-primary
+    .community-join
   ):hover {
   color: white;
   background: var(--accent-hover);
@@ -735,9 +731,6 @@ body .single-select-picker [role='option']:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: -2px;
 }
-body .guide-select .single-select-picker {
-  width: 100%;
-}
 
 /* 分段选择：按钮本身占满命中区，内嵌底色不再增加整组高度。 */
 body :is(.usage-segments, .model-preset-segments, .settings-unit-options, .budget-billing-options) {
@@ -864,7 +857,6 @@ body .usage-segments {
   }
 }
 
-body #purchaseGuide button[aria-pressed='true'],
 body .tool-button[aria-pressed='true'] {
   color: var(--accent-primary);
   background: var(--accent-soft);

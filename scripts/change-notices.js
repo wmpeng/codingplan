@@ -8,13 +8,13 @@
 })(globalThis, function (UI, Help) {
   'use strict';
   const esc = UI.escapeHtml;
-  const day = () =>
-    new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Hong_Kong',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    }).format(new Date());
+  const dayFormat = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Hong_Kong',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  const day = () => dayFormat.format(new Date());
   const url = (record) => '/updates/#change-' + encodeURIComponent(record.slug);
   function matches(target, scope) {
     // Platform summaries include their plans; a plan/point never inherits a sibling's notice.
@@ -94,7 +94,7 @@
   }
   function forField(catalog, scope, key, options = {}) {
     const today = options.today ?? day();
-    let records = select(catalog, scope, today).filter((record) => field(record) === key);
+    let records = (options.records ?? select(catalog, scope, today)).filter((record) => field(record) === key);
     if (options.seen) {
       records = records.filter((record) => !options.seen.has(scope.planSlug + ':' + record.slug));
       records.forEach((record) => options.seen.add(scope.planSlug + ':' + record.slug));

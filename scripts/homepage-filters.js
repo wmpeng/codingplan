@@ -304,6 +304,22 @@
       context,
       config,
       isFeaturedOnly: () => featuredOnly,
+      hasCustomPricingFilters() {
+        if (!pricing) return false;
+        const base = pricingDefaults();
+        // 大陆开关和显示偏好在精选中仍生效。名单只比较成员，不比较勾选顺序。
+        return (
+          ['platformSlugs', 'planSlugs', 'modelSlugs', 'excludedPlanStatuses'].some((key) => {
+            const picked = state[key] || [];
+            const initial = base[key] || [];
+            return picked.length !== initial.length || initial.some((slug) => !picked.includes(slug));
+          }) ||
+          ['modelMatch', 'billingMode', 'includeDiscontinued'].some((key) => state[key] !== base[key]) ||
+          ['budgetCny', 'monthlyTokenRange'].some((key) =>
+            ['min', 'max'].some((part) => (state[key]?.[part] ?? null) !== (base[key]?.[part] ?? null))
+          )
+        );
+      },
       getModelFocus() {
         const picked = state.modelSlugs;
         if ((pricing && featuredOnly) || !picked?.length || picked.length === models.length) return {};
@@ -326,7 +342,7 @@
           ])
         ),
       getPlatformShortcutNotice: () => platformShortcutNotice,
-      setState: (patch, source = 'guide') => {
+      setState: (patch, source = 'manual') => {
         budgetControl?.resetDraft();
         if ((plansPage || platformHub) && patch.featuredOnly === false) featuredOnly = false;
         if (Object.hasOwn(patch, 'apiOnly') && !Object.hasOwn(patch, 'billingMode'))

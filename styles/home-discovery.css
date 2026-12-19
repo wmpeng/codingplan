@@ -126,27 +126,10 @@ body :is(#featuredPricing + .pricing-explorer, #featuredPricingSection + .select
   margin-top: 7px;
 }
 .section-heading > a,
-.section-heading > [data-open-guide],
 .home-section-heading > a {
   flex-shrink: 0;
   font-size: 14px;
   text-decoration: none;
-}
-.section-heading > [data-open-guide] {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: var(--accent-primary);
-  line-height: inherit;
-}
-.section-heading > [data-open-guide]:enabled {
-  cursor: pointer;
-}
-.section-heading > [data-open-guide]:enabled:hover {
-  color: var(--accent-hover);
-}
-.section-heading > [data-open-guide]:disabled {
-  color: var(--text-secondary);
 }
 .section-heading > span {
   color: #64748b;
@@ -215,7 +198,52 @@ body.models-page .model-card.is-pinned {
 .models-page #modelControls:has(details[open]) {
   z-index: 35;
 }
+/* Match the two rows of full controls and the compact toolbar before JSON arrives. */
+.model-filters-pending .models-page #modelControls .filter-state-grid {
+  min-height: calc(2 * var(--control-height) + 8px);
+  align-content: start;
+}
+@media (800px < width < 852px) {
+  .model-filters-pending .models-page #modelControls .filter-state-grid {
+    min-height: calc(3 * var(--control-height) + 16px);
+  }
+}
+@media (max-width: 800px) {
+  html.model-filters-pending body.models-page #modelControls {
+    padding: 10px 12px;
+  }
+  .model-filters-pending .models-page #modelControls .filter-state-footer {
+    display: none;
+  }
+  .model-filters-pending .models-page #modelControls .filter-state-grid {
+    --pending-rows: 2;
+    min-height: calc(var(--pending-rows) * (var(--control-height) + 6px) - 6px);
+    background: repeating-linear-gradient(
+      var(--bg-tertiary) 0 var(--control-height),
+      transparent var(--control-height) calc(var(--control-height) + 6px)
+    );
+  }
+  .model-filters-pending .models-page #modelControls .filter-state-grid > * {
+    display: none;
+  }
+}
+@media (max-width: 535px) {
+  .model-filters-pending .models-page #modelControls .filter-state-grid {
+    --pending-rows: 3;
+  }
+}
+@media (max-width: 371px) {
+  .model-filters-pending .models-page #modelControls .filter-state-grid {
+    --pending-rows: 4;
+  }
+}
+@media (max-width: 335px) {
+  .model-filters-pending .models-page #modelControls .filter-state-grid {
+    --pending-rows: 5;
+  }
+}
 .models-page .model-result-bar {
+  min-height: var(--control-height);
   margin-top: 0;
 }
 .models-page .model-filter-fields {
@@ -545,6 +573,37 @@ body .usage-preset-card .preset-expand:hover {
 }
 #purchaseGuideResults {
   margin-top: 28px;
+}
+.offer-results-grid > [hidden] {
+  display: none;
+}
+.offer-expand {
+  margin: 16px auto;
+  display: block;
+}
+.offer-expand::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  vertical-align: 3px;
+  transform: rotate(45deg);
+}
+.offer-expand[aria-expanded='true']::before {
+  vertical-align: 0;
+  transform: rotate(225deg);
+}
+.offer-sacrifice {
+  margin: 0 0 10px;
+  color: #8a4b14;
+  font-size: 14px;
+}
+.offer-alternative {
+  min-width: 0;
 }
 
 [data-offer-content] { container-type: inline-size; }

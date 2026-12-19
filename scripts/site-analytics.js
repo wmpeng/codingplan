@@ -13,7 +13,6 @@
     'guide_entry',
     'tool_entry',
     'tool_status',
-    'purchase_guide',
     'catalog_action',
   ]);
   function track(name, properties = {}) {
@@ -171,9 +170,6 @@
           : 'cards',
     });
   }
-  function purchaseGuide(action) {
-    if (['start', 'complete'].includes(action)) trackOnce('purchase_guide', action, { action });
-  }
   function click(event) {
     const target = event.target?.closest?.('a,button');
     if (!target || event.defaultPrevented) return;
@@ -297,7 +293,7 @@
     if (alias) return { entity_type: 'keyword', entity_slug: alias };
     const catalog = root.CodingPlanToolPage?.loadedContext;
     if (!catalog) return {};
-    const modelSearch = ['model_directory', 'model_picker', 'purchase_guide'].includes(area);
+    const modelSearch = ['model_directory', 'model_picker'].includes(area);
     for (const [type, rows] of [
       ['model', catalog.models],
       ['platform', catalog.platforms],
@@ -333,7 +329,6 @@
       'platform_picker',
       '[data-picker="platformSlugs"] [data-filter-option], [data-plan-option]',
     ],
-    ['[data-model-search]', 'purchase_guide', '[data-model-name]'],
     ['[data-compare-search]', 'plan_compare', '.pc-choice'],
     ['[data-guide-quota-search]', 'guide_quota', '[data-guide-quota-row]'],
     ['[data-guide-model-search]', 'guide_models', '[data-guide-model-slug]'],
@@ -534,9 +529,7 @@
           ? root.location.search
             ? 'url'
             : 'initial'
-          : options.source === 'guide'
-            ? 'guide'
-            : 'manual',
+          : 'manual',
         changed_filters: [...changed].join(','),
         result_count: pending.count,
         result_type: options.resultType || 'plans',
@@ -570,7 +563,6 @@
     results,
     platformSearch,
     toolStatus,
-    purchaseGuide,
     catalogAction,
     startupEvents: () => recorded.values(),
   };

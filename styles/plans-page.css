@@ -1,3 +1,65 @@
+/* Reserve the filter rows and search area before the directory takes over. */
+.plans-page {
+  --plan-filter-space: calc(2 * var(--control-height) + 67px);
+}
+@media (800px < width < 1103px) {
+  .plans-page {
+    --plan-filter-space: calc(3 * var(--control-height) + 75px);
+  }
+}
+@media (max-width: 800px) {
+  .plans-page {
+    --plan-filter-rows: 2;
+    --plan-filter-space: calc(var(--plan-filter-rows) * (var(--control-height) + 6px) + 16px);
+  }
+}
+@media (width < 461px) {
+  .plans-page {
+    --plan-filter-rows: 3;
+  }
+}
+@media (width < 373px) {
+  .plans-page {
+    --plan-filter-rows: 4;
+  }
+}
+.plans-page #toolFilters > .tool-filter-loading,
+.plans-page #toolFilters:has(> .tool-filter-loading) + .static-fallback-note {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: var(--plan-filter-space);
+  margin: 0 0 16px;
+  padding-bottom: 24px;
+}
+.plans-page #toolFilters:has(+ .static-fallback-note) > .tool-filter-loading {
+  display: none;
+}
+@media (scripting: enabled) {
+  #plansPage[data-static-content] > .tool-result-bar {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  #plansPage[data-static-content] [data-plan-search]:disabled {
+    display: none;
+  }
+  #plansPage[data-static-content]:not(:has(> [role='alert'])) [data-plan-count] {
+    position: absolute;
+    bottom: calc(100% + 20px);
+    inset-inline: 0;
+    text-align: center;
+  }
+  /* Space for the expand button until the first overflow measurement. */
+  #plansPage[data-static-content] .usage-note-preview.is-clamped:has(.usage-note-toggle[hidden]) {
+    padding-bottom: 22px;
+  }
+}
+/* Don't flash the footer while a custom URL or preference hides the default rows. */
+html:is(.static-custom-results, .static-custom-prices)
+  .plans-page #plansPage[data-static-content]:not([data-static-fallback]) + .tool-footer {
+  visibility: hidden;
+}
+
 /* Quota details use the visible table width, including while scrolling sideways. */
 #plansPage .plan-quota-toggle {
   display: inline-flex;

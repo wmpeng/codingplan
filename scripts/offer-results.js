@@ -136,7 +136,7 @@
     let lastFilterKey,
       lastPreference,
       showAll = false;
-    host.innerHTML = `<div class="section-heading offer-results-heading"><div><div class="offer-results-title"><h2>推荐的方案</h2></div></div></div><div data-offer-content class="recommended-plans"></div>`;
+    host.innerHTML = `<div class="section-heading offer-results-heading"><div><div class="offer-results-title"><h2>匹配方案</h2></div></div></div><div data-offer-content class="recommended-plans"></div>`;
     const render = (meta = {}) => {
       const controller = globalThis.CodingPlanHomeFilters;
       if (!controller) return;
@@ -164,16 +164,6 @@
       globalThis.CodingPlanAnalytics?.results(state, result.candidates.length, meta);
       const initialIds = new Set(initialOffers(result.candidates).map((item) => item.id));
       const foldedCount = result.candidates.length - initialIds.size;
-      for (const item of [...result.candidates, ...result.alternatives]) {
-        item.cautions.push(
-          ...(globalThis.PurchaseGuideFlow?.baselineSummary(
-            context,
-            globalThis.CodingPlanGuideContext || {},
-            item,
-            config.usdToCnyRate
-          ) || [])
-        );
-      }
       const content = host.querySelector('[data-offer-content]');
       const grid = content.querySelector('.offer-results-grid');
       if (sortOnly && grid && result.candidates.length) {

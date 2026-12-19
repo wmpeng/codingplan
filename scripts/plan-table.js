@@ -57,7 +57,11 @@
   function columnCount(columns, extra) {
     return (extra ? 15 : 8) + (columns.length ? columns.length - 2 : 0);
   }
-  function rowsHtml(selection, context, options = {}) {
+  function rowsHtml(...args) {
+    return renderRows(...args).join('');
+  }
+  function renderRows(selection, context, options = {}) {
+    const today = options.today ?? Notices.day();
     const columns = options.columns || [];
     const span = columnCount(columns, options.showAllColumns);
     const expandedQuotas = options.expandedQuotas || new Set();
@@ -91,16 +95,17 @@
         const hasQuotaDetail = models.length > 0;
         const label = `${plan.platformName} ${plan.name}`;
         const scope = { type: 'plan', platformSlug: plan.platformSlug, planSlug: plan.slug };
+        const records = Notices.select(context.changes, scope, today);
         const notice = (key) =>
-          Notices.forField(context.changes, scope, key, { today: options.today });
+          Notices.forField(context.changes, scope, key, { today, records });
         const modelNotice = !columns.length && notice('models');
         const titleNotice = columns.length
           ? Notices.info(
-              Notices.select(context.changes, scope, options.today).filter(
+              records.filter(
                 (record) => Notices.field(record) !== 'price'
               ),
               'change-info-plan-' + plan.slug + '-summary',
-              { today: options.today }
+              { today }
             )
           : notice('general');
         const modelList =
@@ -144,7 +149,7 @@
         const quotaRow = hasQuotaDetail
           ? `<tr class="plan-quota-row" data-plan-quota-row="${esc(plan.slug)}"${expandedQuotas.has(plan.slug) ? '' : ' hidden'}><td colspan="${span}"><section class="plan-quota-panel" id="${quotaId(plan)}" aria-label="${esc(label)} 额度明细">${expandedQuotas.has(plan.slug) ? quotaContent(plan) : ''}</section></td></tr>`
           : '';
-        return `<tr data-plan-row="${esc(plan.slug)}" class="${[selection.featured.has(plan.slug) ? 'is-featured' : '', selection.pinned.has(plan.slug) ? 'is-pinned' : ''].filter(Boolean).join(' ')}">
+        return [`<tr data-plan-row="${esc(plan.slug)}" class="${[selection.featured.has(plan.slug) ? 'is-featured' : '', selection.pinned.has(plan.slug) ? 'is-pinned' : ''].filter(Boolean).join(' ')}">
             <td class="table-pin-cell" data-plan-col="platform"><div class="table-pin-identity">${UI.pinButton({ pinned: selection.pinned.has(plan.slug), label: `${selection.pinned.has(plan.slug) ? '取消置顶' : '置顶'} ${label}`, attributes: { 'data-plan-pin': plan.slug } })}${platformLinks}</div></td>
             <td data-plan-col="identity"><div class="plan-identity"><div class="plan-identity-copy"><div class="plan-identity-line">${title}${selection.featured.has(plan.slug) ? '<span class="platform-featured-badge" data-plan-featured-badge>精选</span>' : ''}${titleNotice}</div><div class="plan-meta">${status === 'open' ? '' : `<span class="tool-tag plan-status" data-plan-status="${status}">${esc(UI.statusLabels[status])}</span>`}${EntityData.harnessApiBadge(plan.supportsHarnessApi)}</div></div></div></td>
             <td data-plan-col="rating"><span class="plan-rating" aria-label="${plan.rating > 0 ? esc(plan.rating) + ' 星' : '待评定'}">${plan.rating > 0 ? '★ ' + Number(plan.rating).toFixed(1) : '待评定'}</span></td>
@@ -154,9 +159,9 @@
             <td data-plan-col="value">${valueHtml}</td>
             ${['fiveHours', 'weekly', 'monthly'].map((key) => `<td data-plan-col="requestQuota.${key}" data-plan-extra>${esc(requests(plan, key))}</td>`).join('')}
             <td data-plan-col="benefits" data-plan-extra>${chips(plan.benefits)}</td><td class="plan-note" data-plan-col="note">${UI.notePreview(plan.note, { expanded: expandedPlanNotes.has(plan.slug), attrName: 'data-plan-note', attrValue: plan.slug })}</td>
-          </tr>${quotaRow}`;
+          </tr>`, quotaRow].filter(Boolean);
       })
-      .join('');
+      .flat();
   }
-  return { rowsHtml, modelColumns, columnCount };
+  return { rowsHtml, renderRows, modelColumns, columnCount };
 });

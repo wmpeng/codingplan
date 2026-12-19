@@ -3,13 +3,13 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a3ff1242c6"></script>
-<script src="/scripts/site-analytics.js?v=467bb27b8d" defer></script>
+<script src="/scripts/ui-core.js?v=be947d2515"></script>
+<script src="/scripts/site-analytics.js?v=cbde39e661" defer></script>
 <script src="/scripts/ui-help.js?v=56de0c30c4"></script>
 <script src="/scripts/ui-dialog.js?v=3cc8663925" defer></script>
 <script src="/scripts/section-navigation.js?v=4f28aef846" defer></script>
 <script src="/scripts/site-navigation.js?v=eca7e2595c" defer></script>
-<script src="/scripts/change-notices.js?v=48560cc3a7"></script>
+<script src="/scripts/change-notices.js?v=32cf549dcd"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,8 +33,8 @@
 <link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
 <link rel="stylesheet" href="/styles/tool-page.css?v=806669c905">
 <link rel="stylesheet" href="/styles/platform-guide.css?v=a78d1e49aa">
-<link rel="stylesheet" href="/styles/design-system.css?v=0bdcdab5af">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b0dd85113">
+<link rel="stylesheet" href="/styles/design-system.css?v=4c0caa6ac4">
+<link rel="stylesheet" href="/styles/ui-components.css?v=8d1a9b31bf">
 <link rel="stylesheet" href="/styles/ui-help.css?v=21a980dced">
 <link rel="stylesheet" href="/styles/sticky-table-header.css?v=809b34b1e7">
 <!-- ASSETS_STYLES_END -->
@@ -72,7 +72,7 @@
         </div>
         <div class="settings-unit-section">
           <div class="settings-unit-heading" id="priceBasisLabel">单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="切换口径会改变综合单价、价值倍数和价格指数。订阅主价、预算筛选和默认价格排序仍按首月价。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -114,7 +114,7 @@
 <li><strong>订阅前确认</strong>：个人 Coding Plan、Agent Plan 和方舟通用按量 API 各自独立，密钥、端点、抵扣规则与活动不可互套。<a href="/platforms/bytedance-ark-agent/#vs-coding-plan">Coding Plan 和 Agent Plan 有什么区别？</a></li>
 </ul>
 </section>
-<section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="ark-coding-invitation-end-20261119" data-change-date="2026-11-19"><h3><a href="/updates/#change-ark-coding-invitation-end-20261119">方舟 Coding 首次受邀优惠活动结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2026-11-19</p><p>首次受邀订阅优惠：符合条件首次受邀订单9.5折 → 原活动期已过，目前是否延续未明确，实际优惠以结算为准。</p></article><article class="change-notice" data-change-notice="ark-agent-glm54-discount-end-20261208" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-agent-glm54-discount-end-20261208">方舟 Agent / Coding Plan GLM-5.4 八折延至2027年1月底 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>GLM-5.4 八折优惠结束：每万Token3.6 AFP。 → Agent与Coding个人版GLM-5.4八折截至2027年1月31日23:59:59；每万Token3.6 AFP，活动结束后恢复4.5 AFP。</p></article><article class="change-notice" data-change-notice="ark-k31-discount-end-20270201" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-k31-discount-end-20270201">方舟 Kimi K3.1 Pro 五折将结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>方舟 Kimi K3.1 Pro 五折将结束：Agent Plan每万Token3.5 AFP；Coding按对应活动推算。 → 五折结束后Agent Plan每万Token恢复7 AFP；Coding Plan参考用量随实际活动调整。</p></article><article class="change-notice" data-change-notice="ark-v4-1-discount-end-20261230" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-v4-1-discount-end-20261230">方舟标准 DeepSeek V4.1 Flash 三折优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>模型抵扣优惠：标准版每万 Token 0.75 AFP，基础2.5的长期五折再叠加六折。 → 2027年1月31日23:59:59额外六折结束，其后保留长期五折，每万 Token 1.25 AFP；页面未明确时区。</p></article><article class="change-notice" data-change-notice="ark-agent-economy-discount-end-20261231" data-change-archive-on="2027-01-23"><h3><a href="/updates/#change-ark-agent-economy-discount-end-20261231">方舟 Agent / Coding Plan Economy 五折结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">生效日期未公布</p><p>DeepSeek V4.1 Flash Economy 每万Token抵扣：Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 → 长期优惠尚无明确结束时间；如有调整，以后续公告为准。</p></article></div></section>
+<section id="changes" class="guide-section"><h2>变更预告</h2><div class="change-notice-list" data-change-notices><article class="change-notice" data-change-notice="ark-agent-glm54-discount-end-20261208" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-agent-glm54-discount-end-20261208">方舟 Agent / Coding Plan GLM-5.4 八折延至2027年1月底 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>GLM-5.4 八折优惠结束：每万Token3.6 AFP。 → Agent与Coding个人版GLM-5.4八折截至2027年1月31日23:59:59；每万Token3.6 AFP，活动结束后恢复4.5 AFP。</p></article><article class="change-notice" data-change-notice="ark-k31-discount-end-20270201" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-k31-discount-end-20270201">方舟 Kimi K3.1 Pro 五折将结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>方舟 Kimi K3.1 Pro 五折将结束：Agent Plan每万Token3.5 AFP；Coding按对应活动推算。 → 五折结束后Agent Plan每万Token恢复7 AFP；Coding Plan参考用量随实际活动调整。</p></article><article class="change-notice" data-change-notice="ark-v4-1-discount-end-20261230" data-change-date="2027-02-01"><h3><a href="/updates/#change-ark-v4-1-discount-end-20261230">方舟标准 DeepSeek V4.1 Flash 三折优惠结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">计划生效 2027-02-01</p><p>模型抵扣优惠：标准版每万 Token 0.75 AFP，基础2.5的长期五折再叠加六折。 → 2027年1月31日23:59:59额外六折结束，其后保留长期五折，每万 Token 1.25 AFP；页面未明确时区。</p></article><article class="change-notice" data-change-notice="ark-agent-economy-discount-end-20261231" data-change-archive-on="2027-01-23"><h3><a href="/updates/#change-ark-agent-economy-discount-end-20261231">方舟 Agent / Coding Plan Economy 五折结束 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">生效日期未公布</p><p>DeepSeek V4.1 Flash Economy 每万Token抵扣：Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 → 长期优惠尚无明确结束时间；如有调整，以后续公告为准。</p></article><article class="change-notice" data-change-notice="ark-coding-invitation-end-20261119" data-change-archive-on="2027-01-19"><h3><a href="/updates/#change-ark-coding-invitation-end-20261119">方舟 Coding 首次受邀 9.5 折优惠结束时间未公布 <span aria-hidden="true">→</span></a></h3><p class="change-notice-time">生效日期未公布</p><p>首次受邀订阅优惠：符合条件首次受邀订单9.5折 → 方舟 Coding Plan 活动页仍展示邀请好友首订 9.5 折入口，但规则文档所写 11 月 19 日期限已过且未公布新截止时间，实际优惠以结算页为准。</p></article></div></section>
 <section id="plans" class="guide-section"><h2>套餐与价格</h2><div class="guide-plan-grid"><article class="guide-plan is-featured">
     <div class="guide-plan-head"><h3>Lite</h3><span class="guide-featured-badge" data-guide-plan-featured title="入选全站精选对比的套餐">精选</span></div><div class="guide-plan-badges"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div><p class="guide-price">¥40<small>/ 月</small></p>
     <dl><div><dt>首月价格</dt><dd>¥40</dd></div><div><dt>按季支付</dt><dd>¥120</dd></div><div><dt>按年支付</dt><dd>¥480</dd></div></dl>

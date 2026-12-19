@@ -79,8 +79,13 @@
         );
         const quotaSorts = new Map();
         const tableWrap = tableBody.closest('.tool-table-wrap');
+        tableBody.addEventListener('click', () => UI.invalidateTableRows(tableBody), true);
+        let quotaWidth;
         const resizeQuota = () => {
-          host.style.setProperty('--plan-quota-width', `${tableWrap.clientWidth}px`);
+          const width = tableWrap.clientWidth;
+          if (width === quotaWidth) return;
+          quotaWidth = width;
+          host.style.setProperty('--plan-quota-width', `${width}px`);
           UI.syncNotePreviews(host);
         };
         new ResizeObserver(resizeQuota).observe(tableWrap);
@@ -237,8 +242,8 @@
             : search.value.trim()
               ? '没有匹配的平台或套餐名称。可修改搜索词或筛选条件。'
               : '没有匹配套餐，试着清空搜索或减少筛选条件。';
-          tableBody.innerHTML = selection.rows.length
-            ? root.PlanTable.rowsHtml(selection, context, {
+          const rows = selection.rows.length
+            ? root.PlanTable.renderRows(selection, context, {
                 platformCompareLink,
                 expandedQuotas,
                 columns,
@@ -249,8 +254,9 @@
                 showAllColumns: host.classList.contains('show-all-columns'),
               })
             : !selection.alternatives.length
-              ? `<tr><td class="table-empty-cell" data-plan-empty colspan="${root.PlanTable.columnCount(columns, colsToggle.checked)}"><div class="tool-empty table-empty-message">${emptyMessage}</div></td></tr>`
-              : '';
+              ? [`<tr><td class="table-empty-cell" data-plan-empty colspan="${root.PlanTable.columnCount(columns, colsToggle.checked)}"><div class="tool-empty table-empty-message">${emptyMessage}</div></td></tr>`]
+              : [];
+          UI.updateTableRows(tableBody, rows);
           root.StaticContent?.ready(host);
           UI.syncNotePreviews(host);
           modelRows.refresh();

@@ -19,7 +19,7 @@ body a:hover {
 body :is(th, td, .model-score, .dim-score, .platform-rating) {
   font-variant-numeric: tabular-nums;
 }
-body :is(.tool-muted, .tool-count, .comparison-method, .filter-help, .guide-note) {
+body :is(.tool-muted, .tool-count, .comparison-method, .filter-help) {
   color: var(--text-secondary);
   font-size: 13px;
 }
@@ -189,8 +189,7 @@ body
     .hub-guide-card,
     .guide-plan,
     .guide-related-card,
-    .hero-summary-card,
-    .guide-advice
+    .hero-summary-card
   ) {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
@@ -573,39 +572,6 @@ body :is(.platform-detail-rating, .platform-detail-plan-rating) {
   font-weight: 400;
 }
 
-body .purchase-guide-panel {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 24px;
-}
-body #purchaseGuide {
-  color: var(--text-primary);
-}
-body #purchaseGuide .guide-header h2 {
-  font-size: 24px;
-}
-body #purchaseGuide .guide-question h3 {
-  font-size: 18px;
-}
-
-body #purchaseGuide .guide-step-actions {
-  justify-content: flex-end;
-}
-body #purchaseGuide [data-guide-action='prev'] {
-  margin-right: auto;
-}
-body #purchaseGuide .guide-summary {
-  border-color: var(--border-light);
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-body #purchaseGuide .guide-eyebrow {
-  color: var(--text-secondary);
-  font-weight: 400;
-}
-
 /* 数据展示：表头和数值区分字号与字重，沿用原有中性色。 */
 body :is(.usage-preset-card, .usage-chart-card, .usage-explorer) {
   box-shadow: none;
@@ -969,32 +935,6 @@ body.article-page .articles-item-main a:hover {
   body .usage-preset-table th:last-child {
     width: 40%;
   }
-  body #purchaseGuide .purchase-guide-panel {
-    padding: 16px;
-  }
-  body #purchaseGuide .guide-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  body #purchaseGuide .guide-header-actions {
-    align-self: flex-end;
-  }
-  body #purchaseGuide .guide-step-actions {
-    flex-wrap: wrap;
-  }
-  body #purchaseGuide .guide-progress {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  body #purchaseGuide .guide-options {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  body #purchaseGuide .guide-options button {
-    text-align: left;
-    justify-content: flex-start;
-  }
 }
 @media (forced-colors: active) {
   body :is(a, button, input, select, summary):focus-visible {
@@ -1099,6 +1039,9 @@ body .update-entry li + li {
     width: 100%;
     max-height: none;
     padding: 0 0 16px;
+  }
+  html.home-nav-pending body.home-page .section-navigation:not(.is-collapsible) {
+    display: none;
   }
   body.home-page .section-navigation.is-collapsible {
     display: block;

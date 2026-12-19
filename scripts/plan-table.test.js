@@ -31,6 +31,27 @@ const selection = (row) => ({
 const cell = (html, key) =>
   html.match(new RegExp(`<td(?: class="[^"]*")? data-plan-col="${key}">([\\s\\S]*?)<\\/td>`))[1];
 
+test('同一次渲染只读取一次香港日期，跨午夜再次渲染会重新取值', (t) => {
+  const notices = require('./change-notices.js');
+  const RealDate = Date;
+  let now = '2026-12-19T15:59:59Z';
+  class Clock extends RealDate {
+    constructor(...args) {
+      super(...(args.length ? args : [now]));
+    }
+  }
+  t.after(() => { global.Date = RealDate; });
+  global.Date = Clock;
+  const day = t.mock.method(notices, 'day');
+  const view = selection(plan);
+  view.rows.push({ ...plan, slug: 'second' });
+  Table.rowsHtml(view, emptyContext);
+  now = '2026-12-19T16:00:00Z';
+  Table.rowsHtml(view, emptyContext);
+  Table.rowsHtml(view, emptyContext, { today: '2026-12-21' });
+  assert.deepEqual(day.mock.calls.map((call) => call.result), ['2026-12-19', '2026-12-20']);
+});
+
 test('选中超过三个模型时仅前置高亮套餐支持的所选项，全选或清空恢复原序', () => {
   const models = ['a', 'b', 'c', 'd', 'e', 'f'].map((slug) => ({ slug, name: slug }));
   const context = { ...emptyContext, models, modelGroups: [{ modelSlugs: ['b', 'a'] }] };

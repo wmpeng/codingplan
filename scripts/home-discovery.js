@@ -60,9 +60,6 @@
       CodingPlanFilterUI.mount({ context, config, featuredPreset: preset });
       RecommendedPlans.mount(document.getElementById('recommendedPlans'), context, config);
       window.StaticContent?.ready();
-      document.querySelectorAll('[data-open-guide]').forEach((button) => {
-        button.disabled = false;
-      });
       document.getElementById('homeLoading')?.remove();
       window.CodingPlanAnalytics?.toolStatus('ready');
       window.dispatchEvent(new Event('codingplan:home-ready'));
@@ -74,7 +71,6 @@
       filters.hidden = true;
       filters.inert = true;
       document.getElementById('purchaseGuideResults').hidden = true;
-      document.getElementById('purchaseGuide').hidden = true;
       window.StaticContent?.fail();
     }
   }

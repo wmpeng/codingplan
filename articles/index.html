@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a3ff1242c6"></script>
-<script src="/scripts/site-analytics.js?v=467bb27b8d" defer></script>
+<script src="/scripts/ui-core.js?v=be947d2515"></script>
+<script src="/scripts/site-analytics.js?v=cbde39e661" defer></script>
 <script src="/scripts/ui-help.js?v=56de0c30c4"></script>
 <script src="/scripts/ui-dialog.js?v=3cc8663925" defer></script>
 <script src="/scripts/section-navigation.js?v=4f28aef846" defer></script>
@@ -19,8 +19,8 @@
 <!-- ASSETS_STYLES_START -->
 <link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
 <link rel="stylesheet" href="/styles/reading.css?v=2fc3652f52">
-<link rel="stylesheet" href="/styles/design-system.css?v=0bdcdab5af">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b0dd85113">
+<link rel="stylesheet" href="/styles/design-system.css?v=4c0caa6ac4">
+<link rel="stylesheet" href="/styles/ui-components.css?v=8d1a9b31bf">
 <link rel="stylesheet" href="/styles/ui-help.css?v=21a980dced">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -56,7 +56,7 @@
         </div>
         <div class="settings-unit-section">
           <div class="settings-unit-heading" id="priceBasisLabel">单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="切换口径会改变综合单价、价值倍数和价格指数。订阅主价、预算筛选和默认价格排序仍按首月价。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -205,10 +205,10 @@
             <a href="/articles/quota_tests/workbuddy/">WorkBuddy / CodeBuddy额度实测：各模型费率与三档套餐用量换算</a>
           </div>
         </li>
-        <li data-article-search="antigravity（反重力）额度实测：各模型扣量与 pro／ultra 用量推算 保留54笔实测计量：carbon基础扣减约翻倍，neon／hydrogen维持原基准；包含sonnet与opus 5.5 low对照、追加一笔opus核实、原始token与双入口余额，并说明缓存写入未知及pro／ultra推算边界。 额度实测 额度实测">
+        <li data-article-search="antigravity（反重力）额度实测：免费版、pro 与 ultra 能用多少 token？ 免费个人版与 pro 的 gemini 周额度相差多少？14 笔免费版实测对照 helium 和 hydrogen 的输入、缓存与输出扣量，另附 pro 五小时参考量、ultra 推算及 claude 对照。 额度实测 额度实测">
           <time datetime="2026-12-02">2026.12.2</time>
           <div class="articles-item-main">
-            <a href="/articles/quota_tests/google-ai/">Antigravity（反重力）额度实测：各模型扣量与 Pro／Ultra 用量推算</a>
+            <a href="/articles/quota_tests/google-ai/">Antigravity（反重力）额度实测：免费版、Pro 与 Ultra 能用多少 Token？</a>
           </div>
         </li>
         <li data-article-search="qoder 国内版额度实测：各模型费率与 pro／pro+／ultra 用量换算 公开qoder国内版12个型号的实测分项费率，按pro／pro+／ultra的2000／6000／20000 credits换算月token参考量。保留高缓存条件、未逐档复测的限制及7条sdk账单约1.5倍的显示差异。 额度实测 额度实测">

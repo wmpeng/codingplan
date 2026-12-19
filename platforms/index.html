@@ -2,16 +2,16 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=0978a9acb8","plans.json":"/plans.json?v=758057253c","models.json":"/models.json?v=2f7dfa0bb3","config.json":"/config.json?v=43676748f4","featured-catalog.json":"/featured-catalog.json?v=4014215929","changes.json":"/changes.json?v=1f2b8ca50d"}</script>
+<script id="site-data-requests" type="application/json">{"platforms.json":"/platforms.json?v=6bd067bdd8","plans.json":"/plans.json?v=c45e1af63f","models.json":"/models.json?v=382e807a6a","config.json":"/config.json?v=da338cb898","featured-catalog.json":"/featured-catalog.json?v=4014215929","changes.json":"/changes.json?v=bd93a79cf4"}</script>
 <!-- ASSETS_HEAD_START -->
-<script src="/scripts/ui-core.js?v=a3ff1242c6"></script>
-<script src="/scripts/site-analytics.js?v=467bb27b8d" defer></script>
+<script src="/scripts/ui-core.js?v=be947d2515"></script>
+<script src="/scripts/site-analytics.js?v=cbde39e661" defer></script>
 <script src="/scripts/ui-help.js?v=56de0c30c4"></script>
 <script src="/scripts/ui-dialog.js?v=3cc8663925" defer></script>
 <script src="/scripts/section-navigation.js?v=4f28aef846" defer></script>
 <script src="/scripts/site-navigation.js?v=eca7e2595c" defer></script>
-<script src="/scripts/static-content.js?v=d1629be84a"></script>
-<script src="/scripts/change-notices.js?v=48560cc3a7"></script>
+<script src="/scripts/static-content.js?v=fbf6f439e3"></script>
+<script src="/scripts/change-notices.js?v=32cf549dcd"></script>
 <!-- ASSETS_HEAD_END -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,10 +25,10 @@
 <link rel="stylesheet" href="/styles/shared.css?v=a4a4aa34ae">
 <link rel="stylesheet" href="/styles/platform-cards.css?v=2ad115b796">
 <link rel="stylesheet" href="/styles/tool-page.css?v=806669c905">
-<link rel="stylesheet" href="/styles/homepage-filters.css?v=d88dec6781">
+<link rel="stylesheet" href="/styles/homepage-filters.css?v=87ae2bbded">
 <link rel="stylesheet" href="/styles/directory-filters.css?v=32405c9bcc">
-<link rel="stylesheet" href="/styles/design-system.css?v=0bdcdab5af">
-<link rel="stylesheet" href="/styles/ui-components.css?v=7b0dd85113">
+<link rel="stylesheet" href="/styles/design-system.css?v=4c0caa6ac4">
+<link rel="stylesheet" href="/styles/ui-components.css?v=8d1a9b31bf">
 <link rel="stylesheet" href="/styles/ui-help.css?v=21a980dced">
 <!-- ASSETS_STYLES_END -->
 </head>
@@ -64,7 +64,7 @@
         </div>
         <div class="settings-unit-section">
           <div class="settings-unit-heading" id="priceBasisLabel">单价口径</div>
-          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="订阅价格、预算筛选及综合单价随所选口径切换；按量 API 报价和 Token 额度不变。">
+          <div class="settings-unit-options" role="group" aria-labelledby="priceBasisLabel" title="切换口径会改变综合单价、价值倍数和价格指数。订阅主价、预算筛选和默认价格排序仍按首月价。">
             <button type="button" data-settings-price-basis="firstMonth" aria-pressed="true">首月价格</button>
             <button type="button" data-settings-price-basis="monthly" aria-pressed="false">每月价格</button>
           </div>
@@ -106,7 +106,7 @@
                     <p class="platform-summary">四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。</p>
                     <ul class="platform-dimensions"><li data-dim="value"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">性价比</span></div><span class="dim-reason">开放购买，额度与模型抵扣规则明确。</span></li><li data-dim="models"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">模型</span></div><span class="dim-reason">当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。</span></li><li data-dim="stability"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">可用性</span></div><span class="dim-reason">火山引擎官方服务，整体稳定。</span></li></ul>
                     <div class="platform-capabilities"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
-                    <div class="ui-model-tags platform-models" data-model-tags data-model-max-rows="2" data-model-limit="15" aria-label="模型"><span class="model-tag">Kimi-K3.1-Pro</span><span class="model-tag" data-extra-model hidden>MiniMax-M4</span><span class="model-tag" data-extra-model hidden>GLM-5.4</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1214</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1017</span><span class="model-tag" data-extra-model hidden>Kimi-K2.8-Preview</span><span class="model-tag" data-extra-model hidden>GLM-5.3-Flash</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-2.1-Pro</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-2.1-Lite</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-2.0-Mini-0428</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-Evolving</span><span class="model-tag" data-extra-model hidden>GLM-5.3</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4-Flash-0731</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4-Pro-0813</span><span class="model-tag" data-extra-model hidden>Kimi-K3</span><button type="button" class="model-tag model-tag-more" data-platform-toggle-models data-extra-count="14" aria-expanded="false" aria-label="展开其余 14 个模型" disabled data-static-disabled>+14</button></div>
+                    <div class="ui-model-tags platform-models" data-model-tags data-model-max-rows="2" data-model-limit="14" aria-label="模型"><span class="model-tag">Kimi-K3.1-Pro</span><span class="model-tag" data-extra-model hidden>MiniMax-M4</span><span class="model-tag" data-extra-model hidden>GLM-5.4</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1214</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1017</span><span class="model-tag" data-extra-model hidden>Kimi-K2.8-Preview</span><span class="model-tag" data-extra-model hidden>GLM-5.3-Flash</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-2.1-Pro</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-2.1-Lite</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-2.0-Mini-0428</span><span class="model-tag" data-extra-model hidden>Doubao-Seed-Evolving</span><span class="model-tag" data-extra-model hidden>GLM-5.3</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4-Flash-0731</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4-Pro-0813</span><button type="button" class="model-tag model-tag-more" data-platform-toggle-models data-extra-count="13" aria-expanded="false" aria-label="展开其余 13 个模型" disabled data-static-disabled>+13</button></div>
                     <div class="platform-card-links"><a class="platform-guide-link" href="/platforms/bytedance-ark-agent/">查看详细介绍 →</a><button type="button" class="ui-icon-button ui-icon-button--soft platform-card-hint" aria-label="展开 字节·方舟 Agent Plan 快速查看" title="快速查看" aria-haspopup="dialog" disabled data-static-disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3H3v7M21 14v7h-7"></path></svg></button></div>
                 </article>
 
@@ -273,7 +273,7 @@
                 <article class="platform-card is-featured" data-platform-id="google-ai" tabindex="0" role="button" aria-label="Google Antigravity 详情">
                     <header>
                         <div class="platform-card-heading">
-                            <a class="platform-name-link" href="https://api.dreamfree.space/c/s/cpgoogleai" target="_blank"><span class="platform-name-text">Google Antigravity</span><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                            <a class="platform-name-link" href="https://api.dreamfree.space/c/s/cpyqgoogleai" target="_blank"><span class="platform-name-text">Google Antigravity</span><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
 
 
                         </div>
@@ -284,16 +284,16 @@
                         </div>
                     </header>
                     <p class="platform-summary">Google 官方编程智能体；免费个人版提供基础额度，Pro 与 Ultra 提升模型权限和编程额度。</p>
-                    <ul class="platform-dimensions"><li data-dim="value"><div class="dim-meta"><span class="dim-score">4<span class="dim-score-unit">分</span></span><span class="dim-label">性价比</span></div><span class="dim-reason">免费个人版可体验基础编程，Pro $19.99/月起提额，Ultra适合高频使用；Token参考量为估算，实际额度可能波动。</span></li><li data-dim="models"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">模型</span></div><span class="dim-reason">Pro与Ultra覆盖Gemini 4 Neon、Carbon及Claude Sonnet / Opus 5.5，免费版可用Hydrogen；付费与试用权限不同。</span></li><li data-dim="stability"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">可用性</span></div><span class="dim-reason">Google官方服务，支持应用、CLI与IDE扩展；需受支持地区，Pro/Ultra有五小时和每周用量上限，容量限制仍可能影响使用。</span></li></ul>
+                    <ul class="platform-dimensions"><li data-dim="value"><div class="dim-meta"><span class="dim-score">4<span class="dim-score-unit">分</span></span><span class="dim-label">性价比</span></div><span class="dim-reason">免费个人版可体验基础编程，Pro $19.99/月起提额，Ultra适合高频使用；Token参考量为估算，实际额度可能波动。</span></li><li data-dim="models"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">模型</span></div><span class="dim-reason">Pro与Ultra覆盖Gemini 4 Neon、Carbon及Claude Sonnet / Opus 5.5，免费版可用Helium与Hydrogen；付费与试用权限不同。</span></li><li data-dim="stability"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">可用性</span></div><span class="dim-reason">Google官方服务，支持应用、CLI与IDE扩展；需受支持地区，Pro/Ultra有五小时和每周用量上限，容量限制仍可能影响使用。</span></li></ul>
                     <div class="platform-capabilities"></div>
-                    <div class="ui-model-tags platform-models" data-model-tags data-model-max-rows="2" data-model-limit="8" aria-label="模型"><span class="model-tag">Claude Opus 5.5</span><span class="model-tag" data-extra-model hidden>Gemini 4 Carbon</span><span class="model-tag" data-extra-model hidden>Gemini 4 Neon</span><span class="model-tag" data-extra-model hidden>Claude Sonnet 5.5</span><span class="model-tag" data-extra-model hidden>Gemini 4 Hydrogen</span><span class="model-tag" data-extra-model hidden>GPT-OSS-120B</span><span class="model-tag" data-extra-model hidden>Claude Sonnet 4.6</span><span class="model-tag" data-extra-model hidden>Claude Opus 4.6</span><button type="button" class="model-tag model-tag-more" data-platform-toggle-models data-extra-count="7" aria-expanded="false" aria-label="展开其余 7 个模型" disabled data-static-disabled>+7</button></div>
+                    <div class="ui-model-tags platform-models" data-model-tags data-model-max-rows="2" data-model-limit="6" aria-label="模型"><span class="model-tag">Claude Opus 5.5</span><span class="model-tag" data-extra-model hidden>Gemini 4 Carbon</span><span class="model-tag" data-extra-model hidden>Gemini 4 Neon</span><span class="model-tag" data-extra-model hidden>Claude Sonnet 5.5</span><span class="model-tag" data-extra-model hidden>Gemini 4 Hydrogen</span><span class="model-tag" data-extra-model hidden>Gemini Helium</span><button type="button" class="model-tag model-tag-more" data-platform-toggle-models data-extra-count="5" aria-expanded="false" aria-label="展开其余 5 个模型" disabled data-static-disabled>+5</button></div>
                     <div class="platform-card-links"><a class="platform-guide-link" href="/platforms/google-ai/">查看详细介绍 →</a><button type="button" class="ui-icon-button ui-icon-button--soft platform-card-hint" aria-label="展开 Google Antigravity 快速查看" title="快速查看" aria-haspopup="dialog" disabled data-static-disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3H3v7M21 14v7h-7"></path></svg></button></div>
                 </article>
 
                 <article class="platform-card is-featured" data-platform-id="command-code" tabindex="0" role="button" aria-label="Command Code 详情">
                     <header>
                         <div class="platform-card-heading">
-                            <a class="platform-name-link" href="https://api.dreamfree.space/c/s/cpcommandcode" target="_blank"><span class="platform-name-text">Command Code</span><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                            <a class="platform-name-link" href="https://api.dreamfree.space/c/s/cpyqcommandcode" target="_blank"><span class="platform-name-text">Command Code</span><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
 
 
                         </div>
@@ -486,7 +486,7 @@
                     <p class="platform-summary">通用Token Plan与Hy专属产品线分开；DeepSeek标准与原厂直供路由有不同抵扣价。</p>
                     <ul class="platform-dimensions"><li data-dim="value"><div class="dim-meta"><span class="dim-score">3<span class="dim-score-unit">分</span></span><span class="dim-label">性价比</span></div><span class="dim-reason">Coding Plan 已下线，Token Plan性价比中等甚至较差。</span></li><li data-dim="models"><div class="dim-meta"><span class="dim-score">2<span class="dim-score-unit">分</span></span><span class="dim-label">模型</span></div><span class="dim-reason">支持DeepSeek、GLM、Kimi、MiniMax、Hy及MiMo；Hy4 Flash享限时五折，MiniMax-M2.7原下线日期已过，实际可用性待确认。</span></li><li data-dim="stability"><div class="dim-meta"><span class="dim-score">5<span class="dim-score-unit">分</span></span><span class="dim-label">可用性</span></div><span class="dim-reason">腾讯云基础设施成熟，企业级稳定性有保障。</span></li></ul>
                     <div class="platform-capabilities"><span class="harness-api-badge" data-harness-api="true" tabindex="0" title="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准" data-harness-tooltip="指通过 API Key 在套餐所属平台自家产品以外的智能体框架中使用模型；具体框架、协议及用途限制以平台说明为准">可接入到其他工具</span></div>
-                    <div class="ui-model-tags platform-models" data-model-tags data-model-max-rows="2" data-model-limit="19" aria-label="模型"><span class="model-tag">Kimi-K3.1-Pro</span><span class="model-tag" data-extra-model hidden>MiniMax-M4</span><span class="model-tag" data-extra-model hidden>GLM-5.4</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1214</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1017</span><span class="model-tag" data-extra-model hidden>Kimi-K2.8-Preview</span><span class="model-tag" data-extra-model hidden>MiniMax-M3.1-Flash</span><span class="model-tag" data-extra-model hidden>GLM-5.3-Flash</span><span class="model-tag" data-extra-model hidden>Hy4</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4-Pro-0813</span><span class="model-tag" data-extra-model hidden>MiniMax-M2.7</span><span class="model-tag" data-extra-model hidden>MiniMax-M3</span><span class="model-tag" data-extra-model hidden>GLM-5.2</span><span class="model-tag" data-extra-model hidden>GLM-5.3</span><span class="model-tag" data-extra-model hidden>Kimi-K2.7-Code</span><span class="model-tag" data-extra-model hidden>Kimi-K3</span><span class="model-tag" data-extra-model hidden>MiMo-V2.6-Flash</span><span class="model-tag" data-extra-model hidden>Hy4-Flash</span><span class="model-tag" data-extra-model hidden>Step 5</span><button type="button" class="model-tag model-tag-more" data-platform-toggle-models data-extra-count="18" aria-expanded="false" aria-label="展开其余 18 个模型" disabled data-static-disabled>+18</button></div>
+                    <div class="ui-model-tags platform-models" data-model-tags data-model-max-rows="2" data-model-limit="18" aria-label="模型"><span class="model-tag">Kimi-K3.1-Pro</span><span class="model-tag" data-extra-model hidden>MiniMax-M4</span><span class="model-tag" data-extra-model hidden>GLM-5.4</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1214</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4.1-Flash-1017</span><span class="model-tag" data-extra-model hidden>Kimi-K2.8-Preview</span><span class="model-tag" data-extra-model hidden>MiniMax-M3.1-Flash</span><span class="model-tag" data-extra-model hidden>GLM-5.3-Flash</span><span class="model-tag" data-extra-model hidden>Hy4</span><span class="model-tag" data-extra-model hidden>DeepSeek-V4-Pro-0813</span><span class="model-tag" data-extra-model hidden>MiniMax-M3</span><span class="model-tag" data-extra-model hidden>GLM-5.2</span><span class="model-tag" data-extra-model hidden>GLM-5.3</span><span class="model-tag" data-extra-model hidden>Kimi-K2.7-Code</span><span class="model-tag" data-extra-model hidden>Kimi-K3</span><span class="model-tag" data-extra-model hidden>MiMo-V2.6-Flash</span><span class="model-tag" data-extra-model hidden>Hy4-Flash</span><span class="model-tag" data-extra-model hidden>Step 5</span><button type="button" class="model-tag model-tag-more" data-platform-toggle-models data-extra-count="17" aria-expanded="false" aria-label="展开其余 17 个模型" disabled data-static-disabled>+17</button></div>
                     <div class="platform-card-links"><a class="platform-guide-link" href="/platforms/tencent-cloud/">查看详细介绍 →</a><button type="button" class="ui-icon-button ui-icon-button--soft platform-card-hint" aria-label="展开 腾讯云 快速查看" title="快速查看" aria-haspopup="dialog" disabled data-static-disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3H3v7M21 14v7h-7"></path></svg></button></div>
                 </article>
 
@@ -968,12 +968,12 @@
 <script src="/scripts/budget-range-control.js?v=5b38c8c3d7"></script>
 <script src="/scripts/filter-popovers.js?v=9b1ae6685c"></script>
 <script src="/scripts/ui-single-select.js?v=ef207b470b"></script>
-<script src="/scripts/homepage-filters.js?v=74b5b3a616"></script>
+<script src="/scripts/homepage-filters.js?v=3e89c58f3c"></script>
 <script src="/scripts/platform-pages.js?v=6a6d86efbb"></script>
 <script src="/scripts/platform-catalog.js?v=d2f12465e7"></script>
 <script src="/scripts/platform-detail.js?v=02457ff246"></script>
 <script src="/scripts/platform-hub.js?v=9a0de93adb"></script>
-<script src="/scripts/directory-filters.js?v=21b9e5cee8"></script>
+<script src="/scripts/directory-filters.js?v=ac6d27979b"></script>
 <script src="/scripts/platforms-page.js?v=cf8459eaac"></script>
 <!-- ASSETS_BODY_END -->
 </body>

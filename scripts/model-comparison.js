@@ -605,6 +605,7 @@
           : sortComparisonRows(rows, sort.key, sort.direction, { priceBasis });
         const scale = buildUnitPriceVisualScale(sorted, state.axisScale);
         const colors = state.colorMode === 'model' ? modelColors : platformColors;
+        const today = root.ChangeNotices.day();
         let renderKey = '';
         if (Directory) {
           const nextSelectionKey = JSON.stringify([
@@ -646,6 +647,7 @@
               );
           });
           renderKey = JSON.stringify([
+            today,
             nextSelectionKey,
             pageIndex,
             state.tokenUnit,
@@ -672,6 +674,7 @@
           );
           if (tableRenderKey === renderKey) {
             if (tableScaleType !== state.axisScale) {
+              UI.invalidateTableRows(container.querySelector(`[data-table-body="${tableName}"]`));
               const bySlug = new Map(sorted.map((point) => [point.slug, point]));
               container
                 .querySelectorAll(`[data-table-body="${tableName}"] [data-point-id]`)
@@ -692,13 +695,14 @@
         tableScaleType = state.axisScale;
         const body = container.querySelector(`[data-table-body="${tableName}"]`);
         const noticeSeen = new Set();
-        body.innerHTML = sorted.length
+        const tableRows = sorted.length
           ? sorted
               .map((point) =>
                 comparisonTableRowHtml(point, state.tokenUnit, {
                   scale,
                   priceBasis,
                   changes: context.changes,
+                  today,
                   noticeSeen,
                   focused: focusRelationSlugs.has(point.slug),
                   compactIdentity: Boolean(Directory),
@@ -707,8 +711,8 @@
                   color: colors[getPointColorKey(point, state.colorMode)],
                 })
               )
-              .join('')
-          : `<tr><td class="table-empty-cell" colspan="${comparisonTableColumns(Boolean(Directory)).length}"><div class="usage-table-empty table-empty-message">当前筛选下没有可展示的数据；请在上方调整条件，或点击“${Directory ? '恢复默认' : '重置筛选'}”。</div></td></tr>`;
+          : [`<tr><td class="table-empty-cell" colspan="${comparisonTableColumns(Boolean(Directory)).length}"><div class="usage-table-empty table-empty-message">当前筛选下没有可展示的数据；请在上方调整条件，或点击“${Directory ? '恢复默认' : '重置筛选'}”。</div></td></tr>`];
+        UI.updateTableRows(body, tableRows);
         UI.syncNotePreviews(body);
         if (Directory) {
           const priceHeaderBtn = container.querySelector(
@@ -1312,7 +1316,10 @@
         setColorHighlight(item.dataset.colorKey, false);
       });
       container.addEventListener('click', (event) => {
-        if (UI.toggleNotePreview(event)) return;
+        if (UI.toggleNotePreview(event)) {
+          UI.invalidateTableRows(event.target.closest('tbody'));
+          return;
+        }
         if (event.target.closest('[data-lock-quote]') && previewPoint) {
           selectedFromUsage = !linkedCharts[0].positions.has(previewPoint.slug);
           state.selectedChartSlug = previewPoint.slug;

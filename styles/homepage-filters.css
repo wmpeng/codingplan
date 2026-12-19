@@ -798,14 +798,6 @@ body .filter-picker-menu label[data-filter-option]:has(input:checked):hover {
 :is(.homepage-unified-active, .tool-unified-active) .filter-picker-menu label {
   min-height: 36px;
 }
-:is(.homepage-unified-active, .tool-unified-active) .guide-filter-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
-  padding: 18px 0 12px;
-  margin: 0;
-  width: 100%;
-}
 :is(.homepage-unified-active, .tool-unified-active) .filter-choice {
   display: flex;
   flex-direction: column;
@@ -1223,19 +1215,9 @@ body.tool-unified-active .filter-state-actions > button {
   white-space: nowrap;
 }
 
-@media (max-width: 1100px) {
-  :is(.homepage-unified-active, .tool-unified-active) .guide-filter-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 650px) {
   :is(.homepage-unified-active, .tool-unified-active) .filter-state-bar {
     padding: 16px;
-  }
-  :is(.homepage-unified-active, .tool-unified-active) .guide-filter-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding-top: 16px;
   }
   .filter-state-grid {
     display: flex !important;
@@ -1300,15 +1282,6 @@ body .filter-picker-menu .filter-picker-tools {
     bottom: 18px;
     max-height: min(520px, 70dvh);
     border-color: #bccde1;
-  }
-}
-
-@media (min-width: 1101px) {
-  .homepage-unified-active .guide-filter-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .tool-unified-active .guide-filter-fields {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1626,13 +1599,6 @@ body :is(#homePlatformPicker, #homeModelPicker) [hidden] {
 }
 
 /* Home conditions and list utilities share one compact panel. */
-body .home-filter-panel .guide-filter-fields {
-  display: block;
-  flex: 1 1 320px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
 body .home-filter-panel #homeStatusPicker {
   min-width: 160px;
   max-width: min(100%, 280px);
