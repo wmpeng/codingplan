@@ -36,8 +36,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 96.6M | 363.84M | 1,455.37M | ¥0.2336/M |
-| [Claude · Ultra](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $200/1st mo | 727.68M | 727.68M | 2,910.73M | ¥0.2336/M |
+| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 108.53M | 408.81M | 1,635.22M | ¥0.2079/M |
+| [Claude · Ultra](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $200/1st mo | 817.61M | 817.61M | 3,270.44M | ¥0.2079/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 225.59M | ¥3.0143/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 78.96M | ¥3.3588/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 38.12M | 76.23M | 127.06M | ¥5.3519/M |
@@ -47,14 +47,14 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Claude · Pro](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $20/1st mo | 61.53M | 463.49M | 1,853.97M | ¥0.0734/M |
-| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 307.63M | 2,317.46M | 9,269.85M | ¥0.0734/M |
+| [Claude · Pro](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $20/1st mo | 69.13M | 520.77M | 2,083.08M | ¥0.0653/M |
+| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 345.64M | 2,603.85M | 10,415.42M | ¥0.0653/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 371.89M | ¥1.8285/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 130.16M | ¥2.0375/M |
-| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 5.12M | 10.24M | 40.98M | ¥3.3171/M |
-| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $99.99/1st mo | 25.61M | 51.22M | 204.9M | ¥3.3184/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 61.47M | 122.94M | 204.9M | ¥3.3187/M |
 | [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $200/1st mo | 122.94M | 245.88M | 409.79M | ¥3.3187/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 3.91M | 7.82M | 31.28M | ¥4.345/M |
+| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $99.99/1st mo | 19.55M | 39.11M | 156.42M | ¥4.3467/M |
 
 +2 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -62,8 +62,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/1st mo | 5,976.16M | 5,976.16M | 23,904.65M | ¥0.1422/M |
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 1,195.23M | 1,195.23M | 4,780.93M | ¥0.1422/M |
+| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/1st mo | 7,411.64M | 7,411.64M | 29,646.57M | ¥0.1147/M |
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 1,482.33M | 1,482.33M | 5,929.31M | ¥0.1147/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/1st mo | - | - | 185.94M | ¥3.657/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/1st mo | - | - | 65.08M | ¥4.075/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | [≤272K] | $100/1st mo | 30.73M | 61.47M | 102.45M | ¥6.6375/M |
@@ -75,14 +75,14 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/1st mo | 11,952.33M | 11,952.33M | 47,809.31M | ¥0.0711/M |
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 2,390.47M | 2,390.47M | 9,561.86M | ¥0.0711/M |
+| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/1st mo | 14,823.29M | 14,823.29M | 59,293.14M | ¥0.0573/M |
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 2,964.66M | 2,964.66M | 11,858.63M | ¥0.0573/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/1st mo | - | - | 743.77M | ¥0.9143/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/1st mo | - | - | 260.32M | ¥1.0187/M |
 | [Command Code · Pro](https://api.dreamfree.space/c/s/cpyqcommandcode) | [≤272K] | $20/1st mo | 16.39M | 40.98M | 81.96M | ¥1.6594/M |
-| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | [≤272K] | $100/1st mo | 122.94M | 245.88M | 409.79M | ¥1.6594/M |
 | [TRAE 国际版 · Pro](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $20/1st mo | - | - | 81.96M | ¥1.6594/M |
-| [TRAE 国际版 · Ultra](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $200/1st mo | - | - | 819.59M | ¥1.6594/M |
+| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | [≤272K] | $100/1st mo | 122.94M | 245.88M | 409.79M | ¥1.6594/M |
+| [TRAE 国际版 · Pro+](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $60/1st mo | - | - | 245.88M | ¥1.6594/M |
 
 +20 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -90,8 +90,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $199.99/1st mo | 409.79M | 1,639.18M | 6,556.71M | ¥0.2074/M |
-| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 20.49M | 81.96M | 327.84M | ¥0.4146/M |
+| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $199.99/1st mo | 312.85M | 1,251.39M | 5,005.55M | ¥0.2717/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 15.64M | 62.57M | 250.28M | ¥0.5431/M |
 | [Command Code · Pro](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $20/1st mo | 24.59M | 61.47M | 122.94M | ¥1.1062/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 184.41M | 368.81M | 614.69M | ¥1.1062/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 409.79M | ¥1.6594/M |
@@ -103,8 +103,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $199.99/1st mo | 1,639.18M | 6,556.71M | 26,226.82M | ¥0.0519/M |
-| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 81.96M | 327.84M | 1,311.34M | ¥0.1037/M |
+| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $199.99/1st mo | 1,251.39M | 5,005.55M | 20,022.21M | ¥0.0679/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 62.57M | 250.28M | 1,001.11M | ¥0.1358/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 546.39M | ¥1.2445/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 191.24M | ¥1.3868/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 81.96M | 163.92M | 273.2M | ¥2.4891/M |
@@ -116,12 +116,12 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 8M | 60M | 120M | ¥0.3333/M |
+| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 5.71M | 20M | 57.14M | ¥0.1733/M |
+| [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 28.57M | 100M | 285.71M | ¥0.1747/M |
 | [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/1st mo | 40M | 300M | 600M | ¥0.3333/M |
+| [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 8M | 60M | 120M | ¥0.3333/M |
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $1/1st mo | - | - | 17.72M | ¥0.3837/M |
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/1st mo | 35.45M | 88.61M | 177.23M | ¥0.3837/M |
-| [Kimi · Pro](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥199/1st mo | 37.48M | 468.47M | 468.47M | ¥0.4248/M |
-| [Kimi · Max](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥699/1st mo | 119.93M | 1,499.12M | 1,499.12M | ¥0.4663/M |
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥10.4 / Cache ¥1.04 / Out ¥54.4 | - | - | - | ¥1.7725/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥13 / Cache ¥1.3 / Out ¥68 | - | - | - | ¥2.2156/M |
 
@@ -131,11 +131,11 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
+| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 12.5M | 43.75M | 125M | ¥0.0792/M |
+| [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 62.5M | 218.75M | 625M | ¥0.0798/M |
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $1/1st mo | - | - | 58.5M | ¥0.1162/M |
 | [MiniMax · M Plan Build](https://api.dreamfree.space/c/s/cpyqminimax) | - | ¥469/1st mo | 444.36M | 444.36M | 1,777.43M | ¥0.2639/M |
 | [MiniMax · M Plan Scale](https://api.dreamfree.space/c/s/cpyqminimax) | - | ¥1,299/1st mo | 1,221.99M | 1,221.99M | 4,887.94M | ¥0.2658/M |
-| [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 62.5M | 218.75M | 625M | ¥0.32/M |
-| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 12.5M | 43.75M | 125M | ¥0.32/M |
 | [Command Code · GOAT](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $10/1st mo | 39M | 97.5M | 195M | ¥0.3487/M |
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/1st mo | 29.25M | 73.13M | 146.25M | ¥0.465/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥5 / Cache ¥0.3 / Out ¥20 | - | - | - | ¥0.6323/M |
@@ -150,8 +150,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [智谱国际版 · 新Max](https://api.dreamfree.space/c/s/cpyqzai) | [谷] | $168/1st mo | 415.24M | 2,076.19M | 8,304.75M | ¥0.1376/M |
 | [智谱AI · 新Pro](https://api.dreamfree.space/c/s/cpyqzhipu) | [谷] | ¥538/1st mo | 177.96M | 889.8M | 3,559.18M | ¥0.1512/M |
 | [智谱国际版 · 新Pro](https://api.dreamfree.space/c/s/cpyqzai) | [谷] | $80/1st mo | 177.96M | 889.8M | 3,559.18M | ¥0.1528/M |
-| [阿里·百炼 Token Plan · Pro](https://api.dreamfree.space/c/s/cpyqbailiant) | - | ¥312/1st mo | 823.55M | 823.55M | 823.55M | ¥0.3788/M |
-| [阿里·百炼 Token Plan · Standard](https://api.dreamfree.space/c/s/cpyqbailiant) | - | ¥139/1st mo | 329.42M | 329.42M | 329.42M | ¥0.422/M |
+| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 5.56M | 19.44M | 55.56M | ¥0.1782/M |
+| [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 27.78M | 97.22M | 277.78M | ¥0.1796/M |
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥6.4 / Cache ¥1.6 / Out ¥22.4 | - | - | - | ¥1.9428/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥8 / Cache ¥2 / Out ¥28 | - | - | - | ¥2.4285/M |
 
@@ -161,14 +161,14 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Claude · Pro](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $20/1st mo | 90.24M | 679.79M | 2,719.15M | ¥0.05/M |
-| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 451.19M | 3,398.94M | 13,595.77M | ¥0.05/M |
+| [Claude · Pro](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $20/1st mo | 101.39M | 763.8M | 3,055.19M | ¥0.0445/M |
+| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 506.95M | 3,818.99M | 15,275.95M | ¥0.0445/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 743.77M | ¥0.9143/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 260.32M | ¥1.0187/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 184.41M | 368.81M | 614.69M | ¥1.1062/M |
 | [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $200/1st mo | 368.81M | 737.63M | 1,229.38M | ¥1.1062/M |
-| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 10.24M | 20.49M | 81.96M | ¥1.6585/M |
-| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $99.99/1st mo | 51.22M | 102.45M | 409.79M | ¥1.6592/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 7.82M | 15.64M | 62.57M | ¥2.1725/M |
+| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $99.99/1st mo | 39.11M | 78.21M | 312.85M | ¥2.1734/M |
 
 +5 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -176,8 +176,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $199.99/1st mo | 3,278.35M | 13,113.41M | 52,453.64M | ¥0.0259/M |
-| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 163.92M | 655.67M | 2,622.68M | ¥0.0518/M |
+| [Google Antigravity · Ultra 20×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $199.99/1st mo | 2,502.78M | 10,011.11M | 40,044.42M | ¥0.034/M |
+| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 125.14M | 500.56M | 2,002.22M | ¥0.0679/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 1,092.78M | ¥0.6223/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 382.47M | ¥0.6934/M |
 
@@ -187,14 +187,14 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/1st mo | 23,904.65M | 23,904.65M | 95,618.62M | ¥0.0356/M |
-| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 4,780.93M | 4,780.93M | 19,123.72M | ¥0.0356/M |
+| [Codex · Pro $500](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $500/1st mo | 29,646.57M | 29,646.57M | 118,586.28M | ¥0.0287/M |
+| [Codex · Pro $100](https://api.dreamfree.space/c/s/cpyqchatgpt) | - | $100/1st mo | 5,929.31M | 5,929.31M | 23,717.26M | ¥0.0287/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | [≤272K] | $100/1st mo | - | - | 1,487.54M | ¥0.4571/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | [≤272K] | $39/1st mo | - | - | 520.64M | ¥0.5094/M |
 | [Command Code · Pro](https://api.dreamfree.space/c/s/cpyqcommandcode) | [≤272K] | $20/1st mo | 32.78M | 81.96M | 163.92M | ¥0.8297/M |
-| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | [≤272K] | $100/1st mo | 245.88M | 491.75M | 819.59M | ¥0.8297/M |
 | [TRAE 国际版 · Pro](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $20/1st mo | - | - | 163.92M | ¥0.8297/M |
-| [TRAE 国际版 · Ultra](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $200/1st mo | - | - | 1,639.18M | ¥0.8297/M |
+| [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | [≤272K] | $100/1st mo | 245.88M | 491.75M | 819.59M | ¥0.8297/M |
+| [TRAE 国际版 · Pro+](https://api.dreamfree.space/c/s/cpyqtraeintl) | [≤272K] | $60/1st mo | - | - | 491.75M | ¥0.8297/M |
 
 +20 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -208,8 +208,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [腾讯云 · Standard](https://api.dreamfree.space/c/s/cpyqtengxunt) | [标准路由] [谷] | ¥99/1st mo | 3,722.29M | 3,722.29M | 3,722.29M | ¥0.0266/M |
 | [MiniMax · M Plan Build](https://api.dreamfree.space/c/s/cpyqminimax) | [谷] | ¥469/1st mo | 3,808.79M | 3,808.79M | 15,235.15M | ¥0.0308/M |
 | [MiniMax · M Plan Scale](https://api.dreamfree.space/c/s/cpyqminimax) | [谷] | ¥1,299/1st mo | 10,474.17M | 10,474.17M | 41,896.67M | ¥0.031/M |
+| [DeepSeek · 按量 API](https://api.dreamfree.space/c/s/cpyqdeepseek) | [谷] | In ¥1 / Cache ¥0.02 / Out ¥4 | - | - | - | ¥0.0643/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥1 / Cache ¥0.02 / Out ¥4 | - | - | - | ¥0.0887/M |
-| [DeepSeek · 按量 API](https://api.dreamfree.space/c/s/cpyqdeepseek) | [谷] | In ¥1 / Cache ¥0.02 / Out ¥4 | - | - | - | ¥0.0887/M |
 
 +34 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -219,8 +219,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 |---|---|---|---:|---:|---:|---:|
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpyqcommandcode) | [谷] | $1/1st mo | - | - | 751.98M | ¥0.009/M |
 | [Command Code · GOAT](https://api.dreamfree.space/c/s/cpyqcommandcode) | [谷] | $10/1st mo | 1,503.96M | 3,759.89M | 7,519.79M | ¥0.009/M |
-| [阿里·百炼 Token Plan · Pro](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥312/1st mo | 12,174.71M | 12,174.71M | 12,174.71M | ¥0.0256/M |
-| [阿里·百炼 Token Plan · Standard](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥139/1st mo | 4,869.88M | 4,869.88M | 4,869.88M | ¥0.0285/M |
+| [阿里·百炼 Token Plan · Essential](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥39.5/1st mo | 2,739.31M | 2,739.31M | 2,739.31M | ¥0.0144/M |
+| [阿里·百炼 Token Plan · Lite](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥19.5/1st mo | 1,217.47M | 1,217.47M | 1,217.47M | ¥0.016/M |
 | [Ollama · Max](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $100/1st mo | 22,559.36M | 22,559.36M | 22,559.36M | ¥0.0301/M |
 | [Ollama · Pro](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $20/1st mo | 4,511.87M | 4,511.87M | 4,511.87M | ¥0.0301/M |
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥0.8 / Cache ¥0.02 / Out ¥3.2 | - | - | - | ¥0.0709/M |
@@ -232,14 +232,14 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
+| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 4.17M | 14.58M | 41.67M | ¥0.2376/M |
+| [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 20.83M | 72.92M | 208.33M | ¥0.2395/M |
 | [Kimi · Pro](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥199/1st mo | 59.82M | 747.78M | 747.78M | ¥0.2661/M |
 | [Kimi · Max](https://api.dreamfree.space/c/s/cpyqkimi) | - | ¥699/1st mo | 191.43M | 2,392.89M | 2,392.89M | ¥0.2921/M |
 | [字节·方舟 Coding Plan · Lite](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥40/1st mo | 3.64M | 27.27M | 54.55M | ¥0.7333/M |
 | [字节·方舟 Coding Plan · Pro](https://api.dreamfree.space/c/s/cpyqfangzhou) | - | ¥200/1st mo | 18.18M | 136.36M | 272.73M | ¥0.7333/M |
 | [WorkBuddy / CodeBuddy · 旗舰版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥700/1st mo | 853.18M | 853.18M | 853.18M | ¥0.8205/M |
 | [WorkBuddy / CodeBuddy · 高级版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥140/1st mo | 153.57M | 153.57M | 153.57M | ¥0.9116/M |
-| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 4.17M | 14.58M | 41.67M | ¥0.96/M |
-| [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 20.83M | 72.92M | 208.33M | ¥0.96/M |
 
 +9 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -252,9 +252,9 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $1/1st mo | - | - | 243.49M | ¥0.0279/M |
 | [Ollama · Pro](https://api.dreamfree.space/c/s/cpyqollama) | - | $20/1st mo | 2,434.94M | 2,434.94M | 2,434.94M | ¥0.0559/M |
 | [Ollama · Max](https://api.dreamfree.space/c/s/cpyqollama) | - | $100/1st mo | 12,174.71M | 12,174.71M | 12,174.71M | ¥0.0559/M |
+| [Qoder 国内版 · Pro](https://api.dreamfree.space/c/s/cpyqqodercn) | - | ¥29.9/1st mo | 438.25M | 438.25M | 438.25M | ¥0.0682/M |
 | [WorkBuddy / CodeBuddy · 旗舰版](https://api.dreamfree.space/c/s/cpyqworkbuddy) | - | ¥700/1st mo | 9,172.05M | 9,172.05M | 9,172.05M | ¥0.0763/M |
 | [Command Code · GOAT](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $10/1st mo | - | - | 811.65M | ¥0.0838/M |
-| [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/1st mo | 162.33M | 405.82M | 811.65M | ¥0.0838/M |
 
 +23 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
 
@@ -262,13 +262,13 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
+| [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 40M | 140M | 400M | ¥0.0248/M |
+| [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 200M | 700M | 2,000M | ¥0.025/M |
 | [Command Code · Go](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $1/1st mo | - | - | 260.96M | ¥0.0261/M |
 | [Command Code · GOAT](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $10/1st mo | 521.92M | 1,304.8M | 2,609.6M | ¥0.0261/M |
 | [智谱AI · 新Max](https://api.dreamfree.space/c/s/cpyqzhipu) | [谷] | ¥1,078/1st mo | 1,637.99M | 8,189.95M | 32,759.79M | ¥0.0329/M |
 | [智谱国际版 · 新Max](https://api.dreamfree.space/c/s/cpyqzai) | [谷] | $168/1st mo | 1,637.99M | 8,189.95M | 32,759.79M | ¥0.0349/M |
 | [智谱AI · 新Pro](https://api.dreamfree.space/c/s/cpyqzhipu) | [谷] | ¥538/1st mo | 702M | 3,509.98M | 14,039.91M | ¥0.0383/M |
-| [智谱国际版 · 新Pro](https://api.dreamfree.space/c/s/cpyqzai) | [谷] | $80/1st mo | 702M | 3,509.98M | 14,039.91M | ¥0.0387/M |
-| [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/1st mo | 313.15M | 782.88M | 1,565.76M | ¥0.0434/M |
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥0.64 / Cache ¥0.18 / Out ¥2.24 | - | - | - | ¥0.217/M |
 
 +46 more options on [Interactive Pricing & Quotas](https://codingplan.fyi/pricing/).
