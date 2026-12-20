@@ -254,7 +254,7 @@
         },
         {
           "slug": "volcengine-agent-small--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -272,7 +272,7 @@
             "outputPerM": 75.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；deepseek-v4.1-flash 已更新至1214版。2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
         },
         {
           "slug": "volcengine-agent-small--deepseek-v4-1-flash--economy",
@@ -591,7 +591,7 @@
         },
         {
           "slug": "volcengine-agent-medium--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -609,7 +609,7 @@
             "outputPerM": 75.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；deepseek-v4.1-flash 已更新至1214版。2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
         },
         {
           "slug": "volcengine-agent-medium--deepseek-v4-1-flash--economy",
@@ -632,28 +632,6 @@
             "unit": "AFP"
           },
           "note": "抵扣单价：输入 0.1 AFP/K Token、缓存读取 0.1 AFP/K Token、输出 0.1 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 输入、缓存和输出按相同AFP系数抵扣"
-        },
-        {
-          "slug": "volcengine-agent-medium--deepseek-v4-1-flash-1214",
-          "modelSlug": "deepseek-v4-1-flash-1214",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 133.33333333333334,
-            "weeklyTokenInM": 466.6666666666667,
-            "monthlyTokenInM": 1333.3333333333335,
-            "unitPriceCnyPerM": 0.15
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 75.0,
-            "cachePerM": 75.0,
-            "outputPerM": 75.0,
-            "unit": "AFP"
-          },
-          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；1214 为单独调用入口。至2027年1月31日23:59:59，每万 Token 抵扣0.75 AFP；之后长期五折为1.25 AFP，基础系数2.5，活动时区未公布"
         },
         {
           "slug": "volcengine-agent-medium--kimi-k3-1-pro",
@@ -950,7 +928,7 @@
         },
         {
           "slug": "volcengine-agent-large--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -968,7 +946,7 @@
             "outputPerM": 75.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；deepseek-v4.1-flash 已更新至1214版。2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
         },
         {
           "slug": "volcengine-agent-large--deepseek-v4-1-flash--economy",
@@ -991,28 +969,6 @@
             "unit": "AFP"
           },
           "note": "抵扣单价：输入 0.1 AFP/K Token、缓存读取 0.1 AFP/K Token、输出 0.1 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 输入、缓存和输出按相同AFP系数抵扣"
-        },
-        {
-          "slug": "volcengine-agent-large--deepseek-v4-1-flash-1214",
-          "modelSlug": "deepseek-v4-1-flash-1214",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 333.33333333333337,
-            "weeklyTokenInM": 1166.6666666666667,
-            "monthlyTokenInM": 3333.3333333333335,
-            "unitPriceCnyPerM": 0.15
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 75.0,
-            "cachePerM": 75.0,
-            "outputPerM": 75.0,
-            "unit": "AFP"
-          },
-          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；1214 为单独调用入口。至2027年1月31日23:59:59，每万 Token 抵扣0.75 AFP；之后长期五折为1.25 AFP，基础系数2.5，活动时区未公布"
         },
         {
           "slug": "volcengine-agent-large--kimi-k3-1-pro",
@@ -1309,7 +1265,7 @@
         },
         {
           "slug": "volcengine-agent-max--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -1327,7 +1283,7 @@
             "outputPerM": 75.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；deepseek-v4.1-flash 已更新至1214版。2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区"
         },
         {
           "slug": "volcengine-agent-max--deepseek-v4-1-flash--economy",
@@ -1350,28 +1306,6 @@
             "unit": "AFP"
           },
           "note": "抵扣单价：输入 0.1 AFP/K Token、缓存读取 0.1 AFP/K Token、输出 0.1 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 输入、缓存和输出按相同AFP系数抵扣"
-        },
-        {
-          "slug": "volcengine-agent-max--deepseek-v4-1-flash-1214",
-          "modelSlug": "deepseek-v4-1-flash-1214",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": 666.6666666666667,
-            "weeklyTokenInM": 2333.3333333333335,
-            "monthlyTokenInM": 6666.666666666667,
-            "unitPriceCnyPerM": 0.15
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 75.0,
-            "cachePerM": 75.0,
-            "outputPerM": 75.0,
-            "unit": "AFP"
-          },
-          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；1214 为单独调用入口。至2027年1月31日23:59:59，每万 Token 抵扣0.75 AFP；之后长期五折为1.25 AFP，基础系数2.5，活动时区未公布"
         },
         {
           "slug": "volcengine-agent-max--kimi-k3-1-pro",
@@ -1581,7 +1515,7 @@
         },
         {
           "slug": "volcengine-coding-lite--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -1807,7 +1741,7 @@
         },
         {
           "slug": "volcengine-coding-pro--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -32984,7 +32918,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--deepseek-v4-1-flash--offpeak",
@@ -33006,7 +32940,7 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--deepseek-v4-pro-0813",
@@ -33028,7 +32962,7 @@
             "outputPerM": 2700.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--deepseek-v4-pro-0813--offpeak",
@@ -33050,7 +32984,7 @@
             "outputPerM": 1350.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--deepseek-v4-flash-0731",
@@ -33072,7 +33006,7 @@
             "outputPerM": 900.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--deepseek-v4-flash-0731--offpeak",
@@ -33094,7 +33028,7 @@
             "outputPerM": 450.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--glm-5-3",
@@ -33160,7 +33094,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--deepseek-v4-1-flash-1017--offpeak",
@@ -33182,7 +33116,51 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-lite--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 608.7353523055851,
+            "unitPriceCnyPerM": 0.06406725
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 20.0,
+            "outputPerM": 800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-lite--deepseek-v4-1-flash-1214--offpeak",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1217.4707046111703,
+            "unitPriceCnyPerM": 0.032033625
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 100.0,
+            "cachePerM": 10.0,
+            "outputPerM": 400.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-lite--qwen-4-max",
@@ -33472,7 +33450,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--deepseek-v4-1-flash--offpeak",
@@ -33494,7 +33472,7 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--deepseek-v4-pro-0813",
@@ -33516,7 +33494,7 @@
             "outputPerM": 2700.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--deepseek-v4-pro-0813--offpeak",
@@ -33538,7 +33516,7 @@
             "outputPerM": 1350.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--deepseek-v4-flash-0731",
@@ -33560,7 +33538,7 @@
             "outputPerM": 900.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--deepseek-v4-flash-0731--offpeak",
@@ -33582,7 +33560,7 @@
             "outputPerM": 450.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--glm-5-3",
@@ -33648,7 +33626,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--deepseek-v4-1-flash-1017--offpeak",
@@ -33670,7 +33648,51 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-essential--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1369.6545426875666,
+            "unitPriceCnyPerM": 0.05767877777777777
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 20.0,
+            "outputPerM": 800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-essential--deepseek-v4-1-flash-1214--offpeak",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 2739.3090853751332,
+            "unitPriceCnyPerM": 0.028839388888888887
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 100.0,
+            "cachePerM": 10.0,
+            "outputPerM": 400.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-essential--qwen-4-max",
@@ -33964,7 +33986,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--deepseek-v4-1-flash--offpeak",
@@ -33986,7 +34008,7 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--deepseek-v4-pro-0813",
@@ -34008,7 +34030,7 @@
             "outputPerM": 2700.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--deepseek-v4-pro-0813--offpeak",
@@ -34030,7 +34052,7 @@
             "outputPerM": 1350.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--deepseek-v4-flash-0731",
@@ -34052,7 +34074,7 @@
             "outputPerM": 900.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--deepseek-v4-flash-0731--offpeak",
@@ -34074,7 +34096,7 @@
             "outputPerM": 450.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--glm-5-3",
@@ -34140,7 +34162,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--deepseek-v4-1-flash-1017--offpeak",
@@ -34162,7 +34184,51 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-standard--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 2434.9414092223406,
+            "unitPriceCnyPerM": 0.0570855625
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 20.0,
+            "outputPerM": 800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-standard--deepseek-v4-1-flash-1214--offpeak",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 4869.882818444681,
+            "unitPriceCnyPerM": 0.02854278125
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 100.0,
+            "cachePerM": 10.0,
+            "outputPerM": 400.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-standard--qwen-4-max",
@@ -34456,7 +34522,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--deepseek-v4-1-flash--offpeak",
@@ -34478,7 +34544,7 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--deepseek-v4-pro-0813",
@@ -34500,7 +34566,7 @@
             "outputPerM": 2700.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 900 Credits/M Token、缓存读取 90 Credits/M Token、输出 2,700 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--deepseek-v4-pro-0813--offpeak",
@@ -34522,7 +34588,7 @@
             "outputPerM": 1350.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 450 Credits/M Token、缓存读取 45 Credits/M Token、输出 1,350 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--deepseek-v4-flash-0731",
@@ -34544,7 +34610,7 @@
             "outputPerM": 900.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 300 Credits/M Token、缓存读取 30 Credits/M Token、输出 900 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--deepseek-v4-flash-0731--offpeak",
@@ -34566,7 +34632,7 @@
             "outputPerM": 450.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 150 Credits/M Token、缓存读取 15 Credits/M Token、输出 450 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--glm-5-3",
@@ -34632,7 +34698,7 @@
             "outputPerM": 800.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--deepseek-v4-1-flash-1017--offpeak",
@@ -34654,7 +34720,51 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。 北京时间08:00–22:00为峰，22:00–次日08:00为谷；夜间五折，活动起止日期未公布，优惠结束后的夜间抵扣规则待官方明确"
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-pro--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "峰",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 6087.353523055851,
+            "unitPriceCnyPerM": 0.0512538
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 20.0,
+            "outputPerM": 800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 200 Credits/M Token、缓存读取 20 Credits/M Token、输出 800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
+        },
+        {
+          "slug": "aliyun-token-personal-pro--deepseek-v4-1-flash-1214--offpeak",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": "谷",
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 12174.707046111702,
+            "unitPriceCnyPerM": 0.0256269
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 100.0,
+            "cachePerM": 10.0,
+            "outputPerM": 400.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 100 Credits/M Token、缓存读取 10 Credits/M Token、输出 400 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；Credits 按阿里云百炼北京地域 API 人民币价格 ×100 估算，非官方公布的统一抵扣系数。采用隐式缓存口径。北京时间（UTC+8）周一至周五09:00–12:00、14:00–18:00为峰，其余时段及周末、中国法定节假日全天为谷；空闲时段五折，活动起止日期未公布，优惠结束后的空闲时段抵扣规则待官方明确"
         },
         {
           "slug": "aliyun-token-personal-pro--qwen-4-max",

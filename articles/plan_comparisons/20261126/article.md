@@ -290,7 +290,7 @@
 
 **综合评分**：★★★★☆  
 **购买状态与门槛**：[MiMo Token Plan 个人版文档](https://mimo.mi.com/docs/zh-CN/tokenplan/Token%20Plan/subscription) 公开四档月付与包年方案；同一账号每次仅可生效一个套餐，限用于官方允许的编程工具，不得用作自动脚本或自定义应用后端。  
-**计费方式**：月度 Credits 总池，**无独立 5 小时和周总量限制**；北京时间 00:00–08:00 按 **0.8 倍**扣减，其余时段 1 倍；耗尽停止，需升级或切回普通 API。
+**计费方式**：[月度 Credits 总池](https://codingplan.fyi/platforms/xiaomi-mimo/)，**无独立 5 小时和周总量限制**；北京时间 00:00–08:00 按 **0.8 倍**扣减，其余时段 1 倍；耗尽停止，需升级或切回普通 API。
 
 **核心特点**是**公式透明、月池适合夜间集中跑任务，但速度档不能当成免费加速**。四档均支持 **V2.6 Pro**（每 Token 缓存 2.5 / 输入 300 / 输出 600 Credits）、**V2.6 Flash**（2 / 100 / 200 Credits）及语音（ASR 3,000 万 Credits/小时，TTS 限时免费）；Pro 与 Max 额外支持 **V2.6 Pro ultraspeed**（25 / 3,000 / 6,000 Credits），其扣点系数恰好是普通 Pro 的 **10 倍**。首次月付享 88 折（每账号一次），连续包年相较包月享 88 折（首购折扣不参与包年，且下表按月付额度计算，不把年付用量当作单月额度）。
 
@@ -319,7 +319,7 @@
 
 **综合评分**：★★★★☆  
 **购买状态与门槛**：[Token Plan 个人版](https://help.aliyun.com/zh/model-studio/token-plan-personal-overview) 四档开放购买（支持包月/包季/包年，不支持退订与降档，续费不增加当前周期额度）；[Coding Plan Pro](https://api.dreamfree.space/c/s/cpyqbailianc/20261126)（[概述页](https://help.aliyun.com/zh/model-studio/coding-plan)）每日 09:30 限量补货，实时库存以购买页为准（Lite 已停止新购、续费与升级）。  
-**计费方式**：Token Plan 按月 Credits 池（无周限额、月额度不结转，有效订阅可买 100 元/2 万 Credits 用量包，最多同时 5 个，1 个月到期）；Coding Plan 按实际模型调用次数扣次。
+**计费方式**：[Token Plan](https://codingplan.fyi/platforms/aliyun-bailian/) 按月 Credits 池（无周限额、月额度不结转，有效订阅可买 100 元/2 万 Credits 用量包，最多同时 5 个，1 个月到期）；Coding Plan 按实际模型调用次数扣次。
 
 **核心特点**是**Credits 性价比明显改善，但 Token 兑换比例未公开、不能硬算，且附赠工具独立计费**。11 月 9 日 20:00 起，百炼上调全系四档月 Credits 额度（Lite 至 Standard 分别大涨 73.91%–77.78%），并将 Pro 月费从 ¥499 降至 ¥312（下周期生效，存量当期补齐额度）。新用户（关联账号均未买过个人版）可享 Lite ¥19.5、Essential ¥39.5 首月限时价至 **11 月 30 日 23:59:59（UTC+8）**。每晚 22:00 至次日 08:00 指定 Qwen 3.8 型号四折、指定 DeepSeek 型号五折；原 `qwen4-max-preview` 旧 ID 已路由至 `qwen4-max` 并按正式版扣费。
 

@@ -1186,42 +1186,42 @@
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-lite",
           "planModelSlug": "volcengine-coding-lite--deepseek-v4-1-flash",
-          "label": "字节·方舟 Coding Plan · Lite · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Coding Plan · Lite · DeepSeek-V4.1-Flash-1214"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-pro",
           "planModelSlug": "volcengine-coding-pro--deepseek-v4-1-flash",
-          "label": "字节·方舟 Coding Plan · Pro · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Coding Plan · Pro · DeepSeek-V4.1-Flash-1214"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-small",
           "planModelSlug": "volcengine-agent-small--deepseek-v4-1-flash",
-          "label": "字节·方舟 Agent Plan · Small · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Agent Plan · Small · DeepSeek-V4.1-Flash-1214"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-medium",
           "planModelSlug": "volcengine-agent-medium--deepseek-v4-1-flash",
-          "label": "字节·方舟 Agent Plan · Medium · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Agent Plan · Medium · DeepSeek-V4.1-Flash-1214"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-large",
           "planModelSlug": "volcengine-agent-large--deepseek-v4-1-flash",
-          "label": "字节·方舟 Agent Plan · Large · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Agent Plan · Large · DeepSeek-V4.1-Flash-1214"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-max",
           "planModelSlug": "volcengine-agent-max--deepseek-v4-1-flash",
-          "label": "字节·方舟 Agent Plan · Max · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Agent Plan · Max · DeepSeek-V4.1-Flash-1214"
         }
       ],
       "sources": [
@@ -7341,7 +7341,7 @@
     {
       "slug": "ark-agent-flash-1214-discount-end-20270201",
       "title": "方舟 Agent Plan 的 DeepSeek Flash 1214 三折优惠结束",
-      "officialStatus": "announced",
+      "officialStatus": "superseded",
       "effectiveTime": {
         "type": "date",
         "date": "2027-02-01",
@@ -7355,7 +7355,7 @@
           "after": "1月31日23:59:59后保留长期五折，Medium、Large、Max 的 1214 每万 Token 抵扣1.25 AFP。官方未注明时区。"
         }
       ],
-      "summary": "1月31日23:59:59后保留长期五折，Medium、Large、Max 的 1214 每万 Token 抵扣1.25 AFP。官方未注明时区。",
+      "summary": "方舟 Agent Plan 原 Medium/Large/Max 的独立 1214 入口已与标准 deepseek-v4.1-flash 合并（覆盖全部四档），2027年1月31日截止的三折优惠改由标准 DeepSeek V4.1 Flash 事项统一跟踪。",
       "archiveOn": null,
       "targets": [
         {
@@ -7363,29 +7363,34 @@
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-medium",
           "planModelSlug": "volcengine-agent-medium--deepseek-v4-1-flash-1214",
-          "label": "字节·方舟 Agent Plan · Medium · DeepSeek-V4.1-Flash-1214"
+          "label": "Agent Plan Medium · DeepSeek V4.1 Flash 1214（原独立入口）"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-large",
           "planModelSlug": "volcengine-agent-large--deepseek-v4-1-flash-1214",
-          "label": "字节·方舟 Agent Plan · Large · DeepSeek-V4.1-Flash-1214"
+          "label": "Agent Plan Large · DeepSeek V4.1 Flash 1214（原独立入口）"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark-agent",
           "planSlug": "volcengine-agent-max",
           "planModelSlug": "volcengine-agent-max--deepseek-v4-1-flash-1214",
-          "label": "字节·方舟 Agent Plan · Max · DeepSeek-V4.1-Flash-1214"
+          "label": "Agent Plan Max · DeepSeek V4.1 Flash 1214（原独立入口）"
         }
       ],
       "sources": [
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
         }
       ],
-      "relatedChanges": []
+      "relatedChanges": [
+        "ark-v4-1-discount-end-20261230"
+      ]
     },
     {
       "slug": "iflytek-api-discount-end-20261231",
@@ -7721,6 +7726,90 @@
         },
         {
           "url": "https://cloud.tencent.com/document/product/1823/133811"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "kimi-code-k3-retirement-pending",
+      "title": "Kimi Code 计划下线 K3 与 K3 256K",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "官方权益页已标注 k3 与 k3-256k 即将下线，未公布具体下线日期与时刻。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "K3 / K3 256K 即将下线",
+          "before": "Kimi Code 权益表包含 k3 与 k3-256k。",
+          "after": "官方权益文档已标注 k3 与 k3-256k 即将从 Kimi Code Plan 下线，建议迁移至 K3.1 Pro；当前文档仍列有这两项，实际移除日期未公布。"
+        }
+      ],
+      "audience": "Kimi Code 会员（Plus / Pro / Max / Ultra 及存量老会员）使用 k3 或 k3-256k 的用户。",
+      "summary": "Kimi Code 官方权益页已标注 k3 与 k3-256k 即将下线，建议切换至 K3.1 Pro；具体下线日期未公布，当前暂保留既有支持记录。",
+      "archiveOn": "2027-03-20",
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-plus-2026",
+          "planModelSlug": "kimi-plus-2026--kimi-k3",
+          "label": "Kimi · Plus · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-plus-2026",
+          "planModelSlug": "kimi-plus-2026--kimi-k3--ctx-256k",
+          "label": "Kimi · Plus · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-pro-2026",
+          "planModelSlug": "kimi-pro-2026--kimi-k3",
+          "label": "Kimi · Pro · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-pro-2026",
+          "planModelSlug": "kimi-pro-2026--kimi-k3--ctx-256k",
+          "label": "Kimi · Pro · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-max-2026",
+          "planModelSlug": "kimi-max-2026--kimi-k3",
+          "label": "Kimi · Max · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-max-2026",
+          "planModelSlug": "kimi-max-2026--kimi-k3--ctx-256k",
+          "label": "Kimi · Max · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-ultra-2026",
+          "planModelSlug": "kimi-ultra-2026--kimi-k3",
+          "label": "Kimi · Ultra · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-ultra-2026",
+          "planModelSlug": "kimi-ultra-2026--kimi-k3--ctx-256k",
+          "label": "Kimi · Ultra · Kimi-K3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kimi.com/code/docs/en/benefits.html"
         }
       ],
       "relatedChanges": []

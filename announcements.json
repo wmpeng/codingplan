@@ -194,8 +194,8 @@
     },
     {
       "slug": "aliyun-token-plan-night-discount",
-      "title": "阿里 Token Plan 个人版：指定模型夜间 4～5 折",
-      "body": "Token Plan **个人版**在每晚 **22:00—次日 08:00** 使用指定模型，享限时 Credits 抵扣优惠：\n\n- **4 折**：qwen3.8-max、qwen3.8-flash。\n- **5 折**：deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash、deepseek-v4.1-flash-1017。\n\n这是模型调用消耗的折扣，不是订阅售价打折，也不适用于百炼普通按量 API。活动结束日期尚未公布；概览未单列上述时段的时区，具体以控制台活动说明为准。",
+      "title": "阿里 Token Plan 个人版：千问夜间四折，DeepSeek 空闲时段五折",
+      "body": "Token Plan **个人版**调用指定模型享限时 Credits 抵扣优惠：\n\n- **4 折（夜间 22:00—次日 08:00）**：qwen3.8-max、qwen3.8-flash。\n- **5 折（空闲时段）**：UTC+8 周一至周五 **09:00–12:00、14:00–18:00** 为高峰时段，其余时段及周末（含调休补班的周末）、中国法定节假日全天为空闲时段；适用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1214、deepseek-v4.1-flash-1017、deepseek-v4.1-flash。\n\n这是模型调用消耗的折扣，不是订阅售价打折。活动结束日期尚未公布，具体以官方权益页及控制台为准。",
       "visible": true,
       "ended": false,
       "url": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
