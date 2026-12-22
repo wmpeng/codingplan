@@ -2,11 +2,11 @@
 
 # AI Coding Plan & Token Plan Comparison
 
-> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-20
+> [中文 README](README.md) · **Live Interactive Site**: [codingplan.fyi](https://codingplan.fyi/) · Updated 2026-12-22
 
 Side-by-side pricing, token quotas, and benchmark comparisons for AI coding subscriptions and pay-as-you-go APIs — covering **Claude Code, OpenAI Codex, Google Antigravity, Cursor, GitHub Copilot, OpenCode Go, Command Code, DeepSeek, Zhipu GLM, Kimi Code, MiniMax, ByteDance Ark, Alibaba Bailian, Qoder, TRAE**, and more.
 
-Currently tracking **43 platforms, 150 active subscription plans, 3 pay-as-you-go APIs, 214 models, and 2995 plan-model entries**.
+Currently tracking **43 platforms, 150 active subscription plans, 3 pay-as-you-go APIs, 215 models, and 3028 plan-model entries**.
 
 [Interactive Finder](https://codingplan.fyi/) · [Pricing & Quotas](https://codingplan.fyi/pricing/) · [Platforms](https://codingplan.fyi/platforms/) · [All Plans](https://codingplan.fyi/plans/) · [Model Benchmarks](https://codingplan.fyi/models/) · [Deals & Upcoming Changes](https://codingplan.fyi/updates/)
 
@@ -140,7 +140,7 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/1st mo | 29.25M | 73.13M | 146.25M | ¥0.465/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥5 / Cache ¥0.3 / Out ¥20 | - | - | - | ¥0.6323/M |
 
-17 more options. [Compare more MiniMax-M4 prices and quotas](https://codingplan.fyi/pricing/?model=minimax-m4#pricingDetails).
+21 more options. [Compare more MiniMax-M4 prices and quotas](https://codingplan.fyi/pricing/?model=minimax-m4#pricingDetails).
 
 ### GLM-5.4
 
@@ -155,7 +155,7 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥6.4 / Cache ¥1.6 / Out ¥22.4 | - | - | - | ¥1.9428/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥8 / Cache ¥2 / Out ¥28 | - | - | - | ¥2.4285/M |
 
-36 more options. [Compare more GLM-5.4 prices and quotas](https://codingplan.fyi/pricing/?model=glm-5-4#pricingDetails).
+40 more options. [Compare more GLM-5.4 prices and quotas](https://codingplan.fyi/pricing/?model=glm-5-4#pricingDetails).
 
 ### Claude Sonnet 5.5
 
@@ -211,7 +211,7 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [DeepSeek · 按量 API](https://api.dreamfree.space/c/s/cpyqdeepseek) | [谷] | In ¥1 / Cache ¥0.02 / Out ¥4 | - | - | - | ¥0.0643/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥1 / Cache ¥0.02 / Out ¥4 | - | - | - | ¥0.0887/M |
 
-45 more options. [Compare more DeepSeek-V4.1-Flash-1214 prices and quotas](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1214#pricingDetails).
+53 more options. [Compare more DeepSeek-V4.1-Flash-1214 prices and quotas](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1214#pricingDetails).
 
 ### DeepSeek-V4.1-Flash-1017
 
@@ -223,10 +223,10 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [阿里·百炼 Token Plan · Lite](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥19.5/1st mo | 1,217.47M | 1,217.47M | 1,217.47M | ¥0.016/M |
 | [Ollama · Max](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $100/1st mo | 22,559.36M | 22,559.36M | 22,559.36M | ¥0.0301/M |
 | [Ollama · Pro](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $20/1st mo | 4,511.87M | 4,511.87M | 4,511.87M | ¥0.0301/M |
-| [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥0.8 / Cache ¥0.02 / Out ¥3.2 | - | - | - | ¥0.0709/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥1 / Cache ¥0.02 / Out ¥4 | - | - | - | ¥0.0887/M |
+| [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥1.6 / Cache ¥0.03 / Out ¥6.4 | - | - | - | ¥0.1418/M |
 
-62 more options. [Compare more DeepSeek-V4.1-Flash-1017 prices and quotas](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1017#pricingDetails).
+59 more options. [Compare more DeepSeek-V4.1-Flash-1017 prices and quotas](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1017#pricingDetails).
 
 ### Kimi-K2.8-Preview
 
@@ -278,8 +278,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 This repository publishes machine-readable JSON datasets updated alongside the website:
 
 - [`platforms.json`](platforms.json) — 43 platforms, availability status, ratings, and metadata
-- [`plans.json`](plans.json) — 150 subscription plans, 3 pay-as-you-go APIs, and 2995 plan-model quota/pricing mappings
-- [`models.json`](models.json) — 214 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
+- [`plans.json`](plans.json) — 150 subscription plans, 3 pay-as-you-go APIs, and 3028 plan-model quota/pricing mappings
+- [`models.json`](models.json) — 215 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
 - [`announcements.json`](announcements.json) — Active promotions and limited-time model discounts
 - [`changes.json`](changes.json) — Announced upcoming pricing, quota, and deprecation changes
 

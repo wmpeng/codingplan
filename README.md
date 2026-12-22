@@ -6,9 +6,9 @@
 
 智谱AI、Kimi、MiniMax、阿里·百炼、字节·方舟、小米·MiMo、OpenCode、Command Code、Codex、Claude Code、Cursor、Qoder、WorkBuddy、TRAE等平台，订阅套餐与按量API对比。 涵盖GPT-6.3-Astra、GPT-6.2-Astra / Sol、GPT-6.1-Terra、Claude 5.5系列、MiniMax-M3.1-Flash、Kimi-K3.1-Pro、Kimi-K2.8-Preview、Step-5 / Step-5-Preview、LongCat-2.5-Preview、DeepSeek-V4.1-Flash、GLM-5.4、Qwen4-Max与Hy4-Flash等模型
 
-> 更新日期 2026.12.20 | 阿里百炼与火山方舟升级 DeepSeek 1214，刷新 Arena 与 Token 消耗率
+> 更新日期 2026.12.22 | Kimi Code 新增 K3.2 Flash，方舟公布 GLM-5.3 下线安排
 
-当前展示 **43 个平台、150 个在售订阅套餐、3 个按量 API、214 个模型和 2995 条套餐模型关系**。
+当前展示 **43 个平台、150 个在售订阅套餐、3 个按量 API、215 个模型和 3028 条套餐模型关系**。
 
 [在线官网 codingplan.fyi](https://codingplan.fyi/) · [国内访问入口](https://vibecoding.dreamfree.space/) · [平台中心](https://codingplan.fyi/platforms/) · [模型目录](https://codingplan.fyi/models/) · [价格与额度](https://codingplan.fyi/pricing/) · [套餐对比](https://codingplan.fyi/plans/) · [预告与更新](https://codingplan.fyi/updates/) · [评测文章](https://codingplan.fyi/articles/)
 
@@ -16,7 +16,7 @@
 |---|---|
 | 按预算、模型、国内可用或第三方 CLI 筛选方案 | [在线选购与需求筛选](https://codingplan.fyi/#selectionWorkspace) |
 | 横向对比热门模型的各平台单价与 5h / 周 / 月额度 | [在线价格与额度](https://codingplan.fyi/pricing/) · [本页精选速览](#热门模型价格与额度对比) |
-| 查看 214 个模型的 AA / DeepSWE / LiveBench / Arena 榜单 | [在线模型目录](https://codingplan.fyi/models/) |
+| 查看 215 个模型的 AA / DeepSWE / LiveBench / Arena 榜单 | [在线模型目录](https://codingplan.fyi/models/) |
 | 查看 150 个订阅套餐的周期优惠、请求数与权益细则 | [在线套餐对比](https://codingplan.fyi/plans/) · [本页套餐概览](#套餐概览) |
 | 追踪限时折扣、涨价、限购与模型下线预告 | [在线预告与更新](https://codingplan.fyi/updates/) · [本页热门活动与预告](#当前热门活动与近期预告) |
 | 阅读深度模型评测与平台对比长文 | [在线文章中心](https://codingplan.fyi/articles/) · [本页延伸阅读](#延伸阅读) |
@@ -40,7 +40,7 @@
 
 | 平台（直达） | 精选套餐首月价 | 评分 | 简介 | 平台介绍 |
 |---|---|---|---|---|
-| [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | ¥9.9 起 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
+| [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | ¥9.9 起 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，文本按模型系数扣减。GLM-5.3 仅限此前用过该模型的订户。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
 | [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | ¥40 起 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与Auto接入；提供Token实测参考用量。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
 | [智谱AI](https://api.dreamfree.space/c/s/cpyqzhipu) | ¥118 起 | ⭐️⭐️⭐️⭐️⭐️ | 模型强，新发布GLM-5.4国产头部模型梯队。 | [详细介绍](https://codingplan.fyi/platforms/zhipu/) |
 | [MiniMax](https://api.dreamfree.space/c/s/cpyqminimax) | ¥49 起 | ⭐️⭐️⭐️⭐️⭐️ | M Plan 四档支持 M4、M3.1 Flash 和 DeepSeek V4.1 Flash，Scale 所有模型均无五小时限额。 | [详细介绍](https://codingplan.fyi/platforms/minimax/) |
@@ -166,7 +166,7 @@
 | [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/首月 | 29.25M | 73.13M | 146.25M | ¥0.465/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | 入¥5 / 缓存¥0.3 / 出¥20 | - | - | - | ¥0.6323/M |
 
-还有 17 个可比较选项，[查看 MiniMax-M4 的更多报价与额度](https://codingplan.fyi/pricing/?model=minimax-m4#pricingDetails)。
+还有 21 个可比较选项，[查看 MiniMax-M4 的更多报价与额度](https://codingplan.fyi/pricing/?model=minimax-m4#pricingDetails)。
 
 ### GLM-5.4
 
@@ -181,7 +181,7 @@
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | 入¥6.4 / 缓存¥1.6 / 出¥22.4 | - | - | - | ¥1.9428/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | 入¥8 / 缓存¥2 / 出¥28 | - | - | - | ¥2.4285/M |
 
-还有 36 个可比较选项，[查看 GLM-5.4 的更多报价与额度](https://codingplan.fyi/pricing/?model=glm-5-4#pricingDetails)。
+还有 40 个可比较选项，[查看 GLM-5.4 的更多报价与额度](https://codingplan.fyi/pricing/?model=glm-5-4#pricingDetails)。
 
 ### Claude Sonnet 5.5
 
@@ -237,7 +237,7 @@
 | [DeepSeek · 按量 API](https://api.dreamfree.space/c/s/cpyqdeepseek) | [谷] | 入¥1 / 缓存¥0.02 / 出¥4 | - | - | - | ¥0.0643/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | 入¥1 / 缓存¥0.02 / 出¥4 | - | - | - | ¥0.0887/M |
 
-还有 45 个可比较选项，[查看 DeepSeek-V4.1-Flash-1214 的更多报价与额度](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1214#pricingDetails)。
+还有 53 个可比较选项，[查看 DeepSeek-V4.1-Flash-1214 的更多报价与额度](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1214#pricingDetails)。
 
 ### DeepSeek-V4.1-Flash-1017
 
@@ -249,10 +249,10 @@
 | [阿里·百炼 Token Plan · Lite](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥19.5/首月 | 1,217.47M | 1,217.47M | 1,217.47M | ¥0.016/M |
 | [Ollama · Max](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $100/首月 | 22,559.36M | 22,559.36M | 22,559.36M | ¥0.0301/M |
 | [Ollama · Pro](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $20/首月 | 4,511.87M | 4,511.87M | 4,511.87M | ¥0.0301/M |
-| [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | 入¥0.8 / 缓存¥0.02 / 出¥3.2 | - | - | - | ¥0.0709/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | 入¥1 / 缓存¥0.02 / 出¥4 | - | - | - | ¥0.0887/M |
+| [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | 入¥1.6 / 缓存¥0.03 / 出¥6.4 | - | - | - | ¥0.1418/M |
 
-还有 62 个可比较选项，[查看 DeepSeek-V4.1-Flash-1017 的更多报价与额度](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1017#pricingDetails)。
+还有 59 个可比较选项，[查看 DeepSeek-V4.1-Flash-1017 的更多报价与额度](https://codingplan.fyi/pricing/?model=deepseek-v4-1-flash-1017#pricingDetails)。
 
 ### Kimi-K2.8-Preview
 
@@ -303,7 +303,7 @@
 
 | 平台 | 状态 | 综合评分 | 简介 | 平台介绍 |
 |---|---|---|---|---|
-| [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
+| [字节·方舟 Agent Plan](https://api.dreamfree.space/c/s/cpyqfangzhout) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 四档AFP订阅，文本按模型系数扣减。GLM-5.3 仅限此前用过该模型的订户。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark-agent/) |
 | [字节·方舟 Coding Plan](https://api.dreamfree.space/c/s/cpyqfangzhou) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 支持多模型与Auto接入；提供Token实测参考用量。 | [详细介绍](https://codingplan.fyi/platforms/bytedance-ark/) |
 | [智谱AI](https://api.dreamfree.space/c/s/cpyqzhipu) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | 模型强，新发布GLM-5.4国产头部模型梯队。 | [详细介绍](https://codingplan.fyi/platforms/zhipu/) |
 | [MiniMax](https://api.dreamfree.space/c/s/cpyqminimax) | 可以购买 | ⭐️⭐️⭐️⭐️⭐️ | M Plan 四档支持 M4、M3.1 Flash 和 DeepSeek V4.1 Flash，Scale 所有模型均无五小时限额。 | [详细介绍](https://codingplan.fyi/platforms/minimax/) |
@@ -335,7 +335,7 @@
 | [联通云](https://api.dreamfree.space/c/s/cpyqunicomtp) | 可以购买 | ⭐️⭐️ | 个人版按Token额度、团队版按Credits计量；当前成交价、库存及DeepSeek精确版本待确认。 | - |
 | [移动云](https://api.dreamfree.space/c/s/cpyqmobilecp) | 可以购买 | ⭐️⭐️ | 移动云请求制订阅，当前M2.5；首月与续费券按活动资格区分。 | - |
 | [阶跃星辰](https://api.dreamfree.space/c/s/cpyqstepfun) | 购买受限 | ⭐️⭐️ | Step Plan按月Credits计费，支持Step-5 Preview和Flash系列；每日限量，部分周期购买受限。 | - |
-| [TaoToken](https://api.dreamfree.space/c/s/cpyqtaotoken) | 购买受限 | ⭐️⭐️⭐️ | 双Flash Coding Plan，支持GLM5.3 Flash与DeepSeek V4.1 Flash 1017；Lite月付和季付名额售罄。 | - |
+| [TaoToken](https://api.dreamfree.space/c/s/cpyqtaotoken) | 购买受限 | ⭐️⭐️⭐️ | 双Flash Coding Plan，支持GLM5.3 Flash与DeepSeek V4.1 Flash 1214；Lite月付和季付名额售罄。 | - |
 | [超算](https://api.dreamfree.space/c/s/cpyqscnetcp) | 购买受限 | ⭐️⭐️ | 旧 Coding Plan 支持两个模型，与新 Credits Token Plan 为独立产品。 | [详细介绍](https://codingplan.fyi/platforms/chaosuan-token/#companion) |
 | [商汤·日日新](https://api.dreamfree.space/c/s/cpyqsensenova) | 购买受限 | ⭐️⭐️ | 免费公测，支持SenseNova6.8 Flash；当前额度与Token换算待确认。 | - |
 | [摩尔线程](https://api.dreamfree.space/c/s/cpyqmoorefree) | 购买受限 | ⭐️⭐️ | KUAE Coding Plan当前GLM4.7；免费试用30天，付费套餐经官方京东入口销售。 | - |
@@ -344,7 +344,7 @@
 | [天翼云 · 积分制](https://api.dreamfree.space/c/s/cpyqctyun) | 可以购买 | ⭐️⭐️ | 2026-09-23启用积分制；旧Token制仅周期内用户可续订。 | - |
 | [京东云 · Token Plan](https://api.dreamfree.space/c/s/cpyqjingdongtp) | 可以购买 | ⭐️⭐️ | 个人Credits订阅，按模型和输入长度计费，可与Coding Plan同时订阅。 | - |
 | [淘Token · Token Plan](https://api.dreamfree.space/c/s/cpyqtaotoken) | 可以购买 | ⭐️⭐️⭐️ | 多模型Credits月订阅，独立/token入口；与双Flash Coding Plan分开抵扣。 | - |
-| [超算 · Token Plan](https://api.dreamfree.space/c/s/cpyqchaosuantp) | 可以购买 | ⭐️⭐️⭐️ | 19个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。 | [详细介绍](https://codingplan.fyi/platforms/chaosuan-token/) |
+| [超算 · Token Plan](https://api.dreamfree.space/c/s/cpyqchaosuantp) | 可以购买 | ⭐️⭐️⭐️ | 22个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。 | [详细介绍](https://codingplan.fyi/platforms/chaosuan-token/) |
 | [讯飞 · Astron Token Plan](https://api.dreamfree.space/c/s/cpyqxunfei) | 可以购买 | ⭐️⭐️ | 面向企业/团队的成员积分订阅；活动已结束，现按常规月价购买。 | [详细介绍](https://codingplan.fyi/platforms/iflytek/#companion) |
 
 更详细的性价比、模型覆盖、稳定性评价和状态筛选见[在线平台中心](https://codingplan.fyi/platforms/)。
@@ -359,7 +359,7 @@
 | 字节·方舟 Coding Plan | 2 | ¥40–¥200/月 | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-1017、等 13 个 |
 | 智谱AI | 3 | ¥118–¥1,078/月 | GLM-5.4、GLM-5.3-Flash、GLM-5.3 |
 | MiniMax | 5 | ¥0–¥1,299/月 | MiniMax-M4、DeepSeek-V4.1-Flash-1214、MiniMax-M3.1-Flash |
-| Kimi | 5 | ¥49–¥1,399/月 | Kimi-K3.1-Pro、Kimi-K2.8-Preview、Kimi-K2.7-Code-HighSpeed、Kimi-K3 |
+| Kimi | 5 | ¥49–¥1,399/月 | Kimi-K3.1-Pro、Kimi-K2.8-Preview、Kimi-K2.7-Code-HighSpeed、Kimi-K3、等 5 个 |
 | DeepSeek | 1 | 按量 API | DeepSeek-V4.1-Flash-1214、DeepSeek-V4-Pro-0813 |
 | OpenCode | 3 | $10–$40/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1214、等 32 个 |
 | Codex | 6 | $0–$500/月 | GPT-6.3-Astra、GPT-6.2-Sol、GPT-6.1-Terra、GPT-5.6-Luna、等 11 个 |
@@ -367,17 +367,17 @@
 | Google Antigravity | 4 | $0–$199.99/月 | Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Neon、Claude Sonnet 5.5、等 6 个 |
 | Command Code | 5 | $1–$200/月 | Claude Fable 5.2、Claude Opus 5.5、GPT-6.3-Astra、GPT-6.2-Sol、等 107 个 |
 | 智谱国际版 | 3 | $18–$168/月 | GLM-5.4、GLM-5.3-Flash、GLM-5.3 |
-| 共绩算力 | 1 | 按量 API | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1017、GLM-5.3-Flash、等 13 个 |
+| 共绩算力 | 1 | 按量 API | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-1017、等 14 个 |
 | 优云智算 | 6 | ¥49–¥999/月 | DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、GLM-5.3-Flash、DeepSeek-V4-Flash-0731、等 9 个 |
 | Ollama | 3 | $20–$500/月 | Kimi-K3.1-Pro、GLM-5.4、DeepSeek-V4.1-Flash-1017、MiniMax-M3.1-Flash、等 27 个 |
-| 阿里·百炼 Token Plan | 4 | ¥39–¥312/月 | GLM-5.4、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-1017、DeepSeek-V4-Flash-0731、等 14 个 |
+| 阿里·百炼 Token Plan | 4 | ¥39–¥312/月 | GLM-5.4、DeepSeek-V4.1-Flash-1214、DeepSeek-V4.1-Flash-1017、DeepSeek-V4-Flash-0731、等 15 个 |
 | 小米·MiMo | 4 | ¥39–¥659/月 | MiMo-V2.6-Flash、MiMo-V2.6-Pro |
 | 百度·千帆 | 4 | ¥9.9–¥600/月 | GLM-5.3-Flash、DeepSeek-V4-Flash-0731、DeepSeek-V4-Pro-0813、DeepSeek-V4-Pro-Preview、等 8 个 |
 | 华为云 | 4 | ¥59–¥799/月 | DeepSeek-V4.1-Flash-1017、GLM-5.3 |
 | 腾讯云 | 4 | ¥39–¥599/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1214、等 18 个 |
 | Qoder 国内版 | 3 | ¥59–¥559/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、等 13 个 |
 | Qoder 国际版 | 4 | $10–$200/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、等 14 个 |
-| WorkBuddy / CodeBuddy | 4 | ¥0–¥700/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、等 25 个 |
+| WorkBuddy / CodeBuddy | 4 | ¥0–¥700/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1214、等 26 个 |
 | TRAE 国内版 | 4 | ¥45–¥629/月 | Kimi-K3.1-Pro、GLM-5.4、MiniMax-M3.1-Flash、GLM-5.3-Flash、等 20 个 |
 | TRAE 国际版 | 5 | $0–$200/月 | GPT-6.2-Sol、GPT-6.1-Terra、DeepSeek-V4-Flash-0731、DeepSeek-V4-Pro-0813、等 30 个 |
 | Cursor | 5 | $0–$200/月 | Claude Fable 5.2、Claude Opus 5.5、GPT-6.3-Astra、GPT-6.2-Sol、等 27 个 |
@@ -387,7 +387,7 @@
 | 联通云 | 6 | ¥15–¥1,398/月 | DeepSeek-V4-Flash-0731、DeepSeek-V4-Pro-0813、MiniMax-M2.5 |
 | 移动云 | 2 | ¥40–¥200/月 | MiniMax-M2.5 |
 | 阶跃星辰 | 3 | ¥99–¥399/月 | step-3.5-flash、step-3.7-flash、Step-5-Preview |
-| TaoToken | 3 | ¥39–¥338/月 | DeepSeek-V4.1-Flash-1017、GLM-5.3-Flash |
+| TaoToken | 3 | ¥39–¥338/月 | DeepSeek-V4.1-Flash-1214、GLM-5.3-Flash |
 | 超算 | 2 | ¥20–¥100/月 | MiniMax-M2.5、Qwen-3-235B-A22B |
 | 商汤·日日新 | 1 | ¥0/月 | SenseNova 6.8 Flash、SenseNova U1.6 Lite |
 | 摩尔线程 | 1 | ¥0/月 | GLM-4.7 |
@@ -396,7 +396,7 @@
 | 天翼云 · 积分制 | 5 | ¥29–¥699/月 | DeepSeek-V4-Flash-0731、DeepSeek-V4-Pro-0813、GLM-5.1、GLM-5.2、等 6 个 |
 | 京东云 · Token Plan | 4 | ¥69–¥999/月 | DeepSeek-V4-Flash-0731、DeepSeek-V4-Preview、DeepSeek-V4-Pro-0813、DeepSeek-V4-Pro-Preview、等 8 个 |
 | 淘Token · Token Plan | 2 | ¥59–¥149/月 | GLM-5.3-Flash、DeepSeek-V4-Pro-0813、DeepSeek-V4.1-Flash、GLM-5、等 9 个 |
-| 超算 · Token Plan | 4 | ¥30–¥899/月 | Kimi-K3.1-Pro、DeepSeek-V4.1-Flash-1017、GLM-5.3-Flash、DeepSeek-V4-Flash-0731、等 19 个 |
+| 超算 · Token Plan | 4 | ¥30–¥899/月 | Kimi-K3.1-Pro、MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1214、等 22 个 |
 | 讯飞 · Astron Token Plan | 3 | ¥200–¥2,000/月 | GLM-4.7-Flash、GLM-5、GLM-5.1、GLM-5.2、等 13 个 |
 
 全部价格、周期优惠、请求数、权益和备注见[在线套餐对比](https://codingplan.fyi/plans/)。
@@ -406,19 +406,19 @@
 ### 进行中的热门活动
 
 - [MiniMax：M4上线，新增Scale档](https://codingplan.fyi/updates/#announcement-minimax-m4-scale-20261204)
+- [百度积分制元旦活动：首月五折，最高赠19,800积分](https://codingplan.fyi/updates/#announcement-baidu-credits-new-year-2027)（2027-01-14 截止）
 - [Qoder 国际版：Lite／Pro 首月限量 $4.9／$9.9](https://codingplan.fyi/updates/#announcement-qoder-intl-december-first-purchase-20261201)（2026-12-01 起）
 - [Qoder 国际版：续费或升级赠最高3,000 Credits](https://codingplan.fyi/updates/#announcement-qoder-intl-december-renewal-20261201)（2026-12-01 起）
 - [Qoder 国际版：Step 5 限时六折](https://codingplan.fyi/updates/#announcement-qoder-intl-step5-discount-20261201)（2026-12-01 起）
 - [Qoder CN：Pro 首月限量29.9元，Pro+ 首购赠额度](https://codingplan.fyi/updates/#announcement-qoder-cn-december-first-purchase-20261201)（2026-12-01 起）
-- [Qoder CN：Step 5 限时六折](https://codingplan.fyi/updates/#announcement-qoder-cn-step5-discount-20261201)（2026-12-01 起）
 
 ### 近期变更预告
 
-- [方舟 Agent Plan MiniMax M4 八折将结束](https://codingplan.fyi/updates/#change-ark-agent-m4-discount-end-20261222)（计划生效 2026-12-22） — Agent Plan Small / Medium / Large / Max 已支持 MiniMax M4。2026年12月8日00:00:00至12月21日23:59:59，每万Token抵扣1.6 AFP，活动后恢复2 AFP；官方未明确时区。
-- [百度积分制首购与续费活动延至12月21日](https://codingplan.fyi/updates/#change-baidu-token-double-eleven-end-20261123)（计划生效 2026-12-22） — 双十二活动截至2026年12月21日23:59；Lite/Standard/Pro/Max首购19.9/49.9/99.9/299.9元，后三区分首月赠1760/4500/19800积分。常规月价39/100/200/600元，活动后赠额及续费优惠另以当时规则为准。
+- [方舟 Agent Plan 的 MiniMax M4 八折是否延续待确认](https://codingplan.fyi/updates/#change-ark-agent-m4-discount-end-20261222)（计划生效 2026-12-22） — MiniMax M4 八折原定于12月21日23:59:59结束，时区未注明。抵扣表仍列每万 Token 1.6 AFP，常规为2 AFP，实际扣减以用量明细为准。
 - [Codex 旧会话 GPT-5.6 Sol 与 Terra 计划切换](https://codingplan.fyi/updates/#change-codex-gpt56-existing-chats-migration-20261223)（计划生效 2026-12-23） — 多数用户已无法在 Codex 新选 GPT-5.6 Sol / Terra；官方计划自 2026-12-23 起在受影响的旧会话下次发送消息时切换至 GPT-6.2 Sol / GPT-6.1 Terra。Daybreak Blue 的 Sol 和阿联酋推理驻留工作区的 Terra 有例外。
 - [智谱国内及国际版Flash五折结束](https://codingplan.fyi/updates/#change-zhipu-flash-half-credits-end-20261224)（计划生效 2026-12-24） — 11月24日至12月24日GLM-5.3-Flash抵扣五折，活动结束后恢复常规峰谷系数；具体截止时刻未公布。
 - [腾讯Hy3计划下线](https://codingplan.fyi/updates/#change-tencent-hy3-retirement-20261230)（计划生效 2026-12-30） — 腾讯Hy Token Plan的Hy3计划2026年12月30日下线，具体时刻未公布；Hy4系列独立。
+- [方舟 Agent 入门档首次受邀优惠活动结束](https://codingplan.fyi/updates/#change-ark-agent-invitation-end-20261231)（计划生效 2026-12-31） — 方舟Agent Small/Medium首次受邀订单9.5折的活动期截至12月31日；创建过邀请码者不能再受邀，首单及叠加规则以结算为准。
 
 完整限时活动、变更预告与全站更新历史见[在线预告与更新](https://codingplan.fyi/updates/)。
 

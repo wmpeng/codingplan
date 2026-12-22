@@ -140,7 +140,7 @@
             "outputPerM": 160.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；2026年12月8日00:00:00至12月21日23:59:59八折，每万 Token 1.6 AFP，活动后2 AFP；输入、缓存、输出同系数，页面未明确时区"
+          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；MiniMax M4 八折原定于12月21日23:59:59结束，时区未注明。抵扣表仍列每万 Token 1.6 AFP，常规为2 AFP，实际扣减以用量明细为准"
         },
         {
           "slug": "volcengine-agent-small--kimi-k2-8-preview",
@@ -184,7 +184,7 @@
             "outputPerM": 450.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）。按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-small--glm-5-3-flash",
@@ -360,7 +360,7 @@
         "Agent记忆前50个文件免费",
         "Computer Use Agent"
       ],
-      "note": "• 2026-06-08至2027-03-31，前两月¥49.9/月，第三月¥200；限量，新购、续费、升配共享两月资格。\n• 按AFP积分扣减，缓存与普通输入同价，受5小时、周、月额度共同限制。\n• 可自行开启部分模型超额付费，触顶后另收按量费用；GLM5.3、K3、K2.8不支持。\n• 2026-05-19 00:00至2028-05-19 23:59，连续季付97折、连续年付95折仅限首个自动续费订阅周期；时区未公布，后续续费按扣款日有效价。",
+      "note": "• 2026-06-08至2027-03-31，前两月¥49.9/月，第三月¥200；限量，新购、续费、升配共享两月资格。\n• 按AFP积分扣减，缓存与普通输入同价，受5小时、周、月额度共同限制。\n• 可自行开启部分模型超额付费，触顶后另收按量费用；GLM5.3、K2.8不支持。\n• 2026-05-19 00:00至2028-05-19 23:59，连续季付97折、连续年付95折仅限首个自动续费订阅周期；时区未公布，后续续费按扣款日有效价。",
       "quota": {
         "fiveHours": 10000,
         "weekly": 35000,
@@ -477,7 +477,7 @@
             "outputPerM": 160.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；2026年12月8日00:00:00至12月21日23:59:59八折，每万 Token 1.6 AFP，活动后2 AFP；输入、缓存、输出同系数，页面未明确时区"
+          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；MiniMax M4 八折原定于12月21日23:59:59结束，时区未注明。抵扣表仍列每万 Token 1.6 AFP，常规为2 AFP，实际扣减以用量明细为准"
         },
         {
           "slug": "volcengine-agent-medium--kimi-k2-8-preview",
@@ -521,7 +521,7 @@
             "outputPerM": 450.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）。按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-medium--glm-5-3-flash",
@@ -697,7 +697,7 @@
         "Agent记忆前50个文件免费",
         "Computer Use Agent"
       ],
-      "note": "• 按AFP积分扣减，缓存与普通输入同价，受5小时、周、月额度共同限制。\n• 2026-05-19 00:00至2028-05-19 23:59，连续季付97折、连续年付95折仅限首个自动续费订阅周期；时区未公布，后续续费按扣款日有效价。\n• 可自行开启部分模型超额付费，触顶后另收按量费用；GLM5.3、K3、K2.8不支持。",
+      "note": "• 按AFP积分扣减，缓存与普通输入同价，受5小时、周、月额度共同限制。\n• 2026-05-19 00:00至2028-05-19 23:59，连续季付97折、连续年付95折仅限首个自动续费订阅周期；时区未公布，后续续费按扣款日有效价。\n• 可自行开启部分模型超额付费，触顶后另收按量费用；GLM5.3、K2.8不支持。",
       "quota": {
         "fiveHours": 25000.0,
         "weekly": 87500.0,
@@ -814,7 +814,7 @@
             "outputPerM": 160.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；2026年12月8日00:00:00至12月21日23:59:59八折，每万 Token 1.6 AFP，活动后2 AFP；输入、缓存、输出同系数，页面未明确时区"
+          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；MiniMax M4 八折原定于12月21日23:59:59结束，时区未注明。抵扣表仍列每万 Token 1.6 AFP，常规为2 AFP，实际扣减以用量明细为准"
         },
         {
           "slug": "volcengine-agent-large--kimi-k2-8-preview",
@@ -858,7 +858,7 @@
             "outputPerM": 450.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）。按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-large--glm-5-3-flash",
@@ -1034,7 +1034,7 @@
         "Agent记忆前50个文件免费",
         "Computer Use Agent"
       ],
-      "note": "• 按AFP积分扣减，缓存与普通输入同价，受5小时、周、月额度共同限制。\n• 2026-05-19 00:00至2028-05-19 23:59，连续季付97折、连续年付95折仅限首个自动续费订阅周期；时区未公布，后续续费按扣款日有效价。\n• 可自行开启部分模型超额付费，触顶后另收按量费用；GLM5.3、K3、K2.8不支持。",
+      "note": "• 按AFP积分扣减，缓存与普通输入同价，受5小时、周、月额度共同限制。\n• 2026-05-19 00:00至2028-05-19 23:59，连续季付97折、连续年付95折仅限首个自动续费订阅周期；时区未公布，后续续费按扣款日有效价。\n• 可自行开启部分模型超额付费，触顶后另收按量费用；GLM5.3、K2.8不支持。",
       "quota": {
         "fiveHours": 50000,
         "weekly": 175000,
@@ -1151,7 +1151,7 @@
             "outputPerM": 160.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；2026年12月8日00:00:00至12月21日23:59:59八折，每万 Token 1.6 AFP，活动后2 AFP；输入、缓存、输出同系数，页面未明确时区"
+          "note": "抵扣单价：输入 0.16 AFP/K Token、缓存读取 0.16 AFP/K Token、输出 0.16 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；MiniMax M4 八折原定于12月21日23:59:59结束，时区未注明。抵扣表仍列每万 Token 1.6 AFP，常规为2 AFP，实际扣减以用量明细为准"
         },
         {
           "slug": "volcengine-agent-max--kimi-k2-8-preview",
@@ -1195,7 +1195,7 @@
             "outputPerM": 450.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.45 AFP/K Token、缓存读取 0.45 AFP/K Token、输出 0.45 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）。按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-max--glm-5-3-flash",
@@ -1479,7 +1479,7 @@
             "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": null
+          "note": "2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）"
         },
         {
           "slug": "volcengine-coding-lite--glm-5-3-flash",
@@ -1705,7 +1705,7 @@
             "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": null
+          "note": "2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）"
         },
         {
           "slug": "volcengine-coding-pro--glm-5-3-flash",
@@ -3072,6 +3072,19 @@
           },
           "pricing": null,
           "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知"
+        },
+        {
+          "slug": "kimi-moderato--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -3192,6 +3205,19 @@
           },
           "pricing": null,
           "note": "256K 上下文；官方称约 6 倍速、3 倍消耗；Token 额度未知"
+        },
+        {
+          "slug": "kimi-allegretto--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -3312,6 +3338,19 @@
           },
           "pricing": null,
           "note": "256K 上下文；官方称约 6 倍速、3 倍消耗；Token 额度未知"
+        },
+        {
+          "slug": "kimi-allegro--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -3343,6 +3382,19 @@
           },
           "pricing": null,
           "note": "kimi-for-coding 当前路由至 K2.8 Preview；最高 1M 上下文，支持图片和视频输入；Token 额度未知"
+        },
+        {
+          "slug": "kimi-coding-plan-andante--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -3468,6 +3520,19 @@
           },
           "pricing": null,
           "note": "按未缓存输入、缓存读取和输出分别估算，月额度约为 5 小时额度的 12.5 倍。抵扣量折算为 K3 未缓存输入等价 Token。各模型与其他会员功能共享额度，不能相加；k3-256k，固定 256K 上下文，仅支持图片、不支持视频；消耗按 k3 的一半估算。含视频会话切换前需先压缩上下文"
+        },
+        {
+          "slug": "kimi-plus-2026--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -3603,6 +3668,19 @@
           },
           "pricing": null,
           "note": "按未缓存输入、缓存读取和输出分别估算，月额度约为 5 小时额度的 12.5 倍。抵扣量折算为 K3 未缓存输入等价 Token。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。按 K2.8 Preview 常规消耗的 3 倍估算，不享受该模型的五折优惠"
+        },
+        {
+          "slug": "kimi-pro-2026--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -3738,6 +3816,19 @@
           },
           "pricing": null,
           "note": "按未缓存输入、缓存读取和输出分别估算，月额度约为 5 小时额度的 12.5 倍。抵扣量折算为 K3 未缓存输入等价 Token。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。按 K2.8 Preview 常规消耗的 3 倍估算，不享受该模型的五折优惠"
+        },
+        {
+          "slug": "kimi-max-2026--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -3873,6 +3964,19 @@
           },
           "pricing": null,
           "note": "按未缓存输入、缓存读取和输出分别估算，月额度约为 5 小时额度的 12.5 倍。抵扣量折算为 K3 未缓存输入等价 Token。各模型与其他会员功能共享额度，不能相加；K2.7 Code HighSpeed，256K 上下文。按 K2.8 Preview 常规消耗的 3 倍估算，不享受该模型的五折优惠"
+        },
+        {
+          "slug": "kimi-ultra-2026--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "k3.2-flash 支持最高 1M 上下文、图片和视频输入。思考不能关闭，默认 high，可选 low 或 max。Token 额度未知"
         }
       ]
     },
@@ -29232,7 +29336,7 @@
       "yearlyPrice": "不适用",
       "currency": "¥",
       "benefits": [],
-      "note": "本站合作渠道享8折，所示价格已含优惠。按实际Token用量计费，调用时使用对应模型名称；部分旧型号的下线情况仍待确认。",
+      "note": "本站合作渠道享8折，所示价格已含优惠。按实际Token用量计费，调用时使用对应模型名称。",
       "planStatus": "open",
       "planModels": [
         {
@@ -29264,16 +29368,16 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "unitPriceCnyPerM": 0.07092400000000004
+            "unitPriceCnyPerM": 0.14184800000000009
           },
           "pricing": {
             "currency": "¥",
-            "inputPerM": 0.8,
-            "cachePerM": 0.016,
-            "outputPerM": 3.2,
-            "inputCnyPerM": 0.8,
-            "cacheCnyPerM": 0.016,
-            "outputCnyPerM": 3.2
+            "inputPerM": 1.6,
+            "cachePerM": 0.032,
+            "outputPerM": 6.4,
+            "inputCnyPerM": 1.6,
+            "cacheCnyPerM": 0.032,
+            "outputCnyPerM": 6.4
           },
           "note": "调用名称为 deepseek/deepseek-v4.1-flash-1017；已含8折优惠"
         },
@@ -29341,27 +29445,6 @@
           "note": "已含8折优惠"
         },
         {
-          "slug": "gongji-api--glm-5-1",
-          "modelSlug": "glm-5-1",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 1.9428
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 6.4,
-            "cachePerM": 1.6,
-            "outputPerM": 22.4,
-            "inputCnyPerM": 6.4,
-            "cacheCnyPerM": 1.6,
-            "outputCnyPerM": 22.4
-          },
-          "note": "已含8折优惠"
-        },
-        {
           "slug": "gongji-api--glm-5-2",
           "modelSlug": "glm-5-2",
           "timeTier": null,
@@ -29383,69 +29466,6 @@
           "note": "已含8折优惠"
         },
         {
-          "slug": "gongji-api--kimi-k2-6",
-          "modelSlug": "kimi-k2-6",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 1.1985200000000003
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 5.2,
-            "cachePerM": 0.88,
-            "outputPerM": 21.6,
-            "inputCnyPerM": 5.2,
-            "cacheCnyPerM": 0.88,
-            "outputCnyPerM": 21.6
-          },
-          "note": "已含8折优惠"
-        },
-        {
-          "slug": "gongji-api--qwen-3-7-max",
-          "modelSlug": "qwen-3-7-max",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 1.5290400000000002
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 9.6,
-            "cachePerM": 0.96,
-            "outputPerM": 28.8,
-            "inputCnyPerM": 9.6,
-            "cacheCnyPerM": 0.96,
-            "outputCnyPerM": 28.8
-          },
-          "note": "已含8折优惠"
-        },
-        {
-          "slug": "gongji-api--deepseek-v4-flash-0731",
-          "modelSlug": "deepseek-v4-flash-0731",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 0.11551000000000006
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 1.2,
-            "cachePerM": 0.04,
-            "outputPerM": 3.6,
-            "inputCnyPerM": 1.2,
-            "cacheCnyPerM": 0.04,
-            "outputCnyPerM": 3.6
-          },
-          "note": "已含8折优惠"
-        },
-        {
           "slug": "gongji-api--deepseek-v4-pro-0813",
           "modelSlug": "deepseek-v4-pro-0813",
           "timeTier": null,
@@ -29453,39 +29473,18 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "unitPriceCnyPerM": 0.3465300000000001
+            "unitPriceCnyPerM": 0.6930600000000002
           },
           "pricing": {
             "currency": "¥",
-            "inputPerM": 3.6,
-            "cachePerM": 0.12,
-            "outputPerM": 10.8,
-            "inputCnyPerM": 3.6,
-            "cacheCnyPerM": 0.12,
-            "outputCnyPerM": 10.8
+            "inputPerM": 7.2,
+            "cachePerM": 0.24,
+            "outputPerM": 21.6,
+            "inputCnyPerM": 7.2,
+            "cacheCnyPerM": 0.24,
+            "outputCnyPerM": 21.6
           },
-          "note": "已含8折优惠"
-        },
-        {
-          "slug": "gongji-api--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "unitPriceCnyPerM": 0.07092400000000004
-          },
-          "pricing": {
-            "currency": "¥",
-            "inputPerM": 0.8,
-            "cachePerM": 0.016,
-            "outputPerM": 3.2,
-            "inputCnyPerM": 0.8,
-            "cacheCnyPerM": 0.016,
-            "outputCnyPerM": 3.2
-          },
-          "note": "平台另有独立 1017 入口；本入口未注明是否随新版升级；已含8折优惠"
+          "note": "调用名称为 deepseek/deepseek-v4-pro-0813；已含8折优惠"
         },
         {
           "slug": "gongji-api--glm-5-4",
@@ -29507,6 +29506,132 @@
             "outputCnyPerM": 22.4
           },
           "note": "调用名称为 z-ai/glm-5.4；已含8折优惠"
+        },
+        {
+          "slug": "gongji-api--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.14184800000000009
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.6,
+            "cachePerM": 0.032,
+            "outputPerM": 6.4,
+            "inputCnyPerM": 1.6,
+            "cacheCnyPerM": 0.032,
+            "outputCnyPerM": 6.4
+          },
+          "note": "调用名称为 deepseek/deepseek-v4.1-flash-1214；已含8折优惠"
+        },
+        {
+          "slug": "gongji-api--deepseek-v4-1-flash-0910",
+          "modelSlug": "deepseek-v4-1-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.14184800000000009
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 1.6,
+            "cachePerM": 0.032,
+            "outputPerM": 6.4,
+            "inputCnyPerM": 1.6,
+            "cacheCnyPerM": 0.032,
+            "outputCnyPerM": 6.4
+          },
+          "note": "调用名称为 deepseek/deepseek-v4.1-flash-0910；已含8折优惠"
+        },
+        {
+          "slug": "gongji-api--qwen-4-max",
+          "modelSlug": "qwen-4-max",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.8961000000000003
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 8.0,
+            "cachePerM": 0.4,
+            "outputPerM": 24.0,
+            "inputCnyPerM": 8.0,
+            "cacheCnyPerM": 0.4,
+            "outputCnyPerM": 24.0
+          },
+          "note": "调用名称为 qwen/qwen4-max；已含8折优惠"
+        },
+        {
+          "slug": "gongji-api--qwen-3-8-max",
+          "modelSlug": "qwen-3-8-max",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 1.7559000000000005
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 9.6,
+            "cachePerM": 1.2,
+            "outputPerM": 28.8,
+            "inputCnyPerM": 9.6,
+            "cacheCnyPerM": 1.2,
+            "outputCnyPerM": 28.8
+          },
+          "note": "调用名称为 qwen/qwen3.8-max；已含8折优惠"
+        },
+        {
+          "slug": "gongji-api--qwen-3-8-flash",
+          "modelSlug": "qwen-3-8-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.11826000000000003
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 0.64,
+            "cachePerM": 0.08,
+            "outputPerM": 2.16,
+            "inputCnyPerM": 0.64,
+            "cacheCnyPerM": 0.08,
+            "outputCnyPerM": 2.16
+          },
+          "note": "调用名称为 qwen/qwen3.8-flash；已含8折优惠"
+        },
+        {
+          "slug": "gongji-api--hy4",
+          "modelSlug": "hy4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "unitPriceCnyPerM": 0.5376600000000002
+          },
+          "pricing": {
+            "currency": "¥",
+            "inputPerM": 4.8,
+            "cachePerM": 0.24,
+            "outputPerM": 14.4,
+            "inputCnyPerM": 4.8,
+            "cacheCnyPerM": 0.24,
+            "outputCnyPerM": 14.4
+          },
+          "note": "调用名称为 tencent/hunyuan-4；已含8折优惠"
         }
       ]
     },
@@ -33205,6 +33330,19 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 800 Credits/M Token、缓存读取 200 Credits/M Token、输出 2,800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 20,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；按北京地域API人民币价×100估算Credits：输入8、缓存2、输出28元/M；不是官方公布的Token Plan抵扣系数；按北京地域API价格×100估算Credits，非官方公布的订阅抵扣系数；不含工具费及缓存写入"
+        },
+        {
+          "slug": "aliyun-token-personal-lite--qwen-4-35b-a3b",
+          "modelSlug": "qwen-4-35b-a3b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "支持推理、视觉理解和文本生成，具体积分消耗及 Token 额度未知"
         }
       ]
     },
@@ -33737,6 +33875,19 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 800 Credits/M Token、缓存读取 200 Credits/M Token、输出 2,800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 45,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；按北京地域API人民币价×100估算Credits：输入8、缓存2、输出28元/M；不是官方公布的Token Plan抵扣系数；按北京地域API价格×100估算Credits，非官方公布的订阅抵扣系数；不含工具费及缓存写入"
+        },
+        {
+          "slug": "aliyun-token-personal-essential--qwen-4-35b-a3b",
+          "modelSlug": "qwen-4-35b-a3b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "支持推理、视觉理解和文本生成，具体积分消耗及 Token 额度未知"
         }
       ]
     },
@@ -34273,6 +34424,19 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 800 Credits/M Token、缓存读取 200 Credits/M Token、输出 2,800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 80,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；按北京地域API人民币价×100估算Credits：输入8、缓存2、输出28元/M；不是官方公布的Token Plan抵扣系数；按北京地域API价格×100估算Credits，非官方公布的订阅抵扣系数；不含工具费及缓存写入"
+        },
+        {
+          "slug": "aliyun-token-personal-standard--qwen-4-35b-a3b",
+          "modelSlug": "qwen-4-35b-a3b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "支持推理、视觉理解和文本生成，具体积分消耗及 Token 额度未知"
         }
       ]
     },
@@ -34809,6 +34973,19 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 800 Credits/M Token、缓存读取 200 Credits/M Token、输出 2,800 Credits/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 200,000 Credits；采用隐式缓存，未计显式缓存创建及额外工具费用。各模型、峰谷及上下文档共享套餐额度，不可相加；按北京地域API人民币价×100估算Credits：输入8、缓存2、输出28元/M；不是官方公布的Token Plan抵扣系数；按北京地域API价格×100估算Credits，非官方公布的订阅抵扣系数；不含工具费及缓存写入"
+        },
+        {
+          "slug": "aliyun-token-personal-pro--qwen-4-35b-a3b",
+          "modelSlug": "qwen-4-35b-a3b",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "支持推理、视觉理解和文本生成，具体积分消耗及 Token 额度未知"
         }
       ]
     },
@@ -41410,7 +41587,7 @@
         },
         {
           "slug": "workbuddy-standard--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -41428,7 +41605,7 @@
             "outputPerM": 136.99588499975366,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.703 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1017 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.703 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1214 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
         },
         {
           "slug": "workbuddy-standard--deepseek-v4-pro-0813",
@@ -41701,6 +41878,32 @@
           },
           "pricing": null,
           "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-standard--qwen-4-max",
+          "modelSlug": "qwen-4-max",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-standard--minimax-m4--service-highspeed",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "输出速度约为普通版的 2–3 倍。WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
         }
       ]
     },
@@ -41934,7 +42137,7 @@
         },
         {
           "slug": "workbuddy-advanced--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -41952,7 +42155,7 @@
             "outputPerM": 136.99588499975366,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.703 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1017 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.703 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1214 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
         },
         {
           "slug": "workbuddy-advanced--deepseek-v4-pro-0813",
@@ -42225,6 +42428,32 @@
           },
           "pricing": null,
           "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-advanced--qwen-4-max",
+          "modelSlug": "qwen-4-max",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-advanced--minimax-m4--service-highspeed",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "输出速度约为普通版的 2–3 倍。WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
         }
       ]
     },
@@ -42458,7 +42687,7 @@
         },
         {
           "slug": "workbuddy-flagship--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -42476,7 +42705,7 @@
             "outputPerM": 136.99588499975366,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.703 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1017 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
+          "note": "抵扣单价：输入 33.98 积分/M Token、缓存读取 0.703 积分/M Token、输出 137.00 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 50,000 积分；套餐仅设共享月积分，5 小时和每周均无独立上限。各模型的月 Token 参考量按含加赠的月积分和该模型的估算费率分别折算；WorkBuddy 桌面端内置 1214 版。参考额度沿用同名入口的 CLI 实测费率估算，CLI 具体版本未知"
         },
         {
           "slug": "workbuddy-flagship--deepseek-v4-pro-0813",
@@ -42749,6 +42978,32 @@
           },
           "pricing": null,
           "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-flagship--qwen-4-max",
+          "modelSlug": "qwen-4-max",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-flagship--minimax-m4--service-highspeed",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "输出速度约为普通版的 2–3 倍。WorkBuddy 桌面端内置，其他客户端支持情况未知，Token 额度未知"
         }
       ]
     },
@@ -42929,7 +43184,7 @@
         },
         {
           "slug": "workbuddy-free--deepseek-v4-1-flash",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -42938,7 +43193,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "WorkBuddy 桌面端内置 1017 版。体验版限时可选，不含 CLI，Token 额度未知"
+          "note": "WorkBuddy 桌面端内置 1214 版。体验版限时可选，不含 CLI，Token 额度未知"
         },
         {
           "slug": "workbuddy-free--deepseek-v4-pro-0813",
@@ -42978,6 +43233,32 @@
           },
           "pricing": null,
           "note": "WorkBuddy 桌面端内置，体验版限时可选，不含 CLI，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-free--qwen-4-max",
+          "modelSlug": "qwen-4-max",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "WorkBuddy 桌面端内置，体验版限时可选，不含 CLI，Token 额度未知"
+        },
+        {
+          "slug": "workbuddy-free--minimax-m4--service-highspeed",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "输出速度约为普通版的 2–3 倍。WorkBuddy 桌面端内置，体验版限时可选，不含 CLI，Token 额度未知"
         }
       ]
     },
@@ -61900,7 +62181,7 @@
       "quarterlyPrice": 117,
       "yearlyPrice": 468,
       "benefits": [
-        "GLM5.3Flash + DeepSeek V4.1 Flash 1017",
+        "GLM5.3Flash + DeepSeek V4.1 Flash 1214",
         "1M上下文上限"
       ],
       "note": "• 月付与季付名额均已售罄，恢复放量时间未公布。\n• 双Flash套餐；季付实付117元（活动起止日期未公布）；只限个人在编程辅助工具内使用，禁止Hermes/OpenClaw和额度共享/转售。\n• 自然月额外限制未公布。",
@@ -61927,7 +62208,7 @@
         },
         {
           "slug": "taotoken-coding-plan-lite--deepseek-v4-1-flash-1017",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -61936,7 +62217,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "Coding专用入口，调用次数不换算Token。调用ID为deepseek-flash，对应DeepSeek-V4.1-Flash-1017"
+          "note": "Coding专用入口，调用次数不换算Token。调用ID为deepseek-flash，对应DeepSeek-V4.1-Flash-1214"
         }
       ]
     },
@@ -61952,7 +62233,7 @@
       "quarterlyPrice": 297,
       "yearlyPrice": 1548,
       "benefits": [
-        "GLM5.3Flash + DeepSeek V4.1 Flash 1017",
+        "GLM5.3Flash + DeepSeek V4.1 Flash 1214",
         "1M上下文上限"
       ],
       "note": "• 双Flash套餐；季付实付297元（活动起止日期未公布）；只限个人在编程辅助工具内使用，禁止Hermes/OpenClaw和额度共享/转售。\n• 自然月额外限制未公布。\n• 原双十一月付或季付加赠7天活动，目前是否继续未明确。",
@@ -61979,7 +62260,7 @@
         },
         {
           "slug": "taotoken-coding-plan-pro--deepseek-v4-1-flash-1017",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -61988,7 +62269,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "Coding专用入口，调用次数不换算Token。调用ID为deepseek-flash，对应DeepSeek-V4.1-Flash-1017"
+          "note": "Coding专用入口，调用次数不换算Token。调用ID为deepseek-flash，对应DeepSeek-V4.1-Flash-1214"
         }
       ]
     },
@@ -62004,7 +62285,7 @@
       "quarterlyPrice": 897,
       "yearlyPrice": 4056,
       "benefits": [
-        "GLM5.3Flash + DeepSeek V4.1 Flash 1017",
+        "GLM5.3Flash + DeepSeek V4.1 Flash 1214",
         "1M上下文上限"
       ],
       "note": "• 双Flash套餐；季付实付897元（活动起止日期未公布）；只限个人在编程辅助工具内使用，禁止Hermes/OpenClaw和额度共享/转售。\n• 自然月额外限制未公布。",
@@ -62031,7 +62312,7 @@
         },
         {
           "slug": "taotoken-coding-plan-max--deepseek-v4-1-flash-1017",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -62040,7 +62321,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "Coding专用入口，调用次数不换算Token。调用ID为deepseek-flash，对应DeepSeek-V4.1-Flash-1017"
+          "note": "Coding专用入口，调用次数不换算Token。调用ID为deepseek-flash，对应DeepSeek-V4.1-Flash-1214"
         }
       ]
     },
@@ -63660,7 +63941,7 @@
       "benefits": [
         "11500积分/月"
       ],
-      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 有效期内首次续费享6折，活动期限未公布；季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 双十二活动至2026年12月21日23:59，首购19.9元含11500积分；符合活动条件续费39元含11500积分。活动及到账资格以订单为准。",
+      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 元旦活动首月19.9元。活动至2027年1月14日23:59，老客续费活动价39元，套餐须在2028年12月31日23:59前失效。实际优惠以订单为准。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -63823,7 +64104,7 @@
       "benefits": [
         "22000积分/月"
       ],
-      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 双十二活动至2026年12月21日23:59，首购49.9元，首月22000基础积分外加1760积分；符合活动条件续费69.9元。活动及到账资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分。",
+      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 元旦活动首月49.9元，另赠1760积分。活动至2027年1月14日23:59，老客续费活动价69.9元，套餐须在2028年12月31日23:59前失效。实际优惠以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -63986,7 +64267,7 @@
       "benefits": [
         "45000积分/月"
       ],
-      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 有效期内首次续费享6折，活动期限未公布；季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 双十二活动至2026年12月21日23:59，首购99.9元，首月45000基础积分外加4500积分；符合活动条件续费139.9元。活动及到账资格以订单为准。",
+      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 元旦活动首月99.9元，另赠4500积分。活动至2027年1月14日23:59，老客续费活动价139.9元，套餐须在2028年12月31日23:59前失效。实际优惠以订单为准。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -64149,7 +64430,7 @@
       "benefits": [
         "165000积分/月"
       ],
-      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 有效期内首次续费享6折，活动期限未公布；季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 双十二活动至2026年12月21日23:59，首购299.9元，首月165000基础积分外加19800积分；符合活动条件续费459.9元。活动及到账资格以订单为准。",
+      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 元旦活动首月299.9元，另赠19800积分。活动至2027年1月14日23:59，老客续费活动价459.9元，套餐须在2028年12月31日23:59前失效。实际优惠以订单为准。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -67820,7 +68101,7 @@
       "benefits": [
         "月度60000 Credits"
       ],
-      "note": "• 当前用户手册活动价¥30/月，常规价¥50/月；活动起止日期未公布，旧API文档价格不同，购买前核对控制台。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
+      "note": "• 参考活动价¥30/月，常规价¥50/月；活动起止日期未公布，不同渠道报价有差异，以控制台实际订单为准。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
       "planStatus": "open",
       "featured": false,
       "quota": {
@@ -68247,6 +68528,72 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 20,726 Credits/M Token、缓存读取 2,074 Credits/M Token、输出 108,411 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 Credits；当前综合抵扣倍率2.48；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-basic--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 395.5305052902203,
+            "unitPriceCnyPerM": 0.07584750000000004
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1714.0,
+            "cachePerM": 34.0,
+            "outputPerM": 6857.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 1,714 Credits/M Token、缓存读取 34 Credits/M Token、输出 6,857 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 Credits；调用名为 DeepSeek-V4.1-Flash-261214。当前综合抵扣倍率0.13；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-basic--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 16.956844195640436,
+            "unitPriceCnyPerM": 1.7691971250000003
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 11657.0,
+            "cachePerM": 2914.0,
+            "outputPerM": 40800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 11,657 Credits/M Token、缓存读取 2,914 Credits/M Token、输出 40,800 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 Credits；当前综合抵扣倍率2.07；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-basic--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 55.366093296942424,
+            "unitPriceCnyPerM": 0.5418478750000001
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 8571.0,
+            "cachePerM": 514.0,
+            "outputPerM": 34286.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 8,571 Credits/M Token、缓存读取 514 Credits/M Token、输出 34,286 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 Credits；当前综合抵扣倍率0.82；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
         }
       ]
     },
@@ -68264,7 +68611,7 @@
       "benefits": [
         "月度240000 Credits"
       ],
-      "note": "• 当前用户手册活动价¥130/月，常规价¥185/月；活动起止日期未公布，旧API文档价格不同，购买前核对控制台。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
+      "note": "• 参考活动价¥130/月，常规价¥185/月；活动起止日期未公布，不同渠道报价有差异，以控制台实际订单为准。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
       "planStatus": "open",
       "featured": false,
       "quota": {
@@ -68691,6 +69038,72 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 20,726 Credits/M Token、缓存读取 2,074 Credits/M Token、输出 108,411 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 240,000 Credits；当前综合抵扣倍率2.48；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-standard--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 1582.122021160881,
+            "unitPriceCnyPerM": 0.08216812500000005
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1714.0,
+            "cachePerM": 34.0,
+            "outputPerM": 6857.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 1,714 Credits/M Token、缓存读取 34 Credits/M Token、输出 6,857 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 240,000 Credits；调用名为 DeepSeek-V4.1-Flash-261214。当前综合抵扣倍率0.13；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-standard--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 67.82737678256174,
+            "unitPriceCnyPerM": 1.9166302187500002
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 11657.0,
+            "cachePerM": 2914.0,
+            "outputPerM": 40800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 11,657 Credits/M Token、缓存读取 2,914 Credits/M Token、输出 40,800 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 240,000 Credits；当前综合抵扣倍率2.07；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-standard--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 221.4643731877697,
+            "unitPriceCnyPerM": 0.5870018645833334
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 8571.0,
+            "cachePerM": 514.0,
+            "outputPerM": 34286.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 8,571 Credits/M Token、缓存读取 514 Credits/M Token、输出 34,286 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 240,000 Credits；当前综合抵扣倍率0.82；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
         }
       ]
     },
@@ -68708,7 +69121,7 @@
       "benefits": [
         "月度600000 Credits"
       ],
-      "note": "• 当前用户手册活动价¥310/月，常规价¥440/月；活动起止日期未公布，旧API文档价格不同，购买前核对控制台。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
+      "note": "• 参考活动价¥310/月，常规价¥440/月；活动起止日期未公布，不同渠道报价有差异，以控制台实际订单为准。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
       "planStatus": "open",
       "featured": false,
       "quota": {
@@ -69135,6 +69548,72 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 20,726 Credits/M Token、缓存读取 2,074 Credits/M Token、输出 108,411 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 600,000 Credits；当前综合抵扣倍率2.48；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-advanced--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 3955.305052902203,
+            "unitPriceCnyPerM": 0.07837575000000004
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1714.0,
+            "cachePerM": 34.0,
+            "outputPerM": 6857.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 1,714 Credits/M Token、缓存读取 34 Credits/M Token、输出 6,857 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 600,000 Credits；调用名为 DeepSeek-V4.1-Flash-261214。当前综合抵扣倍率0.13；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-advanced--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 169.56844195640437,
+            "unitPriceCnyPerM": 1.8281703625
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 11657.0,
+            "cachePerM": 2914.0,
+            "outputPerM": 40800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 11,657 Credits/M Token、缓存读取 2,914 Credits/M Token、输出 40,800 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 600,000 Credits；当前综合抵扣倍率2.07；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-advanced--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 553.6609329694243,
+            "unitPriceCnyPerM": 0.5599094708333334
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 8571.0,
+            "cachePerM": 514.0,
+            "outputPerM": 34286.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 8,571 Credits/M Token、缓存读取 514 Credits/M Token、输出 34,286 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 600,000 Credits；当前综合抵扣倍率0.82；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
         }
       ]
     },
@@ -69153,7 +69632,7 @@
         "月度1800000 Credits",
         "OpenClaw 2核4G实例"
       ],
-      "note": "• 当前用户手册活动价¥899/月，常规价¥1274/月；活动起止日期未公布，旧API文档价格不同，购买前核对控制台。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
+      "note": "• 参考活动价¥899/月，常规价¥1274/月；活动起止日期未公布，不同渠道报价有差异，以控制台实际订单为准。\n• Token参考额度按输入、输出与缓存抵扣价估算；实际可用额度随使用方式变化，抵扣价可能调整。\n• 禁止共享、后端和非交互批量调用。\n• 须使用sk-tp-开头的套餐专属Key；通用Key不能抵扣。\n• 额度用尽后调用失败，不自动转按量；剩余Credits不结转，额度未用尽前不能中途换档。",
       "planStatus": "open",
       "featured": false,
       "quota": {
@@ -69580,6 +70059,72 @@
             "unit": "Credits"
           },
           "note": "抵扣单价：输入 20,726 Credits/M Token、缓存读取 2,074 Credits/M Token、输出 108,411 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 1,800,000 Credits；当前综合抵扣倍率2.48；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-flagship--deepseek-v4-1-flash-1214",
+          "modelSlug": "deepseek-v4-1-flash-1214",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 11865.915158706608,
+            "unitPriceCnyPerM": 0.07576322500000005
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 1714.0,
+            "cachePerM": 34.0,
+            "outputPerM": 6857.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 1,714 Credits/M Token、缓存读取 34 Credits/M Token、输出 6,857 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 1,800,000 Credits；调用名为 DeepSeek-V4.1-Flash-261214。当前综合抵扣倍率0.13；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-flagship--glm-5-4",
+          "modelSlug": "glm-5-4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 508.7053258692131,
+            "unitPriceCnyPerM": 1.7672313504166668
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 11657.0,
+            "cachePerM": 2914.0,
+            "outputPerM": 40800.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 11,657 Credits/M Token、缓存读取 2,914 Credits/M Token、输出 40,800 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 1,800,000 Credits；当前综合抵扣倍率2.07；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
+        },
+        {
+          "slug": "chaosuan-token-flagship--minimax-m4",
+          "modelSlug": "minimax-m4",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 1660.9827989082726,
+            "unitPriceCnyPerM": 0.5412458218055557
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 8571.0,
+            "cachePerM": 514.0,
+            "outputPerM": 34286.0,
+            "unit": "Credits"
+          },
+          "note": "抵扣单价：输入 8,571 Credits/M Token、缓存读取 514 Credits/M Token、输出 34,286 Credits/M Token；套餐共享额度：5小时 未知、每周 未知、每月 1,800,000 Credits；当前综合抵扣倍率0.82；Token参考额度按输入、输出与缓存分项抵扣价估算，抵扣价可能调整"
         }
       ]
     },

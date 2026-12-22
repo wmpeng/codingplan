@@ -5,8 +5,8 @@
       "name": "Artificial Analysis Intelligence Index",
       "version": "v5.1",
       "sourceUrl": "https://www.artificialanalysis.ai/models",
-      "fetchedAt": "2026-12-18T16:23:35Z",
-      "availableConfigurations": 806
+      "fetchedAt": "2026-12-22T13:12:06Z",
+      "availableConfigurations": 827
     },
     "deepSWE": {
       "name": "DeepSWE",
@@ -22,27 +22,27 @@
       "sourceUrl": "https://livebench.ai/",
       "releaseDate": "2026-12-16",
       "publishedAt": "2026-12-16",
-      "fetchedAt": "2026-12-18T16:23:41Z",
+      "fetchedAt": "2026-12-22T13:12:12Z",
       "dataUrl": "https://livebench.ai/data/20261216/table.csv",
-      "availableConfigurations": 33
+      "availableConfigurations": 36
     },
     "arena": {
       "name": "Arena Agent Overall — Net Improvement",
       "sourceUrl": "https://arena.ai/leaderboard/agent",
       "datasetUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "revision": "89fca2b172af5547b5a42d9bf00dbd719fc05545",
+      "revision": "70449207fc59b03d3f41b4ad976e4f849596d83f",
       "license": "CC-BY-4.0",
-      "publishedAt": "2026-12-18",
-      "fetchedAt": "2026-12-20T02:46:32Z",
-      "availableConfigurations": 78
+      "publishedAt": "2026-12-21",
+      "fetchedAt": "2026-12-22T13:12:12Z",
+      "availableConfigurations": 79
     }
   },
   "coverage": {
-    "artificialAnalysisScores": 32,
+    "artificialAnalysisScores": 33,
     "deepSWEScores": 28,
     "liveBenchScores": 28,
-    "arenaScores": 63,
-    "multimodalKnown": 191
+    "arenaScores": 64,
+    "multimodalKnown": 192
   },
   "models": [
     {
@@ -71,14 +71,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": 8.1,
-          "scoreExact": 8.09901572907405,
+          "score": 8.22,
+          "scoreExact": 8.224539498263367,
           "configuration": "Claude Fable 5 (High)",
           "modelName": "Claude Fable 5 (High)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 6.2954325767833454,
-          "confidenceUpperExact": 9.902598881364757
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 6.357789969441213,
+          "confidenceUpperExact": 10.091289027085521
         }
       },
       "officialPricing": {
@@ -136,14 +136,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": 15.74,
-          "scoreExact": 15.7424014020803,
+          "score": 15.65,
+          "scoreExact": 15.65202034641052,
           "configuration": "Claude Fable 5.1 (Max)",
           "modelName": "Claude Fable 5.1 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 12.853918466954607,
-          "confidenceUpperExact": 18.630884337205995
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 12.749093250106522,
+          "confidenceUpperExact": 18.554947442714518
         }
       },
       "officialPricing": {
@@ -497,14 +497,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": 9.86,
-          "scoreExact": 9.85755298291594,
+          "score": 9.79,
+          "scoreExact": 9.786744221463698,
           "configuration": "Claude Opus 5 (Max)",
           "modelName": "Claude Opus 5 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 7.587984515933453,
-          "confidenceUpperExact": 12.127121449898427
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 7.4754562506308115,
+          "confidenceUpperExact": 12.098032192296584
         }
       },
       "officialPricing": {
@@ -685,14 +685,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -0.65,
-          "scoreExact": -0.6462985200511521,
+          "score": 0.25,
+          "scoreExact": 0.2501231840308859,
           "configuration": "Claude Sonnet 5 (High)",
           "modelName": "Claude Sonnet 5 (High)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -2.6653144594965896,
-          "confidenceUpperExact": 1.3727174193942853
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -1.8199673438140975,
+          "confidenceUpperExact": 2.3202137118758697
         }
       },
       "officialPricing": {
@@ -1214,14 +1214,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -9.17,
-          "scoreExact": -9.168432958200437,
+          "score": -9.64,
+          "scoreExact": -9.63644859316516,
           "configuration": "Gemini 3.1 Pro Preview",
           "modelName": "Gemini 3.1 Pro Preview",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -11.8455382972917,
-          "confidenceUpperExact": -6.491327619109175
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -12.352736661419339,
+          "confidenceUpperExact": -6.920160524910979
         }
       },
       "officialPricing": {
@@ -1496,14 +1496,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -5.37,
-          "scoreExact": -5.36614074354456,
+          "score": -4.76,
+          "scoreExact": -4.762283563239822,
           "configuration": "Gemini 3.7 Flash (High)",
           "modelName": "Gemini 3.7 Flash (High)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -6.789589169585241,
-          "confidenceUpperExact": -3.942692317503878
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -6.217830151512815,
+          "confidenceUpperExact": -3.3067369749668294
         }
       },
       "tokenConsumptionRate": null,
@@ -1538,14 +1538,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": 0.49,
-          "scoreExact": 0.4885485868117514,
+          "score": 0.85,
+          "scoreExact": 0.8514471914346937,
           "configuration": "Gemini 3.8 Flash (High)",
           "modelName": "Gemini 3.8 Flash (High)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -0.6928751797624304,
-          "confidenceUpperExact": 1.6699723533859332
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -0.35167899414016524,
+          "confidenceUpperExact": 2.0545733770095524
         }
       },
       "officialPricing": {
@@ -1769,14 +1769,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -1.81,
-          "scoreExact": -1.812016784346094,
+          "score": -1.99,
+          "scoreExact": -1.9909024144102303,
           "configuration": "GLM-5.2 (Max)",
           "modelName": "GLM-5.2 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -3.2223705893081975,
-          "confidenceUpperExact": -0.40166297938399026
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -3.435132031090302,
+          "confidenceUpperExact": -0.5466727977301586
         }
       },
       "officialPricing": {
@@ -1839,14 +1839,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -0.4,
-          "scoreExact": -0.4020015370213549,
+          "score": -0.08,
+          "scoreExact": -0.07778159085015046,
           "configuration": "GLM-5.3 (Max)",
           "modelName": "GLM-5.3 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -1.6883860977436167,
-          "confidenceUpperExact": 0.8843830237009067
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -1.4432356097448409,
+          "confidenceUpperExact": 1.28767242804454
         }
       },
       "officialPricing": {
@@ -1908,14 +1908,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": -3.85,
-          "scoreExact": -3.848512864218534,
+          "score": -3.34,
+          "scoreExact": -3.3435832841544313,
           "configuration": "GLM-5.3-Flash",
           "modelName": "GLM-5.3-Flash",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -4.850226448936921,
-          "confidenceUpperExact": -2.8467992795001473
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -4.363900814844995,
+          "confidenceUpperExact": -2.323265753463867
         }
       },
       "officialPricing": {
@@ -1935,7 +1935,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.8840323584310965,
+      "tokenConsumptionRate": 0.8623492787539246,
       "supportsDomestic": true
     },
     {
@@ -2097,14 +2097,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": 15.83,
-          "scoreExact": 15.831343540880665,
+          "score": 15.84,
+          "scoreExact": 15.836096988830024,
           "configuration": "GPT-6 Astra (Max)",
           "modelName": "GPT-6 Astra (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 13.04992318830388,
-          "confidenceUpperExact": 18.61276389345745
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 12.992401640031673,
+          "confidenceUpperExact": 18.679792337628374
         }
       },
       "officialPricing": {
@@ -2194,14 +2194,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": 7.66,
-          "scoreExact": 7.660027666934099,
+          "score": 7.89,
+          "scoreExact": 7.8887067937252615,
           "configuration": "GPT-6 Sol (Max)",
           "modelName": "GPT-6 Sol (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 5.433209696140637,
-          "confidenceUpperExact": 9.886845637727562
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 5.647928938161491,
+          "confidenceUpperExact": 10.129484649289031
         }
       },
       "officialPricing": {
@@ -2304,14 +2304,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": -1.12,
-          "scoreExact": -1.1159204403727878,
+          "score": -0.62,
+          "scoreExact": -0.6200649775435987,
           "configuration": "GPT-6 Luna (Max)",
           "modelName": "GPT-6 Luna (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -1.521205176731042,
-          "confidenceUpperExact": -0.7106357040145337
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -1.0198867932922953,
+          "confidenceUpperExact": -0.22024316179490214
         }
       },
       "officialPricing": {
@@ -2380,7 +2380,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.5920321850258502,
+      "tokenConsumptionRate": 0.5775111316764595,
       "supportsDomestic": false
     },
     {
@@ -2844,14 +2844,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": 3.99,
-          "scoreExact": 3.9870974612596846,
+          "score": 4.74,
+          "scoreExact": 4.744756647707107,
           "configuration": "GPT-5.6 Sol (xHigh)",
           "modelName": "GPT-5.6 Sol (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 2.2647907169555017,
-          "confidenceUpperExact": 5.709404205563867
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 2.9788398144456374,
+          "confidenceUpperExact": 6.510673480968578
         }
       },
       "officialPricing": {
@@ -2949,14 +2949,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -3.52,
-          "scoreExact": -3.520137761803801,
+          "score": -3.34,
+          "scoreExact": -3.33786721414459,
           "configuration": "GPT-5.6 Terra (xHigh)",
           "modelName": "GPT-5.6 Terra (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -4.744355665331529,
-          "confidenceUpperExact": -2.2959198582760725
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -4.586089874176545,
+          "confidenceUpperExact": -2.089644554112635
         }
       },
       "officialPricing": {
@@ -3161,14 +3161,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -2.41,
-          "scoreExact": -2.4110955305921475,
+          "score": -2.43,
+          "scoreExact": -2.4278772661181787,
           "configuration": "Grok 4.6 (xHigh)",
           "modelName": "Grok 4.6 (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -4.425886336353504,
-          "confidenceUpperExact": -0.396304724830791
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -4.530624319110618,
+          "confidenceUpperExact": -0.3251302131257388
         }
       },
       "officialPricing": {
@@ -3238,14 +3238,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -10.14,
-          "scoreExact": -10.139805562909515,
+          "score": -9.97,
+          "scoreExact": -9.965937603613847,
           "configuration": "Hy3",
           "modelName": "Hy3",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -11.60275291900775,
-          "confidenceUpperExact": -8.67685820681128
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -11.408406485481018,
+          "confidenceUpperExact": -8.523468721746678
         }
       },
       "officialPricing": {
@@ -3325,14 +3325,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -30.33,
-          "scoreExact": -30.334785652263978,
+          "score": -30.14,
+          "scoreExact": -30.140236179732625,
           "configuration": "Inkling",
           "modelName": "Inkling",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -33.06153170326982,
-          "confidenceUpperExact": -27.608039601258138
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -32.8472971223526,
+          "confidenceUpperExact": -27.43317523711265
         }
       },
       "tokenConsumptionRate": null,
@@ -3358,14 +3358,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -32.13,
-          "scoreExact": -32.1299046563747,
+          "score": -31.02,
+          "scoreExact": -31.01990979537725,
           "configuration": "Inkling-Small",
           "modelName": "Inkling-Small",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -35.659062293001035,
-          "confidenceUpperExact": -28.600747019748358
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -34.47724124463383,
+          "confidenceUpperExact": -27.56257834612067
         }
       },
       "tokenConsumptionRate": null,
@@ -3574,14 +3574,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -0.3,
-          "scoreExact": -0.29908323717552887,
+          "score": -0.02,
+          "scoreExact": -0.02109662034356831,
           "configuration": "Kimi K3 (Max)",
           "modelName": "Kimi K3 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -1.280511895985036,
-          "confidenceUpperExact": 0.682345421633978
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -1.0129084114383553,
+          "confidenceUpperExact": 0.9707151707512187
         }
       },
       "officialPricing": {
@@ -3608,6 +3608,45 @@
       "supportsDomestic": true
     },
     {
+      "slug": "kimi-k3-2-flash",
+      "name": "Kimi-K3.2-Flash",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": {
+          "score": 43,
+          "scoreExact": 42.8581305411021,
+          "configuration": "Kimi K3.2 Flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "sourceUrl": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+        },
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": {
+          "score": 14.6,
+          "scoreExact": 14.603210768626635,
+          "configuration": "Kimi K3.2 Flash (Max)",
+          "modelName": "Kimi K3.2 Flash (Max)",
+          "sourceUrl": "https://arena.ai/leaderboard/agent",
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 10.475618237879472,
+          "confidenceUpperExact": 18.730803299373797
+        }
+      },
+      "tokenConsumptionRate": 1.7848791314617738,
+      "supportsDomestic": true,
+      "officialPricing": null
+    },
+    {
       "slug": "kimi-k3-1-pro",
       "name": "Kimi-K3.1-Pro",
       "multimodal": true,
@@ -3625,7 +3664,7 @@
         "artificialAnalysis": {
           "score": 43,
           "scoreExact": 43.0565261944611,
-          "configuration": "Kimi K3.1 Pro",
+          "configuration": "Kimi K3.1 Pro (Max)",
           "modelSlug": "kimi-k3-1-pro",
           "sourceUrl": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
         },
@@ -3639,14 +3678,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 5.47,
-          "scoreExact": 5.47061493735422,
+          "score": 5.8,
+          "scoreExact": 5.804223700834813,
           "configuration": "Kimi K3.1 Pro (Max)",
           "modelName": "Kimi K3.1 Pro (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 4.261728736364101,
-          "confidenceUpperExact": 6.679501138344341
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 4.591930557341298,
+          "confidenceUpperExact": 7.0165168443283275
         }
       },
       "officialPricing": {
@@ -3711,7 +3750,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.5371557158486128,
+      "tokenConsumptionRate": 0.5239806436075195,
       "supportsDomestic": true
     },
     {
@@ -3894,14 +3933,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -1.16,
-          "scoreExact": -1.1604360643045937,
+          "score": -0.48,
+          "scoreExact": -0.4786920847127157,
           "configuration": "MiMo-V2.6-Flash",
           "modelName": "MiMo-V2.6-Flash",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -1.686365225328936,
-          "confidenceUpperExact": -0.6345069032802511
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -0.9286050535851967,
+          "confidenceUpperExact": -0.028779115840234498
         }
       },
       "officialPricing": {
@@ -3957,14 +3996,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 0.45,
-          "scoreExact": 0.44609141850681827,
+          "score": 0.9,
+          "scoreExact": 0.8965490957133886,
           "configuration": "MiMo-V2.6-Pro",
           "modelName": "MiMo-V2.6-Pro",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -0.28477969942568526,
-          "confidenceUpperExact": 1.176962536439322
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 0.20254318551061953,
+          "confidenceUpperExact": 1.5905550059161575
         }
       },
       "officialPricing": {
@@ -3984,7 +4023,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.9653724232376105,
+      "tokenConsumptionRate": 0.9416942773286142,
       "supportsDomestic": true
     },
     {
@@ -4117,14 +4156,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -15.35,
-          "scoreExact": -15.352040620834817,
+          "score": -14.85,
+          "scoreExact": -14.851965619516495,
           "configuration": "MiniMax-M3",
           "modelName": "MiniMax-M3",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -17.307999163424352,
-          "confidenceUpperExact": -13.39608207824528
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -16.79717706867897,
+          "confidenceUpperExact": -12.906754170354018
         }
       },
       "officialPricing": {
@@ -4267,14 +4306,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -12.37,
-          "scoreExact": -12.370264179675821,
+          "score": -11.58,
+          "scoreExact": -11.582412986798705,
           "configuration": "Muse Spark 1.2 (xHigh)",
           "modelName": "Muse Spark 1.2 (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -13.703658224409882,
-          "confidenceUpperExact": -11.036870134941761
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -12.97337380397559,
+          "confidenceUpperExact": -10.191452169621819
         }
       },
       "officialPricing": {
@@ -4338,14 +4377,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 1.33,
-          "scoreExact": 1.3254572619552414,
+          "score": 1.72,
+          "scoreExact": 1.7202981583033745,
           "configuration": "Muse Spark 1.3 (Max)",
           "modelName": "Muse Spark 1.3 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 0.2969175439669236,
-          "confidenceUpperExact": 2.353996979943559
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 0.6701835393371406,
+          "confidenceUpperExact": 2.770412777269608
         }
       },
       "officialPricing": {
@@ -4400,14 +4439,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -23.85,
-          "scoreExact": -23.845677666786358,
+          "score": -23.4,
+          "scoreExact": -23.397447297533002,
           "configuration": "Nemotron 3 Ultra",
           "modelName": "Nemotron 3 Ultra",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -28.29140154025437,
-          "confidenceUpperExact": -19.399953793318346
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -27.806280041547822,
+          "confidenceUpperExact": -18.988614553518186
         }
       },
       "tokenConsumptionRate": null,
@@ -4801,14 +4840,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -13.05,
-          "scoreExact": -13.048854053572365,
+          "score": -12.67,
+          "scoreExact": -12.673897944983612,
           "configuration": "Qwen3.7-Max",
           "modelName": "Qwen3.7-Max",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -15.261677864963454,
-          "confidenceUpperExact": -10.836030242181275
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -14.840130411369229,
+          "confidenceUpperExact": -10.507665478597994
         }
       },
       "officialPricing": {
@@ -4851,14 +4890,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -14.04,
-          "scoreExact": -14.04445045238969,
+          "score": -13.04,
+          "scoreExact": -13.040090480266933,
           "configuration": "Qwen3.7-Plus",
           "modelName": "Qwen3.7-Plus",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -16.573942446156316,
-          "confidenceUpperExact": -11.514958458623065
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -15.602559114631417,
+          "confidenceUpperExact": -10.47762184590245
         }
       },
       "officialPricing": {
@@ -4913,14 +4952,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -6.45,
-          "scoreExact": -6.454471874941654,
+          "score": -6.15,
+          "scoreExact": -6.149448068412053,
           "configuration": "Qwen3.8-27B",
           "modelName": "Qwen3.8-27B",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -7.6842967692394915,
-          "confidenceUpperExact": -5.224646980643817
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -7.3833410338013925,
+          "confidenceUpperExact": -4.915555103022714
         }
       },
       "officialPricing": {
@@ -4963,14 +5002,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -5.26,
-          "scoreExact": -5.260947343502597,
+          "score": -4.68,
+          "scoreExact": -4.684168906855708,
           "configuration": "Qwen3.8-Flash-Next",
           "modelName": "Qwen3.8-Flash-Next",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -6.213469753884004,
-          "confidenceUpperExact": -4.30842493312119
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -5.676545359613698,
+          "confidenceUpperExact": -3.6917924540977185
         }
       },
       "tokenConsumptionRate": null,
@@ -5004,14 +5043,14 @@
         },
         "liveBench": null,
         "arena": {
-          "score": -0.29,
-          "scoreExact": -0.2879722373109757,
+          "score": 0.12,
+          "scoreExact": 0.11688144273517631,
           "configuration": "Qwen3.8-Max",
           "modelName": "Qwen3.8-Max",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -1.3258956164486697,
-          "confidenceUpperExact": 0.7499511418267184
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -0.9278246091369023,
+          "confidenceUpperExact": 1.161587494607255
         }
       },
       "officialPricing": {
@@ -5309,14 +5348,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": 13.09,
-          "scoreExact": 13.092656135416608,
+          "score": 13.68,
+          "scoreExact": 13.675350468403275,
           "configuration": "GPT-6.1 Sol (Max)",
           "modelName": "GPT-6.1 Sol (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 11.76203143471812,
-          "confidenceUpperExact": 14.423280836115095
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 12.320168629535281,
+          "confidenceUpperExact": 15.030532307271269
         }
       },
       "officialPricing": {
@@ -5419,14 +5458,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 13.21,
-          "scoreExact": 13.213145369553189,
+          "score": 13.75,
+          "scoreExact": 13.75470140586951,
           "configuration": "GPT-6.1 Terra (Max)",
           "modelName": "GPT-6.1 Terra (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 12.141908582990403,
-          "confidenceUpperExact": 14.284382156115974
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 12.671019623143403,
+          "confidenceUpperExact": 14.838383188595616
         }
       },
       "officialPricing": {
@@ -5495,7 +5534,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.43936636266849777,
+      "tokenConsumptionRate": 0.4285898161333488,
       "supportsDomestic": false
     },
     {
@@ -5529,14 +5568,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 27.55,
-          "scoreExact": 27.54998902311716,
+          "score": 28.94,
+          "scoreExact": 28.94211201993197,
           "configuration": "Claude Opus 5.5 (Max)",
           "modelName": "Claude Opus 5.5 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 24.89579299855725,
-          "confidenceUpperExact": 30.20418504767707
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 26.150039352410957,
+          "confidenceUpperExact": 31.73418468745298
         }
       },
       "officialPricing": {
@@ -5573,7 +5612,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.3354735309199361,
+      "tokenConsumptionRate": 1.3027177401374792,
       "supportsDomestic": false
     },
     {
@@ -5607,14 +5646,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 18.65,
-          "scoreExact": 18.648506403732235,
+          "score": 19.49,
+          "scoreExact": 19.486131311426455,
           "configuration": "Claude Sonnet 5.5 (Max)",
           "modelName": "Claude Sonnet 5.5 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 14.780861306147822,
-          "confidenceUpperExact": 22.516151501316646
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 15.495678854039586,
+          "confidenceUpperExact": 23.476583768813324
         }
       },
       "officialPricing": {
@@ -5651,7 +5690,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 2.299033927302354,
+      "tokenConsumptionRate": 2.24264443505041,
       "supportsDomestic": false
     },
     {
@@ -5685,14 +5724,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": -0.04,
-          "scoreExact": -0.037557158032885944,
+          "score": 1.24,
+          "scoreExact": 1.2392696263863363,
           "configuration": "Claude Haiku 5.5 (High)",
           "modelName": "Claude Haiku 5.5 (High)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -1.212690539156871,
-          "confidenceUpperExact": 1.137576223091099
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 0.018873415935031015,
+          "confidenceUpperExact": 2.4596658368376416
         }
       },
       "officialPricing": {
@@ -5761,7 +5800,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.8617038812922087,
+      "tokenConsumptionRate": 1.816040989873845,
       "supportsDomestic": false
     },
     {
@@ -5806,14 +5845,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -5.78,
-          "scoreExact": -5.783045013702256,
+          "score": -5.34,
+          "scoreExact": -5.337831350805874,
           "configuration": "Step 5 Preview",
           "modelName": "Step 5 Preview",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -7.771277422047583,
-          "confidenceUpperExact": -3.7948126053569284
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -7.329673218230309,
+          "confidenceUpperExact": -3.3459894833814383
         }
       },
       "officialPricing": {
@@ -5890,14 +5929,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": -0.06,
-          "scoreExact": -0.057379443322601385,
+          "score": 0.16,
+          "scoreExact": 0.15551048141570914,
           "configuration": "Grok 4.7 (xHigh)",
           "modelName": "Grok 4.7 (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -2.1137000662549092,
-          "confidenceUpperExact": 1.9989411796097065
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -1.9177875644554447,
+          "confidenceUpperExact": 2.228808527286863
         }
       },
       "officialPricing": {
@@ -5932,7 +5971,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.7856831867492614,
+      "tokenConsumptionRate": 0.7664123637111403,
       "supportsDomestic": true
     },
     {
@@ -5959,17 +5998,17 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -8.57,
-          "scoreExact": -8.565753440504068,
+          "score": -7.49,
+          "scoreExact": -7.486140957740474,
           "configuration": "Mistral Large 4",
           "modelName": "Mistral Large 4",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -10.535794168791488,
-          "confidenceUpperExact": -6.595712712216646
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -9.479051807252562,
+          "confidenceUpperExact": -5.493230108228387
         }
       },
-      "tokenConsumptionRate": 0.6655866561379375,
+      "tokenConsumptionRate": 0.6492614974947473,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -6150,14 +6189,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": 12.57,
-          "scoreExact": 12.56672091628174,
+          "score": 13.06,
+          "scoreExact": 13.06494457656532,
           "configuration": "Gemini 4 Argon (High)",
           "modelName": "Gemini 4 Argon (High)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 11.498085778665782,
-          "confidenceUpperExact": 13.635356053897699
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 11.969863807352954,
+          "confidenceUpperExact": 14.160025345777688
         }
       },
       "officialPricing": {
@@ -6677,14 +6716,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 0.05,
-          "scoreExact": 0.046823068152718784,
+          "score": 0.45,
+          "scoreExact": 0.4459704397465919,
           "configuration": "DeepSeek-V4.1-Flash-20261017 (Max)",
           "modelName": "DeepSeek-V4.1-Flash-20261017 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -0.40166680643509795,
-          "confidenceUpperExact": 0.49531294274053556
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -0.009538514019005913,
+          "confidenceUpperExact": 0.9014793935121896
         }
       },
       "officialPricing": {
@@ -6717,7 +6756,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.0353977417167781,
+      "tokenConsumptionRate": 1.0100020517093986,
       "supportsDomestic": true
     },
     {
@@ -6751,14 +6790,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 5.35,
-          "scoreExact": 5.350894911043772,
+          "score": 5.54,
+          "scoreExact": 5.5354202608456635,
           "configuration": "DeepSeek-V4.1-Flash-20261214 (Max)",
           "modelName": "DeepSeek-V4.1-Flash-20261214 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 3.8561199062893943,
-          "confidenceUpperExact": 6.84566991579815
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 4.038545713052037,
+          "confidenceUpperExact": 7.03229480863929
         }
       },
       "officialPricing": {
@@ -6791,7 +6830,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.5572863609318894,
+      "tokenConsumptionRate": 1.519090061981718,
       "supportsDomestic": true
     },
     {
@@ -6817,17 +6856,17 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -13.47,
-          "scoreExact": -13.4736226162037,
+          "score": -13.23,
+          "scoreExact": -13.22603844350216,
           "configuration": "Beam 1.0 501B A23B",
           "modelName": "Beam 1.0 501B A23B",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -15.525444613886474,
-          "confidenceUpperExact": -11.421800618520928
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -15.288671104795776,
+          "confidenceUpperExact": -11.163405782208546
         }
       },
-      "tokenConsumptionRate": 0.2526579302264538,
+      "tokenConsumptionRate": 0.24646086970042042,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -6903,7 +6942,7 @@
         },
         "arena": null
       },
-      "tokenConsumptionRate": 0.7302613588604012,
+      "tokenConsumptionRate": 0.7123498932015748,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -6948,14 +6987,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": 1.58,
-          "scoreExact": 1.5804976725923667,
+          "score": 1.89,
+          "scoreExact": 1.8884633293797775,
           "configuration": "Muse Wonder (Max)",
           "modelName": "Muse Wonder (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 0.06183193029761884,
-          "confidenceUpperExact": 3.0991634148871143
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 0.35292718388819816,
+          "confidenceUpperExact": 3.423999474871357
         }
       },
       "officialPricing": {
@@ -6977,7 +7016,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.7157911321292805,
+      "tokenConsumptionRate": 0.6982345845638533,
       "supportsDomestic": false
     },
     {
@@ -7006,14 +7045,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": -5.63,
-          "scoreExact": -5.629713826950216,
+          "score": -5.39,
+          "scoreExact": -5.394632607314726,
           "configuration": "MiniMax-M3.1-Flash",
           "modelName": "MiniMax-M3.1-Flash",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -7.194391161555338,
-          "confidenceUpperExact": -4.065036492345095
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -6.939244599806322,
+          "confidenceUpperExact": -3.8500206148231304
         }
       },
       "officialPricing": {
@@ -7105,14 +7144,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": 4.4,
-          "scoreExact": 4.404701713186834,
+          "score": 4.79,
+          "scoreExact": 4.7860041751532485,
           "configuration": "Hy4",
           "modelName": "Hy4",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 3.4020010180346714,
-          "confidenceUpperExact": 5.4074024083389975
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 3.77940252672989,
+          "confidenceUpperExact": 5.792605823576606
         }
       },
       "officialPricing": {
@@ -7132,7 +7171,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.5667957117854429,
+      "tokenConsumptionRate": 0.5528936453484924,
       "supportsDomestic": true
     },
     {
@@ -7303,14 +7342,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 34.63,
-          "scoreExact": 34.63308613578665,
+          "score": 34.96,
+          "scoreExact": 34.95843560611816,
           "configuration": "Claude Fable 5.2 (Max)",
           "modelName": "Claude Fable 5.2 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 32.334173434630344,
-          "confidenceUpperExact": 36.93199883694296
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 32.61427508273202,
+          "confidenceUpperExact": 37.30259612950428
         }
       },
       "officialPricing": {
@@ -7375,7 +7414,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 2.2063010627926647,
+      "tokenConsumptionRate": 2.152186073358043,
       "supportsDomestic": false
     },
     {
@@ -7411,14 +7450,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 21.22,
-          "scoreExact": 21.219795127767288,
+          "score": 21.58,
+          "scoreExact": 21.584546930989053,
           "configuration": "Gemini 4 Carbon (High)",
           "modelName": "Gemini 4 Carbon (High)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 20.435600748881523,
-          "confidenceUpperExact": 22.003989506653053
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 20.795553921623878,
+          "confidenceUpperExact": 22.37353994035423
         }
       },
       "officialPricing": {
@@ -7439,7 +7478,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.8849205190407952,
+      "tokenConsumptionRate": 0.8632156550283753,
       "supportsDomestic": false
     },
     {
@@ -7475,14 +7514,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 16.3,
-          "scoreExact": 16.298623325132656,
+          "score": 16.66,
+          "scoreExact": 16.65833108469893,
           "configuration": "Gemini 4 Hydrogen (xHigh)",
           "modelName": "Gemini 4 Hydrogen (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 14.815357751480704,
-          "confidenceUpperExact": 17.781888898784608
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 15.171194718640423,
+          "confidenceUpperExact": 18.145467450757437
         }
       },
       "officialPricing": {
@@ -7502,7 +7541,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.1169808053355574,
+      "tokenConsumptionRate": 1.0895840889495811,
       "supportsDomestic": false
     },
     {
@@ -7538,14 +7577,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 18.28,
-          "scoreExact": 18.278776101302533,
+          "score": 18.34,
+          "scoreExact": 18.3383397543553,
           "configuration": "Gemini Helium (xHigh)",
           "modelName": "Gemini Helium (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 16.03310821454858,
-          "confidenceUpperExact": 20.524443988056483
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 16.085313615427637,
+          "confidenceUpperExact": 20.591365893282966
         }
       },
       "officialPricing": {
@@ -7565,7 +7604,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.097191432949413,
+      "tokenConsumptionRate": 1.0702800998575184,
       "supportsDomestic": false
     },
     {
@@ -7625,14 +7664,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 29.37,
-          "scoreExact": 29.372386779972594,
+          "score": 29.66,
+          "scoreExact": 29.65778459536353,
           "configuration": "GPT-6.3 Astra (Max)",
           "modelName": "GPT-6.3 Astra (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 26.831217259076883,
-          "confidenceUpperExact": 31.9135563008683
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 27.106669778917187,
+          "confidenceUpperExact": 32.208899411809874
         }
       },
       "officialPricing": {
@@ -7701,7 +7740,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.34793421029584654,
+      "tokenConsumptionRate": 0.33940026339638274,
       "supportsDomestic": false
     },
     {
@@ -7722,14 +7761,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": 14.46,
-          "scoreExact": 14.464591106592758,
+          "score": 14.94,
+          "scoreExact": 14.94352795467225,
           "configuration": "GPT-6.2 Astra (Max)",
           "modelName": "GPT-6.2 Astra (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 12.723829813661261,
-          "confidenceUpperExact": 16.205352399524255
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 13.18028570236211,
+          "confidenceUpperExact": 16.70677020698239
         }
       },
       "officialPricing": {
@@ -7832,14 +7871,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 11.78,
-          "scoreExact": 11.777665317479572,
+          "score": 12.18,
+          "scoreExact": 12.180749708917963,
           "configuration": "GPT-6.2 Sol (Max)",
           "modelName": "GPT-6.2 Sol (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 9.924162054502347,
-          "confidenceUpperExact": 13.631168580456798
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 10.304611989459737,
+          "confidenceUpperExact": 14.056887428376191
         }
       },
       "officialPricing": {
@@ -7908,7 +7947,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.30024661632983835,
+      "tokenConsumptionRate": 0.29288232559704774,
       "supportsDomestic": false
     },
     {
@@ -7943,14 +7982,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 6.39,
-          "scoreExact": 6.390413199899143,
+          "score": 6.77,
+          "scoreExact": 6.7651071028343255,
           "configuration": "Qwen4-Max (xHigh)",
           "modelName": "Qwen4-Max (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 4.903204619469015,
-          "confidenceUpperExact": 7.877621780329272
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 5.273109820359383,
+          "confidenceUpperExact": 8.257104385309267
         }
       },
       "officialPricing": {
@@ -7999,7 +8038,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.7946685623254022,
+      "tokenConsumptionRate": 0.7751773507317167,
       "supportsDomestic": true
     },
     {
@@ -8020,14 +8059,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -4.51,
-          "scoreExact": -4.5132927756635635,
+          "score": -4.1,
+          "scoreExact": -4.099432655856078,
           "configuration": "Hy4 Flash",
           "modelName": "Hy4 Flash",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -6.006216695127342,
-          "confidenceUpperExact": -3.0203688561997852
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -5.596956938442485,
+          "confidenceUpperExact": -2.601908373269671
         }
       },
       "officialPricing": {
@@ -8081,17 +8120,17 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 0.05,
-          "scoreExact": 0.05461168063167457,
+          "score": 0.41,
+          "scoreExact": 0.41488481780019976,
           "configuration": "Inkling 2 Small",
           "modelName": "Inkling 2 Small",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -0.7435148863200238,
-          "confidenceUpperExact": 0.8527382475833728
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -0.38811317451189653,
+          "confidenceUpperExact": 1.217882810112296
         }
       },
-      "tokenConsumptionRate": 1.3152867698310255,
+      "tokenConsumptionRate": 1.2830261092832713,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -8184,14 +8223,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 24.0,
-          "scoreExact": 24.00456086015172,
+          "score": 23.85,
+          "scoreExact": 23.847715071404323,
           "configuration": "Gemini 4 Neon (xHigh)",
           "modelName": "Gemini 4 Neon (xHigh)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 22.377486898995823,
-          "confidenceUpperExact": 25.63163482130762
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 22.196220167900112,
+          "confidenceUpperExact": 25.49920997490853
         }
       },
       "officialPricing": {
@@ -8211,7 +8250,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.0448287624133163,
+      "tokenConsumptionRate": 1.0192017533017774,
       "supportsDomestic": false
     },
     {
@@ -8246,14 +8285,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 3.36,
-          "scoreExact": 3.3585977306775447,
+          "score": 3.61,
+          "scoreExact": 3.610546212786943,
           "configuration": "GLM-5.4 (Max)",
           "modelName": "GLM-5.4 (Max)",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 1.4135613825008393,
-          "confidenceUpperExact": 5.30363407885425
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 1.6685295848850776,
+          "confidenceUpperExact": 5.552562840688808
         }
       },
       "officialPricing": {
@@ -8273,7 +8312,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.5767712313134437,
+      "tokenConsumptionRate": 0.5626244905920239,
       "supportsDomestic": true
     },
     {
@@ -8353,17 +8392,17 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": -9.9,
-          "scoreExact": -9.89588980313479,
+          "score": -9.55,
+          "scoreExact": -9.546301408353008,
           "configuration": "Inkling 2 Mini",
           "modelName": "Inkling 2 Mini",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -11.59465936009966,
-          "confidenceUpperExact": -8.197120246169916
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -11.21021254674774,
+          "confidenceUpperExact": -7.882390269958277
         }
       },
-      "tokenConsumptionRate": 1.4629679665387263,
+      "tokenConsumptionRate": 1.4270850594470603,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -8523,7 +8562,7 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.9868407548147378,
+      "tokenConsumptionRate": 0.9626360449856731,
       "supportsDomestic": true,
       "officialPricing": null
     },
@@ -8741,7 +8780,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.41067633573509194,
+      "tokenConsumptionRate": 0.40060348305685256,
       "supportsDomestic": true
     },
     {
@@ -8797,14 +8836,14 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": 10.95,
-          "scoreExact": 10.953563779766796,
+          "score": 11.56,
+          "scoreExact": 11.555928220697217,
           "configuration": "MiniMax-M4",
           "modelName": "MiniMax-M4",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": 9.292728617143432,
-          "confidenceUpperExact": 12.614398942390162
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": 9.890560429204937,
+          "confidenceUpperExact": 13.221296012189496
         }
       },
       "officialPricing": {
@@ -8824,7 +8863,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.1542299768511006,
+      "tokenConsumptionRate": 1.125919632421787,
       "supportsDomestic": true
     },
     {
@@ -8859,17 +8898,17 @@
           "publishedAt": "2026-12-16"
         },
         "arena": {
-          "score": -1.24,
-          "scoreExact": -1.2386415280597685,
+          "score": -0.83,
+          "scoreExact": -0.83364456587824,
           "configuration": "Qwen4-35B-A3B",
           "modelName": "Qwen4-35B-A3B",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -3.1345108260779955,
-          "confidenceUpperExact": 0.6572277699584588
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -2.734991949250069,
+          "confidenceUpperExact": 1.0677028174935896
         }
       },
-      "tokenConsumptionRate": 1.8438802223231041,
+      "tokenConsumptionRate": 1.7986545002163385,
       "supportsDomestic": true,
       "officialPricing": null
     },
@@ -8904,7 +8943,7 @@
         },
         "arena": null
       },
-      "tokenConsumptionRate": 1.2326443078463245,
+      "tokenConsumptionRate": 1.2024106580418334,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -8948,14 +8987,14 @@
         "deepSWE": null,
         "liveBench": null,
         "arena": {
-          "score": -16.57,
-          "scoreExact": -16.56803721020249,
+          "score": -16.18,
+          "scoreExact": -16.17866636609477,
           "configuration": "Spark-X2.6",
           "modelName": "Spark-X2.6",
           "sourceUrl": "https://arena.ai/leaderboard/agent",
-          "publishedAt": "2026-12-18",
-          "confidenceLowerExact": -17.71859976985691,
-          "confidenceUpperExact": -15.417474650548069
+          "publishedAt": "2026-12-21",
+          "confidenceLowerExact": -17.339426989888846,
+          "confidenceUpperExact": -15.017905742300696
         }
       },
       "officialPricing": {

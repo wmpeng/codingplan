@@ -3020,8 +3020,8 @@
     },
     {
       "slug": "baidu-token-double-eleven-end-20261123",
-      "title": "百度积分制首购与续费活动延至12月21日",
-      "officialStatus": "announced",
+      "title": "百度积分制首购与续费优惠延续至1月14日",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-22",
@@ -3030,12 +3030,12 @@
       "changes": [
         {
           "type": "price",
-          "label": "百度积分制双十一首购与续费活动结束",
+          "label": "积分制首购与赠额",
           "before": "11/6起个人积分制Lite/Standard/Pro/Max活动首购19.9/49.9/99.9/299.9元，部分档首购加赠积分；老客独立续费价。",
-          "after": "双十二活动截至2026年12月21日23:59；Lite/Standard/Pro/Max首购19.9/49.9/99.9/299.9元，后三区分首月赠1760/4500/19800积分。常规月价39/100/200/600元，活动后赠额及续费优惠另以当时规则为准。"
+          "after": "积分制 Lite、Standard、Pro、Max 首月分别为19.9、49.9、99.9、299.9元，后三档首月加赠1760、4500、19800积分。活动至2027年1月14日23:59。"
         }
       ],
-      "summary": "双十二活动截至2026年12月21日23:59；Lite/Standard/Pro/Max首购19.9/49.9/99.9/299.9元，后三区分首月赠1760/4500/19800积分。常规月价39/100/200/600元，活动后赠额及续费优惠另以当时规则为准。",
+      "summary": "积分制 Lite、Standard、Pro、Max 首月分别为19.9、49.9、99.9、299.9元，后三档首月加赠1760、4500、19800积分。活动至2027年1月14日23:59。",
       "archiveOn": null,
       "targets": [
         {
@@ -3066,6 +3066,9 @@
       "sources": [
         {
           "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+        },
+        {
+          "url": "https://console.bce.baidu.com/qianfan/resource/token-plan/subscribe"
         }
       ],
       "relatedChanges": []
@@ -4683,6 +4686,9 @@
         },
         {
           "url": "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.1%20Codingplan.html"
+        },
+        {
+          "url": "https://maas.xfyun.cn/packageSubscription"
         }
       ],
       "relatedChanges": [
@@ -4895,22 +4901,22 @@
     },
     {
       "slug": "gongji-five-models-retirement-20261120",
-      "title": "共绩五个旧型号下线情况待确认",
-      "officialStatus": "announced",
+      "title": "共绩移除五个旧模型入口",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-11-20",
-        "description": "模型卡仅注明11.20（周五），未给具体时刻与时区；当前入口仍可见。"
+        "description": "原定11月20日下线，具体移除时间未公布。"
       },
       "changes": [
         {
           "type": "model_support",
           "label": "旧型号可用性",
-          "before": "当前目录仍有报价与入口。",
-          "after": "共绩模型卡预计11月20日下架GLM-5.1、Kimi K2.6、Qwen3.7-Max、DeepSeek V4 Flash 0731及旧V4.1 Flash；当前目录仍展示这些入口，实际停服情况待确认。旧V4.1 Flash建议迁移至1017。"
+          "before": "五个旧入口曾有单独报价。",
+          "after": "共绩模型广场和体验中心均已移除 GLM-5.1、Kimi K2.6、Qwen3.7-Max、DeepSeek V4 Flash 0731 和无日期的 V4.1 Flash 入口。V4.1 Flash 可选 0910、1017 和 1214。"
         }
       ],
-      "summary": "共绩模型卡预计11月20日下架GLM-5.1、Kimi K2.6、Qwen3.7-Max、DeepSeek V4 Flash 0731及旧V4.1 Flash；当前目录仍展示这些入口，实际停服情况待确认。旧V4.1 Flash建议迁移至1017。",
+      "summary": "共绩模型广场和体验中心均已移除 GLM-5.1、Kimi K2.6、Qwen3.7-Max、DeepSeek V4 Flash 0731 和无日期的 V4.1 Flash 入口。V4.1 Flash 可选 0910、1017 和 1214。",
       "archiveOn": null,
       "targets": [
         {
@@ -4918,35 +4924,35 @@
           "platformSlug": "gongji",
           "planSlug": "gongji-api",
           "planModelSlug": "gongji-api--glm-5-1",
-          "label": "共绩算力 · 按量 API · GLM-5.1"
+          "label": "共绩按量 API / GLM-5.1"
         },
         {
           "type": "plan_model",
           "platformSlug": "gongji",
           "planSlug": "gongji-api",
           "planModelSlug": "gongji-api--kimi-k2-6",
-          "label": "共绩算力 · 按量 API · Kimi-K2.6"
+          "label": "共绩按量 API / Kimi K2.6"
         },
         {
           "type": "plan_model",
           "platformSlug": "gongji",
           "planSlug": "gongji-api",
           "planModelSlug": "gongji-api--qwen-3-7-max",
-          "label": "共绩算力 · 按量 API · Qwen-3.7-Max"
+          "label": "共绩按量 API / Qwen3.7-Max"
         },
         {
           "type": "plan_model",
           "platformSlug": "gongji",
           "planSlug": "gongji-api",
           "planModelSlug": "gongji-api--deepseek-v4-flash-0731",
-          "label": "共绩算力 · 按量 API · DeepSeek-V4-Flash-0731"
+          "label": "共绩按量 API / DeepSeek V4 Flash 0731"
         },
         {
           "type": "plan_model",
           "platformSlug": "gongji",
           "planSlug": "gongji-api",
           "planModelSlug": "gongji-api--deepseek-v4-1-flash",
-          "label": "共绩算力 · 按量 API · DeepSeek-V4.1-Flash"
+          "label": "共绩按量 API / DeepSeek V4.1 Flash 无日期入口"
         }
       ],
       "sources": [
@@ -6906,7 +6912,7 @@
     },
     {
       "slug": "ark-agent-m4-discount-end-20261222",
-      "title": "方舟 Agent Plan MiniMax M4 八折将结束",
+      "title": "方舟 Agent Plan 的 MiniMax M4 八折是否延续待确认",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -6918,11 +6924,11 @@
           "type": "quota",
           "label": "MiniMax M4 每万Token抵扣",
           "before": "12月8日00:00:00至12月21日23:59:59八折，每万Token 1.6 AFP。",
-          "after": "活动后恢复每万Token 2 AFP；输入、缓存、输出同系数，官方未明确时区。"
+          "after": "MiniMax M4 八折原定于12月21日23:59:59结束，时区未注明。抵扣表仍列每万 Token 1.6 AFP，常规为2 AFP，实际扣减以用量明细为准。"
         }
       ],
       "announcedOn": "2026-12-08",
-      "summary": "Agent Plan Small / Medium / Large / Max 已支持 MiniMax M4。2026年12月8日00:00:00至12月21日23:59:59，每万Token抵扣1.6 AFP，活动后恢复2 AFP；官方未明确时区。",
+      "summary": "MiniMax M4 八折原定于12月21日23:59:59结束，时区未注明。抵扣表仍列每万 Token 1.6 AFP，常规为2 AFP，实际扣减以用量明细为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -6960,6 +6966,9 @@
         },
         {
           "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-afp-credits-billing-rules?lang=zh"
         }
       ],
       "relatedChanges": []
@@ -7810,6 +7819,204 @@
       "sources": [
         {
           "url": "https://www.kimi.com/code/docs/en/benefits.html"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-glm53-access-20261222",
+      "title": "方舟两款个人套餐已限制 GLM-5.3 首次调用",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-22",
+        "description": "北京时间10:00起。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "GLM-5.3 使用资格",
+          "before": "套餐用户可选用。",
+          "after": "2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）。"
+        }
+      ],
+      "summary": "2026年12月22日10:00起，仅此前用过 GLM-5.3 的订户可继续调用，2027年1月5日14:00停服（北京时间）。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--glm-5-3",
+          "label": "字节·方舟 Coding Plan · Lite · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--glm-5-3",
+          "label": "字节·方舟 Coding Plan · Pro · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Small · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Medium · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Large · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Max · GLM-5.3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-glm53-retirement-20270105",
+      "title": "方舟 Coding Plan 与 Agent Plan 将下线 GLM-5.3",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-05",
+        "description": "北京时间14:00。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "GLM-5.3",
+          "before": "仅此前使用过的订户可用。",
+          "after": "北京时间1月5日14:00起停止服务，建议提前切换至 GLM-5.4。GLM-5.3 Flash 不在本次下线范围内。"
+        }
+      ],
+      "summary": "北京时间1月5日14:00起停止服务，建议提前切换至 GLM-5.4。GLM-5.3 Flash 不在本次下线范围内。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--glm-5-3",
+          "label": "字节·方舟 Coding Plan · Lite · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--glm-5-3",
+          "label": "字节·方舟 Coding Plan · Pro · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Small · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Medium · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Large · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--glm-5-3",
+          "label": "字节·方舟 Agent Plan · Max · GLM-5.3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "baidu-credits-new-year-end-20270114",
+      "title": "百度积分制首购加赠与续费活动将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-14",
+        "description": "活动截止当日23:59，官方未明确时区。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "首购与续费优惠",
+          "before": "积分制 Lite、Standard、Pro、Max 首月分别为19.9、49.9、99.9、299.9元，后三档首月加赠1760、4500、19800积分。活动至2027年1月14日23:59。",
+          "after": "Lite、Standard、Pro、Max 的活动截至1月14日23:59，后续价格及赠额以订单为准。"
+        }
+      ],
+      "summary": "Lite、Standard、Pro、Max 的活动截至1月14日23:59，后续价格及赠额以订单为准。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-lite",
+          "label": "百度千帆 · 积分制 · Lite"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-standard",
+          "label": "百度千帆 · 积分制 · Standard"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-pro",
+          "label": "百度千帆 · 积分制 · Pro"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-max",
+          "label": "百度千帆 · 积分制 · Max"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
         }
       ],
       "relatedChanges": []

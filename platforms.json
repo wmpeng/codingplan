@@ -18,7 +18,7 @@
         "Doubao"
       ],
       "rating": 5,
-      "summary": "四档AFP订阅，当前文本统一按模型系数扣减；Small不含Kimi K3。",
+      "summary": "四档AFP订阅，文本按模型系数扣减。GLM-5.3 仅限此前用过该模型的订户。",
       "detail": "当前不再沿用输入长度阶梯；按各模型活动日期与常规系数拆档。",
       "dimensions": {
         "value": {
@@ -36,7 +36,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhout",
       "supportsDomestic": true
     },
@@ -75,7 +75,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqfangzhou",
       "supportsDomestic": true
     },
@@ -160,7 +160,7 @@
         },
         "models": {
           "score": 5,
-          "reason": "Coding 支持 Kimi K3.1 Pro、K3 与 K2.8 Preview；Plus 起可用 K3.1 Pro，Pro 起支持其高速版与 1M 上下文，Go 不含 Coding API。"
+          "reason": "Plus 起可用 Kimi K3.2 Flash，最高 1M 上下文。K3.1 Pro 在 Plus 最高 256K，Pro 起支持 1M 与高速版。Go 不含 Coding API。"
         },
         "stability": {
           "score": 5,
@@ -169,8 +169,8 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "detail": "Coding 支持 Kimi K3.1 Pro、K3 与 K2.8 Preview；Plus 起可用 K3.1 Pro，Pro 起支持其高速版与 1M 上下文，Go 不含 Coding API。",
-      "updatedAt": "2026-10-24",
+      "detail": "Plus 起可用 Kimi K3.2 Flash，最高 1M 上下文。K3.1 Pro 在 Plus 最高 256K，Pro 起支持 1M 与高速版。Go 不含 Coding API。",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqkimi",
       "supportsDomestic": true
     },
@@ -450,7 +450,7 @@
       ],
       "rating": 5,
       "summary": "GLM、Kimi、Qwen、DeepSeek等模型的按量API，本站合作渠道享8折。",
-      "detail": "提供Kimi K3.1 Pro、GLM、Qwen与DeepSeek等模型，所示合作价已含8折优惠。DeepSeek V4.1 Flash与1017入口并存；部分旧型号已公告下线，但当前目录仍可见，实际停服情况未确认。",
+      "detail": "提供Kimi K3.1 Pro、GLM、Qwen与DeepSeek等模型，所示合作价已含8折优惠。DeepSeek V4.1 Flash 可选 0910、1017 和 1214 三个固定版本。",
       "dimensions": {
         "value": {
           "score": 5,
@@ -458,7 +458,7 @@
         },
         "models": {
           "score": 5,
-          "reason": "支持Kimi K3.1 Pro、GLM-5.3、Qwen-3.7-Max和DeepSeek等模型；部分旧型号的下线情况仍待确认。"
+          "reason": "支持Kimi K3.1 Pro、GLM-5.4、Qwen4 Max和多个版本的DeepSeek。"
         },
         "stability": {
           "score": 5,
@@ -468,7 +468,7 @@
       "platformStatus": "open",
       "action": "https://api.dreamfree.space/c/s/cpyqgongji",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-22",
       "supportsDomestic": true
     },
     {
@@ -559,7 +559,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqbailiant",
       "supportsDomestic": true
     },
@@ -821,7 +821,7 @@
         }
       },
       "supportsHarnessApi": false,
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqworkbuddy",
       "supportsDomestic": true
     },
@@ -1151,7 +1151,7 @@
         "淘Token"
       ],
       "rating": 3,
-      "summary": "双Flash Coding Plan，支持GLM5.3 Flash与DeepSeek V4.1 Flash 1017；Lite月付和季付名额售罄。",
+      "summary": "双Flash Coding Plan，支持GLM5.3 Flash与DeepSeek V4.1 Flash 1214；Lite月付和季付名额售罄。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1168,7 +1168,7 @@
       },
       "platformStatus": "restricted",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-09",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqtaotoken",
       "supportsDomestic": true
     },
@@ -1417,7 +1417,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqqianfan",
       "supportsDomestic": true
     },
@@ -1517,7 +1517,7 @@
         "SCNet"
       ],
       "rating": 3,
-      "summary": "19个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。",
+      "summary": "22个国产LLM的Credits月订阅，按分项抵扣价估算月Token参考额度，五小时和周额度待确认。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1525,7 +1525,7 @@
         },
         "models": {
           "score": 4,
-          "reason": "覆盖 Kimi K3.1 Pro、DeepSeek V4.1 Flash 1017、GLM-5.3、Qwen3.8 及 MiniMax 等国产模型。"
+          "reason": "覆盖 Kimi K3.1 Pro、DeepSeek V4.1 Flash 1214、GLM-5.4、Qwen3.8 及 MiniMax M4 等国产模型。"
         },
         "stability": {
           "score": null,
@@ -1534,7 +1534,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-22",
       "action": "https://api.dreamfree.space/c/s/cpyqchaosuantp",
       "supportsDomestic": true
     },
