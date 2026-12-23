@@ -55,6 +55,15 @@
       "archiveOn": null
     },
     {
+      "slug": "ark-k32-flash-20261223",
+      "title": "方舟 Kimi K3.2 Flash 七五折，至1月5日",
+      "body": "方舟 Agent Plan 四档和 Coding Plan 两档均可选用 **kimi-k3.2-flash**。优惠至 **2027 年 1 月 5 日 23:59:59**，官方未注明时区。\n\nAgent Plan 每万 Token 扣 **0.75 AFP**，常规为 1 AFP。Coding Plan 的实际 Token 额度未知。",
+      "visible": true,
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
+      "endsOn": "2027-01-05",
+      "archiveOn": null
+    },
+    {
       "slug": "baidu-credits-new-year-2027",
       "title": "百度积分制元旦活动：首月五折，最高赠19,800积分",
       "body": "千帆 Token Plan 个人版积分制 Lite、Standard、Pro、Max 首月分别为 **19.9、49.9、99.9、299.9 元**，每月基础积分分别为 11,500、22,000、45,000、165,000。\n\nStandard、Pro、Max 首月另赠 **1,760、4,500、19,800 积分**。赠额仅限首月，活动至 **2027 年 1 月 14 日 23:59**。\n\n四档老客续费活动价依次为 39、69.9、139.9、459.9 元，套餐须在 2028 年 12 月 31 日 23:59 前失效，实际优惠以订单为准。",
@@ -223,8 +232,8 @@
     },
     {
       "slug": "ark-deepseek-v41-half-credits-2026",
-      "title": "火山 DeepSeek V4.1 Flash Economy：长期五折",
-      "body": "Agent/Coding个人版Economy长期五折，每万Token1 AFP，基础2 AFP；未公布结束时间。与标准版权重相同，生成速度略慢。",
+      "title": "方舟 DeepSeek V4.1 Flash Economy 长期三折",
+      "body": "方舟 Agent Plan 和 Coding Plan 的 DeepSeek V4.1 Flash Economy 已更新至 1214 版，长期三折。Agent Plan 每万 Token 扣 0.6 AFP，常规为 2 AFP。Coding Plan 新版额度未知。",
       "visible": true,
       "ended": false,
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
@@ -232,12 +241,13 @@
     },
     {
       "slug": "ark-kimi-k28-discount-2026",
-      "title": "火山 Agent / Coding Plan：Kimi K2.8长期六折",
-      "body": "Kimi K2.8 Preview长期六折，每万Token4.8 AFP，基础8 AFP；未公布结束时间。Coding用量为参考估算。",
+      "title": "方舟 Kimi K2.8 Preview 六折仅限老用户",
+      "body": "Kimi K2.8 Preview 仅限此前用过该模型的订户，Agent Plan 每万 Token 扣 4.8 AFP。方舟两款个人版均计划于北京时间 2027 年 1 月 6 日 14:00 停服该模型。",
       "visible": true,
       "ended": false,
       "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh",
-      "archiveOn": "2026-11-23"
+      "endsOn": "2027-01-06",
+      "archiveOn": null
     },
     {
       "slug": "qoder-global-qwen38-flash-free",
@@ -303,7 +313,7 @@
     {
       "slug": "ark-flash-261101-discount-20261107",
       "title": "火山 V4.1 Flash：抵扣降至三折，至明年1月底",
-      "body": "2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区。\n\n适用Agent/Coding个人版标准Flash；Economy仍为每万Token1 AFP。",
+      "body": "2026年11月25日起至2027年1月31日23:59:59，标准版在长期五折基础上再享六折，每万 Token 0.75 AFP；其后长期五折为1.25 AFP，基础系数2.5，活动页未明确时区。\n\n适用Agent/Coding个人版标准Flash；Agent Plan 的 Economy 每万 Token 扣 0.6 AFP。",
       "visible": true,
       "startsOn": "2026-11-25",
       "endsOn": "2027-01-31",

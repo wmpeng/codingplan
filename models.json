@@ -42,7 +42,7 @@
     "deepSWEScores": 28,
     "liveBenchScores": 28,
     "arenaScores": 64,
-    "multimodalKnown": 192
+    "multimodalKnown": 194
   },
   "models": [
     {
@@ -9092,6 +9092,56 @@
       },
       "tokenConsumptionRate": null,
       "supportsDomestic": true
+    },
+    {
+      "slug": "doubao-seed-2-2-turbo",
+      "name": "Doubao-Seed-2.2-Turbo",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "speech",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true,
+      "officialPricing": null
+    },
+    {
+      "slug": "coze-2-2-turbo",
+      "name": "Coze-2.2-Turbo",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "speech",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true,
+      "officialPricing": null
     }
   ]
 }

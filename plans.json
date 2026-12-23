@@ -106,19 +106,19 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 8.0,
-            "weeklyTokenInM": 28.0,
-            "monthlyTokenInM": 80.0,
-            "unitPriceCnyPerM": 0.5
+            "fiveHourTokenInM": 10.0,
+            "weeklyTokenInM": 35.0,
+            "monthlyTokenInM": 100.0,
+            "unitPriceCnyPerM": 0.4
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 250.0,
-            "cachePerM": 250.0,
-            "outputPerM": 250.0,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.25 AFP/K Token、缓存读取 0.25 AFP/K Token、输出 0.25 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；文本输入、缓存与输出每万 Token 扣2 AFP；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-small--minimax-m4",
@@ -162,7 +162,7 @@
             "outputPerM": 480.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣4.8 AFP"
         },
         {
           "slug": "volcengine-agent-small--glm-5-3",
@@ -228,7 +228,7 @@
             "outputPerM": 50.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣0.5 AFP"
         },
         {
           "slug": "volcengine-agent-small--deepseek-v4-pro-0813",
@@ -276,25 +276,25 @@
         },
         {
           "slug": "volcengine-agent-small--deepseek-v4-1-flash--economy",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 20.0,
-            "weeklyTokenInM": 70.0,
-            "monthlyTokenInM": 200.0,
-            "unitPriceCnyPerM": 0.2
+            "fiveHourTokenInM": 33.333333333333336,
+            "weeklyTokenInM": 116.66666666666667,
+            "monthlyTokenInM": 333.33333333333337,
+            "unitPriceCnyPerM": 0.11999999999999998
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 100.0,
-            "outputPerM": 100.0,
+            "inputPerM": 60.0,
+            "cachePerM": 60.0,
+            "outputPerM": 60.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.1 AFP/K Token、缓存读取 0.1 AFP/K Token、输出 0.1 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.06 AFP/K Token、缓存读取 0.06 AFP/K Token、输出 0.06 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；Economy 已升级至1214版，速度略慢，长期三折，每万 Token 扣0.6 AFP，常规为2 AFP"
         },
         {
           "slug": "volcengine-agent-small--kimi-k3-1-pro",
@@ -339,6 +339,72 @@
             "unit": "AFP"
           },
           "note": "抵扣单价：输入 0.36 AFP/K Token、缓存读取 0.36 AFP/K Token、输出 0.36 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；2026年11月23日00:00:00至2027年1月31日23:59:59八折，每万 Token 3.6 AFP，常规4.5 AFP；输入、缓存、输出同系数，页面未明确时区；输入、缓存和输出按相同AFP系数计算；四档共享套餐额度"
+        },
+        {
+          "slug": "volcengine-agent-small--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 26.666666666666668,
+            "weeklyTokenInM": 93.33333333333334,
+            "monthlyTokenInM": 266.6666666666667,
+            "unitPriceCnyPerM": 0.15
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 75.0,
+            "cachePerM": 75.0,
+            "outputPerM": 75.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；Kimi K3.2 Flash 每万 Token 扣 0.75 AFP，优惠至2027年1月5日23:59:59，常规为1 AFP，官方未注明时区"
+        },
+        {
+          "slug": "volcengine-agent-small--doubao-seed-2-2-turbo",
+          "modelSlug": "doubao-seed-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 10.0,
+            "weeklyTokenInM": 35.0,
+            "monthlyTokenInM": 100.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
+        },
+        {
+          "slug": "volcengine-agent-small--coze-2-2-turbo",
+          "modelSlug": "coze-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 10.0,
+            "weeklyTokenInM": 35.0,
+            "monthlyTokenInM": 100.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 2K AFP、每周 7K AFP、每月 20K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
         }
       ]
     },
@@ -443,19 +509,19 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 40.0,
-            "weeklyTokenInM": 140.0,
-            "monthlyTokenInM": 400.0,
-            "unitPriceCnyPerM": 0.5
+            "fiveHourTokenInM": 50.0,
+            "weeklyTokenInM": 175.0,
+            "monthlyTokenInM": 500.0,
+            "unitPriceCnyPerM": 0.4
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 250.0,
-            "cachePerM": 250.0,
-            "outputPerM": 250.0,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.25 AFP/K Token、缓存读取 0.25 AFP/K Token、输出 0.25 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；文本输入、缓存与输出每万 Token 扣2 AFP；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-medium--minimax-m4",
@@ -499,7 +565,7 @@
             "outputPerM": 480.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣4.8 AFP"
         },
         {
           "slug": "volcengine-agent-medium--glm-5-3",
@@ -565,7 +631,7 @@
             "outputPerM": 50.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣0.5 AFP"
         },
         {
           "slug": "volcengine-agent-medium--deepseek-v4-pro-0813",
@@ -613,25 +679,25 @@
         },
         {
           "slug": "volcengine-agent-medium--deepseek-v4-1-flash--economy",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 100.0,
-            "weeklyTokenInM": 350.0,
-            "monthlyTokenInM": 1000.0,
-            "unitPriceCnyPerM": 0.2
+            "fiveHourTokenInM": 166.66666666666669,
+            "weeklyTokenInM": 583.3333333333334,
+            "monthlyTokenInM": 1666.6666666666667,
+            "unitPriceCnyPerM": 0.12
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 100.0,
-            "outputPerM": 100.0,
+            "inputPerM": 60.0,
+            "cachePerM": 60.0,
+            "outputPerM": 60.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.1 AFP/K Token、缓存读取 0.1 AFP/K Token、输出 0.1 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.06 AFP/K Token、缓存读取 0.06 AFP/K Token、输出 0.06 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；Economy 已升级至1214版，速度略慢，长期三折，每万 Token 扣0.6 AFP，常规为2 AFP"
         },
         {
           "slug": "volcengine-agent-medium--kimi-k3-1-pro",
@@ -676,6 +742,72 @@
             "unit": "AFP"
           },
           "note": "抵扣单价：输入 0.36 AFP/K Token、缓存读取 0.36 AFP/K Token、输出 0.36 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；2026年11月23日00:00:00至2027年1月31日23:59:59八折，每万 Token 3.6 AFP，常规4.5 AFP；输入、缓存、输出同系数，页面未明确时区；输入、缓存和输出按相同AFP系数计算；四档共享套餐额度"
+        },
+        {
+          "slug": "volcengine-agent-medium--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 133.33333333333334,
+            "weeklyTokenInM": 466.6666666666667,
+            "monthlyTokenInM": 1333.3333333333335,
+            "unitPriceCnyPerM": 0.15
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 75.0,
+            "cachePerM": 75.0,
+            "outputPerM": 75.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；Kimi K3.2 Flash 每万 Token 扣 0.75 AFP，优惠至2027年1月5日23:59:59，常规为1 AFP，官方未注明时区"
+        },
+        {
+          "slug": "volcengine-agent-medium--doubao-seed-2-2-turbo",
+          "modelSlug": "doubao-seed-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 50.0,
+            "weeklyTokenInM": 175.0,
+            "monthlyTokenInM": 500.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
+        },
+        {
+          "slug": "volcengine-agent-medium--coze-2-2-turbo",
+          "modelSlug": "coze-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 50.0,
+            "weeklyTokenInM": 175.0,
+            "monthlyTokenInM": 500.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 10K AFP、每周 35K AFP、每月 100K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
         }
       ]
     },
@@ -780,19 +912,19 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 100.0,
-            "weeklyTokenInM": 350.0,
-            "monthlyTokenInM": 1000.0,
-            "unitPriceCnyPerM": 0.5
+            "fiveHourTokenInM": 125.0,
+            "weeklyTokenInM": 437.5,
+            "monthlyTokenInM": 1250.0,
+            "unitPriceCnyPerM": 0.4
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 250.0,
-            "cachePerM": 250.0,
-            "outputPerM": 250.0,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.25 AFP/K Token、缓存读取 0.25 AFP/K Token、输出 0.25 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；文本输入、缓存与输出每万 Token 扣2 AFP；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-large--minimax-m4",
@@ -836,7 +968,7 @@
             "outputPerM": 480.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣4.8 AFP"
         },
         {
           "slug": "volcengine-agent-large--glm-5-3",
@@ -902,7 +1034,7 @@
             "outputPerM": 50.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣0.5 AFP"
         },
         {
           "slug": "volcengine-agent-large--deepseek-v4-pro-0813",
@@ -950,25 +1082,25 @@
         },
         {
           "slug": "volcengine-agent-large--deepseek-v4-1-flash--economy",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 250.0,
-            "weeklyTokenInM": 875.0,
-            "monthlyTokenInM": 2500.0,
-            "unitPriceCnyPerM": 0.2
+            "fiveHourTokenInM": 416.6666666666667,
+            "weeklyTokenInM": 1458.3333333333335,
+            "monthlyTokenInM": 4166.666666666667,
+            "unitPriceCnyPerM": 0.12
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 100.0,
-            "outputPerM": 100.0,
+            "inputPerM": 60.0,
+            "cachePerM": 60.0,
+            "outputPerM": 60.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.1 AFP/K Token、缓存读取 0.1 AFP/K Token、输出 0.1 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.06 AFP/K Token、缓存读取 0.06 AFP/K Token、输出 0.06 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；Economy 已升级至1214版，速度略慢，长期三折，每万 Token 扣0.6 AFP，常规为2 AFP"
         },
         {
           "slug": "volcengine-agent-large--kimi-k3-1-pro",
@@ -1013,6 +1145,72 @@
             "unit": "AFP"
           },
           "note": "抵扣单价：输入 0.36 AFP/K Token、缓存读取 0.36 AFP/K Token、输出 0.36 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；2026年11月23日00:00:00至2027年1月31日23:59:59八折，每万 Token 3.6 AFP，常规4.5 AFP；输入、缓存、输出同系数，页面未明确时区；输入、缓存和输出按相同AFP系数计算；四档共享套餐额度"
+        },
+        {
+          "slug": "volcengine-agent-large--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 333.33333333333337,
+            "weeklyTokenInM": 1166.6666666666667,
+            "monthlyTokenInM": 3333.3333333333335,
+            "unitPriceCnyPerM": 0.15
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 75.0,
+            "cachePerM": 75.0,
+            "outputPerM": 75.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；Kimi K3.2 Flash 每万 Token 扣 0.75 AFP，优惠至2027年1月5日23:59:59，常规为1 AFP，官方未注明时区"
+        },
+        {
+          "slug": "volcengine-agent-large--doubao-seed-2-2-turbo",
+          "modelSlug": "doubao-seed-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 125.0,
+            "weeklyTokenInM": 437.5,
+            "monthlyTokenInM": 1250.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
+        },
+        {
+          "slug": "volcengine-agent-large--coze-2-2-turbo",
+          "modelSlug": "coze-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 125.0,
+            "weeklyTokenInM": 437.5,
+            "monthlyTokenInM": 1250.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 25K AFP、每周 87.5K AFP、每月 250K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
         }
       ]
     },
@@ -1117,19 +1315,19 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 200.0,
-            "weeklyTokenInM": 700.0,
-            "monthlyTokenInM": 2000.0,
-            "unitPriceCnyPerM": 0.5
+            "fiveHourTokenInM": 250.0,
+            "weeklyTokenInM": 875.0,
+            "monthlyTokenInM": 2500.0,
+            "unitPriceCnyPerM": 0.4
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 250.0,
-            "cachePerM": 250.0,
-            "outputPerM": 250.0,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.25 AFP/K Token、缓存读取 0.25 AFP/K Token、输出 0.25 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；文本输入、缓存与输出每万 Token 扣2 AFP；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
         },
         {
           "slug": "volcengine-agent-max--minimax-m4",
@@ -1173,7 +1371,7 @@
             "outputPerM": 480.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；长期六折，每万 Token 4.8 AFP；优惠结束时间未公布，基础系数为 8。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.48 AFP/K Token、缓存读取 0.48 AFP/K Token、输出 0.48 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣4.8 AFP"
         },
         {
           "slug": "volcengine-agent-max--glm-5-3",
@@ -1239,7 +1437,7 @@
             "outputPerM": 50.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；文本输入/输出同系数；缓存按普通输入扣减；未启用音频；按当前 AFP 统一系数计算（输入与输出各除以 10000）；缓存按普通输入扣减"
+          "note": "抵扣单价：输入 0.05 AFP/K Token、缓存读取 0.05 AFP/K Token、输出 0.05 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。每万 Token 扣0.5 AFP"
         },
         {
           "slug": "volcengine-agent-max--deepseek-v4-pro-0813",
@@ -1287,25 +1485,25 @@
         },
         {
           "slug": "volcengine-agent-max--deepseek-v4-1-flash--economy",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 500.0,
-            "weeklyTokenInM": 1750.0,
-            "monthlyTokenInM": 5000.0,
-            "unitPriceCnyPerM": 0.2
+            "fiveHourTokenInM": 833.3333333333334,
+            "weeklyTokenInM": 2916.666666666667,
+            "monthlyTokenInM": 8333.333333333334,
+            "unitPriceCnyPerM": 0.12
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 100.0,
-            "outputPerM": 100.0,
+            "inputPerM": 60.0,
+            "cachePerM": 60.0,
+            "outputPerM": 60.0,
             "unit": "AFP"
           },
-          "note": "抵扣单价：输入 0.1 AFP/K Token、缓存读取 0.1 AFP/K Token、输出 0.1 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。 输入、缓存和输出按相同AFP系数抵扣"
+          "note": "抵扣单价：输入 0.06 AFP/K Token、缓存读取 0.06 AFP/K Token、输出 0.06 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；Economy 已升级至1214版，速度略慢，长期三折，每万 Token 扣0.6 AFP，常规为2 AFP"
         },
         {
           "slug": "volcengine-agent-max--kimi-k3-1-pro",
@@ -1350,6 +1548,72 @@
             "unit": "AFP"
           },
           "note": "抵扣单价：输入 0.36 AFP/K Token、缓存读取 0.36 AFP/K Token、输出 0.36 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；2026年11月23日00:00:00至2027年1月31日23:59:59八折，每万 Token 3.6 AFP，常规4.5 AFP；输入、缓存、输出同系数，页面未明确时区；输入、缓存和输出按相同AFP系数计算；四档共享套餐额度"
+        },
+        {
+          "slug": "volcengine-agent-max--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 666.6666666666667,
+            "weeklyTokenInM": 2333.3333333333335,
+            "monthlyTokenInM": 6666.666666666667,
+            "unitPriceCnyPerM": 0.15
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 75.0,
+            "cachePerM": 75.0,
+            "outputPerM": 75.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.075 AFP/K Token、缓存读取 0.075 AFP/K Token、输出 0.075 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；Kimi K3.2 Flash 每万 Token 扣 0.75 AFP，优惠至2027年1月5日23:59:59，常规为1 AFP，官方未注明时区"
+        },
+        {
+          "slug": "volcengine-agent-max--doubao-seed-2-2-turbo",
+          "modelSlug": "doubao-seed-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 250.0,
+            "weeklyTokenInM": 875.0,
+            "monthlyTokenInM": 2500.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
+        },
+        {
+          "slug": "volcengine-agent-max--coze-2-2-turbo",
+          "modelSlug": "coze-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 250.0,
+            "weeklyTokenInM": 875.0,
+            "monthlyTokenInM": 2500.0,
+            "unitPriceCnyPerM": 0.4
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 200.0,
+            "outputPerM": 200.0,
+            "unit": "AFP"
+          },
+          "note": "抵扣单价：输入 0.2 AFP/K Token、缓存读取 0.2 AFP/K Token、输出 0.2 AFP/K Token；套餐共享额度：5小时 50K AFP、每周 175K AFP、每月 500K AFP；按文本计费，每万 Token 扣2 AFP；每万文本 Token 扣2 AFP"
         }
       ]
     },
@@ -1383,7 +1647,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": null
+          "note": "北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服"
         },
         {
           "slug": "volcengine-coding-lite--doubao-seed-2-1-pro",
@@ -1463,7 +1727,7 @@
             "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "长期优惠，结束时间未公布"
+          "note": "北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服"
         },
         {
           "slug": "volcengine-coding-lite--glm-5-3",
@@ -1531,19 +1795,16 @@
         },
         {
           "slug": "volcengine-coding-lite--deepseek-v4-1-flash--economy",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
-          "method": "calculated",
+          "method": "unknown",
           "usage": {
-            "fiveHourTokenInM": 16.666666666666668,
-            "weeklyTokenInM": 125.0,
-            "monthlyTokenInM": 250.0,
-            "unitPriceCnyPerM": 0.16
+            "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "与标准版权重相同、速度略慢；长期优惠，结束时间未公布"
+          "note": "Economy 已升级至1214版，速度略慢，长期三折。新版 Token 额度未知"
         },
         {
           "slug": "volcengine-coding-lite--kimi-k3-1-pro",
@@ -1576,6 +1837,45 @@
           },
           "pricing": null,
           "note": "当前活动截至2027年1月31日23:59:59"
+        },
+        {
+          "slug": "volcengine-coding-lite--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "限时七五折至2027年1月5日23:59:59，官方未注明时区。Token 额度未知"
+        },
+        {
+          "slug": "volcengine-coding-lite--doubao-seed-2-2-turbo",
+          "modelSlug": "doubao-seed-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "Token 额度未知"
+        },
+        {
+          "slug": "volcengine-coding-lite--coze-2-2-turbo",
+          "modelSlug": "coze-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "Token 额度未知"
         }
       ]
     },
@@ -1609,7 +1909,7 @@
             "unitPriceCnyPerM": 0.06666666666666667
           },
           "pricing": null,
-          "note": null
+          "note": "北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服"
         },
         {
           "slug": "volcengine-coding-pro--doubao-seed-2-1-pro",
@@ -1689,7 +1989,7 @@
             "unitPriceCnyPerM": 0.7333333333333333
           },
           "pricing": null,
-          "note": "长期优惠，结束时间未公布"
+          "note": "北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服"
         },
         {
           "slug": "volcengine-coding-pro--glm-5-3",
@@ -1757,19 +2057,16 @@
         },
         {
           "slug": "volcengine-coding-pro--deepseek-v4-1-flash--economy",
-          "modelSlug": "deepseek-v4-1-flash-1017",
+          "modelSlug": "deepseek-v4-1-flash-1214",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": "Economy",
-          "method": "calculated",
+          "method": "unknown",
           "usage": {
-            "fiveHourTokenInM": 83.33333333333334,
-            "weeklyTokenInM": 625.0,
-            "monthlyTokenInM": 1250.0,
-            "unitPriceCnyPerM": 0.16
+            "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "与标准版权重相同、速度略慢；长期优惠，结束时间未公布"
+          "note": "Economy 已升级至1214版，速度略慢，长期三折。新版 Token 额度未知"
         },
         {
           "slug": "volcengine-coding-pro--kimi-k3-1-pro",
@@ -1802,6 +2099,45 @@
           },
           "pricing": null,
           "note": "当前活动截至2027年1月31日23:59:59"
+        },
+        {
+          "slug": "volcengine-coding-pro--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "限时七五折至2027年1月5日23:59:59，官方未注明时区。Token 额度未知"
+        },
+        {
+          "slug": "volcengine-coding-pro--doubao-seed-2-2-turbo",
+          "modelSlug": "doubao-seed-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "Token 额度未知"
+        },
+        {
+          "slug": "volcengine-coding-pro--coze-2-2-turbo",
+          "modelSlug": "coze-2-2-turbo",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "Token 额度未知"
         }
       ]
     },

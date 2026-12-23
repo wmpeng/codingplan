@@ -1102,7 +1102,7 @@
           "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
         }
       ],
-      "summary": "Agent Plan 的 Kimi K2.8 Preview 长期六折，每万 Token 4.8 AFP；Coding Plan 按对应优惠用量执行。结束时间未公布。",
+      "summary": "Kimi K2.8 Preview 仅限此前用过该模型的订户，Agent Plan 每万 Token 扣 4.8 AFP。方舟两款个人版均计划于北京时间 2027 年 1 月 6 日 14:00 停服该模型。",
       "archiveOn": "2027-01-19",
       "targets": [
         {
@@ -1599,41 +1599,64 @@
     },
     {
       "slug": "ark-agent-economy-discount-end-20261231",
-      "title": "方舟 Agent / Coding Plan Economy 五折结束",
-      "officialStatus": "announced",
+      "title": "方舟 DeepSeek V4.1 Flash Economy 已改为长期三折",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "unknown",
-        "description": "现行优惠改为长期，未公布结束时间。"
+        "description": "已生效，具体切换时间和结束时间未公布。"
       },
       "changes": [
         {
           "type": "quota",
           "label": "DeepSeek V4.1 Flash Economy 每万Token抵扣",
-          "before": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。",
-          "after": "长期优惠尚无明确结束时间；如有调整，以后续公告为准。"
+          "before": "原长期五折，Agent Plan 每万 Token 扣1 AFP。",
+          "after": "方舟 Agent Plan 和 Coding Plan 的 DeepSeek V4.1 Flash Economy 已更新至 1214 版，长期三折。Agent Plan 每万 Token 扣 0.6 AFP，常规为 2 AFP。Coding Plan 新版额度未知。"
         }
       ],
-      "summary": "Economy与标准版权重相同，生成速度略慢；长期五折，每万 Token 1 AFP，基础系数2，优惠结束时间未公布。Coding Plan Token额度为实测参考，Pro按Lite的5倍换算。",
+      "summary": "方舟 Agent Plan 和 Coding Plan 的 DeepSeek V4.1 Flash Economy 已更新至 1214 版，长期三折。Agent Plan 每万 Token 扣 0.6 AFP，常规为 2 AFP。Coding Plan 新版额度未知。",
       "archiveOn": "2027-01-23",
       "targets": [
-        {
-          "type": "platform",
-          "platformSlug": "bytedance-ark-agent",
-          "label": "字节·方舟 Agent Plan"
-        },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-lite",
           "planModelSlug": "volcengine-coding-lite--deepseek-v4-1-flash--economy",
-          "label": "字节·方舟 Coding Plan · Lite · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Coding Plan · Lite · DeepSeek-V4.1-Flash-1214"
         },
         {
           "type": "plan_model",
           "platformSlug": "bytedance-ark",
           "planSlug": "volcengine-coding-pro",
           "planModelSlug": "volcengine-coding-pro--deepseek-v4-1-flash--economy",
-          "label": "字节·方舟 Coding Plan · Pro · DeepSeek-V4.1-Flash-1017"
+          "label": "字节·方舟 Coding Plan · Pro · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--deepseek-v4-1-flash--economy",
+          "label": "字节·方舟 Agent Plan · Small · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--deepseek-v4-1-flash--economy",
+          "label": "字节·方舟 Agent Plan · Medium · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--deepseek-v4-1-flash--economy",
+          "label": "字节·方舟 Agent Plan · Large · DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--deepseek-v4-1-flash--economy",
+          "label": "字节·方舟 Agent Plan · Max · DeepSeek-V4.1-Flash-1214"
         }
       ],
       "sources": [
@@ -8017,6 +8040,344 @@
       "sources": [
         {
           "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-k28-v4-access-20261223",
+      "title": "方舟限制 Kimi K2.8 Preview 和 DeepSeek V4 Flash 首次调用",
+      "officialStatus": "effective",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-23",
+        "description": "北京时间10:00起。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Kimi K2.8 Preview 和 DeepSeek V4 Flash",
+          "before": "套餐订户可使用。",
+          "after": "北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。"
+        }
+      ],
+      "summary": "北京时间2026年12月23日10:00起，仅此前用过该模型的订户可继续调用，2027年1月6日14:00停服。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Coding Plan · Lite · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--kimi-k2-8-preview",
+          "label": "字节·方舟 Coding Plan · Lite · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Coding Plan · Pro · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--kimi-k2-8-preview",
+          "label": "字节·方舟 Coding Plan · Pro · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Small · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Small · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Medium · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Medium · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Large · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Large · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Max · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Max · DeepSeek-V4-Flash-0731"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-k28-v4-retirement-20270106",
+      "title": "方舟将下线 Kimi K2.8 Preview 和 DeepSeek V4 Flash",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-06",
+        "description": "北京时间14:00。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Kimi K2.8 Preview 和 DeepSeek V4 Flash",
+          "before": "仅此前用过对应模型的订户可用。",
+          "after": "北京时间2027年1月6日14:00起，Kimi K2.8 Preview 和 DeepSeek V4 Flash 停服，可分别迁移至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。"
+        }
+      ],
+      "summary": "北京时间2027年1月6日14:00起，Kimi K2.8 Preview 和 DeepSeek V4 Flash 停服，可分别迁移至 Kimi K3.1 Pro 和 DeepSeek V4.1 Flash。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Coding Plan · Lite · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--kimi-k2-8-preview",
+          "label": "字节·方舟 Coding Plan · Lite · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Coding Plan · Pro · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--kimi-k2-8-preview",
+          "label": "字节·方舟 Coding Plan · Pro · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Small · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Small · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Medium · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Medium · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Large · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Large · DeepSeek-V4-Flash-0731"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--kimi-k2-8-preview",
+          "label": "字节·方舟 Agent Plan · Max · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--deepseek-v4-flash-0731",
+          "label": "字节·方舟 Agent Plan · Max · DeepSeek-V4-Flash-0731"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-model-deprecation?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-deprecation-announcement?lang=zh"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "ark-k32-discount-end-20270106",
+      "title": "方舟 Kimi K3.2 Flash 七五折将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-06",
+        "description": "优惠至1月5日23:59:59，时区未注明。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "Kimi K3.2 Flash 抵扣",
+          "before": "活动期七五折，Agent Plan 每万 Token 扣0.75 AFP。",
+          "after": "Kimi K3.2 Flash 七五折截至2027年1月5日23:59:59，官方未注明时区。Agent Plan 常规每万 Token 扣1 AFP。"
+        }
+      ],
+      "summary": "Kimi K3.2 Flash 七五折截至2027年1月5日23:59:59，官方未注明时区。Agent Plan 常规每万 Token 扣1 AFP。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-lite",
+          "planModelSlug": "volcengine-coding-lite--kimi-k3-2-flash",
+          "label": "字节·方舟 Coding Plan · Lite · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark",
+          "planSlug": "volcengine-coding-pro",
+          "planModelSlug": "volcengine-coding-pro--kimi-k3-2-flash",
+          "label": "字节·方舟 Coding Plan · Pro · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-small",
+          "planModelSlug": "volcengine-agent-small--kimi-k3-2-flash",
+          "label": "字节·方舟 Agent Plan · Small · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-medium",
+          "planModelSlug": "volcengine-agent-medium--kimi-k3-2-flash",
+          "label": "字节·方舟 Agent Plan · Medium · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-large",
+          "planModelSlug": "volcengine-agent-large--kimi-k3-2-flash",
+          "label": "字节·方舟 Agent Plan · Large · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "bytedance-ark-agent",
+          "planSlug": "volcengine-agent-max",
+          "planModelSlug": "volcengine-agent-max--kimi-k3-2-flash",
+          "label": "字节·方舟 Agent Plan · Max · Kimi-K3.2-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"
+        },
+        {
+          "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-afp-credits-billing-rules?lang=zh"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "kimi-k32-flash-api-launch",
+      "title": "Kimi K3.2 Flash 公布原厂 API 预告价",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "unknown",
+        "description": "预计未来几周开放，具体日期未公布。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "Kimi K3.2 Flash 原厂 API",
+          "before": "开放平台暂未上线。",
+          "after": "Kimi K3.2 Flash 原厂 API 尚未上线。预告价按每百万 Token 计算，输入 2 元、缓存命中 0.04 元、输出 8 元，缓存写入 5 分钟 2 元、1 小时 4 元，未含适用税费。与 Kimi Code 会员额度分开计费。"
+        }
+      ],
+      "summary": "Kimi K3.2 Flash 原厂 API 尚未上线。预告价按每百万 Token 计算，输入 2 元、缓存命中 0.04 元、输出 8 元，缓存写入 5 分钟 2 元、1 小时 4 元，未含适用税费。与 Kimi Code 会员额度分开计费。",
+      "archiveOn": "2027-03-23",
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "kimi-k3-2-flash",
+          "label": "Kimi-K3.2-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing"
+        },
+        {
+          "url": "https://platform.kimi.com/docs/pricing/chat"
         }
       ],
       "relatedChanges": []
