@@ -6,7 +6,7 @@
 
 Side-by-side pricing, token quotas, and benchmark comparisons for AI coding subscriptions and pay-as-you-go APIs — covering **Claude Code, OpenAI Codex, Google Antigravity, Cursor, GitHub Copilot, OpenCode Go, Command Code, DeepSeek, Zhipu GLM, Kimi Code, MiniMax, ByteDance Ark, Alibaba Bailian, Qoder, TRAE**, and more.
 
-Currently tracking **43 platforms, 150 active subscription plans, 3 pay-as-you-go APIs, 219 models, and 3081 plan-model entries**.
+Currently tracking **43 platforms, 150 active subscription plans, 3 pay-as-you-go APIs, 220 models, and 3104 plan-model entries**.
 
 [Interactive Finder](https://codingplan.fyi/) · [Pricing & Quotas](https://codingplan.fyi/pricing/) · [Platforms](https://codingplan.fyi/platforms/) · [All Plans](https://codingplan.fyi/plans/) · [Model Benchmarks](https://codingplan.fyi/models/) · [Deals & Upcoming Changes](https://codingplan.fyi/updates/)
 
@@ -211,8 +211,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [Command Code · GOAT](https://api.dreamfree.space/c/s/cpyqcommandcode) | [谷] | $10/1st mo | 1,503.96M | 3,759.89M | 7,519.79M | ¥0.009/M |
 | [阿里·百炼 Token Plan · Essential](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥39.5/1st mo | 2,739.31M | 2,739.31M | 2,739.31M | ¥0.0144/M |
 | [阿里·百炼 Token Plan · Lite](https://api.dreamfree.space/c/s/cpyqbailiant) | [谷] | ¥19.5/1st mo | 1,217.47M | 1,217.47M | 1,217.47M | ¥0.016/M |
-| [Ollama · Max](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $100/1st mo | 22,559.36M | 22,559.36M | 22,559.36M | ¥0.0301/M |
-| [Ollama · Pro](https://api.dreamfree.space/c/s/cpyqollama) | [谷] | $20/1st mo | 4,511.87M | 4,511.87M | 4,511.87M | ¥0.0301/M |
+| [腾讯云 · Lite](https://api.dreamfree.space/c/s/cpyqtengxunt) | [标准路由] [谷] | ¥39/1st mo | 1,466.36M | 1,466.36M | 1,466.36M | ¥0.0266/M |
+| [腾讯云 · Standard](https://api.dreamfree.space/c/s/cpyqtengxunt) | [标准路由] [谷] | ¥99/1st mo | 3,722.29M | 3,722.29M | 3,722.29M | ¥0.0266/M |
 | [讯飞·星火 · 按量 API](https://api.dreamfree.space/c/s/cpyqxunfei) | - | In ¥1 / Cache ¥0.02 / Out ¥4 | - | - | - | ¥0.0887/M |
 | [共绩算力 · 按量 API](https://api.dreamfree.space/c/s/cpyqgongji) | - | In ¥1.6 / Cache ¥0.03 / Out ¥6.4 | - | - | - | ¥0.1418/M |
 
@@ -224,8 +224,10 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 |---|---|---|---:|---:|---:|---:|
 | [字节·方舟 Agent Plan · Small](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥9.9/1st mo | 26.67M | 93.33M | 266.67M | ¥0.0371/M |
 | [字节·方舟 Agent Plan · Medium](https://api.dreamfree.space/c/s/cpyqfangzhout) | - | ¥49.9/1st mo | 133.33M | 466.67M | 1,333.33M | ¥0.0374/M |
+| [OpenCode · Go](https://api.dreamfree.space/c/s/cpyqopencode) | - | $10/1st mo | 112.8M | 281.99M | 563.98M | ¥0.1206/M |
+| [OpenCode · Go Plus](https://api.dreamfree.space/c/s/cpyqopencode) | - | $40/1st mo | 451.19M | 1,127.97M | 2,255.94M | ¥0.1206/M |
 
-2 more options. [Compare more Kimi-K3.2-Flash prices and quotas](https://codingplan.fyi/pricing/?model=kimi-k3-2-flash#pricingDetails).
+3 more options. [Compare more Kimi-K3.2-Flash prices and quotas](https://codingplan.fyi/pricing/?model=kimi-k3-2-flash#pricingDetails).
 
 ### MiniMax-M3.1-Flash
 
@@ -262,8 +264,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 This repository publishes machine-readable JSON datasets updated alongside the website:
 
 - [`platforms.json`](platforms.json) — 43 platforms, availability status, ratings, and metadata
-- [`plans.json`](plans.json) — 150 subscription plans, 3 pay-as-you-go APIs, and 3081 plan-model quota/pricing mappings
-- [`models.json`](models.json) — 219 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
+- [`plans.json`](plans.json) — 150 subscription plans, 3 pay-as-you-go APIs, and 3104 plan-model quota/pricing mappings
+- [`models.json`](models.json) — 220 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
 - [`announcements.json`](announcements.json) — Active promotions and limited-time model discounts
 - [`changes.json`](changes.json) — Announced upcoming pricing, quota, and deprecation changes
 

@@ -1,6 +1,16 @@
 {
   "announcements": [
     {
+      "slug": "trae-cn-k32-20261222",
+      "title": "TRAE 国内版新用户限免体验 Kimi K3.2 Flash",
+      "body": "更新至最新版本后，全量用户均可选择 Kimi K3.2 Flash。仅中国版新注册用户可免费体验至 **2026 年 12 月 26 日 00:00**，官方未注明时区。",
+      "visible": true,
+      "announcedOn": "2026-12-22",
+      "endsOn": "2026-12-26",
+      "url": "https://forum.trae.cn/t/topic/616490",
+      "archiveOn": null
+    },
+    {
       "slug": "minimax-m4-scale-20261204",
       "title": "MiniMax：M4上线，新增Scale档",
       "body": "M Plan四档均支持 **MiniMax M4**，M4仅消耗周共享额度，不受五小时限制。新增 **Scale ¥1299/月、¥12990/年**，相对Go为33倍用量，所有模型均无五小时限额。\n\nGo／Explore／Build仍为¥49／¥119／¥469每月，M3.1 Flash在这三档保留五小时与周双窗口。M4精确Token用量未公布，不能套用Flash社区估算。",
@@ -61,6 +71,15 @@
       "visible": true,
       "endsOn": "2027-01-04",
       "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "archiveOn": null
+    },
+    {
+      "slug": "tencent-hy41-december-20261224",
+      "title": "腾讯云 Hy4.1 Flash 八八折，Hy4 五折",
+      "body": "通用 Token Plan 和 Hy Token Plan 均已将 `hy4-flash` 升级至 **Hy4.1 Flash**。每百万 Token 输入扣 8.8 积分，缓存命中扣 0.352 积分，输出扣 35.2 积分。Hy4 同期五折。\n\n优惠至 **2026 年 12 月 31 日 12:00（北京时间）**，仅影响积分抵扣，套餐月费和月积分不变。",
+      "visible": true,
+      "endsOn": "2026-12-31",
+      "url": "https://cloud.tencent.com/document/product/1823/140042",
       "archiveOn": null
     },
     {

@@ -700,7 +700,7 @@
         },
         "models": {
           "score": 2,
-          "reason": "支持DeepSeek、GLM、Kimi、MiniMax、Hy及MiMo；Hy4 Flash享限时五折，MiniMax-M2.7原下线日期已过，实际可用性待确认。"
+          "reason": "支持DeepSeek、GLM、Kimi、MiniMax、Hy及MiMo；Hy4.1 Flash 与 Hy4 均可选。"
         },
         "stability": {
           "score": 5,
@@ -1364,7 +1364,7 @@
         "Hunyuan"
       ],
       "rating": 3,
-      "summary": "Hy3、Hy4及Hy4 Flash专属订阅，与通用套餐可并存。",
+      "summary": "Hy3、Hy4及Hy4.1 Flash专属订阅，与通用套餐可并存。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1372,7 +1372,7 @@
         },
         "models": {
           "score": 3,
-          "reason": "主要提供 Hy3、Hy4 和 Hy4 Flash，模型选择集中在 Hy 系列。"
+          "reason": "主要提供 Hy3、Hy4 和 Hy4.1 Flash，模型选择集中在 Hy 系列。"
         },
         "stability": {
           "score": null,

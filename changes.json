@@ -3898,56 +3898,56 @@
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--hy4-flash",
-          "label": "腾讯云 · Lite · Hy4-Flash"
+          "label": "腾讯云 · Lite · Hy4.1-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-standard",
           "planModelSlug": "tencent-cloud-token-plan-standard--hy4-flash",
-          "label": "腾讯云 · Standard · Hy4-Flash"
+          "label": "腾讯云 · Standard · Hy4.1-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--hy4-flash",
-          "label": "腾讯云 · Pro · Hy4-Flash"
+          "label": "腾讯云 · Pro · Hy4.1-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-max",
           "planModelSlug": "tencent-cloud-token-plan-max--hy4-flash",
-          "label": "腾讯云 · Max · Hy4-Flash"
+          "label": "腾讯云 · Max · Hy4.1-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy4-flash",
-          "label": "腾讯云 · Hy · Lite · Hy4-Flash"
+          "label": "腾讯云 · Hy · Lite · Hy4.1-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy4-flash",
-          "label": "腾讯云 · Hy · Standard · Hy4-Flash"
+          "label": "腾讯云 · Hy · Standard · Hy4.1-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy4-flash",
-          "label": "腾讯云 · Hy · Pro · Hy4-Flash"
+          "label": "腾讯云 · Hy · Pro · Hy4.1-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy4-flash",
-          "label": "腾讯云 · Hy · Max · Hy4-Flash"
+          "label": "腾讯云 · Hy · Max · Hy4.1-Flash"
         }
       ],
       "sources": [
@@ -8414,6 +8414,631 @@
         },
         {
           "url": "https://platform.kimi.com/docs/pricing/chat"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-hy-december-20261231",
+      "title": "腾讯云 Hy 系列积分优惠将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "2026年12月31日12:00（北京时间）"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "腾讯云 Hy 系列积分优惠将结束",
+          "before": "通用和 Hy 套餐的 Hy4 五折、Hy4.1 Flash 八八折。",
+          "after": "通用和 Hy 套餐的 Hy4 五折、Hy4.1 Flash 八八折。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。"
+        }
+      ],
+      "summary": "通用和 Hy 套餐的 Hy4 五折、Hy4.1 Flash 八八折。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--hy4",
+          "label": "腾讯云 · Lite · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--hy4-flash",
+          "label": "腾讯云 · Lite · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--hy4",
+          "label": "腾讯云 · Standard · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--hy4-flash",
+          "label": "腾讯云 · Standard · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--hy4",
+          "label": "腾讯云 · Pro · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--hy4-flash",
+          "label": "腾讯云 · Pro · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--hy4",
+          "label": "腾讯云 · Max · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--hy4-flash",
+          "label": "腾讯云 · Max · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-lite",
+          "planModelSlug": "tencent-cloud-hy-lite--hy4",
+          "label": "腾讯云 · Hy · Lite · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-lite",
+          "planModelSlug": "tencent-cloud-hy-lite--hy4-flash",
+          "label": "腾讯云 · Hy · Lite · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-standard",
+          "planModelSlug": "tencent-cloud-hy-standard--hy4",
+          "label": "腾讯云 · Hy · Standard · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-standard",
+          "planModelSlug": "tencent-cloud-hy-standard--hy4-flash",
+          "label": "腾讯云 · Hy · Standard · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-pro",
+          "planModelSlug": "tencent-cloud-hy-pro--hy4",
+          "label": "腾讯云 · Hy · Pro · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-pro",
+          "planModelSlug": "tencent-cloud-hy-pro--hy4-flash",
+          "label": "腾讯云 · Hy · Pro · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-max",
+          "planModelSlug": "tencent-cloud-hy-max--hy4",
+          "label": "腾讯云 · Hy · Max · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-max",
+          "planModelSlug": "tencent-cloud-hy-max--hy4-flash",
+          "label": "腾讯云 · Hy · Max · Hy4.1-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-general-december-20261231",
+      "title": "腾讯云通用套餐多款模型积分优惠将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "2026年12月31日12:00（北京时间）"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "腾讯云通用套餐多款模型积分优惠将结束",
+          "before": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。",
+          "after": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。"
+        }
+      ],
+      "summary": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash--standard-offpeak",
+          "label": "腾讯云 · Lite · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash--standard-peak",
+          "label": "腾讯云 · Lite · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-pro-0813--standard-offpeak",
+          "label": "腾讯云 · Lite · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--deepseek-v4-pro-0813--standard-peak",
+          "label": "腾讯云 · Lite · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--glm-5-3",
+          "label": "腾讯云 · Lite · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--glm-5-3-flash",
+          "label": "腾讯云 · Lite · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--kimi-k2-7-code",
+          "label": "腾讯云 · Lite · Kimi-K2.7-Code"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--kimi-k3",
+          "label": "腾讯云 · Lite · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--glm-5-4",
+          "label": "腾讯云 · Lite · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--minimax-m3-1-flash",
+          "label": "腾讯云 · Lite · MiniMax-M3.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--kimi-k3-1-pro",
+          "label": "腾讯云 · Lite · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--step-5",
+          "label": "腾讯云 · Lite · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash--standard-offpeak",
+          "label": "腾讯云 · Standard · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash--standard-peak",
+          "label": "腾讯云 · Standard · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-pro-0813--standard-offpeak",
+          "label": "腾讯云 · Standard · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--deepseek-v4-pro-0813--standard-peak",
+          "label": "腾讯云 · Standard · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--glm-5-3",
+          "label": "腾讯云 · Standard · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--glm-5-3-flash",
+          "label": "腾讯云 · Standard · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--kimi-k2-7-code",
+          "label": "腾讯云 · Standard · Kimi-K2.7-Code"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--kimi-k3",
+          "label": "腾讯云 · Standard · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--glm-5-4",
+          "label": "腾讯云 · Standard · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--minimax-m3-1-flash",
+          "label": "腾讯云 · Standard · MiniMax-M3.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--kimi-k3-1-pro",
+          "label": "腾讯云 · Standard · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--step-5",
+          "label": "腾讯云 · Standard · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash--standard-offpeak",
+          "label": "腾讯云 · Pro · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash--standard-peak",
+          "label": "腾讯云 · Pro · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-pro-0813--standard-offpeak",
+          "label": "腾讯云 · Pro · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--deepseek-v4-pro-0813--standard-peak",
+          "label": "腾讯云 · Pro · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--glm-5-3",
+          "label": "腾讯云 · Pro · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--glm-5-3-flash",
+          "label": "腾讯云 · Pro · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--kimi-k2-7-code",
+          "label": "腾讯云 · Pro · Kimi-K2.7-Code"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--kimi-k3",
+          "label": "腾讯云 · Pro · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--glm-5-4",
+          "label": "腾讯云 · Pro · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--minimax-m3-1-flash",
+          "label": "腾讯云 · Pro · MiniMax-M3.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--kimi-k3-1-pro",
+          "label": "腾讯云 · Pro · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--step-5",
+          "label": "腾讯云 · Pro · Step 5"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash--standard-offpeak",
+          "label": "腾讯云 · Max · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash--standard-peak",
+          "label": "腾讯云 · Max · DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-pro-0813--standard-offpeak",
+          "label": "腾讯云 · Max · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--deepseek-v4-pro-0813--standard-peak",
+          "label": "腾讯云 · Max · DeepSeek-V4-Pro-0813"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--glm-5-3",
+          "label": "腾讯云 · Max · GLM-5.3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--glm-5-3-flash",
+          "label": "腾讯云 · Max · GLM-5.3-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--kimi-k2-7-code",
+          "label": "腾讯云 · Max · Kimi-K2.7-Code"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--kimi-k3",
+          "label": "腾讯云 · Max · Kimi-K3"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--glm-5-4",
+          "label": "腾讯云 · Max · GLM-5.4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--minimax-m3-1-flash",
+          "label": "腾讯云 · Max · MiniMax-M3.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--kimi-k3-1-pro",
+          "label": "腾讯云 · Max · Kimi-K3.1-Pro"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--step-5",
+          "label": "腾讯云 · Max · Step 5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/133811"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "workbuddy-hy41-free-20270131",
+      "title": "WorkBuddy 的 Hy4.1 Flash 限免到期",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-31",
+        "description": "限免至1月31日，未公布具体时刻。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "WorkBuddy 的 Hy4.1 Flash 限免到期",
+          "before": "桌面端限时免费。",
+          "after": "WorkBuddy 的 Hy4.1 Flash 限免至2027年1月31日，具体结束时刻及后续费率未公布。"
+        }
+      ],
+      "summary": "WorkBuddy 的 Hy4.1 Flash 限免至2027年1月31日，具体结束时刻及后续费率未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "workbuddy",
+          "planSlug": "workbuddy-standard",
+          "planModelSlug": "workbuddy-standard--hy4-1-flash",
+          "label": "WorkBuddy / CodeBuddy · 标准版 · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "workbuddy",
+          "planSlug": "workbuddy-advanced",
+          "planModelSlug": "workbuddy-advanced--hy4-1-flash",
+          "label": "WorkBuddy / CodeBuddy · 高级版 · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "workbuddy",
+          "planSlug": "workbuddy-flagship",
+          "planModelSlug": "workbuddy-flagship--hy4-1-flash",
+          "label": "WorkBuddy / CodeBuddy · 旗舰版 · Hy4.1-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "workbuddy",
+          "planSlug": "workbuddy-free",
+          "planModelSlug": "workbuddy-free--hy4-1-flash",
+          "label": "WorkBuddy / CodeBuddy · 体验版 · Hy4.1-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model"
+        },
+        {
+          "url": "https://www.ithome.com/1/046/823.htm"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "trae-cn-k32-new-user-20261226",
+      "title": "TRAE 国内版 Kimi K3.2 Flash 新用户限免结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-26",
+        "description": "12月26日00:00，时区未注明。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "新用户免费体验",
+          "before": "仅限中国版新注册用户。",
+          "after": "TRAE 国内版新注册用户的 Kimi K3.2 Flash 免费体验于2026年12月26日00:00结束，时区未注明。后续积分费率未知。"
+        }
+      ],
+      "summary": "TRAE 国内版新注册用户的 Kimi K3.2 Flash 免费体验于2026年12月26日00:00结束，时区未注明。后续积分费率未知。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "trae-cn",
+          "planSlug": "trae-cn-lite",
+          "planModelSlug": "trae-cn-lite--kimi-k3-2-flash",
+          "label": "TRAE 国内版 · Lite · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "trae-cn",
+          "planSlug": "trae-cn-pro",
+          "planModelSlug": "trae-cn-pro--kimi-k3-2-flash",
+          "label": "TRAE 国内版 · Pro · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "trae-cn",
+          "planSlug": "trae-cn-pro-plus",
+          "planModelSlug": "trae-cn-pro-plus--kimi-k3-2-flash",
+          "label": "TRAE 国内版 · Pro+ · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "trae-cn",
+          "planSlug": "trae-cn-ultra",
+          "planModelSlug": "trae-cn-ultra--kimi-k3-2-flash",
+          "label": "TRAE 国内版 · Ultra · Kimi-K3.2-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://forum.trae.cn/t/topic/616490"
         }
       ],
       "relatedChanges": []

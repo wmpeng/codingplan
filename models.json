@@ -42,7 +42,7 @@
     "deepSWEScores": 28,
     "liveBenchScores": 30,
     "arenaScores": 66,
-    "multimodalKnown": 196
+    "multimodalKnown": 197
   },
   "models": [
     {
@@ -9298,6 +9298,45 @@
       },
       "tokenConsumptionRate": 1.3843687643951104,
       "supportsDomestic": false
+    },
+    {
+      "slug": "hy4-1-flash",
+      "name": "Hy4.1-Flash",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "officialPricing": {
+        "defaultTierId": "standard",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+        "tiers": [
+          {
+            "id": "standard",
+            "name": "标准",
+            "pricing": {
+              "inputPerM": 0.5,
+              "cachePerM": 0.02,
+              "outputPerM": 2.0,
+              "currency": "¥"
+            },
+            "unitPriceCnyPerM": 0.05378000000000003
+          }
+        ]
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true
     }
   ]
 }
