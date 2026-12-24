@@ -11,7 +11,7 @@
       "enabled": true,
       "modelSlugs": [
         "claude-fable-5-2",
-        "claude-opus-5-5",
+        "claude-opus-5-6",
         "gpt-6-3-astra",
         "gpt-6-2-sol",
         "gemini-4-carbon",
@@ -28,7 +28,7 @@
       "kind": "multi",
       "enabled": true,
       "modelSlugs": [
-        "claude-sonnet-5-5",
+        "claude-sonnet-5-6",
         "gemini-4-hydrogen",
         "gpt-6-1-terra",
         "deepseek-v4-1-flash-1214",

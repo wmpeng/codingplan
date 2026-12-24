@@ -2,6 +2,39 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "slug": "claude-holiday-end-20270104",
+      "title": "Claude 节日双倍用量结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-04",
+        "description": "北京时间 08:00"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "五小时与每周用量",
+          "before": "符合条件的个人订阅按一半计入。",
+          "after": "恢复常规扣减。"
+        }
+      ],
+      "summary": "北京时间 12 月 22 日 02:00 前注册的 Pro、Max、Ultra 用户，五小时和每周用量按一半计入，至 2027 年 1 月 4 日 08:00。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "platform",
+          "platformSlug": "claude",
+          "label": "Claude"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
       "slug": "workbuddy-legacy-renewal-price-2027",
       "title": "WorkBuddy 老用户保价结束",
       "officialStatus": "announced",
@@ -4994,7 +5027,7 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-24",
+        "date": "2027-01-31",
         "description": "官方只列日期，具体截止时刻未公布。"
       },
       "changes": [
@@ -5002,10 +5035,10 @@
           "type": "price",
           "label": "智谱国内及国际版Flash五折结束",
           "before": "Flash活动峰谷抵扣均为各自常规值的一半。",
-          "after": "11月24日至12月24日GLM-5.3-Flash抵扣五折，活动结束后恢复常规峰谷系数；具体截止时刻未公布。"
+          "after": "智谱国内及国际版 GLM-5.3-Flash 抵扣五折延至 2027 年 1 月 31 日，非高峰优惠仍可叠加。具体截止时刻未公布。"
         }
       ],
-      "summary": "11月24日至12月24日GLM-5.3-Flash抵扣五折，活动结束后恢复常规峰谷系数；具体截止时刻未公布。",
+      "summary": "智谱国内及国际版 GLM-5.3-Flash 抵扣五折延至 2027 年 1 月 31 日，非高峰优惠仍可叠加。具体截止时刻未公布。",
       "archiveOn": null,
       "targets": [
         {
@@ -5096,6 +5129,9 @@
       "sources": [
         {
           "url": "https://docs.bigmodel.cn/cn/coding-plan/overview"
+        },
+        {
+          "url": "https://docs.z.ai/devpack/overview"
         }
       ],
       "relatedChanges": []
@@ -6748,8 +6784,8 @@
     },
     {
       "slug": "codex-gpt56-existing-chats-migration-20261223",
-      "title": "Codex 旧会话 GPT-5.6 Sol 与 Terra 计划切换",
-      "officialStatus": "announced",
+      "title": "Codex 旧会话 GPT-5.6 Sol 与 Terra 开始迁移",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-23",
@@ -6760,11 +6796,11 @@
           "type": "model_support",
           "label": "旧会话模型迁移",
           "before": "多数用户不能新选GPT-5.6 Sol/Terra，原有会话暂可继续。",
-          "after": "2026年12月23日起，受影响旧会话下一次发消息时自动切换至GPT-6.2 Sol / GPT-6.1 Terra；驻留例外保留。"
+          "after": "12 月 23 日起，使用 ChatGPT 登录且有替代模型权限的 Codex 用户，在受影响旧会话下次发消息时从 GPT-5.6 Sol / Terra 分别切换至 GPT-6.2 Sol / GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra。"
         }
       ],
-      "audience": "大多数Codex用户的GPT-5.6 Sol/Terra旧会话；Daybreak Blue的Sol、阿联酋推理驻留工作区的Terra除外。",
-      "summary": "多数用户已无法在 Codex 新选 GPT-5.6 Sol / Terra；官方计划自 2026-12-23 起在受影响的旧会话下次发送消息时切换至 GPT-6.2 Sol / GPT-6.1 Terra。Daybreak Blue 的 Sol 和阿联酋推理驻留工作区的 Terra 有例外。",
+      "audience": "用 ChatGPT 登录且有替代模型权限的 Codex 用户，部分工作区除外。",
+      "summary": "12 月 23 日起，使用 ChatGPT 登录且有替代模型权限的 Codex 用户，在受影响旧会话下次发消息时从 GPT-5.6 Sol / Terra 分别切换至 GPT-6.2 Sol / GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra。",
       "archiveOn": null,
       "targets": [
         {

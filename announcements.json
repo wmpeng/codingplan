@@ -55,6 +55,15 @@
       "archiveOn": null
     },
     {
+      "slug": "claude-holiday-2026",
+      "title": "Claude 节日双倍用量，限指定日期前注册的账号",
+      "body": "北京时间 2026 年 12 月 22 日 03:00 至 2027 年 1 月 4 日 08:00，Claude Pro、Max 和 Ultra 的五小时及每周用量按一半计入。仅限北京时间 12 月 22 日 02:00 前创建的个人账号，符合条件的账号活动期间新订阅也可参加。已用额度不会自动清零，另购用量不参与。",
+      "visible": true,
+      "endsOn": "2027-01-04",
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "archiveOn": null
+    },
+    {
       "slug": "ark-k32-flash-20261223",
       "title": "方舟 Kimi K3.2 Flash 七五折，至1月5日",
       "body": "方舟 Agent Plan 四档和 Coding Plan 两档均可选用 **kimi-k3.2-flash**。优惠至 **2027 年 1 月 5 日 23:59:59**，官方未注明时区。\n\nAgent Plan 每万 Token 扣 **0.75 AFP**，常规为 1 AFP。Coding Plan 的实际 Token 额度未知。",
@@ -488,12 +497,12 @@
     {
       "slug": "zhipu-flash-half-credits-20261124",
       "visible": true,
-      "title": "智谱 GLM-5.3-Flash：可用额度翻倍至12月24日",
-      "body": "国内及国际版个人Lite/Pro/Max，2026年11月24日至12月24日Flash抵扣五折，非高峰优惠仍适用。相同积分与负载下可用量为活动前两倍；不是套餐售价五折。具体起止时刻未公布。",
+      "title": "智谱 GLM-5.3-Flash 抵扣五折延至1月31日",
+      "body": "国内及国际版个人Lite/Pro/Max，2026年11月24日至2027年1月31日Flash抵扣五折，非高峰优惠仍适用。相同积分与负载下可用量为活动前两倍；不是套餐售价五折。具体起止时刻未公布。",
       "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
       "ended": false,
       "startsOn": "2026-11-24",
-      "endsOn": "2026-12-24",
+      "endsOn": "2027-01-31",
       "archiveOn": null
     },
     {

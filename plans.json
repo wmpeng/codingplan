@@ -2271,7 +2271,7 @@
             "outputPerM": 200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 0.0575 积分/K Token、缓存读取 0.014 积分/K Token、输出 0.2 积分/K Token；套餐共享额度：5小时 2K 积分、每周 10K 积分、每月 40K 积分；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.0575 积分/K Token、缓存读取 0.014 积分/K Token、输出 0.2 积分/K Token；套餐共享额度：5小时 2K 积分、每周 10K 积分、每月 40K 积分；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         },
         {
           "slug": "zhipu-token-lite--glm-5-3-flash--feng",
@@ -2293,7 +2293,7 @@
             "outputPerM": 400.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 0.115 积分/K Token、缓存读取 0.028 积分/K Token、输出 0.4 积分/K Token；套餐共享额度：5小时 2K 积分、每周 10K 积分、每月 40K 积分；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.115 积分/K Token、缓存读取 0.028 积分/K Token、输出 0.4 积分/K Token；套餐共享额度：5小时 2K 积分、每周 10K 积分、每月 40K 积分；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         }
       ]
     },
@@ -2427,7 +2427,7 @@
             "outputPerM": 200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 0.0575 积分/K Token、缓存读取 0.014 积分/K Token、输出 0.2 积分/K Token；套餐共享额度：5小时 12K 积分、每周 60K 积分、每月 240K 积分；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.0575 积分/K Token、缓存读取 0.014 积分/K Token、输出 0.2 积分/K Token；套餐共享额度：5小时 12K 积分、每周 60K 积分、每月 240K 积分；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         },
         {
           "slug": "zhipu-token-pro--glm-5-3-flash--feng",
@@ -2449,7 +2449,7 @@
             "outputPerM": 400.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 0.115 积分/K Token、缓存读取 0.028 积分/K Token、输出 0.4 积分/K Token；套餐共享额度：5小时 12K 积分、每周 60K 积分、每月 240K 积分；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.115 积分/K Token、缓存读取 0.028 积分/K Token、输出 0.4 积分/K Token；套餐共享额度：5小时 12K 积分、每周 60K 积分、每月 240K 积分；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         }
       ]
     },
@@ -2583,7 +2583,7 @@
             "outputPerM": 200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 0.0575 积分/K Token、缓存读取 0.014 积分/K Token、输出 0.2 积分/K Token；套餐共享额度：5小时 28K 积分、每周 140K 积分、每月 560K 积分；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.0575 积分/K Token、缓存读取 0.014 积分/K Token、输出 0.2 积分/K Token；套餐共享额度：5小时 28K 积分、每周 140K 积分、每月 560K 积分；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         },
         {
           "slug": "zhipu-token-max--glm-5-3-flash--feng",
@@ -2605,7 +2605,7 @@
             "outputPerM": 400.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 0.115 积分/K Token、缓存读取 0.028 积分/K Token、输出 0.4 积分/K Token；套餐共享额度：5小时 28K 积分、每周 140K 积分、每月 560K 积分；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.115 积分/K Token、缓存读取 0.028 积分/K Token、输出 0.4 积分/K Token；套餐共享额度：5小时 28K 积分、每周 140K 积分、每月 560K 积分；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         }
       ]
     },
@@ -8622,7 +8622,7 @@
             "unitPriceCnyPerM": 0.18443482142857143
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 1/10 估算，5 小时额度按本套餐周额度的 1/6.4 换算；未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 1/10 估算，5 小时额度按本套餐周额度的 1/6.4 换算；未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -8656,7 +8656,7 @@
             "unitPriceCnyPerM": 0.14754785714285715
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 1/10 估算，5 小时额度按本套餐周额度的 1/6.4 换算；未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 1/10 估算，5 小时额度按本套餐周额度的 1/6.4 换算；未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -8741,7 +8741,7 @@
             "unitPriceCnyPerM": 0.4610870535714285
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -8775,7 +8775,7 @@
             "unitPriceCnyPerM": 0.36886964285714285
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9015,7 +9015,7 @@
             "unitPriceCnyPerM": 0.09221741071428571
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；该模型的用量样本较少，估算偏差可能较大。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；该模型的用量样本较少，估算偏差可能较大。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9049,7 +9049,7 @@
             "unitPriceCnyPerM": 0.07377392857142857
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；该模型的用量样本较少，估算偏差可能较大。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；该模型的用量样本较少，估算偏差可能较大。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9134,7 +9134,7 @@
             "unitPriceCnyPerM": 0.23054352678571424
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9168,7 +9168,7 @@
             "unitPriceCnyPerM": 0.18443482142857143
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9425,7 +9425,7 @@
             "unitPriceCnyPerM": 0.07377392857142857
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 2 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 2 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9442,7 +9442,7 @@
             "unitPriceCnyPerM": 0.09221741071428571
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 2 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 2 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9544,7 +9544,7 @@
             "unitPriceCnyPerM": 0.23054352678571424
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9578,7 +9578,7 @@
             "unitPriceCnyPerM": 0.18443482142857143
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9854,7 +9854,7 @@
             "unitPriceCnyPerM": 0.09221741071428571
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 5 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 5 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -9990,7 +9990,7 @@
             "unitPriceCnyPerM": 0.07377392857142856
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 5 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按 Pro $100 对应模型的 5 倍估算，未独立实测，非官方固定配额。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -10007,7 +10007,7 @@
             "unitPriceCnyPerM": 0.2305435267857143
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -10041,7 +10041,7 @@
             "unitPriceCnyPerM": 0.18443482142857143
           },
           "pricing": null,
-          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；官方计划自 2026-12-23 起，受影响旧会话下次发送消息时自动切换至对应新模型。Daybreak Blue 的 GPT-5.6 Sol、阿联酋推理驻留工作区的 GPT-5.6 Terra 有例外",
+          "note": "各模型共享额度，月参考量按周额度的 4 倍换算；参考 Token 额度按同套餐、同模型 Standard 的 1/2.5 估算，未独立实测；订阅用量消耗为 Standard 的 2.5 倍，购买 Credits 为 2 倍；可用性以账号与客户端为准。 多数用户已不能在 Codex 模型选择器中新选此模型；按官方迁移安排，自 2026-12-23 起，受影响旧会话下次发消息时，Sol 切换至 GPT-6.2 Sol，Terra 切换至 GPT-6.1 Terra。Daybreak Blue 保留原有权限，阿联酋推理驻留工作区暂时保留 Terra",
           "cacheAdjustmentNote": "缓存未命中率 -50%，预计命中率 97.5%"
         },
         {
@@ -10083,6 +10083,19 @@
       "planStatus": "open",
       "planModels": [
         {
+          "slug": "claude-pro--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+        },
+        {
           "slug": "claude-pro--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -10105,6 +10118,19 @@
           },
           "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；2026-09-29 Max 20x 交互 CLI 社区经验扣额系数，非官方 API 报价；按 Opus 5.5 普通输入归一化；周容量按 Ultra 的比例估算，五小时容量按历史窗口比例换算；绝对 Token 数及跨套餐模型扣额一致性仍含估算假设",
           "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
+        },
+        {
+          "slug": "claude-pro--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
         },
         {
           "slug": "claude-pro--claude-sonnet-5-5",
@@ -10331,6 +10357,19 @@
       "planStatus": "open",
       "planModels": [
         {
+          "slug": "claude-max5--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+        },
+        {
           "slug": "claude-max5--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -10353,6 +10392,19 @@
           },
           "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；2026-09-29 Max 20x 交互 CLI 社区经验扣额系数，非官方 API 报价；按 Opus 5.5 普通输入归一化；周容量按 Ultra 的比例估算，五小时容量按历史窗口比例换算；绝对 Token 数及跨套餐模型扣额一致性仍含估算假设",
           "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
+        },
+        {
+          "slug": "claude-max5--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
         },
         {
           "slug": "claude-max5--claude-sonnet-5-5",
@@ -10597,6 +10649,19 @@
       "planStatus": "open",
       "planModels": [
         {
+          "slug": "claude-max20--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+        },
+        {
           "slug": "claude-max20--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -10619,6 +10684,19 @@
           },
           "note": "抵扣单价：输入 1 Credits/Token、缓存写入 1.25 Credits/Token、缓存读取 0.025 Credits/Token、输出 5 Credits/Token；套餐共享额度：5小时 不限量、每周 514M Credits、每月 2,055M Credits；按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；2026-09-29 Max 20x 交互 CLI 社区经验扣额系数，非官方 API 报价；按 Opus 5.5 普通输入归一化；周容量按历史社区样本估算，非官方固定 Token 配额；已验证 Ultra 账号无独立五小时限制，五小时可用量参考按周容量展示；未验证账号仍有临时限制",
           "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
+        },
+        {
+          "slug": "claude-max20--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": null,
+          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
         },
         {
           "slug": "claude-max20--claude-sonnet-5-5",
@@ -14756,6 +14834,36 @@
           "note": "抵扣单价：输入 $1.32/M Token、缓存读取 $0.044/M Token、输出 $3.96/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；工作日 UTC 01–04、06–10 为峰时，其余及周末为谷时。峰时缓存价按同模型输入/输出翻倍规则推断，待官方补充；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
+          "slug": "commandcode-goat--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 8.195881569511316,
+            "weeklyTokenInM": 20.489703923778293,
+            "monthlyTokenInM": 40.97940784755659,
+            "unitPriceCnyPerM": 1.6593700000000007
+          },
+          "quota": {
+            "fiveHours": 2,
+            "weekly": 5,
+            "monthly": 10,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $2、每周 $5、每月 $10；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
           "slug": "commandcode-goat--claude-sonnet-5-5",
           "modelSlug": "claude-sonnet-5-5",
           "timeTier": null,
@@ -17601,6 +17709,36 @@
             "outputCnyPerM": 26.928
           },
           "note": "抵扣单价：输入 $1.32/M Token、缓存读取 $0.044/M Token、输出 $3.96/M Token；该模型适用额度：5小时 $6、每周 $15、每月 $30；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；工作日 UTC 01–04、06–10 为峰时，其余及周末为谷时。峰时缓存价按同模型输入/输出翻倍规则推断，待官方补充；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
+          "slug": "commandcode-pro--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 16.391763139022633,
+            "weeklyTokenInM": 40.97940784755659,
+            "monthlyTokenInM": 81.95881569511317,
+            "unitPriceCnyPerM": 1.6593700000000007
+          },
+          "quota": {
+            "fiveHours": 4,
+            "weekly": 10,
+            "monthly": 20,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
           "slug": "commandcode-pro--claude-sonnet-5-5",
@@ -21918,6 +22056,36 @@
           "note": "抵扣单价：输入 $10/M Token、缓存读取 $1/M Token、输出 $50/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
+          "slug": "commandcode-max10--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 61.46911177133487,
+            "weeklyTokenInM": 122.93822354266975,
+            "monthlyTokenInM": 204.89703923778293,
+            "unitPriceCnyPerM": 3.3187400000000014
+          },
+          "quota": {
+            "fiveHours": 30,
+            "weekly": 60,
+            "monthly": 100,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
           "slug": "commandcode-max10--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -22066,6 +22234,36 @@
             "outputCnyPerM": 170.0
           },
           "note": "抵扣单价：输入 $5/M Token、缓存读取 $0.5/M Token、输出 $25/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
+          "slug": "commandcode-max10--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 184.40733531400463,
+            "weeklyTokenInM": 368.81467062800925,
+            "monthlyTokenInM": 614.6911177133487,
+            "unitPriceCnyPerM": 1.1062466666666673
+          },
+          "quota": {
+            "fiveHours": 45,
+            "weekly": 90,
+            "monthly": 150,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $45、每周 $90、每月 $150；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
           "slug": "commandcode-max10--claude-sonnet-5-5",
@@ -26022,6 +26220,36 @@
           "note": "抵扣单价：输入 $10/M Token、缓存读取 $1/M Token、输出 $50/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
+          "slug": "commandcode-max20--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 122.93822354266975,
+            "weeklyTokenInM": 245.8764470853395,
+            "monthlyTokenInM": 409.79407847556587,
+            "unitPriceCnyPerM": 3.3187400000000014
+          },
+          "quota": {
+            "fiveHours": 60,
+            "weekly": 120,
+            "monthly": 200,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
           "slug": "commandcode-max20--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -26170,6 +26398,36 @@
             "outputCnyPerM": 170.0
           },
           "note": "抵扣单价：输入 $5/M Token、缓存读取 $0.5/M Token、输出 $25/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
+        },
+        {
+          "slug": "commandcode-max20--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": 368.81467062800925,
+            "weeklyTokenInM": 737.6293412560185,
+            "monthlyTokenInM": 1229.3822354266974,
+            "unitPriceCnyPerM": 1.1062466666666673
+          },
+          "quota": {
+            "fiveHours": 90,
+            "weekly": 180,
+            "monthly": 300,
+            "unit": "$"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $90、每周 $180、每月 $300；是否共享及能否叠加以套餐说明为准；平台上下文上限 1M；美元Credits计费；短窗口按对应模型月额度同比例估算，共享套餐池，并非各模型额度可相加"
         },
         {
           "slug": "commandcode-max20--claude-sonnet-5-5",
@@ -29113,7 +29371,7 @@
             "outputPerM": 200.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 0.0575 Credits/K Token、缓存读取 0.014 Credits/K Token、输出 0.2 Credits/K Token；套餐共享额度：5小时 2K Credits、每周 10K Credits、每月 40K Credits；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.0575 Credits/K Token、缓存读取 0.014 Credits/K Token、输出 0.2 Credits/K Token；套餐共享额度：5小时 2K Credits、每周 10K Credits、每月 40K Credits；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         },
         {
           "slug": "zai-new-lite--glm-5-3-flash--feng",
@@ -29135,7 +29393,7 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 0.115 Credits/K Token、缓存读取 0.028 Credits/K Token、输出 0.4 Credits/K Token；套餐共享额度：5小时 2K Credits、每周 10K Credits、每月 40K Credits；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.115 Credits/K Token、缓存读取 0.028 Credits/K Token、输出 0.4 Credits/K Token；套餐共享额度：5小时 2K Credits、每周 10K Credits、每月 40K Credits；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         }
       ]
     },
@@ -29270,7 +29528,7 @@
             "outputPerM": 200.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 0.0575 Credits/K Token、缓存读取 0.014 Credits/K Token、输出 0.2 Credits/K Token；套餐共享额度：5小时 12K Credits、每周 60K Credits、每月 240K Credits；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.0575 Credits/K Token、缓存读取 0.014 Credits/K Token、输出 0.2 Credits/K Token；套餐共享额度：5小时 12K Credits、每周 60K Credits、每月 240K Credits；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         },
         {
           "slug": "zai-new-pro--glm-5-3-flash--feng",
@@ -29292,7 +29550,7 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 0.115 Credits/K Token、缓存读取 0.028 Credits/K Token、输出 0.4 Credits/K Token；套餐共享额度：5小时 12K Credits、每周 60K Credits、每月 240K Credits；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.115 Credits/K Token、缓存读取 0.028 Credits/K Token、输出 0.4 Credits/K Token；套餐共享额度：5小时 12K Credits、每周 60K Credits、每月 240K Credits；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         }
       ]
     },
@@ -29427,7 +29685,7 @@
             "outputPerM": 200.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 0.0575 Credits/K Token、缓存读取 0.014 Credits/K Token、输出 0.2 Credits/K Token；套餐共享额度：5小时 28K Credits、每周 140K Credits、每月 560K Credits；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.0575 Credits/K Token、缓存读取 0.014 Credits/K Token、输出 0.2 Credits/K Token；套餐共享额度：5小时 28K Credits、每周 140K Credits、每月 560K Credits；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         },
         {
           "slug": "zai-new-max--glm-5-3-flash--feng",
@@ -29449,7 +29707,7 @@
             "outputPerM": 400.0,
             "unit": "Credits"
           },
-          "note": "抵扣单价：输入 0.115 Credits/K Token、缓存读取 0.028 Credits/K Token、输出 0.4 Credits/K Token；套餐共享额度：5小时 28K Credits、每周 140K Credits、每月 560K Credits；2026年11月24日至12月24日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
+          "note": "抵扣单价：输入 0.115 Credits/K Token、缓存读取 0.028 Credits/K Token、输出 0.4 Credits/K Token；套餐共享额度：5小时 28K Credits、每周 140K Credits、每月 560K Credits；2026年11月24日至2027年1月31日Flash抵扣五折；常规每万Token输入/缓存/输出2.3/0.56/8，活动高峰1.15/0.28/4、非高峰0.575/0.14/2。高峰为周一至周五14:00–18:00（UTC+8），活动具体起止时刻未公布"
         }
       ]
     },
@@ -51047,6 +51305,27 @@
           "note": "每百万 Token 输入 $0.5、缓存读取 $0.05、输出 $2.5。缓存写入 $0.625/M Token，另计。按输入长度计费：>100K；不能将阈值视为最大上下文。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
+          "slug": "cursor-x-premium--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
           "slug": "cursor-x-premium--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -51068,6 +51347,27 @@
           "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
+          "slug": "cursor-x-premium--claude-opus-5-6--fast",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
           "slug": "cursor-x-premium--claude-opus-5-5--fast",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -51087,6 +51387,27 @@
             "outputCnyPerM": 272.0
           },
           "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
+          "slug": "cursor-x-premium--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "每百万 Token 输入 $2、缓存读取 $0.1、输出 $10。缓存写入 $2.5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
           "slug": "cursor-x-premium--claude-sonnet-5-5",
@@ -52563,6 +52884,27 @@
           "note": "每百万 Token 输入 $0.5、缓存读取 $0.05、输出 $2.5。缓存写入 $0.625/M Token，另计。按输入长度计费：>100K；不能将阈值视为最大上下文。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
+          "slug": "cursor-x-super--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
           "slug": "cursor-x-super--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -52584,6 +52926,27 @@
           "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
+          "slug": "cursor-x-super--claude-opus-5-6--fast",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
           "slug": "cursor-x-super--claude-opus-5-5--fast",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -52603,6 +52966,27 @@
             "outputCnyPerM": 272.0
           },
           "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
+          "slug": "cursor-x-super--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "每百万 Token 输入 $2、缓存读取 $0.1、输出 $10。缓存写入 $2.5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
           "slug": "cursor-x-super--claude-sonnet-5-5",
@@ -54079,6 +54463,27 @@
           "note": "每百万 Token 输入 $0.5、缓存读取 $0.05、输出 $2.5。缓存写入 $0.625/M Token，另计。按输入长度计费：>100K；不能将阈值视为最大上下文。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
+          "slug": "cursor-x-ultra--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
           "slug": "cursor-x-ultra--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -54100,6 +54505,27 @@
           "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
+          "slug": "cursor-x-ultra--claude-opus-5-6--fast",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
           "slug": "cursor-x-ultra--claude-opus-5-5--fast",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -54119,6 +54545,27 @@
             "outputCnyPerM": 272.0
           },
           "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。官方默认/最大上下文：300K / 1M；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
+        },
+        {
+          "slug": "cursor-x-ultra--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "每百万 Token 输入 $2、缓存读取 $0.1、输出 $10。缓存写入 $2.5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；新 X Subscription 可选第三方模型；从首个请求起按 API 标价另付费，不包含于订阅的 Grok 共享池。这里的支持关系不代表月费提供该模型额度"
         },
         {
           "slug": "cursor-x-ultra--claude-sonnet-5-5",
@@ -55635,6 +56082,27 @@
           "note": "每百万 Token 输入 $0.5、缓存读取 $0.05、输出 $2.5。缓存写入 $0.625/M Token，另计。按输入长度计费：>100K；不能将阈值视为最大上下文。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
         },
         {
+          "slug": "cursor-pro-legacy--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
+        },
+        {
           "slug": "cursor-pro-legacy--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -55656,6 +56124,27 @@
           "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
         },
         {
+          "slug": "cursor-pro-legacy--claude-opus-5-6--fast",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
+        },
+        {
           "slug": "cursor-pro-legacy--claude-opus-5-5--fast",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -55675,6 +56164,27 @@
             "outputCnyPerM": 272.0
           },
           "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
+        },
+        {
+          "slug": "cursor-pro-legacy--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "每百万 Token 输入 $2、缓存读取 $0.1、输出 $10。缓存写入 $2.5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
         },
         {
           "slug": "cursor-pro-legacy--claude-sonnet-5-5",
@@ -56392,6 +56902,27 @@
           "note": "每百万 Token 输入 $0.5、缓存读取 $0.05、输出 $2.5。缓存写入 $0.625/M Token，另计。按输入长度计费：>100K；不能将阈值视为最大上下文。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
         },
         {
+          "slug": "cursor-pro-plus-legacy--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
+        },
+        {
           "slug": "cursor-pro-plus-legacy--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -56413,6 +56944,27 @@
           "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
         },
         {
+          "slug": "cursor-pro-plus-legacy--claude-opus-5-6--fast",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
+        },
+        {
           "slug": "cursor-pro-plus-legacy--claude-opus-5-5--fast",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -56432,6 +56984,27 @@
             "outputCnyPerM": 272.0
           },
           "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
+        },
+        {
+          "slug": "cursor-pro-plus-legacy--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "每百万 Token 输入 $2、缓存读取 $0.1、输出 $10。缓存写入 $2.5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
         },
         {
           "slug": "cursor-pro-plus-legacy--claude-sonnet-5-5",
@@ -57149,6 +57722,27 @@
           "note": "每百万 Token 输入 $0.5、缓存读取 $0.05、输出 $2.5。缓存写入 $0.625/M Token，另计。按输入长度计费：>100K；不能将阈值视为最大上下文。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
         },
         {
+          "slug": "cursor-ultra-legacy--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
+        },
+        {
           "slug": "cursor-ultra-legacy--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -57170,6 +57764,27 @@
           "note": "每百万 Token 输入 $4、缓存读取 $0.2、输出 $20。缓存写入 $5/M Token，另计。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
         },
         {
+          "slug": "cursor-ultra-legacy--claude-opus-5-6--fast",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": "高速",
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 8.0,
+            "cachePerM": 0.4,
+            "outputPerM": 40.0,
+            "inputCnyPerM": 54.4,
+            "cacheCnyPerM": 2.72,
+            "outputCnyPerM": 272.0
+          },
+          "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
+        },
+        {
           "slug": "cursor-ultra-legacy--claude-opus-5-5--fast",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -57189,6 +57804,27 @@
             "outputCnyPerM": 272.0
           },
           "note": "每百万 Token 输入 $8、缓存读取 $0.4、输出 $40。缓存写入 $10/M Token，另计。官方默认/最大上下文：300K / 1M；仅存量旧订阅适用：Grok 与 Composer 从 Cursor Models 月池扣减，第三方模型从 Other Models 月池扣减；当前固定池金额及 Token 总量未确认，不沿用新订阅周池"
+        },
+        {
+          "slug": "cursor-ultra-legacy--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "unknown",
+          "usage": {
+            "monthlyTokenInM": "unknown"
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "每百万 Token 输入 $2、缓存读取 $0.1、输出 $10。缓存写入 $2.5/M Token，另计。全球端点最高 1M 上下文，区域端点加收 10%；存量订阅从 Other Models 月池扣减，旧按请求计费套餐需开启 Max Mode"
         },
         {
           "slug": "cursor-ultra-legacy--claude-sonnet-5-5",
@@ -58191,6 +58827,32 @@
           "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.2/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $15；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$10和当前Flex$5月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
         },
         {
+          "slug": "github-token-plan-pro--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 55.78281889178132,
+            "unitPriceCnyPerM": 1.2190133333333337
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $15；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$10和当前Flex$5月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
+        },
+        {
           "slug": "github-token-plan-pro--claude-sonnet-5-5",
           "modelSlug": "claude-sonnet-5-5",
           "timeTier": null,
@@ -58950,6 +59612,32 @@
           "note": "抵扣单价：输入 $0.5/M Token、缓存写入 $0.625/M Token、缓存读取 $0.05/M Token、输出 $2.50/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$39和当前Flex$31月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
         },
         {
+          "slug": "github-token-plan-pro-2--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 130.15991074748973,
+            "unitPriceCnyPerM": 2.037493714285715
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $5/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$39和当前Flex$31月额度；Flex可能变化。月初UTC00重置，未公开短窗口量。个人版使用此模型时，Anthropic 默认会保留提示词和输出用于安全检测"
+        },
+        {
           "slug": "github-token-plan-pro-2--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -59000,6 +59688,32 @@
             "outputCnyPerM": 68.0
           },
           "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.2/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$39和当前Flex$31月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
+        },
+        {
+          "slug": "github-token-plan-pro-2--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 260.31982149497946,
+            "unitPriceCnyPerM": 1.0187468571428575
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $70；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$39和当前Flex$31月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
         },
         {
           "slug": "github-token-plan-pro-2--claude-sonnet-5-5",
@@ -60017,6 +60731,32 @@
           "note": "抵扣单价：输入 $0.5/M Token、缓存写入 $0.625/M Token、缓存读取 $0.05/M Token、输出 $2.50/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$100和当前Flex$100月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
         },
         {
+          "slug": "github-token-plan-max--claude-opus-5-6",
+          "modelSlug": "claude-opus-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 371.8854592785421,
+            "unitPriceCnyPerM": 1.8285200000000006
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 4.0,
+            "cacheWritePerM": 5.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheWriteCnyPerM": 34.0,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
+          },
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $5/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$100和当前Flex$100月额度；Flex可能变化。月初UTC00重置，未公开短窗口量。个人版使用此模型时，Anthropic 默认会保留提示词和输出用于安全检测"
+        },
+        {
           "slug": "github-token-plan-max--claude-opus-5-5",
           "modelSlug": "claude-opus-5-5",
           "timeTier": null,
@@ -60067,6 +60807,32 @@
             "outputCnyPerM": 68.0
           },
           "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.2/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$100和当前Flex$100月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
+        },
+        {
+          "slug": "github-token-plan-max--claude-sonnet-5-6",
+          "modelSlug": "claude-sonnet-5-6",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 743.7709185570842,
+            "unitPriceCnyPerM": 0.9142600000000003
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 2.0,
+            "cacheWritePerM": 2.5,
+            "cachePerM": 0.1,
+            "outputPerM": 10.0,
+            "inputCnyPerM": 13.6,
+            "cacheWriteCnyPerM": 17.0,
+            "cacheCnyPerM": 0.68,
+            "outputCnyPerM": 68.0
+          },
+          "note": "抵扣单价：输入 $2/M Token、缓存写入 $2.50/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；套餐共享额度：5小时 未知、每周 未知、每月 $200；有独立写入价的型号按未命中输入全部写缓存计算；不单独收写入费的型号按普通输入价计算；未命中输入中的缓存写入比例 100%；每百万 Token 美元价计入 AI Credits；已计缓存写入费用；含基础$100和当前Flex$100月额度；Flex可能变化。月初UTC00重置，未公开短窗口量"
         },
         {
           "slug": "github-token-plan-max--claude-sonnet-5-5",

@@ -6,7 +6,7 @@
 
 Side-by-side pricing, token quotas, and benchmark comparisons for AI coding subscriptions and pay-as-you-go APIs — covering **Claude Code, OpenAI Codex, Google Antigravity, Cursor, GitHub Copilot, OpenCode Go, Command Code, DeepSeek, Zhipu GLM, Kimi Code, MiniMax, ByteDance Ark, Alibaba Bailian, Qoder, TRAE**, and more.
 
-Currently tracking **43 platforms, 150 active subscription plans, 3 pay-as-you-go APIs, 217 models, and 3046 plan-model entries**.
+Currently tracking **43 platforms, 150 active subscription plans, 3 pay-as-you-go APIs, 219 models, and 3081 plan-model entries**.
 
 [Interactive Finder](https://codingplan.fyi/) · [Pricing & Quotas](https://codingplan.fyi/pricing/) · [Platforms](https://codingplan.fyi/platforms/) · [All Plans](https://codingplan.fyi/plans/) · [Model Benchmarks](https://codingplan.fyi/models/) · [Deals & Upcoming Changes](https://codingplan.fyi/updates/)
 
@@ -43,20 +43,14 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 38.12M | 76.23M | 127.06M | ¥5.3519/M |
 | [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $200/1st mo | 76.23M | 152.47M | 254.11M | ¥5.3519/M |
 
-### Claude Opus 5.5
+### Claude Opus 5.6
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Claude · Pro](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $20/1st mo | 69.13M | 520.77M | 2,083.08M | ¥0.0653/M |
-| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 345.64M | 2,603.85M | 10,415.42M | ¥0.0653/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 371.89M | ¥1.8285/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 130.16M | ¥2.0375/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 61.47M | 122.94M | 204.9M | ¥3.3187/M |
 | [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $200/1st mo | 122.94M | 245.88M | 409.79M | ¥3.3187/M |
-| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 3.91M | 7.82M | 31.28M | ¥4.345/M |
-| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $99.99/1st mo | 19.55M | 39.11M | 156.42M | ¥4.3467/M |
-
-2 more options. [Compare more Claude Opus 5.5 prices and quotas](https://codingplan.fyi/pricing/?model=claude-opus-5-5#pricingDetails).
 
 ### GPT-6.3-Astra
 
@@ -157,20 +151,16 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 
 40 more options. [Compare more GLM-5.4 prices and quotas](https://codingplan.fyi/pricing/?model=glm-5-4#pricingDetails).
 
-### Claude Sonnet 5.5
+### Claude Sonnet 5.6
 
 | Platform / Plan | Tier | Billing | 5h | Weekly | Monthly | Effective Price |
 |---|---|---|---:|---:|---:|---:|
-| [Claude · Pro](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $20/1st mo | 101.39M | 763.8M | 3,055.19M | ¥0.0445/M |
-| [Claude · Max](https://api.dreamfree.space/c/s/cpyqclaudeup) | - | $100/1st mo | 506.95M | 3,818.99M | 15,275.95M | ¥0.0445/M |
 | [GitHub · Max](https://api.dreamfree.space/c/s/cpyqghcopilot) | - | $100/1st mo | - | - | 743.77M | ¥0.9143/M |
 | [GitHub · Pro+](https://api.dreamfree.space/c/s/cpyqghcopilotp) | - | $39/1st mo | - | - | 260.32M | ¥1.0187/M |
 | [Command Code · Max 10×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $100/1st mo | 184.41M | 368.81M | 614.69M | ¥1.1062/M |
 | [Command Code · Max 20×](https://api.dreamfree.space/c/s/cpyqcommandcode) | - | $200/1st mo | 368.81M | 737.63M | 1,229.38M | ¥1.1062/M |
-| [Google Antigravity · Pro](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $19.99/1st mo | 7.82M | 15.64M | 62.57M | ¥2.1725/M |
-| [Google Antigravity · Ultra 5×](https://api.dreamfree.space/c/s/cpyqgoogleai) | - | $99.99/1st mo | 39.11M | 78.21M | 312.85M | ¥2.1734/M |
 
-5 more options. [Compare more Claude Sonnet 5.5 prices and quotas](https://codingplan.fyi/pricing/?model=claude-sonnet-5-5#pricingDetails).
+3 more options. [Compare more Claude Sonnet 5.6 prices and quotas](https://codingplan.fyi/pricing/?model=claude-sonnet-5-6#pricingDetails).
 
 ### Gemini 4 Hydrogen
 
@@ -272,8 +262,8 @@ Effective unit prices are normalized to **CNY per 1M tokens** (using first-month
 This repository publishes machine-readable JSON datasets updated alongside the website:
 
 - [`platforms.json`](platforms.json) — 43 platforms, availability status, ratings, and metadata
-- [`plans.json`](plans.json) — 150 subscription plans, 3 pay-as-you-go APIs, and 3046 plan-model quota/pricing mappings
-- [`models.json`](models.json) — 217 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
+- [`plans.json`](plans.json) — 150 subscription plans, 3 pay-as-you-go APIs, and 3081 plan-model quota/pricing mappings
+- [`models.json`](models.json) — 219 models with Artificial Analysis, DeepSWE, LiveBench 2.0, Arena Agent scores, modalities, and official API pricing
 - [`announcements.json`](announcements.json) — Active promotions and limited-time model discounts
 - [`changes.json`](changes.json) — Announced upcoming pricing, quota, and deprecation changes
 
