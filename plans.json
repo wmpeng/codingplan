@@ -4185,7 +4185,7 @@
       "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
       "planStatus": "open",
       "supportsHarnessApi": true,
-      "featured": true,
+      "featured": false,
       "quota": {
         "fiveHours": 22727272.727272727,
         "weekly": "unlimited",
@@ -5764,7 +5764,7 @@
       "name": "Go Plus",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqopencode",
-      "rating": 5,
+      "rating": 4,
       "firstMonthPrice": 40,
       "monthlyPrice": 40,
       "quarterlyPrice": 120,
@@ -7100,7 +7100,7 @@
       "name": "Go Teams",
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqopencode",
-      "rating": 5,
+      "rating": 4,
       "firstMonthPrice": 20,
       "monthlyPrice": 20,
       "quarterlyPrice": 60,
@@ -9300,7 +9300,7 @@
       "currency": "$",
       "benefits": [],
       "note": "• 无独立 5 小时限制，有周额度限制；参考 Token 额度按 Pro $100 对应模型的 2 倍估算。\n• ChatGPT 与 Codex 共享额度，消耗随模型、速度档及负载变化；各模型额度不能相加，非官方固定 Token 配额。\n• GPT-5.6 Sol/Terra主要供旧会话继续使用，多数用户已不能新选；2026-12-23起受影响旧会话下次发消息时迁移，特定推理驻留工作区有例外。",
-      "featured": true,
+      "featured": false,
       "planStatus": "open",
       "planModels": [
         {
@@ -9712,7 +9712,7 @@
         "Ultrafast 资格（依账号与客户端开放情况）"
       ],
       "note": "• 无独立 5 小时限制，有周额度限制；参考 Token 额度按 Pro $100 对应模型的 5 倍估算。\n• ChatGPT 与 Codex 共享额度，消耗随模型、速度档及负载变化；各模型额度不能相加，非官方固定 Token 配额。\n• GPT-6-Astra / GPT-6.1-Sol 支持 Ultrafast，订阅用量消耗为 Standard 的 8 倍，购买 Credits 为 6 倍。\n• GPT-5.6 Sol/Terra主要供旧会话继续使用，多数用户已不能新选；2026-12-23起受影响旧会话下次发消息时迁移，特定推理驻留工作区有例外。",
-      "featured": true,
+      "featured": false,
       "planStatus": "open",
       "planModels": [
         {
@@ -10184,12 +10184,16 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": 69.12888389112658,
+            "weeklyTokenInM": 520.7709253131536,
+            "monthlyTokenInM": 2083.0837012526144,
+            "unitPriceCnyPerM": 0.06528782300884958
           },
           "pricing": null,
-          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；订阅内可用。Claude Code 需 v2.1.354 或更高版本。额度按同套餐 Opus 5.5 估算，实际扣额比例尚未验证",
+          "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
         },
         {
           "slug": "claude-pro--claude-opus-5-5",
@@ -10221,12 +10225,16 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": 101.38902970698565,
+            "weeklyTokenInM": 763.7973571259587,
+            "monthlyTokenInM": 3055.1894285038347,
+            "unitPriceCnyPerM": 0.04451442477876108
           },
           "pricing": null,
-          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；订阅内可用。Claude Code 需 v2.1.354 或更高版本。额度按同套餐 Sonnet 5.5 估算，实际扣额比例尚未验证",
+          "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
         },
         {
           "slug": "claude-pro--claude-sonnet-5-5",
@@ -10458,12 +10466,16 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": 345.6444194556329,
+            "weeklyTokenInM": 2603.854626565768,
+            "monthlyTokenInM": 10415.418506263071,
+            "unitPriceCnyPerM": 0.0652878230088496
           },
           "pricing": null,
-          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；订阅内可用。Claude Code 需 v2.1.354 或更高版本。额度按同套餐 Opus 5.5 估算，实际扣额比例尚未验证",
+          "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
         },
         {
           "slug": "claude-max5--claude-opus-5-5",
@@ -10495,12 +10507,16 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": 506.94514853492825,
+            "weeklyTokenInM": 3818.9867856297933,
+            "monthlyTokenInM": 15275.947142519173,
+            "unitPriceCnyPerM": 0.04451442477876108
           },
           "pricing": null,
-          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；订阅内可用。Claude Code 需 v2.1.354 或更高版本。额度按同套餐 Sonnet 5.5 估算，实际扣额比例尚未验证",
+          "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
         },
         {
           "slug": "claude-max5--claude-sonnet-5-5",
@@ -10735,7 +10751,7 @@
         "Claude Platform 每月赠送 API Credits：$200（2026-10-07 公告；与订阅额度分开）"
       ],
       "note": "• 原 Max 20x，现自动转为 Ultra；每周额度为 Pro 的10倍。\n• 已验证账号无独立五小时限制；未验证账号仍有临时限制，验证由账号及付款历史自动判定。\n• 部分用户订阅时需实名认证；订阅登录与API key使用不同额度。\n• 赠送API Credits须新订满7天、绑定Console组织领取，当期有效且不结转。\n• 赠额可用于关联组织API key调用，不能支付交互式Claude Code或应用内额外用量；IDE、Desktop等运行不适用。",
-      "featured": true,
+      "featured": false,
       "quota": {
         "fiveHours": "unlimited",
         "weekly": 513636363.6363636,
@@ -10750,12 +10766,16 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 5207.709253131536,
+            "monthlyTokenInM": 20830.837012526143,
+            "unitPriceCnyPerM": 0.0652878230088496
           },
           "pricing": null,
-          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；订阅内可用。Claude Code 需 v2.1.354 或更高版本。额度按同套餐 Opus 5.5 估算，实际扣额比例尚未验证。已验证账号无独立五小时限制，未验证账号仍有临时限制",
+          "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
         },
         {
           "slug": "claude-max20--claude-opus-5-5",
@@ -10787,12 +10807,16 @@
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
-          "method": "unknown",
+          "method": "multiplied",
           "usage": {
-            "monthlyTokenInM": "unknown"
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": 7637.973571259587,
+            "monthlyTokenInM": 30551.894285038346,
+            "unitPriceCnyPerM": 0.04451442477876108
           },
           "pricing": null,
-          "note": "订阅内可用。Claude Code 需 v2.1.354 或更高版本，具体 Token 额度未知"
+          "note": "按交互 CLI 历史实验参数及统一负载估算；包含缓存读取，月参考按周×4，不是独立月余额；未命中输入中的缓存写入比例 100%；订阅内可用。Claude Code 需 v2.1.354 或更高版本。额度按同套餐 Sonnet 5.5 估算，实际扣额比例尚未验证。已验证账号无独立五小时限制，未验证账号仍有临时限制",
+          "cacheAdjustmentNote": "缓存未命中率 -20%，预计命中率 96%"
         },
         {
           "slug": "claude-max20--claude-sonnet-5-5",
@@ -11488,7 +11512,7 @@
       "platformSlug": "google-ai",
       "name": "Ultra 20×",
       "billingMode": "subscription",
-      "featured": true,
+      "featured": false,
       "action": "https://api.dreamfree.space/c/s/cpyqgoogleai",
       "rating": 5,
       "firstMonthPrice": 199.99,

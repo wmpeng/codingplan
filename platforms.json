@@ -4,6 +4,7 @@
     {
       "slug": "bytedance-ark-agent",
       "name": "字节·方舟 Agent Plan",
+      "shortName": "字节 Agent",
       "aliases": [
         "火山引擎",
         "火山方舟",
@@ -43,6 +44,7 @@
     {
       "slug": "bytedance-ark",
       "name": "字节·方舟 Coding Plan",
+      "shortName": "字节 Coding",
       "aliases": [
         "火山引擎",
         "火山方舟",
@@ -295,6 +297,7 @@
     {
       "slug": "google-ai",
       "name": "Google Antigravity",
+      "shortName": "Antigravity",
       "aliases": [
         "谷歌",
         "反重力",
@@ -529,6 +532,7 @@
     {
       "slug": "aliyun-bailian",
       "name": "阿里·百炼 Token Plan",
+      "shortName": "阿里 Token",
       "aliases": [
         "阿里云",
         "Alibaba",
@@ -566,6 +570,7 @@
     {
       "slug": "xiaomi-mimo",
       "name": "小米·MiMo",
+      "shortName": "小米",
       "aliases": [
         "小米大模型"
       ],
@@ -595,6 +600,7 @@
     {
       "slug": "baidu-qianfan",
       "name": "百度·千帆",
+      "shortName": "百度",
       "aliases": [
         "百度云",
         "百度智能云",
@@ -916,6 +922,7 @@
     {
       "slug": "aliyun-bailian-coding",
       "name": "阿里·百炼 Coding Plan",
+      "shortName": "阿里 Coding",
       "aliases": [
         "阿里云",
         "Alibaba",
@@ -1011,6 +1018,7 @@
     {
       "slug": "iflytek",
       "name": "讯飞·星火",
+      "shortName": "讯飞",
       "aliases": [
         "科大讯飞",
         "kedaxunfei",
@@ -1205,6 +1213,7 @@
     {
       "slug": "sensetime",
       "name": "商汤·日日新",
+      "shortName": "商汤",
       "aliases": [
         "shangtang",
         "ririxin"
@@ -1355,6 +1364,7 @@
     {
       "slug": "tencent-cloud-hy",
       "name": "腾讯云 · Hy",
+      "shortName": "腾讯云 Hy",
       "aliases": [
         "tengxunyun",
         "tengxun"
@@ -1388,6 +1398,7 @@
     {
       "slug": "baidu-qianfan-credits",
       "name": "百度千帆 · 积分制",
+      "shortName": "百度积分制",
       "aliases": [
         "百度云",
         "百度智能云",
@@ -1424,6 +1435,7 @@
     {
       "slug": "ctyun-token",
       "name": "天翼云 · 积分制",
+      "shortName": "天翼云",
       "aliases": [
         "中国电信",
         "tianyiyun",
@@ -1455,6 +1467,7 @@
     {
       "slug": "jd-cloud-token",
       "name": "京东云 · Token Plan",
+      "shortName": "京东云",
       "aliases": [
         "jingdongyun"
       ],
@@ -1484,6 +1497,7 @@
     {
       "slug": "taotoken-token",
       "name": "淘Token · Token Plan",
+      "shortName": "淘Token",
       "aliases": [
         "TaoToken"
       ],
@@ -1512,6 +1526,7 @@
     {
       "slug": "chaosuan-token",
       "name": "超算 · Token Plan",
+      "shortName": "超算 Token",
       "aliases": [
         "国家超算互联网",
         "SCNet"
@@ -1541,6 +1556,7 @@
     {
       "slug": "iflytek-token",
       "name": "讯飞 · Astron Token Plan",
+      "shortName": "讯飞 Token",
       "aliases": [
         "科大讯飞",
         "kedaxunfei",

@@ -10,15 +10,15 @@
       "kind": "multi",
       "enabled": true,
       "modelSlugs": [
+        "kimi-k3-1-pro",
+        "minimax-m4",
+        "glm-5-4",
         "claude-fable-5-2",
         "claude-opus-5-6",
         "gpt-6-3-astra",
         "gpt-6-2-sol",
         "gemini-4-carbon",
-        "gemini-4-neon",
-        "kimi-k3-1-pro",
-        "minimax-m4",
-        "glm-5-4"
+        "gemini-4-neon"
       ]
     },
     {
@@ -28,14 +28,13 @@
       "kind": "multi",
       "enabled": true,
       "modelSlugs": [
-        "claude-sonnet-5-6",
-        "gemini-4-hydrogen",
-        "gpt-6-1-terra",
         "deepseek-v4-1-flash-1214",
-        "deepseek-v4-1-flash-1017",
         "kimi-k3-2-flash",
         "minimax-m3-1-flash",
-        "glm-5-3-flash"
+        "glm-5-3-flash",
+        "claude-sonnet-5-6",
+        "gemini-helium",
+        "gpt-6-1-terra"
       ]
     }
   ],

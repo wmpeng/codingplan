@@ -112,7 +112,7 @@
       "updatedAt": "2026-11-27",
       "description": "对比28款主流模型的综合、编程、长程Agent、前端与知识表现，结合Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4及GLM-5.4的能力、接入与费用边界，按任务选择主力。",
       "kicker": "模型评测 · Coding Plan",
-      "url": "/articles/model_comparisons/latest/",
+      "url": "/articles/model_comparisons/20261125/",
       "archiveUrl": "/articles/model_comparisons/20261125/",
       "platformSlugs": [
         "claude",
@@ -125,6 +125,30 @@
       "cover": {
         "src": "/articles/model_comparisons/20261125/assets/aa-intelligence.png",
         "alt": "AA Intelligence Index v5.0.2，2026年11月25日读取，27款有成绩候选模型按整数分降序"
+      }
+    },
+    {
+      "series": "model_comparisons",
+      "slug": "20261224",
+      "title": "2026年12月主流大模型能力对比：Opus 5.6、GPT-6.3 Astra、Gemini Helium 与国产 Kimi K3.2 / MiniMax M4 / DeepSeek 1214 怎么选",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "description": "对比 27 款主流大模型的能力与成本，结合跑分、盲测和任务费用，看看 Opus 5.6、GPT-6.3 Astra、Gemini Helium 与国产模型各适合做什么。",
+      "kicker": "模型评测 · Coding Plan",
+      "url": "/articles/model_comparisons/latest/",
+      "archiveUrl": "/articles/model_comparisons/20261224/",
+      "platformSlugs": [
+        "aliyun-bailian-coding",
+        "claude",
+        "codex",
+        "deepseek-official",
+        "kimi",
+        "minimax",
+        "zhipu"
+      ],
+      "cover": {
+        "src": "/articles/model_comparisons/20261224/assets/aa-intelligence.png",
+        "alt": "AA Intelligence Index v5.1.1，2026年12月24日读取，27款主流模型按精确分降序"
       }
     },
     {
@@ -522,6 +546,36 @@
       }
     },
     {
+      "series": "news",
+      "slug": "20261224_claude_opus_sonnet_5_6",
+      "title": "Claude Opus 5.6 与 Sonnet 5.6 发布：API 单价不变，Opus low 为何评测高 5 分、单任务仅贵约 0.14 元？",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "description": "2026 年 12 月 21 日，Anthropic 联合发布 Claude Opus 5.6 与 Sonnet 5.6，免费端默认模型升级至 Sonnet 5.6，两款模型的 API 标价各自维持 5.5 水平。",
+      "kicker": "AI 行业快讯",
+      "url": "/articles/news/20261224_claude_opus_sonnet_5_6/",
+      "archiveUrl": "/articles/news/20261224_claude_opus_sonnet_5_6/",
+      "platformSlugs": [
+        "claude"
+      ],
+      "cover": null
+    },
+    {
+      "series": "news",
+      "slug": "20261224_kimi_k3_2_flash",
+      "title": "Kimi K3.2 Flash 发布：AA 指数追平 K3.1 Pro，每任务输出却是 3.42 倍，国内预告价与切档怎么选？",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "description": "Kimi 推出首款 Flash 模型 Kimi K3.2 Flash，支持 1M（100 万）token 上下文，可接收文字、图片和视频输入并输出文本，现已在官网、App、Kimi Work 与 Kimi Code 开放使用（Kimi 技术博客），API 与模型权重则安排在后续计划中。",
+      "kicker": "AI 行业快讯",
+      "url": "/articles/news/20261224_kimi_k3_2_flash/",
+      "archiveUrl": "/articles/news/20261224_kimi_k3_2_flash/",
+      "platformSlugs": [
+        "kimi"
+      ],
+      "cover": null
+    },
+    {
       "series": "plan_comparisons",
       "slug": "20260519",
       "title": "2026年5月主流AI Coding Plan平台全解析：能力、价格与选型指南",
@@ -631,7 +685,7 @@
       "updatedAt": "2026-11-26",
       "description": "对比14个AI编程平台与3个免费入口，梳理GLM-5.4接入、OpenCode提额、百炼降价，以及Codex、Claude Code、Antigravity的价格、共享额度与地区限制，按模型、预算和使用路径选套餐。",
       "kicker": "平台对比 · Coding Plan",
-      "url": "/articles/plan_comparisons/latest/",
+      "url": "/articles/plan_comparisons/20261126/",
       "archiveUrl": "/articles/plan_comparisons/20261126/",
       "platformSlugs": [
         "aliyun-bailian",
@@ -651,6 +705,55 @@
       "cover": {
         "src": "/articles/plan_comparisons/20261126/assets/plan-changes-20261126.png",
         "alt": "2026年11月AI编程套餐六项关键变化"
+      }
+    },
+    {
+      "series": "plan_comparisons",
+      "slug": "20261224",
+      "title": "2026年12月 Coding Plan与API平台全面对比｜智谱、OpenCode、MiniMax、Kimi、字节火山引擎、DeepSeek、阿里百炼",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "description": "对比国内外 AI 编程套餐和 API，梳理主流平台的订阅价格、额度窗口、地区限制与免费入口，并按预算和使用场景给出选型建议。",
+      "kicker": "平台对比 · Coding Plan",
+      "url": "/articles/plan_comparisons/20261224/",
+      "archiveUrl": "/articles/plan_comparisons/20261224/",
+      "platformSlugs": [
+        "aliyun-bailian",
+        "bytedance-ark",
+        "codex",
+        "deepseek-official",
+        "kimi",
+        "minimax",
+        "opencode",
+        "zhipu"
+      ],
+      "cover": {
+        "src": "/articles/plan_comparisons/20261224/assets/plan-changes-20261224.png",
+        "alt": "2026年12月AI编程套餐六项关键变化"
+      }
+    },
+    {
+      "series": "plan_comparisons",
+      "slug": "20261225",
+      "title": "2026年12月国内 Coding Plan与API平台对比｜智谱、MiniMax、Kimi、字节火山引擎、DeepSeek、阿里百炼",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "description": "对比智谱、MiniMax、Kimi、字节方舟、DeepSeek 和阿里百炼的国内 AI 编程套餐与 API，按预算梳理首月优惠、续费价格、模型权限和额度限制。",
+      "kicker": "平台对比 · Coding Plan",
+      "url": "/articles/plan_comparisons/latest/",
+      "archiveUrl": "/articles/plan_comparisons/20261225/",
+      "platformSlugs": [
+        "aliyun-bailian",
+        "bytedance-ark",
+        "deepseek-official",
+        "kimi",
+        "minimax",
+        "xiaomi-mimo",
+        "zhipu"
+      ],
+      "cover": {
+        "src": "/articles/plan_comparisons/20261225/assets/plan-changes-20261225.png",
+        "alt": "2026年12月国内AI编程套餐六项关键变化"
       }
     },
     {
