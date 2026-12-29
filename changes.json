@@ -1643,10 +1643,10 @@
           "type": "quota",
           "label": "DeepSeek V4.1 Flash Economy 每万Token抵扣",
           "before": "原长期五折，Agent Plan 每万 Token 扣1 AFP。",
-          "after": "方舟 Agent Plan 和 Coding Plan 的 DeepSeek V4.1 Flash Economy 已更新至 1214 版，长期三折。Agent Plan 每万 Token 扣 0.6 AFP，常规为 2 AFP。Coding Plan 新版额度未知。"
+          "after": "方舟 Agent Plan 和 Coding Plan 的 DeepSeek V4.1 Flash Economy 已更新至 1214 版，长期三折。Agent Plan 每万 Token 扣 0.6 AFP，常规为 2 AFP。Coding Plan 的文本参考用量已按 Lite 实测更新，Pro 按 Lite 的 5 倍换算。"
         }
       ],
-      "summary": "方舟 Agent Plan 和 Coding Plan 的 DeepSeek V4.1 Flash Economy 已更新至 1214 版，长期三折。Agent Plan 每万 Token 扣 0.6 AFP，常规为 2 AFP。Coding Plan 新版额度未知。",
+      "summary": "方舟 Agent Plan 和 Coding Plan 的 DeepSeek V4.1 Flash Economy 已更新至 1214 版，长期三折。Agent Plan 每万 Token 扣 0.6 AFP，常规为 2 AFP。Coding Plan 的文本参考用量已按 Lite 实测更新，Pro 按 Lite 的 5 倍换算。",
       "archiveOn": "2027-01-23",
       "targets": [
         {
@@ -4655,42 +4655,42 @@
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--peak",
-          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--valley",
-          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--peak",
-          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--valley",
-          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--peak",
-          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--valley",
-          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（谷）"
         }
       ],
       "sources": [
@@ -7596,7 +7596,7 @@
     {
       "slug": "iflytek-token-retirement-review-20261216",
       "title": "讯飞团队 Token Plan两款模型的下线情况待确认",
-      "officialStatus": "announced",
+      "officialStatus": "superseded",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-16",
@@ -7610,7 +7610,7 @@
           "after": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，团队 Token Plan仍列出这两款模型，当前能否调用待确认。"
         }
       ],
-      "summary": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，团队 Token Plan仍列出这两款模型，当前能否调用待确认。",
+      "summary": "团队版最新模型表将 Spark-X2-Flash 和 MiniMax-M2.5 的下线日期改为 12 月 31 日。",
       "archiveOn": null,
       "targets": [
         {
@@ -7618,84 +7618,84 @@
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--spark-x2-flash--peak",
-          "label": "讯飞 · Token Plan 团队版 · 标准成员 · Spark-X2-Flash"
+          "label": "spark-x2-flash（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--spark-x2-flash--valley",
-          "label": "讯飞 · Token Plan 团队版 · 标准成员 · Spark-X2-Flash"
+          "label": "spark-x2-flash（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--peak",
-          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--valley",
-          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--spark-x2-flash--peak",
-          "label": "讯飞 · Token Plan 团队版 · 高级成员 · Spark-X2-Flash"
+          "label": "spark-x2-flash（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--spark-x2-flash--valley",
-          "label": "讯飞 · Token Plan 团队版 · 高级成员 · Spark-X2-Flash"
+          "label": "spark-x2-flash（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--peak",
-          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--valley",
-          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--spark-x2-flash--peak",
-          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · Spark-X2-Flash"
+          "label": "spark-x2-flash（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--spark-x2-flash--valley",
-          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · Spark-X2-Flash"
+          "label": "spark-x2-flash（谷）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--peak",
-          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（峰）"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--valley",
-          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
+          "label": "minimax-m2-5（谷）"
         }
       ],
       "sources": [
@@ -7709,7 +7709,9 @@
           "url": "https://maas.xfyun.cn/tokenPlan/subscription"
         }
       ],
-      "relatedChanges": []
+      "relatedChanges": [
+        "iflytek-token-retirement-20261231"
+      ]
     },
     {
       "slug": "tencent-flash-1214-discount-end-20261231",
@@ -8385,22 +8387,22 @@
     },
     {
       "slug": "kimi-k32-flash-api-launch",
-      "title": "Kimi K3.2 Flash 公布原厂 API 预告价",
-      "officialStatus": "announced",
+      "title": "Kimi K3.2 Flash 原厂 API 正式上线",
+      "officialStatus": "effective",
       "effectiveTime": {
-        "type": "unknown",
-        "description": "预计未来几周开放，具体日期未公布。"
+        "type": "date",
+        "date": "2026-12-28"
       },
       "changes": [
         {
           "type": "price",
           "label": "Kimi K3.2 Flash 原厂 API",
           "before": "开放平台暂未上线。",
-          "after": "Kimi K3.2 Flash 原厂 API 尚未上线。预告价按每百万 Token 计算，输入 2 元、缓存命中 0.04 元、输出 8 元，缓存写入 5 分钟 2 元、1 小时 4 元，未含适用税费。与 Kimi Code 会员额度分开计费。"
+          "after": "Kimi K3.2 Flash 已上线 Kimi 开放平台。每百万 Token 输入 2 元、缓存命中 0.04 元、输出 8 元，缓存写入默认 5 分钟 2 元，1 小时 4 元。API 与 Kimi Code 会员额度分开计费。"
         }
       ],
-      "summary": "Kimi K3.2 Flash 原厂 API 尚未上线。预告价按每百万 Token 计算，输入 2 元、缓存命中 0.04 元、输出 8 元，缓存写入 5 分钟 2 元、1 小时 4 元，未含适用税费。与 Kimi Code 会员额度分开计费。",
-      "archiveOn": "2027-03-23",
+      "summary": "Kimi K3.2 Flash 已上线 Kimi 开放平台。每百万 Token 输入 2 元、缓存命中 0.04 元、输出 8 元，缓存写入默认 5 分钟 2 元，1 小时 4 元。API 与 Kimi Code 会员额度分开计费。",
+      "archiveOn": null,
       "targets": [
         {
           "type": "model",
@@ -8414,6 +8416,9 @@
         },
         {
           "url": "https://platform.kimi.com/docs/pricing/chat"
+        },
+        {
+          "url": "https://www.sina.cn/media/7909392214"
         }
       ],
       "relatedChanges": []
@@ -8990,7 +8995,7 @@
     {
       "slug": "trae-cn-k32-new-user-20261226",
       "title": "TRAE 国内版 Kimi K3.2 Flash 新用户限免结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-26",
@@ -9079,6 +9084,234 @@
       "sources": [
         {
           "url": "https://ecloud.10086.cn/mobilecloud/act/aut-edu"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "iflytek-token-retirement-20261231",
+      "title": "讯飞 Token Plan 团队版将下线 12 款模型",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "未公布具体时间。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "团队版模型范围",
+          "before": "三个成员档均列出这些型号。",
+          "after": "12 月 31 日将下线 Spark-X2-Flash、GLM-5.2、5.1、5、4.7 Flash、Kimi K2.6、K2.5、MiniMax M2.5、Qwen3.5 397B 和 35B、Qwen3.6 35B 及 Qwen3 Coder Next。"
+        }
+      ],
+      "summary": "12 月 31 日将下线 Spark-X2-Flash、GLM-5.2、5.1、5、4.7 Flash、Kimi K2.6、K2.5、MiniMax M2.5、Qwen3.5 397B 和 35B、Qwen3.6 35B 及 Qwen3 Coder Next。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-standard",
+          "label": "讯飞 · Token Plan 团队版 · 标准成员"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-advanced",
+          "label": "讯飞 · Token Plan 团队版 · 高级成员"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "iflytek-token",
+          "planSlug": "iflytek-token-premium",
+          "label": "讯飞 · Token Plan 团队版 · 尊享成员"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.2%20Tokenplan.html"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "kimi-code-retirement-20270112",
+      "title": "Kimi Code 将下线 K2.8 Preview 和 K2.7 Code HighSpeed",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-12",
+        "description": "北京时间 20:00。"
+      },
+      "changes": [
+        {
+          "type": "model_support",
+          "label": "Kimi Code 模型范围",
+          "before": "可在支持对应模型的会员套餐中调用。",
+          "after": "北京时间 2027 年 1 月 12 日 20:00 起，Kimi Code 停止提供 K2.8 Preview 和 K2.7 Code HighSpeed。"
+        }
+      ],
+      "summary": "北京时间 2027 年 1 月 12 日 20:00 起，Kimi Code 停止提供 K2.8 Preview 和 K2.7 Code HighSpeed。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-moderato",
+          "planModelSlug": "kimi-moderato--kimi-k2-8-preview",
+          "label": "Kimi · Moderato（老套餐） · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-allegretto",
+          "planModelSlug": "kimi-allegretto--kimi-k2-8-preview",
+          "label": "Kimi · Allegretto（老套餐） · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-allegretto",
+          "planModelSlug": "kimi-allegretto--kimi-k2-7-code-highspeed",
+          "label": "Kimi · Allegretto（老套餐） · Kimi-K2.7-Code-HighSpeed"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-allegro",
+          "planModelSlug": "kimi-allegro--kimi-k2-8-preview",
+          "label": "Kimi · Allegro（老套餐） · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-allegro",
+          "planModelSlug": "kimi-allegro--kimi-k2-7-code-highspeed",
+          "label": "Kimi · Allegro（老套餐） · Kimi-K2.7-Code-HighSpeed"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-coding-plan-andante",
+          "planModelSlug": "kimi-coding-plan-andante--kimi-k2-8-preview",
+          "label": "Kimi · Andante（老套餐） · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-plus-2026",
+          "planModelSlug": "kimi-plus-2026--kimi-k2-8-preview",
+          "label": "Kimi · Plus · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-pro-2026",
+          "planModelSlug": "kimi-pro-2026--kimi-k2-8-preview",
+          "label": "Kimi · Pro · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-pro-2026",
+          "planModelSlug": "kimi-pro-2026--kimi-k2-7-code-highspeed",
+          "label": "Kimi · Pro · Kimi-K2.7-Code-HighSpeed"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-max-2026",
+          "planModelSlug": "kimi-max-2026--kimi-k2-8-preview",
+          "label": "Kimi · Max · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-max-2026",
+          "planModelSlug": "kimi-max-2026--kimi-k2-7-code-highspeed",
+          "label": "Kimi · Max · Kimi-K2.7-Code-HighSpeed"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-ultra-2026",
+          "planModelSlug": "kimi-ultra-2026--kimi-k2-8-preview",
+          "label": "Kimi · Ultra · Kimi-K2.8-Preview"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "kimi",
+          "planSlug": "kimi-ultra-2026",
+          "planModelSlug": "kimi-ultra-2026--kimi-k2-7-code-highspeed",
+          "label": "Kimi · Ultra · Kimi-K2.7-Code-HighSpeed"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kimi.com/code/docs/kimi-code/models.html"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "command-code-crux-free-20270105",
+      "title": "Command Code 的 Crux Alpha 免费期将结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-05",
+        "description": "UTC 00:00，北京时间 08:00。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "Crux Alpha",
+          "before": "每账户每天最多免费请求 1000 次。",
+          "after": "Crux Alpha 免费体验至北京时间 2027 年 1 月 5 日 08:00，后续收费及可用性未公布。"
+        }
+      ],
+      "summary": "Crux Alpha 免费体验至北京时间 2027 年 1 月 5 日 08:00，后续收费及可用性未公布。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "command-code",
+          "planSlug": "commandcode-go",
+          "planModelSlug": "commandcode-go--crux-alpha",
+          "label": "Command Code · Go · Crux Alpha"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "command-code",
+          "planSlug": "commandcode-goat",
+          "planModelSlug": "commandcode-goat--crux-alpha",
+          "label": "Command Code · GOAT · Crux Alpha"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "command-code",
+          "planSlug": "commandcode-pro",
+          "planModelSlug": "commandcode-pro--crux-alpha",
+          "label": "Command Code · Pro · Crux Alpha"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "command-code",
+          "planSlug": "commandcode-max10",
+          "planModelSlug": "commandcode-max10--crux-alpha",
+          "label": "Command Code · Max 10× · Crux Alpha"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "command-code",
+          "planSlug": "commandcode-max20",
+          "planModelSlug": "commandcode-max20--crux-alpha",
+          "label": "Command Code · Max 20× · Crux Alpha"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://commandcode.ai/docs/plans/go"
         }
       ],
       "relatedChanges": []
