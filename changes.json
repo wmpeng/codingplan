@@ -4655,42 +4655,42 @@
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
         }
       ],
       "sources": [
@@ -6685,7 +6685,7 @@
         {
           "type": "platform",
           "platformSlug": "iflytek-token",
-          "label": "讯飞 · Astron Token Plan"
+          "label": "讯飞 · Token Plan 团队版"
         }
       ],
       "sources": [
@@ -7618,84 +7618,84 @@
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--spark-x2-flash--peak",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2-Flash"
+          "label": "讯飞 · Token Plan 团队版 · 标准成员 · Spark-X2-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--spark-x2-flash--valley",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · Spark-X2-Flash"
+          "label": "讯飞 · Token Plan 团队版 · 标准成员 · Spark-X2-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-standard",
           "planModelSlug": "iflytek-token-standard--minimax-m2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 标准成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 标准成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--spark-x2-flash--peak",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2-Flash"
+          "label": "讯飞 · Token Plan 团队版 · 高级成员 · Spark-X2-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--spark-x2-flash--valley",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · Spark-X2-Flash"
+          "label": "讯飞 · Token Plan 团队版 · 高级成员 · Spark-X2-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-advanced",
           "planModelSlug": "iflytek-token-advanced--minimax-m2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 高级成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 高级成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--spark-x2-flash--peak",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2-Flash"
+          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · Spark-X2-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--spark-x2-flash--valley",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · Spark-X2-Flash"
+          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · Spark-X2-Flash"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--peak",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek-token",
           "planSlug": "iflytek-token-premium",
           "planModelSlug": "iflytek-token-premium--minimax-m2-5--valley",
-          "label": "讯飞 · Astron Token Plan · 尊享成员 · MiniMax-M2.5"
+          "label": "讯飞 · Token Plan 团队版 · 尊享成员 · MiniMax-M2.5"
         }
       ],
       "sources": [
@@ -9039,6 +9039,46 @@
       "sources": [
         {
           "url": "https://forum.trae.cn/t/topic/616490"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "cmcc-cloud-mt-discount-end-20261231",
+      "title": "移动云 Coding Plan 轻享版、专业版八折活动结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2026-12-31",
+        "description": "活动最后一天，具体截止时刻未公布"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "活动月价",
+          "before": "轻享版 31.92 元，专业版 159.92 元。",
+          "after": "若无延期，按 39.9 元、199.9 元常规月价。"
+        }
+      ],
+      "summary": "移动云轻享版和专业版八折活动截至 12 月 31 日，续订按原价。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "cmcc-cloud-mt",
+          "planSlug": "cmcc-cloud-mt-light",
+          "label": "移动云 · Coding Plan MT · 轻享版"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "cmcc-cloud-mt",
+          "planSlug": "cmcc-cloud-mt-pro",
+          "label": "移动云 · Coding Plan MT · 专业版"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ecloud.10086.cn/mobilecloud/act/aut-edu"
         }
       ],
       "relatedChanges": []

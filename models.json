@@ -42,7 +42,7 @@
     "deepSWEScores": 28,
     "liveBenchScores": 30,
     "arenaScores": 66,
-    "multimodalKnown": 197
+    "multimodalKnown": 198
   },
   "models": [
     {
@@ -9337,6 +9337,59 @@
       },
       "tokenConsumptionRate": null,
       "supportsDomestic": true
+    },
+    {
+      "slug": "spark-x2-agent",
+      "name": "Spark-X2-Agent",
+      "multimodal": "unknown",
+      "modalities": null,
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true,
+      "officialPricing": null
+    },
+    {
+      "slug": "spark-x2",
+      "name": "Spark-X2",
+      "multimodal": "unknown",
+      "modalities": null,
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true,
+      "officialPricing": null
+    },
+    {
+      "slug": "sensenova-6-9-flash",
+      "name": "SenseNova 6.9 Flash",
+      "multimodal": true,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "scores": {
+        "artificialAnalysis": null,
+        "deepSWE": null,
+        "liveBench": null,
+        "arena": null
+      },
+      "tokenConsumptionRate": null,
+      "supportsDomestic": true,
+      "officialPricing": null
     }
   ]
 }

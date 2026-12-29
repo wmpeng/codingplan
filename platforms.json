@@ -1026,7 +1026,7 @@
         "xinghuo"
       ],
       "rating": 3,
-      "summary": "星辰 MaaS 可按模型开通后付费 API。个人 Coding Plan 高效版和速通版均需加入等候名单。",
+      "summary": "个人 Coding Plan 高效版和速通版需加入等候名单。另有按积分订阅的个人 Token Plan 和按量 API。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1043,7 +1043,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-29",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
       "supportsDomestic": true
     },
@@ -1054,7 +1054,7 @@
         "中国联通",
         "liantongyun"
       ],
-      "rating": 2,
+      "rating": 1,
       "summary": "个人版按Token额度、团队版按Credits计量；当前成交价、库存及DeepSeek精确版本待确认。",
       "dimensions": {
         "value": {
@@ -1072,8 +1072,8 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-10-19",
-      "detail": "个人版标称月额度600万、1200万、1800万Tokens；团队版25000、100000、250000Credits。完整抵扣系数与Token计数细则未公开，实际Token参考额度待确认。",
+      "updatedAt": "2026-12-28",
+      "detail": "个人版每月共享 600万、1200万或1800万 Token。团队版每月共享 2.5万、10万或25万 Credits，Token 参考量按联通云示例估算。",
       "action": "https://api.dreamfree.space/c/s/cpyqunicomtp",
       "supportsDomestic": true
     },
@@ -1094,7 +1094,7 @@
     },
     {
       "slug": "cmcc-cloud",
-      "name": "移动云",
+      "name": "移动云 · 请求制",
       "aliases": [
         "中国移动",
         "ChinaMobile",
@@ -1104,23 +1104,23 @@
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "首购和符合条件的续费券可降低费用；目前主要提供 MiniMax M2.5，实际 Token 用量与请求负载有关，续费券须手动选择，不能自动按折扣续费。"
+          "reason": "按底层模型调用次数扣减，Lite 月费 40 元，Pro 月费 200 元。"
         },
         "models": {
           "score": 1,
-          "reason": "首次优惠每账号一次，两档互斥；续费券不是永久自动折扣。"
+          "reason": "仅支持 MiniMax M2.5。"
         },
         "stability": {
           "score": 4,
           "reason": "证据不足。但推测运营商云平台，稳定性应该尚可。"
         }
       },
-      "platformStatus": "open",
+      "platformStatus": "restricted",
       "supportsHarnessApi": true,
-      "summary": "移动云请求制订阅，当前M2.5；首月与续费券按活动资格区分。",
-      "detail": "首次优惠每账号一次，两档互斥；续费券不是永久自动折扣。",
-      "updatedAt": "2026-11-23",
-      "action": "https://api.dreamfree.space/c/s/cpyqmobilecp",
+      "summary": "Coding Plan Lite 和 Pro 仅限白名单订购，支持 MiniMax M2.5。",
+      "detail": "自 2026 年 11 月 3 日起需联系移动云产品部开通白名单。新版轻享版和专业版按 MT 计量。",
+      "updatedAt": "2026-12-29",
+      "action": "https://api.dreamfree.space/c/s/cpyqcmccreq",
       "supportsDomestic": true
     },
     {
@@ -1133,22 +1133,22 @@
       "dimensions": {
         "value": {
           "score": 3,
-          "reason": "Step-5 Preview 高峰时段消耗双倍 Credits；具体 Token 抵扣未知，实际使用成本仍待确认，每日限量开放购买。"
+          "reason": "Step 5 和 DeepSeek V4.1 Flash 高峰消耗翻倍，Step 系列抵扣按 API 定价折算。"
         },
         "models": {
           "score": 1,
-          "reason": "支持Step-5 Preview和Flash系列，具体Token抵扣未公开；每日限量，部分周期购买受限。"
+          "reason": "支持 Step 5、Step 3.7 Flash 和 Step 3.5 Flash 系列，DeepSeek V4.1 Flash 限用月额度的 10%。"
         },
         "stability": {
           "score": 4,
           "reason": "稳定性尚可。"
         }
       },
-      "platformStatus": "restricted",
+      "platformStatus": "open",
       "supportsHarnessApi": true,
-      "summary": "Step Plan按月Credits计费，支持Step-5 Preview和Flash系列；每日限量，部分周期购买受限。",
-      "detail": "Step-5-Preview高峰时段消耗双倍Credits；具体Token抵扣未公开。",
-      "updatedAt": "2026-11-28",
+      "summary": "Step Plan 按月发放 Credits，支持 Step 5、Flash 系列和 DeepSeek V4.1 Flash。",
+      "detail": "Step 5 和 DeepSeek V4.1 Flash 高峰扣减翻倍。DeepSeek V4.1 Flash 每月最多使用共享额度的 10%。",
+      "updatedAt": "2026-12-29",
       "action": "https://api.dreamfree.space/c/s/cpyqstepfun",
       "supportsDomestic": true
     },
@@ -1159,7 +1159,7 @@
         "淘Token"
       ],
       "rating": 3,
-      "summary": "双Flash Coding Plan，支持GLM5.3 Flash与DeepSeek V4.1 Flash 1214；Lite月付和季付名额售罄。",
+      "summary": "双 Flash Coding Plan 支持 GLM-5.3 Flash 和 DeepSeek V4.1 Flash 1214。Pro、Max 月付限量开放，Lite 和全部季付暂时售罄。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1174,9 +1174,9 @@
           "reason": "新平台，证据不足。且看起来像是中专站，并且怀疑有不同供应商，稳定性存疑。"
         }
       },
-      "platformStatus": "restricted",
+      "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-29",
       "action": "https://api.dreamfree.space/c/s/cpyqtaotoken",
       "supportsDomestic": true
     },
@@ -1235,9 +1235,9 @@
       },
       "platformStatus": "restricted",
       "supportsHarnessApi": true,
-      "summary": "免费公测，支持SenseNova6.8 Flash；当前额度与Token换算待确认。",
+      "summary": "限时开放免费公测，支持 SenseNova 6.9 Flash 和 U1.6 Lite，积分上限及 Token 换算待确认。",
       "detail": "付费Lite/Pro尚未开放，特殊模型与精确Token换算待确认。",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-29",
       "action": "https://api.dreamfree.space/c/s/cpyqsensenova",
       "supportsDomestic": true
     },
@@ -1555,8 +1555,8 @@
     },
     {
       "slug": "iflytek-token",
-      "name": "讯飞 · Astron Token Plan",
-      "shortName": "讯飞 Token",
+      "name": "讯飞 · Token Plan 团队版",
+      "shortName": "讯飞团队版",
       "aliases": [
         "科大讯飞",
         "kedaxunfei",
@@ -1581,8 +1581,73 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-29",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
+      "supportsDomestic": true
+    },
+    {
+      "slug": "iflytek-token-personal",
+      "name": "讯飞 · Token Plan 个人版",
+      "shortName": "讯飞个人积分",
+      "aliases": [
+        "科大讯飞",
+        "星辰",
+        "星火",
+        "xunfei",
+        "Astron"
+      ],
+      "rating": 3,
+      "summary": "月付 50 元起，9 款模型共用积分，支持 OpenAI 和 Anthropic 兼容接口。",
+      "dimensions": {
+        "value": {
+          "score": 3,
+          "reason": "每元含 100 积分，季付一次发放三倍积分，额度到期清零。"
+        },
+        "models": {
+          "score": 4,
+          "reason": "含 Spark-X2.6、DeepSeek V4.1 Flash 1214、GLM-5.4、Kimi K3.1 Pro 和 MiniMax M4。"
+        },
+        "stability": {
+          "score": null,
+          "reason": "高峰期可用性待确认。"
+        }
+      },
+      "platformStatus": "open",
+      "supportsHarnessApi": true,
+      "action": "https://api.dreamfree.space/c/s/cpyqxfpersonal",
+      "updatedAt": "2026-12-29",
+      "supportsDomestic": true
+    },
+    {
+      "slug": "cmcc-cloud-mt",
+      "name": "移动云 · Coding Plan MT",
+      "shortName": "移动云 MT",
+      "aliases": [
+        "中国移动",
+        "ChinaMobile",
+        "yidongyun",
+        "MoMA"
+      ],
+      "rating": 3,
+      "summary": "新版按移动 Token（MT）计量，支持 GLM-5.3 和 DeepSeek V4.1 Flash。旧版用户可在控制台升级。",
+      "dimensions": {
+        "value": {
+          "score": 3,
+          "reason": "轻享版每月 7500 万 MT，专业版每月 3.8 亿 MT，DeepSeek 夜间费率较低。"
+        },
+        "models": {
+          "score": 2,
+          "reason": "支持 GLM-5.3 和 DeepSeek V4.1 Flash，后者具体日期版本未公布。"
+        },
+        "stability": {
+          "score": null,
+          "reason": "高峰期可用性待确认。"
+        }
+      },
+      "platformStatus": "open",
+      "supportsHarnessApi": true,
+      "action": "https://api.dreamfree.space/c/s/cpyqcmccmt",
+      "updatedAt": "2026-12-29",
       "supportsDomestic": true
     }
   ]
