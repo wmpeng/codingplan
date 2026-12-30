@@ -1935,7 +1935,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.8264278287283204,
+      "tokenConsumptionRate": 1.1800488409638874,
       "supportsDomestic": true
     },
     {
@@ -2380,7 +2380,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.5542849414772172,
+      "tokenConsumptionRate": 0.6286754815258021,
       "supportsDomestic": false
     },
     {
@@ -3674,7 +3674,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.8366122536117988,
+      "tokenConsumptionRate": 2.355781777052838,
       "supportsDomestic": true
     },
     {
@@ -3781,7 +3781,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.49375424398010637,
+      "tokenConsumptionRate": 0.7051921023765261,
       "supportsDomestic": true
     },
     {
@@ -4054,7 +4054,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.9008742373724486,
+      "tokenConsumptionRate": 0.83391267044547,
       "supportsDomestic": true
     },
     {
@@ -5565,7 +5565,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.41021984018106444,
+      "tokenConsumptionRate": 0.49734651406755187,
       "supportsDomestic": false
     },
     {
@@ -5643,7 +5643,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.248452593342859,
+      "tokenConsumptionRate": 1.4808190025329266,
       "supportsDomestic": false
     },
     {
@@ -5721,7 +5721,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 2.1589859685214035,
+      "tokenConsumptionRate": 3.045226097424322,
       "supportsDomestic": false
     },
     {
@@ -5831,7 +5831,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.739769851736747,
+      "tokenConsumptionRate": 1.4096997456970273,
       "supportsDomestic": false
     },
     {
@@ -5854,7 +5854,7 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.829390511420922,
+      "tokenConsumptionRate": null,
       "supportsDomestic": true,
       "officialPricing": null
     },
@@ -6002,7 +6002,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.7815130099402057,
+      "tokenConsumptionRate": 0.6715933675079614,
       "supportsDomestic": true
     },
     {
@@ -6039,7 +6039,7 @@
           "confidenceUpperExact": -5.632140987951376
         }
       },
-      "tokenConsumptionRate": 0.6222162908593258,
+      "tokenConsumptionRate": 0.8732998302277928,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -6787,7 +6787,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.9809107738720773,
+      "tokenConsumptionRate": 1.7737127726377193,
       "supportsDomestic": true
     },
     {
@@ -6861,7 +6861,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.8087337464874744,
+      "tokenConsumptionRate": 2.8450214810244536,
       "supportsDomestic": true
     },
     {
@@ -6897,7 +6897,7 @@
           "confidenceUpperExact": -11.273204427371516
         }
       },
-      "tokenConsumptionRate": 0.2361944590564603,
+      "tokenConsumptionRate": 0.3979539103283757,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -6973,7 +6973,7 @@
         },
         "arena": null
       },
-      "tokenConsumptionRate": 0.7088624060483529,
+      "tokenConsumptionRate": 0.5157353860364452,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -7047,7 +7047,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.7217240444944157,
+      "tokenConsumptionRate": 1.1395989286477386,
       "supportsDomestic": false
     },
     {
@@ -7202,7 +7202,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.5298626740933666,
+      "tokenConsumptionRate": 0.5181000628325833,
       "supportsDomestic": true
     },
     {
@@ -7445,7 +7445,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 2.0640798009796972,
+      "tokenConsumptionRate": 2.6753203564677195,
       "supportsDomestic": false
     },
     {
@@ -7509,7 +7509,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.826727509260275,
+      "tokenConsumptionRate": 0.6423754597461385,
       "supportsDomestic": false
     },
     {
@@ -7572,7 +7572,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.065178996133141,
+      "tokenConsumptionRate": 1.0274981139416448,
       "supportsDomestic": false
     },
     {
@@ -7635,7 +7635,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.0270700000883877,
+      "tokenConsumptionRate": 0.826064824139772,
       "supportsDomestic": false
     },
     {
@@ -7771,7 +7771,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.3252624309650889,
+      "tokenConsumptionRate": 0.43960245805946446,
       "supportsDomestic": false
     },
     {
@@ -7978,7 +7978,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.28068221355251827,
+      "tokenConsumptionRate": 0.1821014784140677,
       "supportsDomestic": false
     },
     {
@@ -8069,7 +8069,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.7383984165857971,
+      "tokenConsumptionRate": 0.8941512842716335,
       "supportsDomestic": true
     },
     {
@@ -8161,7 +8161,7 @@
           "confidenceUpperExact": 1.0689052642545387
         }
       },
-      "tokenConsumptionRate": 1.2527879795963475,
+      "tokenConsumptionRate": 1.693480471057982,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -8281,7 +8281,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.9773106026605631,
+      "tokenConsumptionRate": 0.73187982488438,
       "supportsDomestic": false
     },
     {
@@ -8343,7 +8343,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.5374921413148357,
+      "tokenConsumptionRate": 1.126325657264243,
       "supportsDomestic": true
     },
     {
@@ -8433,7 +8433,7 @@
           "confidenceUpperExact": -7.426773155199082
         }
       },
-      "tokenConsumptionRate": 1.3698994415020584,
+      "tokenConsumptionRate": 1.7019520303607714,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -8593,7 +8593,7 @@
         "liveBench": null,
         "arena": null
       },
-      "tokenConsumptionRate": 0.8190325182931631,
+      "tokenConsumptionRate": 0.9511842357292803,
       "supportsDomestic": true,
       "officialPricing": null
     },
@@ -8811,7 +8811,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.3883946753883569,
+      "tokenConsumptionRate": 0.6797739406842799,
       "supportsDomestic": true
     },
     {
@@ -8894,7 +8894,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.1248929440980606,
+      "tokenConsumptionRate": 1.0797954627737119,
       "supportsDomestic": true
     },
     {
@@ -8939,7 +8939,7 @@
           "confidenceUpperExact": 0.9342544949158401
         }
       },
-      "tokenConsumptionRate": 1.7215085423996117,
+      "tokenConsumptionRate": 1.6703221533031403,
       "supportsDomestic": true,
       "officialPricing": null
     },
@@ -8974,7 +8974,7 @@
         },
         "arena": null
       },
-      "tokenConsumptionRate": 1.2083436034847035,
+      "tokenConsumptionRate": 1.4911632104378105,
       "supportsDomestic": false,
       "officialPricing": null
     },
@@ -9249,7 +9249,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.2353381750860462,
+      "tokenConsumptionRate": 1.2030567578159295,
       "supportsDomestic": false
     },
     {
@@ -9327,7 +9327,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.3805045441961505,
+      "tokenConsumptionRate": 1.8790898307384498,
       "supportsDomestic": false
     },
     {
@@ -9480,7 +9480,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.8331221272332201,
+      "tokenConsumptionRate": 1.3928408897657776,
       "supportsDomestic": false
     },
     {
@@ -9541,7 +9541,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.8419426045765084,
+      "tokenConsumptionRate": 1.6634311797444477,
       "supportsDomestic": false
     },
     {
@@ -9603,7 +9603,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 0.7093377909356462,
+      "tokenConsumptionRate": 0.7925986897141452,
       "supportsDomestic": false
     },
     {
@@ -9648,7 +9648,7 @@
           }
         ]
       },
-      "tokenConsumptionRate": 1.7132937778661768,
+      "tokenConsumptionRate": 3.574600122557238,
       "supportsDomestic": false
     },
     {
