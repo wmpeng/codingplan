@@ -1374,7 +1374,7 @@
         "Hunyuan"
       ],
       "rating": 3,
-      "summary": "Hy3、Hy4及Hy4.1 Flash专属订阅，与通用套餐可并存。",
+      "summary": "Hy4及Hy4.1 Flash专属订阅，与通用套餐可并存。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1382,7 +1382,7 @@
         },
         "models": {
           "score": 3,
-          "reason": "主要提供 Hy3、Hy4 和 Hy4.1 Flash，模型选择集中在 Hy 系列。"
+          "reason": "主要提供 Hy4 和 Hy4.1 Flash，模型选择集中在 Hy 系列。"
         },
         "stability": {
           "score": 5,
@@ -1391,7 +1391,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
       "action": "https://api.dreamfree.space/c/s/cpyqtengxunt",
       "supportsDomestic": true
     },
@@ -1572,7 +1572,7 @@
         },
         "models": {
           "score": 3,
-          "reason": "支持 Spark-X2.6、DeepSeek V4.1 Flash 1214、GLM-5.4、Kimi K3.1 Pro 和 MiniMax M4 等，12 款旧模型预计 12 月 31 日下线。"
+          "reason": "支持 Spark-X2.6、DeepSeek V4.1 Flash 1214、GLM-5.4、Kimi K3.2 Flash 和 MiniMax M4 等 10 款模型。"
         },
         "stability": {
           "score": 3,
@@ -1581,7 +1581,7 @@
       },
       "platformStatus": "open",
       "supportsHarnessApi": true,
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
       "action": "https://api.dreamfree.space/c/s/cpyqxunfei",
       "supportsDomestic": true
     },
@@ -1597,7 +1597,7 @@
         "Astron"
       ],
       "rating": 3,
-      "summary": "月付 50 元起，9 款模型共用积分，支持 OpenAI 和 Anthropic 兼容接口。",
+      "summary": "月付 50 元起，10 款模型共用积分，支持 OpenAI 和 Anthropic 兼容接口。",
       "dimensions": {
         "value": {
           "score": 3,
@@ -1615,7 +1615,7 @@
       "platformStatus": "open",
       "supportsHarnessApi": true,
       "action": "https://api.dreamfree.space/c/s/cpyqxfpersonal",
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
       "supportsDomestic": true
     },
     {

@@ -5,8 +5,8 @@
       "name": "Artificial Analysis Intelligence Index",
       "version": "v5.1.1",
       "sourceUrl": "https://www.artificialanalysis.ai/models",
-      "fetchedAt": "2026-12-29T10:39:34Z",
-      "availableConfigurations": 834
+      "fetchedAt": "2026-12-31T15:52:55Z",
+      "availableConfigurations": 835
     },
     "deepSWE": {
       "name": "DeepSWE",
@@ -22,25 +22,25 @@
       "sourceUrl": "https://livebench.ai/",
       "releaseDate": "2026-12-16",
       "publishedAt": "2026-12-16",
-      "fetchedAt": "2026-12-29T10:39:32Z",
+      "fetchedAt": "2026-12-31T15:53:08Z",
       "dataUrl": "https://livebench.ai/data/20261216/table.csv",
-      "availableConfigurations": 37
+      "availableConfigurations": 38
     },
     "arena": {
       "name": "Arena Agent Overall — Net Improvement",
       "sourceUrl": "https://arena.ai/leaderboard/agent",
       "datasetUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "revision": "3af38aaf65c337d92a3e0661f6707213051d46c0",
+      "revision": "8226a72a031d8136aab7123fcb36842d9796a4ca",
       "license": "CC-BY-4.0",
       "publishedAt": "2026-12-28",
-      "fetchedAt": "2026-12-29T10:39:32Z",
+      "fetchedAt": "2026-12-31T15:53:08Z",
       "availableConfigurations": 82
     }
   },
   "coverage": {
     "artificialAnalysisScores": 39,
     "deepSWEScores": 28,
-    "liveBenchScores": 33,
+    "liveBenchScores": 34,
     "arenaScores": 69,
     "multimodalKnown": 203
   },
@@ -1453,15 +1453,15 @@
         "tiers": [
           {
             "id": "standard",
-            "name": "活动价至2026年12月31日",
+            "name": "标准",
             "serviceTier": "标准",
             "pricing": {
-              "inputPerM": 0.75,
-              "cachePerM": 0.075,
-              "outputPerM": 3.75,
+              "inputPerM": 1.5,
+              "cachePerM": 0.15,
+              "outputPerM": 7.5,
               "currency": "$"
             },
-            "unitPriceCnyPerM": 0.8633025000000001
+            "unitPriceCnyPerM": 1.7266050000000002
           }
         ]
       },
@@ -1554,15 +1554,15 @@
         "tiers": [
           {
             "id": "standard",
-            "name": "活动价至2026年12月31日",
+            "name": "标准",
             "serviceTier": "标准",
             "pricing": {
-              "inputPerM": 0.75,
-              "cachePerM": 0.075,
-              "outputPerM": 3.75,
+              "inputPerM": 1.5,
+              "cachePerM": 0.15,
+              "outputPerM": 7.5,
               "currency": "$"
             },
-            "unitPriceCnyPerM": 0.8633025000000001
+            "unitPriceCnyPerM": 1.7266050000000002
           }
         ]
       },
@@ -3630,7 +3630,14 @@
           "sourceUrl": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
         },
         "deepSWE": null,
-        "liveBench": null,
+        "liveBench": {
+          "score": 70.3,
+          "scoreExact": 70.32222222222222,
+          "configuration": "Kimi K3.2 Flash (max)",
+          "modelName": "kimi-k3.2-flash",
+          "sourceUrl": "https://livebench.ai/",
+          "publishedAt": "2026-12-16"
+        },
         "arena": {
           "score": 12.52,
           "scoreExact": 12.515282308359895,
@@ -7191,7 +7198,7 @@
         "tiers": [
           {
             "id": "standard",
-            "name": "标准（5折至2026-12-31 23:59:59北京时间）",
+            "name": "标准（5折至2027-03-31 23:59:59北京时间）",
             "pricing": {
               "inputPerM": 3.0,
               "cachePerM": 0.15,
@@ -9034,7 +9041,7 @@
         "tiers": [
           {
             "id": "promotion",
-            "name": "限时六折（截至 2026-12-31 10:00，时区未注明）",
+            "name": "限时六折（截至 2027-01-31 10:00，时区未注明）",
             "pricing": {
               "inputPerM": 0.9,
               "cachePerM": 0.08,
@@ -9072,7 +9079,7 @@
         "tiers": [
           {
             "id": "promotion",
-            "name": "限时免费（截至 2026-12-31 10:00，时区未注明）",
+            "name": "限时免费（截至 2027-01-31 10:00，时区未注明）",
             "pricing": {
               "inputPerM": 0.0,
               "cachePerM": 0.0,
@@ -9110,7 +9117,7 @@
         "tiers": [
           {
             "id": "promotion",
-            "name": "限时免费（截至 2026-12-31 10:00，时区未注明）",
+            "name": "限时免费（截至 2027-01-31 10:00，时区未注明）",
             "pricing": {
               "inputPerM": 0.0,
               "cachePerM": 0.0,

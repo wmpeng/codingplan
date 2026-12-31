@@ -76,9 +76,9 @@
     {
       "slug": "tencent-hy41-december-20261224",
       "title": "腾讯云 Hy4.1 Flash 八八折，Hy4 五折",
-      "body": "通用 Token Plan 和 Hy Token Plan 均已将 `hy4-flash` 升级至 **Hy4.1 Flash**。每百万 Token 输入扣 8.8 积分，缓存命中扣 0.352 积分，输出扣 35.2 积分。Hy4 同期五折。\n\n优惠至 **2026 年 12 月 31 日 12:00（北京时间）**，仅影响积分抵扣，套餐月费和月积分不变。",
+      "body": "通用 Token Plan 和 Hy Token Plan 均已将 `hy4-flash` 升级至 **Hy4.1 Flash**。每百万 Token 输入扣 8.8 积分，缓存命中扣 0.352 积分，输出扣 35.2 积分。八八折至 **2027 年 1 月 8 日 12:00**。\n\nHy4 五折至 **2027 年 3 月 31 日 23:59:59**。均为北京时间，套餐月费和月积分不变。",
       "visible": true,
-      "endsOn": "2026-12-31",
+      "endsOn": "2027-01-08",
       "url": "https://cloud.tencent.com/document/product/1823/140042",
       "archiveOn": null
     },
@@ -430,6 +430,7 @@
       "visible": true,
       "endsOn": "2026-12-31",
       "url": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -450,6 +451,7 @@
       "visible": true,
       "endsOn": "2026-12-31",
       "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "ended": true,
       "archiveOn": null
     },
     {
@@ -459,6 +461,7 @@
       "visible": true,
       "endsOn": "2026-12-31",
       "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "ended": true,
       "archiveOn": null
     },
     {

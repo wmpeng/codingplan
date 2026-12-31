@@ -2,6 +2,235 @@
   "schemaVersion": 1,
   "changes": [
     {
+      "slug": "cmcc-cloud-mt-newyear-20270131",
+      "title": "移动云 Coding Plan 新年首购优惠结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-31",
+        "description": "活动最后一天，具体截止时刻未公布"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "活动月价",
+          "before": "移动云新年专区轻享版首月7.9元、专业版49.9元，至1月31日。仅限未订购过活动产品的用户，每档5,000份，首次手动续订1–6个月享八折。",
+          "after": "新年专区首购优惠结束。其他专区的活动资格和续订条件单独计算。"
+        }
+      ],
+      "summary": "移动云新年专区轻享版首月7.9元、专业版49.9元，至1月31日。仅限未订购过活动产品的用户，每档5,000份，首次手动续订1–6个月享八折。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan",
+          "platformSlug": "cmcc-cloud-mt",
+          "planSlug": "cmcc-cloud-mt-light",
+          "label": "移动云 · Coding Plan MT · 轻享版"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "cmcc-cloud-mt",
+          "planSlug": "cmcc-cloud-mt-pro",
+          "label": "移动云 · Coding Plan MT · 专业版"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ecloud.10086.cn/mobilecloud/act/2027newyear"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "gemini-4-api-cache-write-20270112",
+      "title": "Gemini 4 API 将收取缓存写入费",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-12",
+        "description": "时区和切换时刻未公布。"
+      },
+      "changes": [
+        {
+          "type": "price",
+          "label": "缓存写入",
+          "before": "隐式缓存不单收写入费。",
+          "after": "Gemini 4 缓存写入按对应服务档输入价的1.25倍收费，命中读取按输入价的5%计，默认至少保留5分钟。可提前关闭写入。"
+        }
+      ],
+      "audience": "Gemini Developer API 用户。",
+      "summary": "Gemini 4 缓存写入按对应服务档输入价的1.25倍收费，命中读取按输入价的5%计，默认至少保留5分钟。可提前关闭写入。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "model",
+          "modelSlug": "gemini-4-argon",
+          "label": "Gemini 4 Argon"
+        },
+        {
+          "type": "model",
+          "modelSlug": "gemini-4-carbon",
+          "label": "Gemini 4 Carbon"
+        },
+        {
+          "type": "model",
+          "modelSlug": "gemini-4-hydrogen",
+          "label": "Gemini 4 Hydrogen"
+        },
+        {
+          "type": "model",
+          "modelSlug": "gemini-4-neon",
+          "label": "Gemini 4 Neon"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/pricing"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-hy4-discount-end-20270331",
+      "title": "腾讯云 Hy4 五折优惠结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-03-31",
+        "description": "23:59:59（北京时间）。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "腾讯云 Hy4 五折优惠结束",
+          "before": "通用和 Hy 套餐的 Hy4 五折延至2027年3月31日23:59:59（北京时间）。",
+          "after": "活动结束后按常规积分价抵扣。"
+        }
+      ],
+      "summary": "通用和 Hy 套餐的 Hy4 五折延至2027年3月31日23:59:59（北京时间）。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--hy4",
+          "label": "腾讯云 · Lite · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--hy4",
+          "label": "腾讯云 · Standard · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--hy4",
+          "label": "腾讯云 · Pro · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--hy4",
+          "label": "腾讯云 · Max · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-lite",
+          "planModelSlug": "tencent-cloud-hy-lite--hy4",
+          "label": "腾讯云 · Hy · Lite · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-standard",
+          "planModelSlug": "tencent-cloud-hy-standard--hy4",
+          "label": "腾讯云 · Hy · Standard · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-pro",
+          "planModelSlug": "tencent-cloud-hy-pro--hy4",
+          "label": "腾讯云 · Hy · Pro · Hy4"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud-hy",
+          "planSlug": "tencent-cloud-hy-max",
+          "planModelSlug": "tencent-cloud-hy-max--hy4",
+          "label": "腾讯云 · Hy · Max · Hy4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
+      "slug": "tencent-k32-discount-end-20270108",
+      "title": "腾讯云 Kimi K3.2 Flash 八五折结束",
+      "officialStatus": "announced",
+      "effectiveTime": {
+        "type": "date",
+        "date": "2027-01-08",
+        "description": "12:00（北京时间）。"
+      },
+      "changes": [
+        {
+          "type": "quota",
+          "label": "腾讯云 Kimi K3.2 Flash 八五折结束",
+          "before": "通用套餐 Kimi K3.2 Flash 八五折至2027年1月8日12:00（北京时间），每百万输入、缓存命中、输出分别扣34、0.68、136积分。",
+          "after": "活动结束后按常规积分价抵扣。"
+        }
+      ],
+      "summary": "通用套餐 Kimi K3.2 Flash 八五折至2027年1月8日12:00（北京时间），每百万输入、缓存命中、输出分别扣34、0.68、136积分。",
+      "archiveOn": null,
+      "targets": [
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-lite",
+          "planModelSlug": "tencent-cloud-token-plan-lite--kimi-k3-2-flash",
+          "label": "腾讯云 · Lite · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-standard",
+          "planModelSlug": "tencent-cloud-token-plan-standard--kimi-k3-2-flash",
+          "label": "腾讯云 · Standard · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-pro",
+          "planModelSlug": "tencent-cloud-token-plan-pro--kimi-k3-2-flash",
+          "label": "腾讯云 · Pro · Kimi-K3.2-Flash"
+        },
+        {
+          "type": "plan_model",
+          "platformSlug": "tencent-cloud",
+          "planSlug": "tencent-cloud-token-plan-max",
+          "planModelSlug": "tencent-cloud-token-plan-max--kimi-k3-2-flash",
+          "label": "腾讯云 · Max · Kimi-K3.2-Flash"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/140042"
+        }
+      ],
+      "relatedChanges": []
+    },
+    {
       "slug": "claude-holiday-end-20270104",
       "title": "Claude 节日双倍用量结束",
       "officialStatus": "announced",
@@ -37,7 +266,7 @@
     {
       "slug": "workbuddy-legacy-renewal-price-2027",
       "title": "WorkBuddy 老用户保价结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2027-01-01"
@@ -47,11 +276,11 @@
           "type": "price",
           "label": "自动续费月价",
           "before": "¥58/月",
-          "after": "¥70/月"
+          "after": "旧专业版保价结束，符合条件的老用户从2027年1月1日起按70元/月自动续费。取消后再购按现价。"
         }
       ],
       "audience": "2026-07-01 前已开启自动续费且持续保留资格的用户",
-      "summary": "符合条件的老用户保价至 2026-12-31，2027-01-01 起续费 ¥70/月；取消后再购按现价。",
+      "summary": "旧专业版保价结束，符合条件的老用户从2027年1月1日起按70元/月自动续费。取消后再购按现价。",
       "archiveOn": null,
       "targets": [
         {
@@ -549,8 +778,8 @@
     },
     {
       "slug": "baidu-credit-plan-night-discount-end-20261130",
-      "title": "百度积分制夜间两折延至12月底",
-      "officialStatus": "announced",
+      "title": "百度积分制夜间两折活动结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2027-01-01",
@@ -561,10 +790,10 @@
           "type": "quota",
           "label": "三型号夜间折扣",
           "before": "每日22:00至次日08:00，指定三型号积分两折，活动延至2026年12月31日23:59。",
-          "after": "优惠结束后按届时常规动态积分消耗，完整系数尚未公布。"
+          "after": "百度积分制原夜间两折活动已到期，当前按动态积分计费，完整系数未公布。"
         }
       ],
-      "summary": "百度积分制个人套餐的DeepSeek-V4.1-Flash、DeepSeek-V4-Pro-0813、GLM-5.3，每日22:00至次日08:00积分两折延至2026年12月31日23:59；时区及完整常规系数尚未明确。",
+      "summary": "百度积分制原夜间两折活动已到期，当前按动态积分计费，完整系数未公布。",
       "archiveOn": null,
       "targets": [
         {
@@ -1392,7 +1621,7 @@
     {
       "slug": "ark-agent-invitation-end-20261231",
       "title": "方舟 Agent 入门档首次受邀优惠活动结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-31",
@@ -1403,10 +1632,10 @@
           "type": "price",
           "label": "Small/Medium首次受邀优惠",
           "before": "符合条件首次受邀订单9.5折",
-          "after": "邀请优惠活动到期，后续以有效优惠和结算为准"
+          "after": "方舟 Agent Plan Small 和 Medium 首次受邀订单的九五折活动已到期，已发奖励按各自有效期使用。"
         }
       ],
-      "summary": "方舟Agent Small/Medium首次受邀订单9.5折的活动期截至12月31日；创建过邀请码者不能再受邀，首单及叠加规则以结算为准。",
+      "summary": "方舟 Agent Plan Small 和 Medium 首次受邀订单的九五折活动已到期，已发奖励按各自有效期使用。",
       "archiveOn": null,
       "targets": [
         {
@@ -2804,28 +3033,28 @@
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy3--fixed",
-          "label": "腾讯云 · Hy · Lite · Hy3"
+          "label": "Hy Lite · Hy3 固定版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy3--fixed",
-          "label": "腾讯云 · Hy · Standard · Hy3"
+          "label": "Hy Standard · Hy3 固定版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy3--fixed",
-          "label": "腾讯云 · Hy · Pro · Hy3"
+          "label": "Hy Pro · Hy3 固定版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy3--fixed",
-          "label": "腾讯云 · Hy · Max · Hy3"
+          "label": "Hy Max · Hy3 固定版"
         }
       ],
       "sources": [
@@ -3030,8 +3259,8 @@
     },
     {
       "slug": "aliyun-token-first-subscription-discount-end-20261130",
-      "title": "阿里 Token Plan 新用户限时价延至 2027 年 1 月 1 日",
-      "officialStatus": "announced",
+      "title": "阿里 Token Plan 新用户月付五折结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2027-01-01",
@@ -3042,10 +3271,10 @@
           "type": "price",
           "label": "新用户限时价截止",
           "before": "从未购买个人版账号的Lite / Essential限时新用户价19.5 / 39.5元每月。",
-          "after": "Lite / Essential 新用户月付限时价 ¥19.5 / ¥39.5 有效期至 2027 年 1 月 1 日 00:00:00（UTC+8），仅同一用户下全部账号均未购买过个人版时可享；到期后价格以官方届时公布和结算页为准。"
+          "after": "百炼 Token Plan 个人版新客月付五折已结束，Lite 和 Essential 当前月价分别为39元和79元。"
         }
       ],
-      "summary": "阿里百炼 Token Plan 个人版 Lite / Essential 新用户月付限时价 ¥19.5 / ¥39.5 延至 2027 年 1 月 1 日 00:00:00（UTC+8），到期后价格与资格以官方届时公布和结算页为准。",
+      "summary": "百炼 Token Plan 个人版新客月付五折已结束，Lite 和 Essential 当前月价分别为39元和79元。",
       "archiveOn": null,
       "targets": [
         {
@@ -3131,8 +3360,8 @@
     },
     {
       "slug": "baidu-token-mini-offer-end-20261231",
-      "title": "百度积分制Mini特惠结束",
-      "officialStatus": "announced",
+      "title": "百度 Mini 搜索赠额活动结束",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2027-01-01",
@@ -3143,10 +3372,10 @@
           "type": "price",
           "label": "百度积分制Mini特惠结束",
           "before": "Mini限时4.9元，1400月积分及额外1000次搜索；套餐失效须在2027年1月31日前。",
-          "after": "Mini活动下单截至2026年12月31日23:59，常规月价9.9元；到期重新核实可购价与搜索权益，文档未明确时区。"
+          "after": "原赠送1,000次百度 AI 搜索的活动已结束。新客首购4.9元仍在元旦活动内，至1月14日23:59。"
         }
       ],
-      "summary": "Mini活动下单截至2026年12月31日23:59，常规月价9.9元；到期重新核实可购价与搜索权益，文档未明确时区。",
+      "summary": "原赠送1,000次百度 AI 搜索的活动已结束。新客首购4.9元仍在元旦活动内，至1月14日23:59。",
       "archiveOn": null,
       "targets": [
         {
@@ -4648,7 +4877,7 @@
           "platformSlug": "iflytek",
           "planSlug": "iflytek-coding-plan-plan-79",
           "planModelSlug": "iflytek-coding-plan-plan-79--minimax-m2-5",
-          "label": "讯飞·星火 · 高效版 · MiniMax-M2.5"
+          "label": "高效版 · MiniMax M2.5"
         },
         {
           "type": "plan_model",
@@ -4708,7 +4937,7 @@
     },
     {
       "slug": "iflytek-deepseek-v4-pro-alias-retirement-20261124",
-      "title": "讯飞个人Coding Plan的DeepSeek Pro调用名下线待确认",
+      "title": "讯飞个人 Coding Plan 的 DeepSeek V4 Pro 旧调用名可用性待确认",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
@@ -4720,11 +4949,11 @@
           "type": "model_support",
           "label": "讯飞星辰 DeepSeek V4 Pro 调用名预告下线",
           "before": "目前保留相关模型服务。",
-          "after": "个人Coding Plan订购页及手册仍列DeepSeek-V4-Pro；与0813版本对应关系及实际停服尚未确认。"
+          "after": "讯飞个人 Coding Plan 高效版和速通版的 DeepSeek-V4-Pro 对应 0813 版。旧调用名是否仍可直接使用，尚未确认。"
         }
       ],
       "announcedOn": "2026-10-29",
-      "summary": "个人Coding Plan订购页及手册仍列DeepSeek-V4-Pro；与0813版本对应关系及实际停服尚未确认。",
+      "summary": "讯飞个人 Coding Plan 高效版和速通版的 DeepSeek-V4-Pro 对应 0813 版。旧调用名是否仍可直接使用，尚未确认。",
       "archiveOn": null,
       "targets": [
         {
@@ -5687,7 +5916,7 @@
     {
       "slug": "gemini-api-flash-36-38-promo-end-20270101",
       "title": "Gemini API 3.6 和 3.8 Flash 优惠价结束",
-      "officialStatus": "announced",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2027-01-01",
@@ -5698,11 +5927,11 @@
           "type": "price",
           "label": "标准服务 Token 价格",
           "before": "截至2026年12月31日，两款模型输入／缓存读取／输出均为 $0.75／$0.075／$3.75 每百万 Token；显式缓存存储 $0.50 每百万 Token 每小时。",
-          "after": "2027年1月1日起，均为 $1.50／$0.15／$7.50 每百万 Token；显式缓存存储 $1 每百万 Token 每小时。"
+          "after": "Gemini 3.6 和 3.8 Flash 标准服务从2027年1月1日起，每百万 Token 输入、缓存读取、输出分别为 $1.50、$0.15、$7.50。显式缓存存储每百万 Token 每小时 $1，切换时区未公布。"
         }
       ],
       "audience": "适用于 Gemini Developer API 付费标准服务的 Gemini 3.6 Flash 和 3.8 Flash；其他平台计费规则独立。官方未公布切换时刻和时区。",
-      "summary": "Gemini Developer API 的 3.6 和 3.8 Flash 标准服务优惠价计划于2027年1月1日结束，Token 和显式缓存存储价格均将调整。切换时刻和时区未公布。",
+      "summary": "Gemini 3.6 和 3.8 Flash 标准服务从2027年1月1日起，每百万 Token 输入、缓存读取、输出分别为 $1.50、$0.15、$7.50。显式缓存存储每百万 Token 每小时 $1，切换时区未公布。",
       "archiveOn": null,
       "targets": [
         {
@@ -6012,19 +6241,19 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-31",
+        "date": "2027-03-31",
         "description": "北京时间23:59:59结束，随后恢复刊例价。"
       },
       "changes": [
         {
           "type": "price",
           "label": "在线推理按量 Token 价格",
-          "before": "截至2026年12月31日23:59:59（北京时间），输入／缓存读取／输出为 ¥3／¥0.15／¥9 每百万 Token。",
+          "before": "截至2027年3月31日23:59:59（北京时间），输入／缓存读取／输出为 ¥3／¥0.15／¥9 每百万 Token。",
           "after": "优惠结束后恢复为 ¥6／¥0.30／¥18 每百万 Token。"
         }
       ],
-      "audience": "适用于腾讯云 TokenHub 在线推理按量 API 的 Hy4 正式版，优惠截至2026年12月31日23:59:59（北京时间）；Hy4 Preview、订阅套餐与其他平台独立计费。",
-      "summary": "腾讯云 TokenHub 的 Hy4 正式版按量 API 五折优惠截至2026年12月31日23:59:59（北京时间），结束后输入／缓存读取／输出由 ¥3／¥0.15／¥9 恢复为 ¥6／¥0.30／¥18 每百万 Token；Hy4 Preview、订阅套餐与其他平台独立计费。",
+      "audience": "适用于腾讯云 TokenHub 在线推理按量 API 的 Hy4 正式版，优惠截至2027年3月31日23:59:59（北京时间）；Hy4 Preview、订阅套餐与其他平台独立计费。",
+      "summary": "腾讯云 TokenHub 的 Hy4 正式版按量 API 五折优惠截至2027年3月31日23:59:59（北京时间），结束后输入／缓存读取／输出由 ¥3／¥0.15／¥9 恢复为 ¥6／¥0.30／¥18 每百万 Token；Hy4 Preview、订阅套餐与其他平台独立计费。",
       "archiveOn": null,
       "targets": [
         {
@@ -6578,8 +6807,8 @@
     },
     {
       "slug": "tencent-hy3-retirement-20261230",
-      "title": "腾讯Hy3计划下线",
-      "officialStatus": "announced",
+      "title": "腾讯Hy3已下线",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-30",
@@ -6590,11 +6819,11 @@
           "type": "model_support",
           "label": "模型支持",
           "before": "当前资料仍列相关入口。",
-          "after": "计划下线，实际状态须到期确认。"
+          "after": "腾讯云 Hy Token Plan 已不再列出 Hy3，现支持 Hy4 和 Hy4.1 Flash。"
         }
       ],
-      "audience": "腾讯Hy Token Plan的Hy3计划2026年12月30日下线，具体时刻未公布；Hy4系列独立。",
-      "summary": "腾讯Hy Token Plan的Hy3计划2026年12月30日下线，具体时刻未公布；Hy4系列独立。",
+      "audience": "腾讯云 Hy Token Plan 用户。",
+      "summary": "腾讯云 Hy Token Plan 已不再列出 Hy3，现支持 Hy4 和 Hy4.1 Flash。",
       "archiveOn": null,
       "targets": [
         {
@@ -6602,56 +6831,56 @@
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy3--fixed",
-          "label": "腾讯云 · Hy · Lite · Hy3"
+          "label": "Hy Lite · Hy3 固定版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy3--default",
-          "label": "腾讯云 · Hy · Lite · Hy3"
+          "label": "Hy Lite · Hy3 默认版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy3--fixed",
-          "label": "腾讯云 · Hy · Standard · Hy3"
+          "label": "Hy Standard · Hy3 固定版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-standard",
           "planModelSlug": "tencent-cloud-hy-standard--hy3--default",
-          "label": "腾讯云 · Hy · Standard · Hy3"
+          "label": "Hy Standard · Hy3 默认版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy3--fixed",
-          "label": "腾讯云 · Hy · Pro · Hy3"
+          "label": "Hy Pro · Hy3 固定版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy3--default",
-          "label": "腾讯云 · Hy · Pro · Hy3"
+          "label": "Hy Pro · Hy3 默认版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy3--fixed",
-          "label": "腾讯云 · Hy · Max · Hy3"
+          "label": "Hy Max · Hy3 固定版"
         },
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-max",
           "planModelSlug": "tencent-cloud-hy-max--hy3--default",
-          "label": "腾讯云 · Hy · Max · Hy3"
+          "label": "Hy Max · Hy3 默认版"
         }
       ],
       "sources": [
@@ -7356,7 +7585,7 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-31",
+        "date": "2027-01-08",
         "description": "12:00（北京时间）。"
       },
       "changes": [
@@ -7364,10 +7593,10 @@
           "type": "quota",
           "label": "模型抵扣优惠",
           "before": "八折期间，每百万输入、缓存读取、输出分别为104、27.2、432积分。",
-          "after": "12月31日12:00（北京时间）八折结束，恢复每百万输入、缓存读取、输出130、34、540积分。"
+          "after": "2027年1月8日12:00（北京时间）八折结束，恢复每百万输入、缓存读取、输出130、34、540积分。"
         }
       ],
-      "summary": "12月31日12:00（北京时间）八折结束，恢复每百万输入、缓存读取、输出130、34、540积分。",
+      "summary": "2027年1月8日12:00（北京时间）八折结束，恢复每百万输入、缓存读取、输出130、34、540积分。",
       "archiveOn": null,
       "targets": [
         {
@@ -7466,7 +7695,7 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-31",
+        "date": "2027-01-31",
         "description": "10:00 截止，官方未注明时区。"
       },
       "changes": [
@@ -7474,10 +7703,10 @@
           "type": "price",
           "label": "按量 API 限时价",
           "before": "DeepSeek V4.1 Flash 1214 和 1017 五折，Spark-X2.6 与 Qwen3.6-35B-A3B 六折，Spark-X2.6 的 4B、1.7B 版免费。",
-          "after": "12 月 31 日 10:00，两个版本的 DeepSeek V4.1 Flash、Spark-X2.6 和 Qwen3.6-35B-A3B 折扣到期，Spark-X2.6 的 4B、1.7B 版限免到期。后续价格待确认。"
+          "after": "2027年1月31日 10:00，两个版本的 DeepSeek V4.1 Flash、Spark-X2.6 和 Qwen3.6-35B-A3B 折扣到期，Spark-X2.6 的 4B、1.7B 版限免到期。后续价格待确认。"
         }
       ],
-      "summary": "12 月 31 日 10:00，两个版本的 DeepSeek V4.1 Flash、Spark-X2.6 和 Qwen3.6-35B-A3B 折扣到期，Spark-X2.6 的 4B、1.7B 版限免到期。后续价格待确认。",
+      "summary": "2027年1月31日 10:00，两个版本的 DeepSeek V4.1 Flash、Spark-X2.6 和 Qwen3.6-35B-A3B 折扣到期，Spark-X2.6 的 4B、1.7B 版限免到期。后续价格待确认。",
       "archiveOn": null,
       "targets": [
         {
@@ -7547,8 +7776,8 @@
     },
     {
       "slug": "iflytek-retirement-review-20261216",
-      "title": "讯飞个人高效版两款模型的下线情况待确认",
-      "officialStatus": "announced",
+      "title": "讯飞个人高效版已下线两款模型",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-16",
@@ -7559,10 +7788,10 @@
           "type": "model_support",
           "label": "订阅模型可用性",
           "before": "订阅名单包含 MiniMax-M2.5 和 Spark-X2-Flash。",
-          "after": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，个人高效版仍列出这两款模型，当前能否调用待确认。"
+          "after": "讯飞个人 Coding Plan 高效版已下线 MiniMax M2.5 和 Spark-X2-Flash。"
         }
       ],
-      "summary": "讯飞星辰公告 12 月 16 日下线 MiniMax-M2.5 和 Spark-X2-Flash，个人高效版仍列出这两款模型，当前能否调用待确认。",
+      "summary": "讯飞个人 Coding Plan 高效版已下线 MiniMax M2.5 和 Spark-X2-Flash。",
       "archiveOn": null,
       "targets": [
         {
@@ -7570,14 +7799,14 @@
           "platformSlug": "iflytek",
           "planSlug": "iflytek-coding-plan-plan-79",
           "planModelSlug": "iflytek-coding-plan-plan-79--minimax-m2-5",
-          "label": "讯飞·星火 · 高效版 · MiniMax-M2.5"
+          "label": "高效版 · MiniMax M2.5"
         },
         {
           "type": "plan_model",
           "platformSlug": "iflytek",
           "planSlug": "iflytek-coding-plan-plan-79",
           "planModelSlug": "iflytek-coding-plan-plan-79--spark-x2-flash",
-          "label": "讯飞·星火 · 高效版 · Spark-X2-Flash"
+          "label": "高效版 · Spark-X2-Flash"
         }
       ],
       "sources": [
@@ -7719,7 +7948,7 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-31",
+        "date": "2027-01-08",
         "description": "12:00（北京时间）。"
       },
       "changes": [
@@ -7730,7 +7959,7 @@
           "after": "恢复谷时 20、0.4、80 积分，峰时 40、0.8、160 积分。"
         }
       ],
-      "summary": "DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。",
+      "summary": "DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。",
       "archiveOn": null,
       "targets": [
         {
@@ -8043,11 +8272,11 @@
         {
           "type": "price",
           "label": "首购与续费优惠",
-          "before": "积分制 Lite、Standard、Pro、Max 首月分别为19.9、49.9、99.9、299.9元，后三档首月加赠1760、4500、19800积分。活动至2027年1月14日23:59。",
+          "before": "Mini 新客首购4.9元。积分制 Lite、Standard、Pro、Max 首月分别为19.9、49.9、99.9、299.9元，后三档首月加赠1760、4500、19800积分。活动至2027年1月14日23:59。",
           "after": "Lite、Standard、Pro、Max 的活动截至1月14日23:59，后续价格及赠额以订单为准。"
         }
       ],
-      "summary": "Lite、Standard、Pro、Max 的活动截至1月14日23:59，后续价格及赠额以订单为准。",
+      "summary": "Mini 首购4.9元，以及 Lite、Standard、Pro、Max 的元旦优惠至1月14日23:59，后续价格及赠额以订单为准。",
       "archiveOn": null,
       "targets": [
         {
@@ -8073,6 +8302,12 @@
           "platformSlug": "baidu-qianfan-credits",
           "planSlug": "baidu-qianfan-credits-plan-max",
           "label": "百度千帆 · 积分制 · Max"
+        },
+        {
+          "type": "plan",
+          "platformSlug": "baidu-qianfan-credits",
+          "planSlug": "baidu-qianfan-credits-plan-mini",
+          "label": "百度千帆 · 积分制 · Mini"
         }
       ],
       "sources": [
@@ -8425,44 +8660,30 @@
     },
     {
       "slug": "tencent-hy-december-20261231",
-      "title": "腾讯云 Hy 系列积分优惠将结束",
+      "title": "腾讯云 Hy4.1 Flash 八八折结束",
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-31",
-        "description": "2026年12月31日12:00（北京时间）"
+        "date": "2027-01-08",
+        "description": "2027年1月8日12:00（北京时间）"
       },
       "changes": [
         {
           "type": "quota",
-          "label": "腾讯云 Hy 系列积分优惠将结束",
-          "before": "通用和 Hy 套餐的 Hy4 五折、Hy4.1 Flash 八八折。",
-          "after": "通用和 Hy 套餐的 Hy4 五折、Hy4.1 Flash 八八折。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。"
+          "label": "腾讯云 Hy4.1 Flash 八八折结束",
+          "before": "通用和 Hy 套餐的 Hy4.1 Flash 八八折。",
+          "after": "通用和 Hy 套餐的 Hy4.1 Flash 八八折。优惠至2027年1月8日12:00（北京时间），届时按刊例价抵扣。"
         }
       ],
-      "summary": "通用和 Hy 套餐的 Hy4 五折、Hy4.1 Flash 八八折。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。",
+      "summary": "通用和 Hy 套餐的 Hy4.1 Flash 八八折。优惠至2027年1月8日12:00（北京时间），届时按刊例价抵扣。",
       "archiveOn": null,
       "targets": [
         {
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-lite",
-          "planModelSlug": "tencent-cloud-token-plan-lite--hy4",
-          "label": "腾讯云 · Lite · Hy4"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-lite",
           "planModelSlug": "tencent-cloud-token-plan-lite--hy4-flash",
           "label": "腾讯云 · Lite · Hy4.1-Flash"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-standard",
-          "planModelSlug": "tencent-cloud-token-plan-standard--hy4",
-          "label": "腾讯云 · Standard · Hy4"
         },
         {
           "type": "plan_model",
@@ -8475,22 +8696,8 @@
           "type": "plan_model",
           "platformSlug": "tencent-cloud",
           "planSlug": "tencent-cloud-token-plan-pro",
-          "planModelSlug": "tencent-cloud-token-plan-pro--hy4",
-          "label": "腾讯云 · Pro · Hy4"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-pro",
           "planModelSlug": "tencent-cloud-token-plan-pro--hy4-flash",
           "label": "腾讯云 · Pro · Hy4.1-Flash"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud",
-          "planSlug": "tencent-cloud-token-plan-max",
-          "planModelSlug": "tencent-cloud-token-plan-max--hy4",
-          "label": "腾讯云 · Max · Hy4"
         },
         {
           "type": "plan_model",
@@ -8503,22 +8710,8 @@
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-lite",
-          "planModelSlug": "tencent-cloud-hy-lite--hy4",
-          "label": "腾讯云 · Hy · Lite · Hy4"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud-hy",
-          "planSlug": "tencent-cloud-hy-lite",
           "planModelSlug": "tencent-cloud-hy-lite--hy4-flash",
           "label": "腾讯云 · Hy · Lite · Hy4.1-Flash"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud-hy",
-          "planSlug": "tencent-cloud-hy-standard",
-          "planModelSlug": "tencent-cloud-hy-standard--hy4",
-          "label": "腾讯云 · Hy · Standard · Hy4"
         },
         {
           "type": "plan_model",
@@ -8531,22 +8724,8 @@
           "type": "plan_model",
           "platformSlug": "tencent-cloud-hy",
           "planSlug": "tencent-cloud-hy-pro",
-          "planModelSlug": "tencent-cloud-hy-pro--hy4",
-          "label": "腾讯云 · Hy · Pro · Hy4"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud-hy",
-          "planSlug": "tencent-cloud-hy-pro",
           "planModelSlug": "tencent-cloud-hy-pro--hy4-flash",
           "label": "腾讯云 · Hy · Pro · Hy4.1-Flash"
-        },
-        {
-          "type": "plan_model",
-          "platformSlug": "tencent-cloud-hy",
-          "planSlug": "tencent-cloud-hy-max",
-          "planModelSlug": "tencent-cloud-hy-max--hy4",
-          "label": "腾讯云 · Hy · Max · Hy4"
         },
         {
           "type": "plan_model",
@@ -8572,18 +8751,18 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-31",
-        "description": "2026年12月31日12:00（北京时间）"
+        "date": "2027-01-08",
+        "description": "2027年1月8日12:00（北京时间）"
       },
       "changes": [
         {
           "type": "quota",
           "label": "腾讯云通用套餐多款模型积分优惠将结束",
           "before": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。",
-          "after": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。"
+          "after": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。优惠至2027年1月8日12:00（北京时间），届时按刊例价抵扣。"
         }
       ],
-      "summary": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。优惠至2026年12月31日12:00（北京时间），届时按刊例价抵扣。",
+      "summary": "通用套餐的 Kimi K2.7 Code、K3、K3.1 Pro，GLM-5.3、5.3 Flash、5.4，MiniMax M3.1 Flash、Step 5 和 DeepSeek Flash 1017、Pro 0813 标准路由享限时折扣。优惠至2027年1月8日12:00（北京时间），届时按刊例价抵扣。 Kimi K2.7 Code 计划于1月7日提前下线。",
       "archiveOn": null,
       "targets": [
         {
@@ -9054,7 +9233,7 @@
       "officialStatus": "announced",
       "effectiveTime": {
         "type": "date",
-        "date": "2026-12-31",
+        "date": "2027-06-30",
         "description": "活动最后一天，具体截止时刻未公布"
       },
       "changes": [
@@ -9065,7 +9244,7 @@
           "after": "若无延期，按 39.9 元、199.9 元常规月价。"
         }
       ],
-      "summary": "移动云轻享版和专业版八折活动截至 12 月 31 日，续订按原价。",
+      "summary": "移动云 Coding Plan 轻享版和专业版八折延至2027年6月30日，续订按原价。",
       "archiveOn": null,
       "targets": [
         {
@@ -9090,8 +9269,8 @@
     },
     {
       "slug": "iflytek-token-retirement-20261231",
-      "title": "讯飞 Token Plan 团队版将下线 12 款模型",
-      "officialStatus": "announced",
+      "title": "讯飞 Token Plan 团队版已下线 12 款模型",
+      "officialStatus": "effective",
       "effectiveTime": {
         "type": "date",
         "date": "2026-12-31",
@@ -9102,10 +9281,10 @@
           "type": "model_support",
           "label": "团队版模型范围",
           "before": "三个成员档均列出这些型号。",
-          "after": "12 月 31 日将下线 Spark-X2-Flash、GLM-5.2、5.1、5、4.7 Flash、Kimi K2.6、K2.5、MiniMax M2.5、Qwen3.5 397B 和 35B、Qwen3.6 35B 及 Qwen3 Coder Next。"
+          "after": "12 月 31 日已下线 Spark-X2-Flash、GLM-5.2、5.1、5、4.7 Flash、Kimi K2.6、K2.5、MiniMax M2.5、Qwen3.5 397B 和 35B、Qwen3.6 35B 及 Qwen3 Coder Next。"
         }
       ],
-      "summary": "12 月 31 日将下线 Spark-X2-Flash、GLM-5.2、5.1、5、4.7 Flash、Kimi K2.6、K2.5、MiniMax M2.5、Qwen3.5 397B 和 35B、Qwen3.6 35B 及 Qwen3 Coder Next。",
+      "summary": "12 月 31 日已下线 Spark-X2-Flash、GLM-5.2、5.1、5、4.7 Flash、Kimi K2.6、K2.5、MiniMax M2.5、Qwen3.5 397B 和 35B、Qwen3.6 35B 及 Qwen3 Coder Next。",
       "archiveOn": null,
       "targets": [
         {

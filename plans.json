@@ -4074,7 +4074,8 @@
       "quarterlyPrice": 2097,
       "yearlyPrice": 6708,
       "benefits": [
-        "专属Kimi Claw"
+        "专属Kimi Claw",
+        "百万 Token 超长对话（Kimi 网页及应用权益）"
       ],
       "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
       "planStatus": "open",
@@ -4231,7 +4232,8 @@
       "quarterlyPrice": 4197,
       "yearlyPrice": 13428,
       "benefits": [
-        "专属Kimi Claw"
+        "专属Kimi Claw",
+        "百万 Token 超长对话（Kimi 网页及应用权益）"
       ],
       "note": "• Code 参考额度为社区样本与暂定倍率推算，Plus／Pro／Max／Ultra 按 1∶5∶16∶32 估算，与官网 Agent 额度比例 1∶2∶7∶14 不同。\n• 无独立周限额，仍受五小时窗口及共享月额度限制；月额度耗尽可另购加油包。",
       "planStatus": "open",
@@ -5725,7 +5727,7 @@
             "cacheCnyPerM": 3.536,
             "outputCnyPerM": 59.84
           },
-          "note": "抵扣单价：输入 $2.80/M Token、缓存读取 $0.52/M Token、输出 $8.80/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；按实际用量抵扣，与其他模型共享套餐额度"
+          "note": "抵扣单价：输入 $2.80/M Token、缓存读取 $0.52/M Token、输出 $8.80/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；Go 订购页仍列出此 Fast 档，当前公开模型列表未列出该调用名，实际可用性待确认"
         },
         {
           "slug": "opencode-go--kimi-k3-1-pro--fast",
@@ -5757,7 +5759,7 @@
             "cacheCnyPerM": 2.72,
             "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $4/M Token、缓存写入 $4/M Token、缓存读取 $0.4/M Token、输出 $20/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；按实际用量抵扣，与其他模型共享套餐额度"
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $4/M Token、缓存读取 $0.4/M Token、输出 $20/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；Go 订购页仍列出此 Fast 档，当前公开模型列表未列出该调用名，实际可用性待确认"
         },
         {
           "slug": "opencode-go--subq-savant-1-4",
@@ -7064,7 +7066,7 @@
             "cacheCnyPerM": 3.536,
             "outputCnyPerM": 59.84
           },
-          "note": "抵扣单价：输入 $2.80/M Token、缓存读取 $0.52/M Token、输出 $8.80/M Token；该模型适用额度：5小时 $16、每周 $40、每月 $80；是否共享及能否叠加以套餐说明为准；按实际用量抵扣，与其他模型共享套餐额度"
+          "note": "抵扣单价：输入 $2.80/M Token、缓存读取 $0.52/M Token、输出 $8.80/M Token；该模型适用额度：5小时 $16、每周 $40、每月 $80；是否共享及能否叠加以套餐说明为准；Go 订购页仍列出此 Fast 档，当前公开模型列表未列出该调用名，实际可用性待确认"
         },
         {
           "slug": "opencode-go-plus--kimi-k3-1-pro--fast",
@@ -7096,7 +7098,7 @@
             "cacheCnyPerM": 2.72,
             "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $4/M Token、缓存写入 $4/M Token、缓存读取 $0.4/M Token、输出 $20/M Token；该模型适用额度：5小时 $16、每周 $40、每月 $80；是否共享及能否叠加以套餐说明为准；按实际用量抵扣，与其他模型共享套餐额度"
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $4/M Token、缓存读取 $0.4/M Token、输出 $20/M Token；该模型适用额度：5小时 $16、每周 $40、每月 $80；是否共享及能否叠加以套餐说明为准；Go 订购页仍列出此 Fast 档，当前公开模型列表未列出该调用名，实际可用性待确认"
         },
         {
           "slug": "opencode-go-plus--subq-savant-1-4",
@@ -8405,7 +8407,7 @@
             "cacheCnyPerM": 3.536,
             "outputCnyPerM": 59.84
           },
-          "note": "抵扣单价：输入 $2.80/M Token、缓存读取 $0.52/M Token、输出 $8.80/M Token；该模型适用额度：5小时 $5、每周 $12.5、每月 $25；是否共享及能否叠加以套餐说明为准；按实际用量抵扣，与其他模型共享套餐额度"
+          "note": "抵扣单价：输入 $2.80/M Token、缓存读取 $0.52/M Token、输出 $8.80/M Token；该模型适用额度：5小时 $5、每周 $12.5、每月 $25；是否共享及能否叠加以套餐说明为准；Go 订购页仍列出此 Fast 档，当前公开模型列表未列出该调用名，实际可用性待确认"
         },
         {
           "slug": "opencode-go-teams--kimi-k3-1-pro--fast",
@@ -8437,7 +8439,7 @@
             "cacheCnyPerM": 2.72,
             "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $4/M Token、缓存写入 $4/M Token、缓存读取 $0.4/M Token、输出 $20/M Token；该模型适用额度：5小时 $5、每周 $12.5、每月 $25；是否共享及能否叠加以套餐说明为准；按实际用量抵扣，与其他模型共享套餐额度"
+          "note": "抵扣单价：输入 $4/M Token、缓存写入 $4/M Token、缓存读取 $0.4/M Token、输出 $20/M Token；该模型适用额度：5小时 $5、每周 $12.5、每月 $25；是否共享及能否叠加以套餐说明为准；Go 订购页仍列出此 Fast 档，当前公开模型列表未列出该调用名，实际可用性待确认"
         },
         {
           "slug": "opencode-go-teams--subq-savant-1-4",
@@ -11740,7 +11742,7 @@
         "每 5 小时 3 Credits，每周 6 Credits",
         "支持开源模型及部分闭源模型"
       ],
-      "note": "• 各型号共享一个月度套餐池：逐型号月额度表示整池只用于该型号时的使用价值；混用时按各型号月额度的消耗比例合并计量，不能相加。\n• DeepSeek V4.1 Flash 额度加成无结束日期。\n• 5 小时和每周分别可用各模型月额度的 30% 和 60%。\n• 仅可在 Command Code 客户端使用。",
+      "note": "• 各型号共享一个月度套餐池：逐型号月额度表示整池只用于该型号时的使用价值；混用时按各型号月额度的消耗比例合并计量，不能相加。\n• DeepSeek V4.1 Flash 额度加成无结束日期。\n• 5 小时和每周分别可用各模型月额度的 30% 和 60%。\n• 仅可在 Command Code 客户端使用。\n• Go 在 CLI、桌面客户端和 VS Code 扩展中始终开启遥测，无法关闭。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -20323,10 +20325,10 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 16.391763139022633,
-            "weeklyTokenInM": 40.97940784755659,
-            "monthlyTokenInM": 81.95881569511317,
-            "unitPriceCnyPerM": 1.6593700000000007
+            "fiveHourTokenInM": 8.195881569511316,
+            "weeklyTokenInM": 20.489703923778293,
+            "monthlyTokenInM": 40.97940784755659,
+            "unitPriceCnyPerM": 3.3187400000000014
           },
           "quota": {
             "fiveHours": 4,
@@ -20336,14 +20338,14 @@
           },
           "pricing": {
             "currency": "$",
-            "inputPerM": 2.0,
-            "cachePerM": 0.1,
-            "outputPerM": 10.0,
-            "inputCnyPerM": 13.6,
-            "cacheCnyPerM": 0.68,
-            "outputCnyPerM": 68.0
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；美元 Credits 按模型报价扣减；属于共享套餐池，模型额度不能相加；短窗口按模型月额度与套餐窗口比例估算"
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $4、每周 $10、每月 $20；是否共享及能否叠加以套餐说明为准；美元 Credits 按模型报价扣减；属于共享套餐池，模型额度不能相加；短窗口按模型月额度与套餐窗口比例估算"
         },
         {
           "slug": "commandcode-pro--minimax-m3-1-flash",
@@ -20663,10 +20665,10 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 24.58764470853395,
-            "weeklyTokenInM": 61.46911177133487,
-            "monthlyTokenInM": 122.93822354266975,
-            "unitPriceCnyPerM": 1.106246666666667
+            "fiveHourTokenInM": 12.293822354266975,
+            "weeklyTokenInM": 30.734555885667437,
+            "monthlyTokenInM": 61.46911177133487,
+            "unitPriceCnyPerM": 2.212493333333334
           },
           "quota": {
             "fiveHours": 6.0,
@@ -20676,14 +20678,14 @@
           },
           "pricing": {
             "currency": "$",
-            "inputPerM": 2.0,
-            "cachePerM": 0.1,
-            "outputPerM": 10.0,
-            "inputCnyPerM": 13.6,
-            "cacheCnyPerM": 0.68,
-            "outputCnyPerM": 68.0
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $6、每周 $15、每月 $30；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $6、每周 $15、每月 $30；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-pro--inkling-2-mini",
@@ -24521,10 +24523,10 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 122.93822354266975,
-            "weeklyTokenInM": 245.8764470853395,
-            "monthlyTokenInM": 409.79407847556587,
-            "unitPriceCnyPerM": 1.6593700000000007
+            "fiveHourTokenInM": 61.46911177133487,
+            "weeklyTokenInM": 122.93822354266975,
+            "monthlyTokenInM": 204.89703923778293,
+            "unitPriceCnyPerM": 3.3187400000000014
           },
           "quota": {
             "fiveHours": 30,
@@ -24534,14 +24536,14 @@
           },
           "pricing": {
             "currency": "$",
-            "inputPerM": 2.0,
-            "cachePerM": 0.1,
-            "outputPerM": 10.0,
-            "inputCnyPerM": 13.6,
-            "cacheCnyPerM": 0.68,
-            "outputCnyPerM": 68.0
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；美元 Credits 按模型报价扣减；属于共享套餐池，模型额度不能相加；短窗口按模型月额度与套餐窗口比例估算"
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $30、每周 $60、每月 $100；是否共享及能否叠加以套餐说明为准；美元 Credits 按模型报价扣减；属于共享套餐池，模型额度不能相加；短窗口按模型月额度与套餐窗口比例估算"
         },
         {
           "slug": "commandcode-max10--muse-wonder",
@@ -24955,10 +24957,10 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 184.40733531400463,
-            "weeklyTokenInM": 368.81467062800925,
-            "monthlyTokenInM": 614.6911177133487,
-            "unitPriceCnyPerM": 1.1062466666666673
+            "fiveHourTokenInM": 92.20366765700231,
+            "weeklyTokenInM": 184.40733531400463,
+            "monthlyTokenInM": 307.34555885667436,
+            "unitPriceCnyPerM": 2.2124933333333345
           },
           "quota": {
             "fiveHours": 45.0,
@@ -24968,14 +24970,14 @@
           },
           "pricing": {
             "currency": "$",
-            "inputPerM": 2.0,
-            "cachePerM": 0.1,
-            "outputPerM": 10.0,
-            "inputCnyPerM": 13.6,
-            "cacheCnyPerM": 0.68,
-            "outputCnyPerM": 68.0
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $45、每周 $90、每月 $150；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $45、每周 $90、每月 $150；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-max10--inkling-2-mini",
@@ -28909,10 +28911,10 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 245.8764470853395,
-            "weeklyTokenInM": 491.752894170679,
-            "monthlyTokenInM": 819.5881569511317,
-            "unitPriceCnyPerM": 1.6593700000000007
+            "fiveHourTokenInM": 122.93822354266975,
+            "weeklyTokenInM": 245.8764470853395,
+            "monthlyTokenInM": 409.79407847556587,
+            "unitPriceCnyPerM": 3.3187400000000014
           },
           "quota": {
             "fiveHours": 60,
@@ -28922,14 +28924,14 @@
           },
           "pricing": {
             "currency": "$",
-            "inputPerM": 2.0,
-            "cachePerM": 0.1,
-            "outputPerM": 10.0,
-            "inputCnyPerM": 13.6,
-            "cacheCnyPerM": 0.68,
-            "outputCnyPerM": 68.0
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；美元 Credits 按模型报价扣减；属于共享套餐池，模型额度不能相加；短窗口按模型月额度与套餐窗口比例估算"
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $60、每周 $120、每月 $200；是否共享及能否叠加以套餐说明为准；美元 Credits 按模型报价扣减；属于共享套餐池，模型额度不能相加；短窗口按模型月额度与套餐窗口比例估算"
         },
         {
           "slug": "commandcode-max20--muse-wonder",
@@ -29343,10 +29345,10 @@
           "serviceTier": null,
           "method": "calculated",
           "usage": {
-            "fiveHourTokenInM": 368.81467062800925,
-            "weeklyTokenInM": 737.6293412560185,
-            "monthlyTokenInM": 1229.3822354266974,
-            "unitPriceCnyPerM": 1.1062466666666673
+            "fiveHourTokenInM": 184.40733531400463,
+            "weeklyTokenInM": 368.81467062800925,
+            "monthlyTokenInM": 614.6911177133487,
+            "unitPriceCnyPerM": 2.2124933333333345
           },
           "quota": {
             "fiveHours": 90.0,
@@ -29356,14 +29358,14 @@
           },
           "pricing": {
             "currency": "$",
-            "inputPerM": 2.0,
-            "cachePerM": 0.1,
-            "outputPerM": 10.0,
-            "inputCnyPerM": 13.6,
-            "cacheCnyPerM": 0.68,
-            "outputCnyPerM": 68.0
+            "inputPerM": 4.0,
+            "cachePerM": 0.2,
+            "outputPerM": 20.0,
+            "inputCnyPerM": 27.2,
+            "cacheCnyPerM": 1.36,
+            "outputCnyPerM": 136.0
           },
-          "note": "抵扣单价：输入 $2/M Token、缓存读取 $0.1/M Token、输出 $10/M Token；该模型适用额度：5小时 $90、每周 $180、每月 $300；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
+          "note": "抵扣单价：输入 $4/M Token、缓存读取 $0.2/M Token、输出 $20/M Token；该模型适用额度：5小时 $90、每周 $180、每月 $300；是否共享及能否叠加以套餐说明为准；按本套餐逐模型美元Credits表抵扣，与其他模型共享使用比例，不能相加；Token参考额度为统一负载估算"
         },
         {
           "slug": "commandcode-max20--inkling-2-mini",
@@ -33293,6 +33295,30 @@
             "outputCnyPerM": 4.284
           },
           "note": "抵扣单价：输入 $0.19/M Token、缓存读取 $0.025/M Token、输出 $0.63/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 $60；云端调用名为 nemotron-3.5-super:cloud，支持图文输入"
+        },
+        {
+          "slug": "ollama-coding-plan-pro--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 2255.9359314195463,
+            "unitPriceCnyPerM": 0.06028540000000004
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.3,
+            "cachePerM": 0.006,
+            "outputPerM": 1.2,
+            "inputCnyPerM": 2.04,
+            "cacheCnyPerM": 0.0408,
+            "outputCnyPerM": 8.16
+          },
+          "note": "抵扣单价：输入 $0.3/M Token、缓存读取 $0.006/M Token、输出 $1.20/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 $60"
         }
       ]
     },
@@ -34088,6 +34114,30 @@
             "outputCnyPerM": 4.284
           },
           "note": "抵扣单价：输入 $0.19/M Token、缓存读取 $0.025/M Token、输出 $0.63/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 $300；云端调用名为 nemotron-3.5-super:cloud，支持图文输入"
+        },
+        {
+          "slug": "ollama-coding-plan-max--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 11279.679657097733,
+            "unitPriceCnyPerM": 0.060285400000000024
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.3,
+            "cachePerM": 0.006,
+            "outputPerM": 1.2,
+            "inputCnyPerM": 2.04,
+            "cacheCnyPerM": 0.0408,
+            "outputCnyPerM": 8.16
+          },
+          "note": "抵扣单价：输入 $0.3/M Token、缓存读取 $0.006/M Token、输出 $1.20/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 $300"
         }
       ]
     },
@@ -34838,6 +34888,30 @@
             "outputCnyPerM": 4.284
           },
           "note": "抵扣单价：输入 $0.19/M Token、缓存读取 $0.025/M Token、输出 $0.63/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 $1,000；云端调用名为 nemotron-3.5-super:cloud，支持图文输入"
+        },
+        {
+          "slug": "ollama-team--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 37598.93219032577,
+            "unitPriceCnyPerM": 0.09042810000000005
+          },
+          "pricing": {
+            "currency": "$",
+            "inputPerM": 0.3,
+            "cachePerM": 0.006,
+            "outputPerM": 1.2,
+            "inputCnyPerM": 2.04,
+            "cacheCnyPerM": 0.0408,
+            "outputCnyPerM": 8.16
+          },
+          "note": "抵扣单价：输入 $0.3/M Token、缓存读取 $0.006/M Token、输出 $1.20/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 $1,000"
         }
       ]
     },
@@ -34848,14 +34922,14 @@
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqbailiant",
       "rating": 3,
-      "firstMonthPrice": 19.5,
+      "firstMonthPrice": 39,
       "monthlyPrice": 39,
       "quarterlyPrice": 110,
       "yearlyPrice": 420,
       "benefits": [
         "并发 Agent 1–2 个"
       ],
-      "note": "• 每订阅月 20,000 Credits，无周限额。\n• 当前 ¥39/月限时优惠，常规 ¥60/月，官方未公布活动起止日期。\n• Token 参考额度按 API 价格 ×100 Credits 估算，实际消耗可能不同。\n• 有效订阅可另购100元/个/月的用量包，每个20000 Credits，最多同时5个；先用套餐月额度，再用用量包。\n• 套餐月额度不结转。\n• 仅限本人在编程工具中交互使用；输入与输出可用于服务改进、模型优化，停止服务仅终止后续数据授权。\n• 新用户月付限时价 ¥19.5（有效期至 2027 年 1 月 1 日 00:00:00 UTC+8），季付 ¥110、年付 ¥420；限同一用户全部关联账号均未购买过个人版，续费优惠期限未公布，资格与订单金额以结算为准。",
+      "note": "• 每订阅月 20,000 Credits，无周限额。\n• 当前 ¥39/月限时优惠，常规 ¥60/月，官方未公布活动起止日期。\n• Token 参考额度按 API 价格 ×100 Credits 估算，实际消耗可能不同。\n• 有效订阅可另购100元/个/月的用量包，每个20000 Credits，最多同时5个；先用套餐月额度，再用用量包。\n• 套餐月额度不结转。\n• 仅限本人在编程工具中交互使用；输入与输出可用于服务改进、模型优化，停止服务仅终止后续数据授权。\n• 季付、年付须整期付款，续费优惠期限未公布，实际金额以订单为准。",
       "featured": false,
       "quota": {
         "fiveHours": "unlimited",
@@ -35402,14 +35476,14 @@
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqbailiant",
       "rating": 3,
-      "firstMonthPrice": 39.5,
+      "firstMonthPrice": 79,
       "monthlyPrice": 79,
       "quarterlyPrice": 220,
       "yearlyPrice": 860,
       "benefits": [
         "并发 Agent 2–3 个"
       ],
-      "note": "• 每订阅月 45,000 Credits，无周限额。\n• 当前 ¥79/月限时优惠，常规 ¥120/月，官方未公布活动起止日期。\n• Token 参考额度按 API 价格 ×100 Credits 估算，实际消耗可能不同。\n• 有效订阅可另购100元/个/月的用量包，每个20000 Credits，最多同时5个；先用套餐月额度，再用用量包。\n• 套餐月额度不结转。\n• 仅限本人在编程工具中交互使用；输入与输出可用于服务改进、模型优化，停止服务仅终止后续数据授权。\n• 新用户月付限时价 ¥39.5（有效期至 2027 年 1 月 1 日 00:00:00 UTC+8），季付 ¥220、年付 ¥860；限同一用户全部关联账号均未购买过个人版，续费优惠期限未公布，资格与订单金额以结算为准。",
+      "note": "• 每订阅月 45,000 Credits，无周限额。\n• 当前 ¥79/月限时优惠，常规 ¥120/月，官方未公布活动起止日期。\n• Token 参考额度按 API 价格 ×100 Credits 估算，实际消耗可能不同。\n• 有效订阅可另购100元/个/月的用量包，每个20000 Credits，最多同时5个；先用套餐月额度，再用用量包。\n• 套餐月额度不结转。\n• 仅限本人在编程工具中交互使用；输入与输出可用于服务改进、模型优化，停止服务仅终止后续数据授权。\n• 季付、年付须整期付款，续费优惠期限未公布，实际金额以订单为准。",
       "featured": false,
       "quota": {
         "fiveHours": "unlimited",
@@ -38807,7 +38881,7 @@
       "quarterlyPrice": 177,
       "yearlyPrice": 708,
       "benefits": [],
-      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 月 Token 总量为官方额度；仅西南贵阳一、每日限量发售；TPM和调用次数不能等同额度上限。",
+      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 月 Token 总量为官方额度；仅西南贵阳一、每日 10:00 补货，售完即止；TPM和调用次数不能等同额度上限。",
       "featured": false,
       "planStatus": "restricted",
       "planModels": [
@@ -38881,7 +38955,7 @@
       "quarterlyPrice": 447,
       "yearlyPrice": 1788,
       "benefits": [],
-      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 页面标\"最受欢迎\"档\n• 月 Token 总量为官方额度；仅西南贵阳一、每日限量发售；TPM和调用次数不能等同额度上限。",
+      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 页面标\"最受欢迎\"档\n• 月 Token 总量为官方额度；仅西南贵阳一、每日 10:00 补货，售完即止；TPM和调用次数不能等同额度上限。",
       "featured": false,
       "planStatus": "restricted",
       "planModels": [
@@ -38955,7 +39029,7 @@
       "quarterlyPrice": 1197,
       "yearlyPrice": 4788,
       "benefits": [],
-      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 月 Token 总量为官方额度；仅西南贵阳一、每日限量发售；TPM和调用次数不能等同额度上限。",
+      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 月 Token 总量为官方额度；仅西南贵阳一、每日 10:00 补货，售完即止；TPM和调用次数不能等同额度上限。",
       "featured": false,
       "planStatus": "restricted",
       "planModels": [
@@ -39029,7 +39103,7 @@
       "quarterlyPrice": 2397,
       "yearlyPrice": 9588,
       "benefits": [],
-      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 月 Token 总量为官方额度；仅西南贵阳一、每日限量发售；TPM和调用次数不能等同额度上限。",
+      "note": "• 限个人用户购买，每个用户限购 1 套\n• 订阅后不支持退订\n• 订阅后开通 Token Plan 专属 URL 直接接入 Coding / Agent 工具，无需单独开通模型服务\n• 仅限 AI Coding 与 Agent 工具使用，违规使用可能导致 Plan 被中止\n• 月 Token 总量为官方额度；仅西南贵阳一、每日 10:00 补货，售完即止；TPM和调用次数不能等同额度上限。",
       "featured": false,
       "planStatus": "restricted",
       "planModels": [
@@ -39135,7 +39209,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash",
@@ -39201,7 +39275,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash--standard-offpeak",
@@ -39223,7 +39297,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash-1214--standard-peak",
@@ -39245,7 +39319,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--deepseek-v4-1-flash--standard-peak",
@@ -39267,7 +39341,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--deepseek-v4-pro-0813",
@@ -39311,7 +39385,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--deepseek-v4-pro-0813--standard-peak",
@@ -39333,7 +39407,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--minimax-m3--ctx-512k",
@@ -39421,7 +39495,7 @@
             "outputPerM": 224.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--glm-5-3-flash",
@@ -39443,7 +39517,7 @@
             "outputPerM": 22.4,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--kimi-k2-7-code",
@@ -39465,7 +39539,7 @@
             "outputPerM": 459.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
+          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--kimi-k3",
@@ -39487,7 +39561,7 @@
             "outputPerM": 1200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--mimo-v2-6-flash",
@@ -39531,7 +39605,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--glm-5-4",
@@ -39553,7 +39627,7 @@
             "outputPerM": 364.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--minimax-m3-1-flash",
@@ -39575,7 +39649,7 @@
             "outputPerM": 72.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--kimi-k3-1-pro",
@@ -39597,7 +39671,7 @@
             "outputPerM": 748.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--minimax-m4",
@@ -39641,7 +39715,7 @@
             "outputPerM": 220.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--kimi-k2-8-preview",
@@ -39663,7 +39737,7 @@
             "outputPerM": 432.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；通用 Token Plan 八折至2026年12月31日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；通用 Token Plan 八折至2027年1月8日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
         },
         {
           "slug": "tencent-cloud-token-plan-lite--minimax-m4--highspeed",
@@ -39686,6 +39760,28 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 200 积分/M Token、缓存读取 12 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；高速入口 minimax-m4-highspeed，独立于标准 M4 计价"
+        },
+        {
+          "slug": "tencent-cloud-token-plan-lite--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 258.7691215451833,
+            "unitPriceCnyPerM": 0.15071350000000008
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 34.0,
+            "cachePerM": 0.68,
+            "outputPerM": 136.0,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 34 积分/M Token、缓存读取 0.68 积分/M Token、输出 136 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 780 积分；八五折至2027年1月8日12:00（北京时间）。缓存写入5分钟和1小时每百万 Token 分别扣34和68积分，参考量未计写入"
         }
       ]
     },
@@ -39733,7 +39829,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash",
@@ -39799,7 +39895,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash--standard-offpeak",
@@ -39821,7 +39917,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash-1214--standard-peak",
@@ -39843,7 +39939,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--deepseek-v4-1-flash--standard-peak",
@@ -39865,7 +39961,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--deepseek-v4-pro-0813",
@@ -39909,7 +40005,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--deepseek-v4-pro-0813--standard-peak",
@@ -39931,7 +40027,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--minimax-m3--ctx-512k",
@@ -40019,7 +40115,7 @@
             "outputPerM": 224.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--glm-5-3-flash",
@@ -40041,7 +40137,7 @@
             "outputPerM": 22.4,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--kimi-k2-7-code",
@@ -40063,7 +40159,7 @@
             "outputPerM": 459.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
+          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--kimi-k3",
@@ -40085,7 +40181,7 @@
             "outputPerM": 1200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--mimo-v2-6-flash",
@@ -40129,7 +40225,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--glm-5-4",
@@ -40151,7 +40247,7 @@
             "outputPerM": 364.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--minimax-m3-1-flash",
@@ -40173,7 +40269,7 @@
             "outputPerM": 72.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--kimi-k3-1-pro",
@@ -40195,7 +40291,7 @@
             "outputPerM": 748.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--minimax-m4",
@@ -40239,7 +40335,7 @@
             "outputPerM": 220.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--kimi-k2-8-preview",
@@ -40261,7 +40357,7 @@
             "outputPerM": 432.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；通用 Token Plan 八折至2026年12月31日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；通用 Token Plan 八折至2027年1月8日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
         },
         {
           "slug": "tencent-cloud-token-plan-standard--minimax-m4--highspeed",
@@ -40284,6 +40380,28 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 200 积分/M Token、缓存读取 12 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；高速入口 minimax-m4-highspeed，独立于标准 M4 计价"
+        },
+        {
+          "slug": "tencent-cloud-token-plan-standard--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 656.8754623839269,
+            "unitPriceCnyPerM": 0.15071350000000006
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 34.0,
+            "cachePerM": 0.68,
+            "outputPerM": 136.0,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 34 积分/M Token、缓存读取 0.68 积分/M Token、输出 136 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,980 积分；八五折至2027年1月8日12:00（北京时间）。缓存写入5分钟和1小时每百万 Token 分别扣34和68积分，参考量未计写入"
         }
       ]
     },
@@ -40331,7 +40449,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash",
@@ -40397,7 +40515,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash--standard-offpeak",
@@ -40419,7 +40537,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash-1214--standard-peak",
@@ -40441,7 +40559,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--deepseek-v4-1-flash--standard-peak",
@@ -40463,7 +40581,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--deepseek-v4-pro-0813",
@@ -40507,7 +40625,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--deepseek-v4-pro-0813--standard-peak",
@@ -40529,7 +40647,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--minimax-m3--ctx-512k",
@@ -40617,7 +40735,7 @@
             "outputPerM": 224.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--glm-5-3-flash",
@@ -40639,7 +40757,7 @@
             "outputPerM": 22.4,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--kimi-k2-7-code",
@@ -40661,7 +40779,7 @@
             "outputPerM": 459.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
+          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--kimi-k3",
@@ -40683,7 +40801,7 @@
             "outputPerM": 1200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--mimo-v2-6-flash",
@@ -40727,7 +40845,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--glm-5-4",
@@ -40749,7 +40867,7 @@
             "outputPerM": 364.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--minimax-m3-1-flash",
@@ -40771,7 +40889,7 @@
             "outputPerM": 72.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--kimi-k3-1-pro",
@@ -40793,7 +40911,7 @@
             "outputPerM": 748.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--minimax-m4",
@@ -40837,7 +40955,7 @@
             "outputPerM": 220.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--kimi-k2-8-preview",
@@ -40859,7 +40977,7 @@
             "outputPerM": 432.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；通用 Token Plan 八折至2026年12月31日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；通用 Token Plan 八折至2027年1月8日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
         },
         {
           "slug": "tencent-cloud-token-plan-pro--minimax-m4--highspeed",
@@ -40882,6 +41000,28 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 200 积分/M Token、缓存读取 12 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；高速入口 minimax-m4-highspeed，独立于标准 M4 计价"
+        },
+        {
+          "slug": "tencent-cloud-token-plan-pro--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 1983.896598513072,
+            "unitPriceCnyPerM": 0.15071350000000006
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 34.0,
+            "cachePerM": 0.68,
+            "outputPerM": 136.0,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 34 积分/M Token、缓存读取 0.68 积分/M Token、输出 136 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 5,980 积分；八五折至2027年1月8日12:00（北京时间）。缓存写入5分钟和1小时每百万 Token 分别扣34和68积分，参考量未计写入"
         }
       ]
     },
@@ -40929,7 +41069,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash",
@@ -40995,7 +41135,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash--standard-offpeak",
@@ -41017,7 +41157,7 @@
             "outputPerM": 24.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 6 积分/M Token、缓存读取 0.12 积分/M Token、输出 24 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash-1214--standard-peak",
@@ -41039,7 +41179,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；DeepSeek V4.1 Flash 1214 标准路由三折至 2027年1月8日 12:00（北京时间），原厂直供不参与。高峰为北京时间工作日 09:00–12:00、14:00–18:00，其余为谷时"
         },
         {
           "slug": "tencent-cloud-token-plan-max--deepseek-v4-1-flash--standard-peak",
@@ -41061,7 +41201,7 @@
             "outputPerM": 48.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 12 积分/M Token、缓存读取 0.24 积分/M Token、输出 48 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--deepseek-v4-pro-0813",
@@ -41105,7 +41245,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--deepseek-v4-pro-0813--standard-peak",
@@ -41127,7 +41267,7 @@
             "outputPerM": 189.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
+          "note": "抵扣单价：输入 63 积分/M Token、缓存读取 2.10 积分/M Token、输出 189 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。标准路由；高峰为工作日09:00–12:00、14:00–18:00，其余及周末为空闲（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--minimax-m3--ctx-512k",
@@ -41215,7 +41355,7 @@
             "outputPerM": 224.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 64 积分/M Token、缓存读取 16 积分/M Token、输出 224 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--glm-5-3-flash",
@@ -41237,7 +41377,7 @@
             "outputPerM": 22.4,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 6.40 积分/M Token、缓存读取 1.84 积分/M Token、输出 22.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--kimi-k2-7-code",
@@ -41259,7 +41399,7 @@
             "outputPerM": 459.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
+          "note": "抵扣单价：输入 110.50 积分/M Token、缓存读取 22.10 积分/M Token、输出 459 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。官方计划2027年1月7日下线，具体时刻未公布"
         },
         {
           "slug": "tencent-cloud-token-plan-max--kimi-k3",
@@ -41281,7 +41421,7 @@
             "outputPerM": 1200.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 240 积分/M Token、缓存读取 24 积分/M Token、输出 1,200 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-max--mimo-v2-6-flash",
@@ -41325,7 +41465,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--glm-5-4",
@@ -41347,7 +41487,7 @@
             "outputPerM": 364.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 26 积分/M Token、输出 364 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--minimax-m3-1-flash",
@@ -41369,7 +41509,7 @@
             "outputPerM": 72.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 18 积分/M Token、缓存读取 1.80 积分/M Token、输出 72 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--kimi-k3-1-pro",
@@ -41391,7 +41531,7 @@
             "outputPerM": 748.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
+          "note": "抵扣单价：输入 143 积分/M Token、缓存读取 14.30 积分/M Token、输出 748 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）。缓存写入5分钟/1小时分别按输入价的1倍/2倍另收，Token 参考量未计写入"
         },
         {
           "slug": "tencent-cloud-token-plan-max--minimax-m4",
@@ -41435,7 +41575,7 @@
             "outputPerM": 220.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 77 积分/M Token、缓存读取 7.70 积分/M Token、输出 220 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         },
         {
           "slug": "tencent-cloud-token-plan-max--kimi-k2-8-preview",
@@ -41457,7 +41597,7 @@
             "outputPerM": 432.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；通用 Token Plan 八折至2026年12月31日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
+          "note": "抵扣单价：输入 104 积分/M Token、缓存读取 27.20 积分/M Token、输出 432 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；通用 Token Plan 八折至2027年1月8日12:00（北京时间）；常规每百万输入、缓存读取、输出为130、34、540积分"
         },
         {
           "slug": "tencent-cloud-token-plan-max--minimax-m4--highspeed",
@@ -41480,6 +41620,28 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 200 积分/M Token、缓存读取 12 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；高速入口 minimax-m4-highspeed，独立于标准 M4 计价"
+        },
+        {
+          "slug": "tencent-cloud-token-plan-max--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unlimited",
+            "weeklyTokenInM": "unlimited",
+            "monthlyTokenInM": 3974.4283027067895,
+            "unitPriceCnyPerM": 0.15071350000000008
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 34.0,
+            "cachePerM": 0.68,
+            "outputPerM": 136.0,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 34 积分/M Token、缓存读取 0.68 积分/M Token、输出 136 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 11,980 积分；八五折至2027年1月8日12:00（北京时间）。缓存写入5分钟和1小时每百万 Token 分别扣34和68积分，参考量未计写入"
         }
       ]
     },
@@ -59185,7 +59347,7 @@
             "unitPriceCnyPerM": 0.09212962962962963
           },
           "pricing": null,
-          "note": "套餐列名为DeepSeek-V4-Pro；具体日期版本与0813的对应关系尚未确认。每次模型调用扣 5 次请求额度，按每次调用 12 万 Token 估算"
+          "note": "套餐中的 DeepSeek-V4-Pro 对应 0813 版。每次模型调用扣 5 次请求额度，按每次调用 12 万 Token 估算"
         },
         {
           "slug": "iflytek-coding-plan-plan-79--deepseek-v4-flash-0731",
@@ -59284,19 +59446,6 @@
           "note": "每次模型调用扣 3 次请求额度，按每次调用 12 万 Token 估算"
         },
         {
-          "slug": "iflytek-coding-plan-plan-79--minimax-m2-5",
-          "modelSlug": "minimax-m2-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
-        },
-        {
           "slug": "iflytek-coding-plan-plan-79--kimi-k2-5",
           "modelSlug": "kimi-k2-5",
           "timeTier": "峰",
@@ -59311,19 +59460,6 @@
           },
           "pricing": null,
           "note": "每次模型调用扣 3 次请求额度，按每次调用 12 万 Token 估算"
-        },
-        {
-          "slug": "iflytek-coding-plan-plan-79--spark-x2-flash",
-          "modelSlug": "spark-x2-flash",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "unknown",
-          "usage": {
-            "monthlyTokenInM": "unknown"
-          },
-          "pricing": null,
-          "note": "讯飞已公告 12 月 16 日下线，订阅页仍列出此型号，当前能否调用待确认"
         },
         {
           "slug": "iflytek-coding-plan-plan-79--qwen-3-5-397b-a17b",
@@ -59403,7 +59539,7 @@
             "unitPriceCnyPerM": 0.0737037037037037
           },
           "pricing": null,
-          "note": "套餐列名为DeepSeek-V4-Pro；具体日期版本与0813的对应关系尚未确认。每次模型调用扣 4 次请求额度，按每次调用 12 万 Token 估算"
+          "note": "套餐中的 DeepSeek-V4-Pro 对应 0813 版。每次模型调用扣 4 次请求额度，按每次调用 12 万 Token 估算"
         },
         {
           "slug": "iflytek-coding-plan-plan-79--deepseek-v4-flash-0731--offpeak",
@@ -59733,7 +59869,7 @@
             "unitPriceCnyPerM": 1.3875
           },
           "pricing": null,
-          "note": "套餐列名为DeepSeek-V4-Pro；具体日期版本与0813的对应关系尚未确认。每次模型调用扣 5 次请求额度，按每次调用 12 万 Token 估算"
+          "note": "套餐中的 DeepSeek-V4-Pro 对应 0813 版。每次模型调用扣 5 次请求额度，按每次调用 12 万 Token 估算"
         },
         {
           "slug": "iflytek-coding-plan-plan-80--kimi-k2-7-code",
@@ -59781,7 +59917,7 @@
             "unitPriceCnyPerM": 1.11
           },
           "pricing": null,
-          "note": "套餐列名为DeepSeek-V4-Pro；具体日期版本与0813的对应关系尚未确认。每次模型调用扣 4 次请求额度，按每次调用 12 万 Token 估算"
+          "note": "套餐中的 DeepSeek-V4-Pro 对应 0813 版。每次模型调用扣 4 次请求额度，按每次调用 12 万 Token 估算"
         },
         {
           "slug": "iflytek-coding-plan-plan-80--kimi-k2-7-code--offpeak",
@@ -59878,7 +60014,7 @@
       "yearlyPrice": "不适用",
       "currency": "¥",
       "benefits": [],
-      "note": "进入讯飞星辰后，选择「模型广场」→ 具体模型 →「API调用」，为 API Key 开通后付费。无需购买 Coding Plan。\n限时优惠截至 2026 年 12 月 31 日 10:00，官方未注明时区。原价按输入、缓存命中、输出排列，单位为元/百万 Token。",
+      "note": "进入讯飞星辰后，选择「模型广场」→ 具体模型 →「API调用」，为 API Key 开通后付费。无需购买 Coding Plan。\n限时优惠截至 2027 年 1 月 31 日 10:00，官方未注明时区。原价按输入、缓存命中、输出排列，单位为元/百万 Token。",
       "planStatus": "open",
       "planModels": [
         {
@@ -62733,7 +62869,7 @@
       "benefits": [
         "560积分/月"
       ],
-      "note": "• Hy3、Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
+      "note": "• Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
       "featured": false,
       "quota": {
         "fiveHours": "unlimited",
@@ -62763,51 +62899,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 560 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
-        },
-        {
-          "slug": "tencent-cloud-hy-lite--hy3--fixed",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "固定版本202608",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 91.48458239738615,
-            "unitPriceCnyPerM": 0.3060625
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 20.0,
-            "cachePerM": 5.0,
-            "outputPerM": 80.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 20 积分/M Token、缓存读取 5 积分/M Token、输出 80 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 560 积分；Model ID hy3-202608，输入/缓存/输出20/5/80积分每百万Token。官方计划2026-12-30下线Hy3，具体时刻未公布"
-        },
-        {
-          "slug": "tencent-cloud-hy-lite--hy3--default",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "默认路由",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 35.0,
-            "unitPriceCnyPerM": 0.8
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 16.0,
-            "cachePerM": 16.0,
-            "outputPerM": 16.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 16 积分/M Token、缓存读取 16 积分/M Token、输出 16 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 560 积分；默认hy3/hy3-preview路由按套餐档位固定积分/Token计费官方计划2026-12-30下线Hy3，具体时刻未公布"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 560 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-hy-lite--hy4-flash",
@@ -62829,7 +62921,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 560 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 560 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         }
       ]
     },
@@ -62847,7 +62939,7 @@
       "benefits": [
         "1560积分/月"
       ],
-      "note": "• Hy3、Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
+      "note": "• Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
       "featured": false,
       "quota": {
         "fiveHours": "unlimited",
@@ -62877,51 +62969,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,560 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
-        },
-        {
-          "slug": "tencent-cloud-hy-standard--hy3--fixed",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "固定版本202608",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 254.84990810700427,
-            "unitPriceCnyPerM": 0.3060625
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 20.0,
-            "cachePerM": 5.0,
-            "outputPerM": 80.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 20 积分/M Token、缓存读取 5 积分/M Token、输出 80 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,560 积分；Model ID hy3-202608，输入/缓存/输出20/5/80积分每百万Token。官方计划2026-12-30下线Hy3，具体时刻未公布"
-        },
-        {
-          "slug": "tencent-cloud-hy-standard--hy3--default",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "默认路由",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 100.0,
-            "unitPriceCnyPerM": 0.78
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 15.6,
-            "cachePerM": 15.6,
-            "outputPerM": 15.6,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 15.60 积分/M Token、缓存读取 15.60 积分/M Token、输出 15.60 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,560 积分；默认hy3/hy3-preview路由按套餐档位固定积分/Token计费官方计划2026-12-30下线Hy3，具体时刻未公布"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,560 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-hy-standard--hy4-flash",
@@ -62943,7 +62991,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,560 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 1,560 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         }
       ]
     },
@@ -62961,7 +63009,7 @@
       "benefits": [
         "4760积分/月"
       ],
-      "note": "• Hy3、Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
+      "note": "• Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
       "featured": false,
       "quota": {
         "fiveHours": "unlimited",
@@ -62991,51 +63039,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,760 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
-        },
-        {
-          "slug": "tencent-cloud-hy-pro--hy3--fixed",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "固定版本202608",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 777.6189503777822,
-            "unitPriceCnyPerM": 0.30606250000000007
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 20.0,
-            "cachePerM": 5.0,
-            "outputPerM": 80.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 20 积分/M Token、缓存读取 5 积分/M Token、输出 80 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,760 积分；Model ID hy3-202608，输入/缓存/输出20/5/80积分每百万Token。官方计划2026-12-30下线Hy3，具体时刻未公布"
-        },
-        {
-          "slug": "tencent-cloud-hy-pro--hy3--default",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "默认路由",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 320.0,
-            "unitPriceCnyPerM": 0.74375
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 14.875,
-            "cachePerM": 14.875,
-            "outputPerM": 14.875,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 14.88 积分/M Token、缓存读取 14.88 积分/M Token、输出 14.88 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,760 积分；默认hy3/hy3-preview路由按套餐档位固定积分/Token计费官方计划2026-12-30下线Hy3，具体时刻未公布"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,760 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-hy-pro--hy4-flash",
@@ -63057,7 +63061,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,760 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 4,760 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         }
       ]
     },
@@ -63075,7 +63079,7 @@
       "benefits": [
         "9360积分/月"
       ],
-      "note": "• Hy3、Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
+      "note": "• Hy4、Hy4.1 Flash专属积分套餐，与通用套餐可同时持有，各自抵扣",
       "featured": false,
       "quota": {
         "fiveHours": "unlimited",
@@ -63105,51 +63109,7 @@
             "outputPerM": 180.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,360 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
-        },
-        {
-          "slug": "tencent-cloud-hy-max--hy3--fixed",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "固定版本202608",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 1529.0994486420254,
-            "unitPriceCnyPerM": 0.30606250000000007
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 20.0,
-            "cachePerM": 5.0,
-            "outputPerM": 80.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 20 积分/M Token、缓存读取 5 积分/M Token、输出 80 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,360 积分；Model ID hy3-202608，输入/缓存/输出20/5/80积分每百万Token。官方计划2026-12-30下线Hy3，具体时刻未公布"
-        },
-        {
-          "slug": "tencent-cloud-hy-max--hy3--default",
-          "modelSlug": "hy3",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": "默认路由",
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unlimited",
-            "weeklyTokenInM": "unlimited",
-            "monthlyTokenInM": 650.0,
-            "unitPriceCnyPerM": 0.72
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 14.4,
-            "cachePerM": 14.4,
-            "outputPerM": 14.4,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 14.40 积分/M Token、缓存读取 14.40 积分/M Token、输出 14.40 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,360 积分；默认hy3/hy3-preview路由按套餐档位固定积分/Token计费官方计划2026-12-30下线Hy3，具体时刻未公布"
+          "note": "抵扣单价：输入 60 积分/M Token、缓存读取 3 积分/M Token、输出 180 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,360 积分；限时抵扣价至2027年3月31日23:59:59（北京时间）"
         },
         {
           "slug": "tencent-cloud-hy-max--hy4-flash",
@@ -63171,7 +63131,7 @@
             "outputPerM": 35.2,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,360 积分；限时抵扣价至2026年12月31日12:00（北京时间）"
+          "note": "抵扣单价：输入 8.80 积分/M Token、缓存读取 0.352 积分/M Token、输出 35.20 积分/M Token；套餐共享额度：5小时 不限量、每周 不限量、每月 9,360 积分；限时抵扣价至2027年1月8日12:00（北京时间）"
         }
       ]
     },
@@ -63189,7 +63149,7 @@
       "benefits": [
         "1400积分/月"
       ],
-      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 有效期内首次续费享6折，活动期限未公布；季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 4.9元限时优惠至2026-12-31 23:59，套餐须在2027-01-31之前失效，另含1000次百度AI搜索。",
+      "note": "• 按Token类型、思考及工具调用动态扣积分，Token换算未知；5小时及7天限制暂取消，恢复日期未公布。\n• 有效期内首次续费享6折，活动期限未公布；季付、年付须整期付款，优惠资格以订单为准。\n• 仅积分制专属Key可抵扣百度搜索，每次3.6积分；邀请券另有首购、实付金额和使用期限要求。\n• 新客首购 4.9 元至 2027 年 1 月 14 日 23:59。此前赠送 1,000 次百度 AI 搜索的活动已结束。",
       "featured": false,
       "planStatus": "open",
       "planModels": [
@@ -63204,7 +63164,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-mini--deepseek-v4-pro-preview",
@@ -63230,7 +63190,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区） 官方标注即将下线，具体日期未公布"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-mini--deepseek-v4-flash-0731",
@@ -63256,7 +63216,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-mini--glm-5-3-flash",
@@ -63367,7 +63327,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-lite--deepseek-v4-pro-preview",
@@ -63393,7 +63353,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区） 官方标注即将下线，具体日期未公布"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-lite--deepseek-v4-flash-0731",
@@ -63419,7 +63379,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-lite--glm-5-3-flash",
@@ -63530,7 +63490,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-standard--deepseek-v4-pro-preview",
@@ -63556,7 +63516,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区） 官方标注即将下线，具体日期未公布"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-standard--deepseek-v4-flash-0731",
@@ -63582,7 +63542,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-standard--glm-5-3-flash",
@@ -63693,7 +63653,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-pro--deepseek-v4-pro-preview",
@@ -63719,7 +63679,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区） 官方标注即将下线，具体日期未公布"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-pro--deepseek-v4-flash-0731",
@@ -63745,7 +63705,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-pro--glm-5-3-flash",
@@ -63856,7 +63816,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-max--deepseek-v4-pro-preview",
@@ -63882,7 +63842,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区） 官方标注即将下线，具体日期未公布"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-max--deepseek-v4-flash-0731",
@@ -63908,7 +63868,7 @@
             "monthlyTokenInM": "unknown"
           },
           "pricing": null,
-          "note": "积分系数动态且未公布完整定价；Token额度未知。2026-10-12 23:59至12-31 23:59指定V4.1Flash/V4Pro0813/GLM5.3夜间22–08两折；常规为无折扣（官方未明确时区）"
+          "note": "积分系数动态且未公布完整定价；Token额度未知"
         },
         {
           "slug": "baidu-qianfan-credits-plan-max--glm-5-3-flash",
@@ -69764,8 +69724,8 @@
           "note": "抵扣单价：输入 500 积分/M Token、缓存读取 30 积分/M Token、输出 2,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；上下文 1M。按原价扣减"
         },
         {
-          "slug": "iflytek-token-standard--spark-x2-flash",
-          "modelSlug": "spark-x2-flash",
+          "slug": "iflytek-token-standard--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -69773,259 +69733,17 @@
           "usage": {
             "fiveHourTokenInM": "unknown",
             "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 803.8585209003215,
-            "unitPriceCnyPerM": 0.2488
+            "monthlyTokenInM": 1127.9679657097734,
+            "unitPriceCnyPerM": 0.17731000000000008
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 200.0,
+            "inputPerM": 200.0,
+            "cachePerM": 4.0,
+            "outputPerM": 800.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-standard--glm-5-2",
-          "modelSlug": "glm-5-2",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 82.35536339304097,
-            "unitPriceCnyPerM": 2.4285
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 800.0,
-            "cachePerM": 200.0,
-            "outputPerM": 2800.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 800 积分/M Token、缓存读取 200 积分/M Token、输出 2,800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文1M"
-        },
-        {
-          "slug": "iflytek-token-standard--glm-5-1",
-          "modelSlug": "glm-5-1",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 97.54194303550526,
-            "unitPriceCnyPerM": 2.0504000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 800.0,
-            "cachePerM": 160.0,
-            "outputPerM": 2800.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 800 积分/M Token、缓存读取 160 积分/M Token、输出 2,800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文200K"
-        },
-        {
-          "slug": "iflytek-token-standard--glm-5",
-          "modelSlug": "glm-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 129.6344309048483,
-            "unitPriceCnyPerM": 1.5428000000000004
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 600.0,
-            "cachePerM": 120.0,
-            "outputPerM": 2200.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 600 积分/M Token、缓存读取 120 积分/M Token、输出 2,200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文200K"
-        },
-        {
-          "slug": "iflytek-token-standard--kimi-k2-6",
-          "modelSlug": "kimi-k2-6",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 118.53959222380273,
-            "unitPriceCnyPerM": 1.6872000000000003
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 650.0,
-            "cachePerM": 130.0,
-            "outputPerM": 2700.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 650 积分/M Token、缓存读取 130 积分/M Token、输出 2,700 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-standard--kimi-k2-5",
-          "modelSlug": "kimi-k2-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 188.64365214110543,
-            "unitPriceCnyPerM": 1.0602
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 400.0,
-            "cachePerM": 80.0,
-            "outputPerM": 2100.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 400 积分/M Token、缓存读取 80 积分/M Token、输出 2,100 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-standard--minimax-m2-5",
-          "modelSlug": "minimax-m2-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 367.9988224037682,
-            "unitPriceCnyPerM": 0.5434800000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 210.0,
-            "cachePerM": 42.0,
-            "outputPerM": 840.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-standard--qwen-3-5-397b-a17b",
-          "modelSlug": "qwen-3-5-397b-a17b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 620.0396825396826,
-            "unitPriceCnyPerM": 0.32255999999999996
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 120.0,
-            "cachePerM": 24.0,
-            "outputPerM": 720.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 120 积分/M Token、缓存读取 24 积分/M Token、输出 720 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-standard--qwen3-6-35b-a3b",
-          "modelSlug": "qwen3-6-35b-a3b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 778.8161993769469,
-            "unitPriceCnyPerM": 0.25680000000000003
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 360.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 360 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-standard--qwen-3-5-35b-a3b",
-          "modelSlug": "qwen-3-5-35b-a3b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 1922.70717169775,
-            "unitPriceCnyPerM": 0.10402000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 40.0,
-            "cachePerM": 8.0,
-            "outputPerM": 170.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 40 积分/M Token、缓存读取 8 积分/M Token、输出 170 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-standard--qwen-3-coder-next",
-          "modelSlug": "qwen-3-coder-next",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 309.11901081916534,
-            "unitPriceCnyPerM": 0.6470000000000001
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 250.0,
-            "cachePerM": 50.0,
-            "outputPerM": 1000.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 250 积分/M Token、缓存读取 50 积分/M Token、输出 1,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。FP8精度服务"
-        },
-        {
-          "slug": "iflytek-token-standard--glm-4-7-flash",
-          "modelSlug": "glm-4-7-flash",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 812.0178643930166,
-            "unitPriceCnyPerM": 0.24630000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 150.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 150 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；预计 12 月 31 日下线。最大上下文128K"
+          "note": "抵扣单价：输入 200 积分/M Token、缓存读取 4 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；上下文 1M，调用名 xopkimik32flash"
         }
       ]
     },
@@ -70254,8 +69972,8 @@
           "note": "抵扣单价：输入 500 积分/M Token、缓存读取 30 积分/M Token、输出 2,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；上下文 1M。按原价扣减"
         },
         {
-          "slug": "iflytek-token-advanced--spark-x2-flash",
-          "modelSlug": "spark-x2-flash",
+          "slug": "iflytek-token-advanced--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -70263,259 +69981,17 @@
           "usage": {
             "fiveHourTokenInM": "unknown",
             "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 2411.5755627009644,
-            "unitPriceCnyPerM": 0.24880000000000002
+            "monthlyTokenInM": 3383.90389712932,
+            "unitPriceCnyPerM": 0.17731000000000008
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 200.0,
+            "inputPerM": 200.0,
+            "cachePerM": 4.0,
+            "outputPerM": 800.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-advanced--glm-5-2",
-          "modelSlug": "glm-5-2",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 247.06609017912288,
-            "unitPriceCnyPerM": 2.4285000000000005
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 800.0,
-            "cachePerM": 200.0,
-            "outputPerM": 2800.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 800 积分/M Token、缓存读取 200 积分/M Token、输出 2,800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文1M"
-        },
-        {
-          "slug": "iflytek-token-advanced--glm-5-1",
-          "modelSlug": "glm-5-1",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 292.62582910651577,
-            "unitPriceCnyPerM": 2.0504000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 800.0,
-            "cachePerM": 160.0,
-            "outputPerM": 2800.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 800 积分/M Token、缓存读取 160 积分/M Token、输出 2,800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文200K"
-        },
-        {
-          "slug": "iflytek-token-advanced--glm-5",
-          "modelSlug": "glm-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 388.90329271454493,
-            "unitPriceCnyPerM": 1.5428000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 600.0,
-            "cachePerM": 120.0,
-            "outputPerM": 2200.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 600 积分/M Token、缓存读取 120 积分/M Token、输出 2,200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文200K"
-        },
-        {
-          "slug": "iflytek-token-advanced--kimi-k2-6",
-          "modelSlug": "kimi-k2-6",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 355.61877667140817,
-            "unitPriceCnyPerM": 1.6872000000000005
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 650.0,
-            "cachePerM": 130.0,
-            "outputPerM": 2700.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 650 积分/M Token、缓存读取 130 积分/M Token、输出 2,700 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-advanced--kimi-k2-5",
-          "modelSlug": "kimi-k2-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 565.9309564233164,
-            "unitPriceCnyPerM": 1.0602
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 400.0,
-            "cachePerM": 80.0,
-            "outputPerM": 2100.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 400 积分/M Token、缓存读取 80 积分/M Token、输出 2,100 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-advanced--minimax-m2-5",
-          "modelSlug": "minimax-m2-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 1103.9964672113047,
-            "unitPriceCnyPerM": 0.5434800000000001
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 210.0,
-            "cachePerM": 42.0,
-            "outputPerM": 840.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-advanced--qwen-3-5-397b-a17b",
-          "modelSlug": "qwen-3-5-397b-a17b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 1860.119047619048,
-            "unitPriceCnyPerM": 0.32255999999999996
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 120.0,
-            "cachePerM": 24.0,
-            "outputPerM": 720.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 120 积分/M Token、缓存读取 24 积分/M Token、输出 720 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-advanced--qwen3-6-35b-a3b",
-          "modelSlug": "qwen3-6-35b-a3b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 2336.4485981308408,
-            "unitPriceCnyPerM": 0.25680000000000003
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 360.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 360 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-advanced--qwen-3-5-35b-a3b",
-          "modelSlug": "qwen-3-5-35b-a3b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 5768.12151509325,
-            "unitPriceCnyPerM": 0.10402000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 40.0,
-            "cachePerM": 8.0,
-            "outputPerM": 170.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 40 积分/M Token、缓存读取 8 积分/M Token、输出 170 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-advanced--qwen-3-coder-next",
-          "modelSlug": "qwen-3-coder-next",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 927.3570324574962,
-            "unitPriceCnyPerM": 0.6469999999999999
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 250.0,
-            "cachePerM": 50.0,
-            "outputPerM": 1000.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 250 积分/M Token、缓存读取 50 积分/M Token、输出 1,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。FP8精度服务"
-        },
-        {
-          "slug": "iflytek-token-advanced--glm-4-7-flash",
-          "modelSlug": "glm-4-7-flash",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 2436.0535931790496,
-            "unitPriceCnyPerM": 0.24630000000000005
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 150.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 150 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；预计 12 月 31 日下线。最大上下文128K"
+          "note": "抵扣单价：输入 200 积分/M Token、缓存读取 4 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 60,000 积分；上下文 1M，调用名 xopkimik32flash"
         }
       ]
     },
@@ -70744,8 +70220,8 @@
           "note": "抵扣单价：输入 500 积分/M Token、缓存读取 30 积分/M Token、输出 2,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；上下文 1M。按原价扣减"
         },
         {
-          "slug": "iflytek-token-premium--spark-x2-flash",
-          "modelSlug": "spark-x2-flash",
+          "slug": "iflytek-token-premium--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
           "timeTier": null,
           "contextTier": null,
           "serviceTier": null,
@@ -70753,259 +70229,17 @@
           "usage": {
             "fiveHourTokenInM": "unknown",
             "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 8038.585209003215,
-            "unitPriceCnyPerM": 0.24880000000000002
+            "monthlyTokenInM": 11279.679657097733,
+            "unitPriceCnyPerM": 0.17731000000000008
           },
           "pricing": {
             "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 200.0,
+            "inputPerM": 200.0,
+            "cachePerM": 4.0,
+            "outputPerM": 800.0,
             "unit": "积分"
           },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-premium--glm-5-2",
-          "modelSlug": "glm-5-2",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 823.5536339304097,
-            "unitPriceCnyPerM": 2.4285
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 800.0,
-            "cachePerM": 200.0,
-            "outputPerM": 2800.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 800 积分/M Token、缓存读取 200 积分/M Token、输出 2,800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文1M"
-        },
-        {
-          "slug": "iflytek-token-premium--glm-5-1",
-          "modelSlug": "glm-5-1",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 975.4194303550526,
-            "unitPriceCnyPerM": 2.0504000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 800.0,
-            "cachePerM": 160.0,
-            "outputPerM": 2800.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 800 积分/M Token、缓存读取 160 积分/M Token、输出 2,800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文200K"
-        },
-        {
-          "slug": "iflytek-token-premium--glm-5",
-          "modelSlug": "glm-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 1296.3443090484832,
-            "unitPriceCnyPerM": 1.5428000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 600.0,
-            "cachePerM": 120.0,
-            "outputPerM": 2200.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 600 积分/M Token、缓存读取 120 积分/M Token、输出 2,200 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文200K"
-        },
-        {
-          "slug": "iflytek-token-premium--kimi-k2-6",
-          "modelSlug": "kimi-k2-6",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 1185.3959222380274,
-            "unitPriceCnyPerM": 1.6872
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 650.0,
-            "cachePerM": 130.0,
-            "outputPerM": 2700.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 650 积分/M Token、缓存读取 130 积分/M Token、输出 2,700 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-premium--kimi-k2-5",
-          "modelSlug": "kimi-k2-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 1886.4365214110544,
-            "unitPriceCnyPerM": 1.0602
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 400.0,
-            "cachePerM": 80.0,
-            "outputPerM": 2100.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 400 积分/M Token、缓存读取 80 积分/M Token、输出 2,100 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-premium--minimax-m2-5",
-          "modelSlug": "minimax-m2-5",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 3679.988224037682,
-            "unitPriceCnyPerM": 0.5434800000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 210.0,
-            "cachePerM": 42.0,
-            "outputPerM": 840.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 210 积分/M Token、缓存读取 42 积分/M Token、输出 840 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-premium--qwen-3-5-397b-a17b",
-          "modelSlug": "qwen-3-5-397b-a17b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 6200.396825396826,
-            "unitPriceCnyPerM": 0.32255999999999996
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 120.0,
-            "cachePerM": 24.0,
-            "outputPerM": 720.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 120 积分/M Token、缓存读取 24 积分/M Token、输出 720 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文256K"
-        },
-        {
-          "slug": "iflytek-token-premium--qwen3-6-35b-a3b",
-          "modelSlug": "qwen3-6-35b-a3b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 7788.1619937694695,
-            "unitPriceCnyPerM": 0.25680000000000003
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 360.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 360 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-premium--qwen-3-5-35b-a3b",
-          "modelSlug": "qwen-3-5-35b-a3b",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 19227.0717169775,
-            "unitPriceCnyPerM": 0.10402000000000002
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 40.0,
-            "cachePerM": 8.0,
-            "outputPerM": 170.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 40 积分/M Token、缓存读取 8 积分/M Token、输出 170 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文128K"
-        },
-        {
-          "slug": "iflytek-token-premium--qwen-3-coder-next",
-          "modelSlug": "qwen-3-coder-next",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 3091.1901081916535,
-            "unitPriceCnyPerM": 0.647
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 250.0,
-            "cachePerM": 50.0,
-            "outputPerM": 1000.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 250 积分/M Token、缓存读取 50 积分/M Token、输出 1,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。FP8精度服务"
-        },
-        {
-          "slug": "iflytek-token-premium--glm-4-7-flash",
-          "modelSlug": "glm-4-7-flash",
-          "timeTier": null,
-          "contextTier": null,
-          "serviceTier": null,
-          "method": "calculated",
-          "usage": {
-            "fiveHourTokenInM": "unknown",
-            "weeklyTokenInM": "unknown",
-            "monthlyTokenInM": 8120.178643930165,
-            "unitPriceCnyPerM": 0.24630000000000005
-          },
-          "pricing": {
-            "currency": null,
-            "inputPerM": 100.0,
-            "cachePerM": 20.0,
-            "outputPerM": 150.0,
-            "unit": "积分"
-          },
-          "note": "抵扣单价：输入 100 积分/M Token、缓存读取 20 积分/M Token、输出 150 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；预计 12 月 31 日下线。最大上下文128K"
+          "note": "抵扣单价：输入 200 积分/M Token、缓存读取 4 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 200,000 积分；上下文 1M，调用名 xopkimik32flash"
         }
       ]
     },
@@ -71231,6 +70465,28 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 500 积分/M Token、缓存读取 30 积分/M Token、输出 2,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 5,000 积分；上下文 1M。按原价扣减"
+        },
+        {
+          "slug": "iflytek-token-personal-daily--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 281.99199142744334,
+            "unitPriceCnyPerM": 0.17731000000000008
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 4.0,
+            "outputPerM": 800.0,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 200 积分/M Token、缓存读取 4 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 5,000 积分；上下文 1M，调用名 xopkimik32flash"
         }
       ]
     },
@@ -71456,6 +70712,28 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 500 积分/M Token、缓存读取 30 积分/M Token、输出 2,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；上下文 1M。按原价扣减"
+        },
+        {
+          "slug": "iflytek-token-personal-pro--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 1127.9679657097734,
+            "unitPriceCnyPerM": 0.17731000000000008
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 4.0,
+            "outputPerM": 800.0,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 200 积分/M Token、缓存读取 4 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 20,000 积分；上下文 1M，调用名 xopkimik32flash"
         }
       ]
     },
@@ -71681,6 +70959,28 @@
             "unit": "积分"
           },
           "note": "抵扣单价：输入 500 积分/M Token、缓存读取 30 积分/M Token、输出 2,000 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 80,000 积分；上下文 1M。按原价扣减"
+        },
+        {
+          "slug": "iflytek-token-personal-heavy--kimi-k3-2-flash",
+          "modelSlug": "kimi-k3-2-flash",
+          "timeTier": null,
+          "contextTier": null,
+          "serviceTier": null,
+          "method": "calculated",
+          "usage": {
+            "fiveHourTokenInM": "unknown",
+            "weeklyTokenInM": "unknown",
+            "monthlyTokenInM": 4511.871862839093,
+            "unitPriceCnyPerM": 0.17731000000000008
+          },
+          "pricing": {
+            "currency": null,
+            "inputPerM": 200.0,
+            "cachePerM": 4.0,
+            "outputPerM": 800.0,
+            "unit": "积分"
+          },
+          "note": "抵扣单价：输入 200 积分/M Token、缓存读取 4 积分/M Token、输出 800 积分/M Token；套餐共享额度：5小时 未知、每周 未知、每月 80,000 积分；上下文 1M，调用名 xopkimik32flash"
         }
       ]
     },
@@ -71691,7 +70991,7 @@
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcmccmt",
       "rating": 3,
-      "firstMonthPrice": 31.92,
+      "firstMonthPrice": 7.9,
       "monthlyPrice": 39.9,
       "quarterlyPrice": 119.7,
       "yearlyPrice": 478.8,
@@ -71699,7 +70999,7 @@
         "7500 万 MT/月",
         "1 积分 = 1 MT"
       ],
-      "note": "• 2026 年 9 月 24 日至 12 月 31 日，互联网及政企客户可在师生特惠季活动页按 31.92 元/月订购 1–12 个月，华北呼和浩特节点，不能叠加其他优惠，续订按原价。\n• 按新版 MT 计量，各模型和时段共享月额度。老套餐需在控制台升级，额度不叠加。\n• 每账号限订一套，有效期内不能换档或退订。",
+      "note": "• 在移动云活动中心进入「云启新年·智赴新程」编程开发专区，首月 7.9 元，至 2027 年 1 月 31 日。限未订购过活动产品的互联网及政企客户，华北呼和浩特节点，每档 5,000 份，每人限购 1 套、仅 1 个月。\n• 到期前首次手动续订 1–6 个月享八折，不续订则到期自动退订。与师生特惠季为不同活动。\n• 2026 年 9 月 24 日至 2027 年 6 月 30 日，互联网及政企客户可在师生特惠季活动页按 31.92 元/月订购 1–12 个月，华北呼和浩特节点，不能叠加其他优惠，该专区续订按原价。\n• 按新版 MT 计量，各模型和时段共享月额度。老套餐需在控制台升级，额度不叠加。\n• 每账号限订一套，有效期内不能换档或退订。",
       "planStatus": "open",
       "featured": false,
       "quota": {
@@ -71784,7 +71084,7 @@
       "billingMode": "subscription",
       "action": "https://api.dreamfree.space/c/s/cpyqcmccmt",
       "rating": 3,
-      "firstMonthPrice": 159.92,
+      "firstMonthPrice": 49.9,
       "monthlyPrice": 199.9,
       "quarterlyPrice": 599.7,
       "yearlyPrice": 2398.8,
@@ -71792,7 +71092,7 @@
         "3.8 亿 MT/月",
         "1 积分 = 1 MT"
       ],
-      "note": "• 2026 年 9 月 24 日至 12 月 31 日，互联网及政企客户可在师生特惠季活动页按 159.92 元/月订购 1–12 个月，华北呼和浩特节点，不能叠加其他优惠，续订按原价。\n• 按新版 MT 计量，各模型和时段共享月额度。老套餐需在控制台升级，额度不叠加。\n• 每账号限订一套，有效期内不能换档或退订。",
+      "note": "• 在移动云活动中心进入「云启新年·智赴新程」编程开发专区，首月 49.9 元，至 2027 年 1 月 31 日。限未订购过活动产品的互联网及政企客户，华北呼和浩特节点，每档 5,000 份，每人限购 1 套、仅 1 个月。\n• 到期前首次手动续订 1–6 个月享八折，不续订则到期自动退订。与师生特惠季为不同活动。\n• 2026 年 9 月 24 日至 2027 年 6 月 30 日，互联网及政企客户可在师生特惠季活动页按 159.92 元/月订购 1–12 个月，华北呼和浩特节点，不能叠加其他优惠，该专区续订按原价。\n• 按新版 MT 计量，各模型和时段共享月额度。老套餐需在控制台升级，额度不叠加。\n• 每账号限订一套，有效期内不能换档或退订。",
       "planStatus": "open",
       "featured": false,
       "quota": {
