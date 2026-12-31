@@ -397,11 +397,11 @@
 
 ### 近期变更预告
 
-- [腾讯Hy3计划下线](https://codingplan.fyi/updates/#change-tencent-hy3-retirement-20261230)（计划生效 2026-12-30） — 腾讯Hy Token Plan的Hy3计划2026年12月30日下线，具体时刻未公布；Hy4系列独立。
 - [方舟 Agent 入门档首次受邀优惠活动结束](https://codingplan.fyi/updates/#change-ark-agent-invitation-end-20261231)（计划生效 2026-12-31） — 方舟Agent Small/Medium首次受邀订单9.5折的活动期截至12月31日；创建过邀请码者不能再受邀，首单及叠加规则以结算为准。
 - [移动云 Coding Plan 轻享版、专业版八折活动结束](https://codingplan.fyi/updates/#change-cmcc-cloud-mt-discount-end-20261231)（计划生效 2026-12-31） — 移动云轻享版和专业版八折活动截至 12 月 31 日，续订按原价。
 - [讯飞星辰按量 API 六款模型优惠到期](https://codingplan.fyi/updates/#change-iflytek-api-discount-end-20261231)（计划生效 2026-12-31） — 12 月 31 日 10:00，两个版本的 DeepSeek V4.1 Flash、Spark-X2.6 和 Qwen3.6-35B-A3B 折扣到期，Spark-X2.6 的 4B、1.7B 版限免到期。后续价格待确认。
 - [讯飞 Token Plan 团队版将下线 12 款模型](https://codingplan.fyi/updates/#change-iflytek-token-retirement-20261231)（计划生效 2026-12-31） — 12 月 31 日将下线 Spark-X2-Flash、GLM-5.2、5.1、5、4.7 Flash、Kimi K2.6、K2.5、MiniMax M2.5、Qwen3.5 397B 和 35B、Qwen3.6 35B 及 Qwen3 Coder Next。
+- [腾讯通用 Token Plan 的 DeepSeek V4.1 Flash 1214 标准路由三折结束](https://codingplan.fyi/updates/#change-tencent-flash-1214-discount-end-20261231)（计划生效 2026-12-31） — DeepSeek V4.1 Flash 1214 标准路由三折至 12 月 31 日 12:00（北京时间），原厂直供不参与。
 
 完整限时活动、变更预告与全站更新历史见[在线预告与更新](https://codingplan.fyi/updates/)。
 
